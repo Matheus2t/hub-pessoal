@@ -7,6 +7,7 @@ class Simulation(Base):
     id:Mapped[int]=mapped_column(Integer,primary_key=True)
     initial_capital:Mapped[float]=mapped_column(Numeric(15,2),nullable=False)
     monthly_contribution:Mapped[float]=mapped_column(Numeric(15,2),nullable=False)
+    monthly_withdrawal:Mapped[float]=mapped_column(Numeric(15,2),nullable=False,default=0)
     monthly_rate:Mapped[float]=mapped_column(Numeric(8,4),nullable=False)
     months:Mapped[int]=mapped_column(Integer,nullable=False)
     final_amount:Mapped[float]=mapped_column(Numeric(15,2),nullable=False)

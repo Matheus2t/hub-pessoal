@@ -36,13 +36,13 @@ def calculate(data:CalculationInput,db:Session|None=Depends(get_db)):
         ctx.prec = 40
         rate = data.monthly_rate if data.rate_unit == 'monthly' else ((1 + data.monthly_rate / 100) ** (Decimal(1) / 12) - 1) * 100
         try:
-            result=calculate_compound(data.initial_capital,data.monthly_contribution,rate,months)
+            result=calculate_compound(data.initial_capital,data.monthly_contribution,rate,months,data.monthly_withdrawal)
         except (InvalidOperation, OverflowError):
             raise HTTPException(422, 'Os valores excedem o limite de cálculo. Reduza a taxa ou o prazo.')
     if db is None:
         return result
     try:
-        db.add(Simulation(initial_capital=data.initial_capital,monthly_contribution=data.monthly_contribution,monthly_rate=rate,months=months,final_amount=result['final_amount']));db.commit()
+        db.add(Simulation(initial_capital=data.initial_capital,monthly_contribution=data.monthly_contribution,monthly_withdrawal=data.monthly_withdrawal,monthly_rate=rate,months=months,final_amount=result['final_amount']));db.commit()
     except SQLAlchemyError as exc:
         db.rollback()
         raise HTTPException(status_code=503, detail='Banco de dados indisponível ou DATABASE_URL não configurada.') from exc

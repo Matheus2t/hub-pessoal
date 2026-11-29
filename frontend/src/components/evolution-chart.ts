@@ -6,7 +6,7 @@ import type { EvolutionRow } from "../types";
 const SERIES = [
   { key: "balance", label: "Patrimônio acumulado" },
   { key: "invested", label: "Total investido" },
-  { key: "interest", label: "Juros acumulados" },
+  { key: "interest", label: "Juros gerados" },
 ] as const;
 type SeriesKey = (typeof SERIES)[number]["key"];
 
@@ -43,13 +43,14 @@ export class EvolutionChart extends LightElement {
     if (!this.rows.length) return [];
     const first = this.rows[0];
     const initial = Number(first.invested) - Number(first.deposit);
+    let accruedInterest = 0;
     const complete = [
       { month: 0, balance: initial, invested: initial, interest: 0 },
       ...this.rows.map((row) => ({
         month: row.month,
         balance: Number(row.balance),
         invested: Number(row.invested),
-        interest: Number(row.balance) - Number(row.invested),
+        interest: (accruedInterest += Number(row.interest)),
       })),
     ];
     if (!this.windowMonths || complete.at(-1)!.month <= this.windowMonths) return complete;
@@ -90,7 +91,7 @@ export class EvolutionChart extends LightElement {
     const firstIndex = Math.floor(fractionalMonth);
     const nextIndex = Math.min(firstIndex + 1, points.length - 1);
     const fraction = fractionalMonth - firstIndex;
-    const maximum = Math.max(...points.map((point) => point.balance), 1) * 1.08;
+    const maximum = Math.max(...points.flatMap((point) => [point.balance, point.invested, point.interest]), 1) * 1.08;
     const y = (value: number) =>
       top + (1 - value / maximum) * (height - top - bottom);
 
@@ -135,7 +136,7 @@ export class EvolutionChart extends LightElement {
       right = 18,
       top = 20,
       bottom = 38;
-    const max = Math.max(...points.map((p) => p.balance), 1) * 1.08;
+    const max = Math.max(...points.flatMap((p) => [p.balance, p.invested, p.interest]), 1) * 1.08;
     const x = (index: number) =>
       left + (index / (points.length - 1)) * (width - left - right);
     const y = (value: number) =>
@@ -191,7 +192,7 @@ export class EvolutionChart extends LightElement {
           <span>Mês ${selected.month} · PATRIMÔNIO ACUMULADO</span
           ><strong>${money(selected.balance)}</strong
           ><small>Investido: <b>${money(selected.invested)}</b></small
-          ><small>Juros: <b>${money(selected.interest)}</b></small>
+          ><small>Juros gerados: <b>${money(selected.interest)}</b></small>
         </div>
       </div>
       <div class="chart-plot">

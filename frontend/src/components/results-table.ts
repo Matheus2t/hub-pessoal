@@ -1,4 +1,4 @@
-import { html } from "lit";
+import { html, nothing } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import { LightElement, money, icon } from "../ui";
 import type { EvolutionRow } from "../types";
@@ -6,6 +6,7 @@ import "./year-navigation";
 @customElement("results-table")
 export class ResultsTable extends LightElement {
   @property({ attribute: false }) rows: EvolutionRow[] = [];
+  @property({ attribute: false }) showWithdrawals = false;
   @state() private page = 0;
   protected willUpdate(changed: Map<PropertyKey, unknown>) {
     if (changed.has("rows")) this.page = 0;
@@ -13,7 +14,8 @@ export class ResultsTable extends LightElement {
   render() {
     const count = 12,
       pages = Math.ceil(this.rows.length / count),
-      rows = this.rows.slice(this.page * count, (this.page + 1) * count);
+      rows = this.rows.slice(this.page * count, (this.page + 1) * count),
+      showWithdrawals = this.showWithdrawals || this.rows.some((row) => Number(row.withdrawal ?? 0) > 0);
     return html`<details class="panel results-details">
       <summary>
         <span class="summary-title"
@@ -35,6 +37,7 @@ export class ResultsTable extends LightElement {
             <tr>
               <th scope="col">Mês</th>
               <th scope="col">Aporte</th>
+              ${showWithdrawals ? html`<th scope="col">Retirada</th>` : nothing}
               <th scope="col">Juros do período</th>
               <th scope="col">Total investido</th>
               <th scope="col">Saldo acumulado</th>
@@ -46,6 +49,7 @@ export class ResultsTable extends LightElement {
                 html`<tr>
                   <th scope="row">${String(row.month).padStart(2, "0")}</th>
                   <td>${money(row.deposit)}</td>
+                  ${showWithdrawals ? html`<td>${money(row.withdrawal ?? 0)}</td>` : nothing}
                   <td class="positive-text">${money(row.interest)}</td>
                   <td>${money(row.invested)}</td>
                   <td class="balance-cell">${money(row.balance)}</td>

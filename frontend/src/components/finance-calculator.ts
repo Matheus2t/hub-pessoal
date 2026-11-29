@@ -16,12 +16,13 @@ type LoanResult = { total_paid: string; total_interest: string; first_payment: s
 @customElement('finance-calculator')
 export class FinanceCalculator extends LightElement {
   @property() kind: 'simple' | 'price' | 'sac' = 'simple';
-  @state() private values = { capital: '1.000,00', rate: '12', periods: '1' };
+  @state() private values = { capital: '1.000,00', rate: '12', periods: '1', monthly_withdrawal: '0,00' };
   @state() private periodUnit = 'years';
   @state() private rateUnit = 'annual';
   @state() private error = '';
   @state() private loading = false;
   @state() private stale = false;
+  @state() private showChart = false;
   @state() private result?: CalculationResult | LoanResult;
   @state() private tablePage = 0;
   private controller?: AbortController;
@@ -29,8 +30,8 @@ export class FinanceCalculator extends LightElement {
   disconnectedCallback() { super.disconnectedCallback(); this.controller?.abort(); }
   protected willUpdate(changes: Map<PropertyKey, unknown>) {
     if (changes.has('kind')) {
-      this.controller?.abort(); this.result = undefined; this.error = ''; this.stale = false; this.tablePage = 0;
-      this.values = { capital: '1.000,00', rate: this.kind === 'simple' ? '12' : '12,68250301', periods: '1' };
+      this.controller?.abort(); this.result = undefined; this.error = ''; this.stale = false; this.showChart = false; this.tablePage = 0;
+      this.values = { capital: '1.000,00', rate: this.kind === 'simple' ? '12' : '12,68250301', periods: '1', monthly_withdrawal: '0,00' };
       this.periodUnit = 'years'; this.rateUnit = 'annual';
     }
   }
@@ -60,8 +61,10 @@ export class FinanceCalculator extends LightElement {
     if (this.loading) return;
     const capital = parseBrazilian(this.values.capital), rate = parseBrazilian(this.values.rate), periods = parseBrazilian(this.values.periods);
     const months = periodAsMonths(periods, this.periodUnit as 'months' | 'years');
+    const monthlyWithdrawal = parseBrazilian(this.values.monthly_withdrawal);
     if (!Number.isFinite(capital) || capital <= 0 || capital > 1e9 || Math.abs(capital * 100 - Math.round(capital * 100)) > 0.0001) this.error = 'Informe um capital entre R$ 0,01 e R$ 1 bilhão, com até duas casas decimais.';
     else if (!Number.isFinite(rate) || rate < 0 || rate > 100) this.error = 'Informe uma taxa entre 0% e 100%.';
+    else if (!Number.isFinite(monthlyWithdrawal) || monthlyWithdrawal < 0 || monthlyWithdrawal > 1e9 || Math.abs(monthlyWithdrawal * 100 - Math.round(monthlyWithdrawal * 100)) > 0.0001) this.error = 'Informe uma retirada mensal entre R$ 0,00 e R$ 1 bilhão, com até duas casas decimais.';
     else if (!Number.isInteger(months) || months < 1 || months > 600) this.error = this.periodUnit === 'years' ? 'Informe um prazo de até 50 anos; frações representam meses.' : 'Informe um prazo inteiro entre 1 e 600 meses.';
     else this.error = '';
     if (this.error) return;
@@ -70,7 +73,7 @@ export class FinanceCalculator extends LightElement {
     const timer = setTimeout(() => this.controller?.abort(), 30000);
     try {
       const response = await fetch(apiUrl(`/api/finance/${this.kind}`), { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: this.controller.signal,
-        body: JSON.stringify({ capital, rate, periods: months, period_unit: 'months', rate_unit: this.rateUnit }) });
+        body: JSON.stringify({ capital, rate, periods: months, period_unit: 'months', rate_unit: this.rateUnit, monthly_withdrawal: this.kind === 'simple' ? monthlyWithdrawal : 0 }) });
       if (!response.ok) throw new Error(response.status === 422 ? 'Revise os valores informados.' : 'Não foi possível calcular. Tente novamente.');
       this.result = await response.json(); this.stale = false; this.tablePage = 0;
     } catch (error) { this.error = error instanceof Error && error.name !== 'AbortError' ? error.message : 'O serviço demorou a responder. Tente novamente.'; }
@@ -93,7 +96,7 @@ export class FinanceCalculator extends LightElement {
         {id:'form',title:'Simulação',required:true,essential:true,size:'small',resizable:false,role:'form'},
         {id:'empty',title:'Resultados',required:true,available:!result,size:'medium',resizable:false},
         {id:'summary',title:'Resumo financeiro',essential:true,available:!!result,size:'medium'},
-        {id:'chart',title:'Gráfico de evolução',essential:true,available:!!investment,size:'medium',hint:'Disponível em juros simples'},
+        {id:'chart',title:'Gráfico de evolução',essential:true,available:!!investment && this.showChart,size:'medium',hint:'Disponível em juros simples'},
         {id:'table',title:simple?'Tabela mensal':'Parcelas e saldo devedor',available:!!result,size:'large'}
       ]}>
       <section slot="form" class="workspace-panel simulation-panel ${simple ? 'investment-simulation' : 'loan-simulation'}" aria-label="Simulação">
@@ -107,8 +110,9 @@ export class FinanceCalculator extends LightElement {
             <form-field name="capital" .label=${simple ? 'Capital inicial' : 'Valor financiado'} unit="R$" .value=${this.values.capital} .disabled=${this.loading}></form-field>
             <form-field name="rate" .label=${this.rateUnit === 'monthly' ? 'Taxa mensal' : 'Taxa anual'} unit="%" .value=${this.values.rate} .disabled=${this.loading}></form-field>
             <form-field name="periods" label="Prazo" .unit=${this.periodUnit === 'years' ? 'anos' : 'meses'} .hint=${this.periodUnit === 'years' ? 'Frações de ano representam meses (1,5 ano = 18 meses).' : 'Informe um prazo entre 1 e 600 meses.'} .integer=${this.periodUnit === 'months'} .value=${this.values.periods} .disabled=${this.loading}></form-field>
+            ${simple ? html`<form-field name="monthly_withdrawal" label="Retirada mensal (opcional)" unit="R$" hint="Feita ao fim do mês, limitada ao saldo disponível." .value=${this.values.monthly_withdrawal} .disabled=${this.loading}></form-field>` : nothing}
           </div>
-          <div class="form-bottom"><p class="form-note">${simple ? 'Juros sobre o capital inicial, sem aportes.' : 'Primeira parcela após um mês. Sem tarifas, seguros ou IOF.'}</p><button class="button primary" ?disabled=${this.loading}>${this.loading ? 'Calculando…' : 'Calcular'}</button></div>
+          <div class="form-bottom"><p class="form-note">${simple ? 'Sem aportes. Retiradas opcionais ao fim do mês.' : 'Primeira parcela após um mês. Sem tarifas, seguros ou IOF.'}</p><button class="button primary" ?disabled=${this.loading}>${this.loading ? 'Calculando…' : 'Calcular'}</button></div>
           ${this.error ? html`<p class="message error" role="alert">${this.error}</p>` : nothing}
         </form>
       </section>
@@ -117,16 +121,20 @@ export class FinanceCalculator extends LightElement {
       <section slot="summary" class="workspace-panel ${simple ? 'investment-summary' : 'loan-summary'}" aria-live="polite" aria-busy=${this.loading}>${result?html`<div class="section-heading result-heading"><h2>Resultados</h2><span class="result-status">${this.stale ? 'Valores alterados. Calcule novamente.' : 'Simulação concluída'}</span></div>
           <div class="metrics-grid">
             <metric-card tone="accent" .label=${simple ? 'Valor final' : 'Total a pagar'} .value=${investment?.final_amount ?? loan?.total_paid}></metric-card>
-            <metric-card .label=${simple ? 'Capital inicial' : 'Primeira parcela'} .value=${investment?.total_invested ?? loan?.first_payment}></metric-card>
-            <metric-card label="Juros totais" .value=${result.total_interest}></metric-card>
+            <metric-card .label=${simple && Number(investment?.monthly_withdrawal) > 0 ? 'Total retirado' : simple ? 'Capital inicial' : 'Primeira parcela'} .value=${simple && Number(investment?.monthly_withdrawal) > 0 ? investment?.total_withdrawn : investment?.total_invested ?? loan?.first_payment}></metric-card>
+            <metric-card .label=${simple ? 'Juros gerados' : 'Juros totais'} .value=${result.total_interest}></metric-card>
           </div>
           <p class="result-explanation">${simple
-            ? 'Valor final = capital inicial + juros simples acumulados, sem aportes.'
+            ? Number(investment?.monthly_withdrawal) > 0
+              ? 'As retiradas ocorrem após os juros do mês; usam primeiro os juros acumulados e depois reduzem o capital. Os juros simples incidem sobre o capital ainda aplicado.'
+              : 'Juros simples são calculados sobre o capital inicial, sem aportes. Uma retirada pode ser informada para cada mês.'
             : `Total a pagar = soma das parcelas calculadas pelo sistema ${this.kind.toUpperCase()}.`}</p>
+          ${investment && Number(investment.withdrawal_shortfall) > 0 ? html`<p class="message" role="status">Ficou faltando, no total, ${money(investment.withdrawal_shortfall)} para atender às retiradas; cada uma foi limitada ao saldo disponível.</p>` : nothing}
+          ${simple ? html`<button type="button" class="button secondary chart-toggle" aria-controls="simple-evolution-chart" aria-expanded=${this.showChart} @click=${() => this.showChart = !this.showChart}>${this.showChart ? 'Ocultar gráfico' : 'Mostrar gráfico'}</button>` : nothing}
 `:nothing}</section>
-      <section slot="chart" class="workspace-panel">${investment?html`<evolution-chart .rows=${investment.evolution}></evolution-chart>`:nothing}</section>
+      <section id="simple-evolution-chart" slot="chart" class="workspace-panel">${investment?html`<evolution-chart .rows=${investment.evolution}></evolution-chart>`:nothing}</section>
       <section slot="table" class="workspace-panel">
-        ${investment?html`<results-table .rows=${investment.evolution}></results-table>`:nothing}
+        ${investment?html`<results-table .rows=${investment.evolution} .showWithdrawals=${simple && Number(investment.monthly_withdrawal) > 0}></results-table>`:nothing}
           ${loan ? html`<details class="results-details loan-schedule-details">
             <summary><span class="summary-title">Ver parcelas e saldo devedor</span><span>${loan.schedule.length} parcelas</span><span class="details-chevron">${icon('chevron')}</span></summary>
             <section class="loan-ledger" aria-label="Parcelas e saldo devedor">

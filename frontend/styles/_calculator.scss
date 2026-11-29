@@ -482,6 +482,8 @@
   margin-top: 16px;
   overflow: hidden;
 }
+results-table .results-details { border-color: var(--text); }
+.calculator-workspace .chart-toggle { min-height: 36px; margin-top: 12px; padding: 7px 11px; font-size: 12px; }
 .results-details summary {
   display: flex;
   align-items: center;
