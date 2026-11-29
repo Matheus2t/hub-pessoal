@@ -158,3 +158,10 @@ Arquivo: `frontend/styles/_market.scss`. Publicado pelo PR #248, integrado na `m
 A evolução histórica identifica cada série por Empresa A/B, ticker e nome da companhia; linha, marcador e cartão de leitura usam a mesma cor. Foram ajustados contraste e legibilidade nos temas claro e escuro. Dados, cálculos, controles, tabela e demais áreas do comparador permaneceram inalterados.
 
 Arquivos: `frontend/src/components/financial-comparison.ts` e `frontend/styles/_market.scss`. Publicado pelo PR #251, integrado em `main` no commit `2f34488bbeaaa504b98907c7f7b4c22fa7335b08`. Deploy Vercel `dpl_6jzQLySHbvNAiVvSX99vCupkQqoz` ficou READY e recebeu `matheus2t.com.br` e `matheus2t.vercel.app`; o comparador foi conferido visualmente no domínio de produção. `npm run build` (inclui typecheck) passou. Playwright e testes Python não foram executados. Checkpoint anterior: `checkpoint/comparison-charts-before-2026-11-29`, commit-base `abbf3b0605015e35ff0717afadb17ba8de9ae529`.
+
+
+## Refinamento visual de Rankings, Aportes e Proventos — 29/11/2026
+
+As três ferramentas de ações receberam uma hierarquia mais simples, alinhada ao comparador. Rankings mostram barras horizontais com escala própria por setor e escopo contábil, preservando a ordenação, valores e links das fontes CVM. O simulador de aportes usa cores e rótulos com as taxas de cada cenário em gráficos, cartões e histórico; os eixos do gráfico agora são renderizados como SVG e ficam visíveis. Os cálculos não foram alterados. Proventos deixa os filtros de uso frequente visíveis e agrupa os filtros avançados; a lista combina datas e bases de valores de modo mais legível e se reorganiza em cartões em telas estreitas. Dividendos e JCP agora têm cores consistentes na série gráfica. Dados, filtros, fórmulas e limitações da fonte foram preservados.
+
+O checkpoint anterior está na branch `checkpoint/market-tools-before-2026-11-29`. Validação local: `npm run build` (inclui typecheck) e `git diff --check` aprovados. Playwright e testes Python não foram executados.

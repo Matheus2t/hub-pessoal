@@ -470,7 +470,8 @@ financial-comparison .cvm-documents a { color: var(--text); text-decoration: und
 
 
 /* Rankings CVM — page-local visual treatment. Keep the data, scope and sorting untouched. */
-market-rankings .rk-page { display:grid; gap:20px; min-width:0; padding-bottom:28px; }
+market-rankings .rk-page { --rk-positive:#62c1e6; --rk-negative:#e08b9c; display:grid; gap:18px; min-width:0; padding-bottom:28px; }
+html[data-theme="light"] market-rankings .rk-page { --rk-positive:#0877a6; --rk-negative:#a33c54; }
 market-rankings .rk-hero { display:flex; justify-content:space-between; align-items:end; flex-wrap:wrap; gap:16px 28px; padding:8px 0 12px; }
 market-rankings .rk-eyebrow, market-rankings .rk-kicker { color:var(--muted); font-size:11px; font-weight:650; letter-spacing:.1em; text-transform:uppercase; margin:0; }
 market-rankings .rk-hero h1 { font-size:clamp(26px,2.6vw,34px); font-weight:650; letter-spacing:-.035em; line-height:1.15; margin:6px 0 12px; }
@@ -488,18 +489,19 @@ market-rankings .rk-field { display:grid; align-content:start; gap:9px; min-widt
 market-rankings .rk-field select { width:100%; min-height:46px; padding:10px 12px; color:var(--text); background:var(--bg); border:1px solid var(--line); border-radius:6px; font:inherit; font-size:14px; cursor:pointer; }
 market-rankings .rk-field select:hover { border-color:var(--secondary); }
 market-rankings :is(select,a,summary):focus-visible,market-rankings .rk-table-wrap:focus-visible { outline:2px solid var(--text); outline-offset:3px; }
-market-rankings .rk-summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
-market-rankings .rk-summary > div { display:flex; flex-direction:column; gap:12px; min-width:0; padding:18px 20px; border:1px solid var(--line-soft); border-radius:8px; background:var(--panel); }
+market-rankings .rk-summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; border:1px solid var(--line-soft); border-radius:8px; background:var(--panel); }
+market-rankings .rk-summary > div { display:flex; align-items:center; justify-content:space-between; gap:12px; min-width:0; padding:14px 18px; }
+market-rankings .rk-summary > div + div { border-left:1px solid var(--line-soft); }
 market-rankings .rk-summary span { color:var(--secondary); font-size:12px; }
-market-rankings .rk-summary strong { font-size:clamp(23px,2.1vw,31px); line-height:1; font-weight:650; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
-market-rankings .rk-summary strong small { font-size:14px; color:var(--secondary); font-weight:400; letter-spacing:0; }
-market-rankings .rk-summary .rk-summary-date { font-size:clamp(19px,2vw,26px); }
+market-rankings .rk-summary strong { font-size:18px; line-height:1.1; font-weight:650; letter-spacing:-.02em; font-variant-numeric:tabular-nums; text-align:right; }
+market-rankings .rk-summary strong small { font-size:12px; color:var(--secondary); font-weight:450; letter-spacing:0; }
+market-rankings .rk-summary .rk-summary-date { font-size:15px; }
 market-rankings .rk-method { padding:0 2px 4px; border-bottom:1px solid var(--line-soft); }
 market-rankings .rk-method summary { cursor:pointer; padding:10px 0 14px; color:var(--secondary); font-size:13px; }
 market-rankings .rk-method summary:hover { color:var(--text); }
 market-rankings .rk-method > div { display:grid; gap:8px; padding-bottom:16px; }
 market-rankings .rk-method p { max-width:980px; font-size:12px; color:var(--secondary); line-height:1.7; margin:0; overflow-wrap:anywhere; }
-market-rankings .rk-results { display:grid; gap:14px; min-width:0; }
+market-rankings .rk-results { display:grid; gap:12px; min-width:0; }
 market-rankings .rk-results-heading { margin:2px 0 4px; }
 market-rankings .rk-group { overflow:hidden; }
 market-rankings .rk-group-header { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px 20px; padding:17px 20px; background:var(--raised); border-bottom:1px solid var(--line-soft); }
@@ -524,6 +526,25 @@ market-rankings .rk-company a:hover { border-color:var(--text); }
 market-rankings .rk-value { font-size:15px; font-weight:650; color:var(--text); font-variant-numeric:tabular-nums; white-space:nowrap; }
 market-rankings .rk-source a { color:var(--secondary); font-size:12px; text-decoration:none; white-space:nowrap; }
 market-rankings .rk-source a:hover { color:var(--text); text-decoration:underline; text-underline-offset:3px; }
+market-rankings .rk-chart { padding:10px 20px 12px; }
+market-rankings .rk-chart-axis { position:relative; display:flex; justify-content:space-between; margin:0 88px 4px 52px; padding:0 0 7px; color:var(--muted); font-size:10px; font-variant-numeric:tabular-nums; }
+market-rankings .rk-chart-axis span:nth-child(2):not(:last-child) { position:absolute; top:0; transform:translateX(-50%); }
+market-rankings .rk-chart-row { display:grid; grid-template-columns:40px minmax(0,1fr) minmax(74px,88px); align-items:center; gap:12px; min-width:0; padding:12px 0; border-top:1px solid var(--line-soft); }
+market-rankings .rk-chart-row.is-leading { padding-top:14px; }
+market-rankings .rk-chart-row .rk-rank { align-self:start; padding-top:2px; font-size:11px; }
+market-rankings .rk-chart-row.is-leading .rk-rank { color:var(--rk-positive); font-weight:700; }
+market-rankings .rk-chart-company { display:grid; grid-template-columns:minmax(0,1fr); gap:3px; min-width:0; }
+market-rankings .rk-company-link { width:max-content; max-width:100%; color:var(--text); font-size:13px; font-weight:700; text-decoration:none; }
+market-rankings .rk-company-link:hover { text-decoration:underline; text-underline-offset:3px; }
+market-rankings .rk-company-name { overflow:hidden; color:var(--secondary); font-size:11px; line-height:1.35; text-overflow:ellipsis; white-space:nowrap; }
+market-rankings .rk-bar-track { position:relative; height:7px; margin:5px 0 1px; overflow:hidden; border-radius:99px; background:var(--line-soft); }
+market-rankings .rk-bar { position:absolute; top:0; height:100%; min-width:2px; border-radius:inherit; }
+market-rankings .rk-bar-positive { background:var(--rk-positive); }
+market-rankings .rk-bar-negative { background:var(--rk-negative); }
+market-rankings .rk-zero { position:absolute; z-index:1; top:-2px; bottom:-2px; width:1px; background:var(--secondary); opacity:.72; }
+market-rankings .rk-source { width:max-content; max-width:100%; color:var(--muted); font-size:10px; line-height:1.35; text-decoration:none; }
+market-rankings .rk-source:hover { color:var(--text); text-decoration:underline; text-underline-offset:3px; }
+market-rankings .rk-value { align-self:start; padding-top:1px; color:var(--text); font-size:14px; font-weight:650; font-variant-numeric:tabular-nums; white-space:nowrap; }
 market-rankings .rk-status { border:1px dashed var(--line); border-radius:8px; padding:18px; background:var(--panel); color:var(--secondary); font-size:13px; line-height:1.6; margin:0; }
 @media(max-width:900px) { market-rankings .rk-filter-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:650px) {
@@ -532,20 +553,15 @@ market-rankings .rk-status { border:1px dashed var(--line); border-radius:8px; p
  market-rankings .rk-back { width:100%; justify-content:center; }
  market-rankings .rk-panel { padding:16px; border-radius:8px; }
  market-rankings .rk-filter-grid { grid-template-columns:1fr; gap:14px; }
- market-rankings .rk-summary { gap:8px; grid-template-columns:repeat(2,minmax(0,1fr)); }
- market-rankings .rk-summary > div { padding:14px; }
- market-rankings .rk-summary > div:last-child { grid-column:1/-1; }
+ market-rankings .rk-summary { grid-template-columns:1fr; }
+ market-rankings .rk-summary > div { padding:12px 14px; }
+ market-rankings .rk-summary > div + div { border-left:0; border-top:1px solid var(--line-soft); }
  market-rankings .rk-group-header { padding:16px; }
- market-rankings .rk-table { min-width:0; }
- market-rankings .rk-table thead { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
- market-rankings .rk-table tbody { display:block; }
- market-rankings .rk-table tbody tr { display:grid; grid-template-columns:36px minmax(0,1fr) auto; gap:8px 10px; align-items:center; padding:15px 16px; border-bottom:1px solid var(--line-soft); }
- market-rankings .rk-table tbody tr:last-child { border-bottom:0; }
- market-rankings .rk-table th,market-rankings .rk-table td { padding:0; border:0; }
- market-rankings .rk-table .rk-rank { grid-column:1; grid-row:1; }
- market-rankings .rk-table .rk-company { grid-column:2; grid-row:1; }
- market-rankings .rk-table .rk-value { grid-column:3; grid-row:1; font-size:15px; }
- market-rankings .rk-table .rk-source { grid-column:2/-1; grid-row:2; text-align:left; }
+ market-rankings .rk-chart { padding:8px 15px 10px; }
+ market-rankings .rk-chart-axis { margin:0 76px 4px 34px; font-size:9px; }
+ market-rankings .rk-chart-row { grid-template-columns:26px minmax(0,1fr) minmax(62px,76px); gap:8px; padding:12px 0; }
+ market-rankings .rk-company-name { max-width:100%; }
+ market-rankings .rk-value { font-size:12px; }
 }
 
 /* Ações: keep the Ibovespa chart dominant and the quote rail dedicated to quotes. */
@@ -751,7 +767,8 @@ market-page.market-terminal .workspace-panel .financial-controls select { width:
 
 
 /* Simulador de aportes — interface editorial 2T, sem alterar o motor financeiro. */
-market-contributions .mc-page { --mc-outline:var(--line-soft); display:grid; gap:0; min-width:0; }
+market-contributions .mc-page { --mc-outline:var(--line-soft); --mc-series-one:#62c1e6; --mc-series-two:#f0ad5f; display:grid; gap:0; min-width:0; }
+html[data-theme="light"] market-contributions .mc-page { --mc-series-one:#0877a6; --mc-series-two:#a95200; }
 market-contributions .mc-hero { display:flex; align-items:end; justify-content:space-between; gap:20px; flex-wrap:wrap; margin:0 0 30px; }
 market-contributions .mc-hero-copy { max-width:850px; }
 market-contributions .mc-eyebrow,market-contributions .mc-section-eyebrow {
@@ -805,6 +822,8 @@ market-contributions .mc-results-heading { display:flex; justify-content:space-b
 market-contributions .mc-result-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-bottom:18px; }
 market-contributions .mc-result-card { display:flex; flex-direction:column; gap:0; min-width:0; padding:21px 19px; border:1px solid var(--line-soft); border-radius:8px; background:var(--panel); }
 market-contributions .mc-result-card.mc-result-invested { background:var(--raised); border-color:var(--line); }
+market-contributions .mc-result-card.mc-result-series-1 { border-top:2px solid var(--mc-series-one); }
+market-contributions .mc-result-card.mc-result-series-2 { border-top:2px dashed var(--mc-series-two); }
 market-contributions .mc-result-eyebrow { color:var(--secondary); letter-spacing:.08em; font-size:10px; line-height:1.5; font-weight:650; }
 market-contributions .mc-result-card h3 { font-size:12px; color:var(--secondary); font-weight:500; margin:13px 0 1px; }
 market-contributions .mc-result-card > strong { display:block; margin:15px 0 9px; font-size:clamp(19px,2vw,29px); font-weight:650; line-height:1.18; font-variant-numeric:tabular-nums; letter-spacing:-.045em; overflow-wrap:anywhere; }
@@ -818,22 +837,24 @@ market-contributions .mc-chart-legend { display:flex; align-items:center; flex-w
 market-contributions .mc-chart-legend > span { display:inline-flex; align-items:center; gap:8px; }
 market-contributions .mc-line-key { display:block; width:22px; height:0; border-top:2px solid; }
 market-contributions .mc-key-contributions { border-color:var(--muted); border-top-style:dotted; }
-market-contributions .mc-key-one { border-color:var(--text); }
-market-contributions .mc-key-two { border-color:var(--secondary); border-top-style:dashed; }
+market-contributions .mc-key-one { border-color:var(--mc-series-one); }
+market-contributions .mc-key-two { border-color:var(--mc-series-two); border-top-style:dashed; }
 market-contributions .mc-chart-area { width:100%; overflow-x:auto; padding-top:2px; }
 market-contributions .mc-chart-area svg { display:block; width:100%; height:auto; min-height:220px; }
 market-contributions .mc-gridline { stroke:var(--line-soft); stroke-width:1; stroke-dasharray:3 6; }
 market-contributions .mc-axis-label { fill:var(--muted); font:12px var(--font-body); }
 market-contributions .mc-chart-path { fill:none; stroke-width:2.5; stroke-linejoin:round; stroke-linecap:round; vector-effect:non-scaling-stroke; }
 market-contributions .mc-path-contributions { stroke:var(--muted); stroke-width:1.7; opacity:.75; stroke-dasharray:3 5; }
-market-contributions .mc-path-one { stroke:var(--text); }
-market-contributions .mc-path-two { stroke:var(--secondary); stroke-dasharray:8 6; }
+market-contributions .mc-path-one { stroke:var(--mc-series-one); }
+market-contributions .mc-path-two { stroke:var(--mc-series-two); stroke-dasharray:8 6; }
 market-contributions .mc-cursor { stroke:var(--muted); stroke-width:1; stroke-dasharray:4 6; }
 market-contributions .mc-point { fill:var(--panel); stroke-width:2.5; }
-market-contributions .mc-point-one { stroke:var(--text); }
-market-contributions .mc-point-two { stroke:var(--secondary); }
+market-contributions .mc-point-one { stroke:var(--mc-series-one); }
+market-contributions .mc-point-two { stroke:var(--mc-series-two); }
 market-contributions .mc-chart-readout { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; border-top:1px solid var(--line-soft); padding-top:18px; margin-top:5px; }
-market-contributions .mc-chart-readout > div { display:grid; gap:8px; min-width:0; }
+market-contributions .mc-chart-readout > div { display:grid; gap:8px; min-width:0; padding-left:10px; border-left:2px solid var(--line); }
+market-contributions .mc-chart-readout > .mc-readout-one { border-left-color:var(--mc-series-one); }
+market-contributions .mc-chart-readout > .mc-readout-two { border-left:2px dashed var(--mc-series-two); }
 market-contributions .mc-chart-readout span { color:var(--secondary); font-size:11px; }
 market-contributions .mc-chart-readout strong { font-size:14px; font-weight:650; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
 market-contributions .mc-slider-label { display:grid; gap:8px; margin:22px 0 0; font-size:11px; color:var(--secondary); }
@@ -928,7 +949,8 @@ distributions-page .dp-panel-heading h2 {
 distributions-page .dp-panel-meta { color:var(--secondary); font-size:12px; line-height:1.5; }
 
 /* Proventos: consulta, filtros e tabela dentro de seções com hierarquia clara. */
-distributions-page .dp-history { margin:0; }
+distributions-page .dp-history { --dp-series-one:#62c1e6; --dp-series-two:#f0ad5f; margin:0; }
+html[data-theme="light"] distributions-page .dp-history { --dp-series-one:#0877a6; --dp-series-two:#a95200; }
 distributions-page .dp-tool-nav { gap:8px; margin:0 0 15px; }
 distributions-page .dp-tool-nav .button {
  display:inline-flex; align-items:center; min-height:41px; padding:9px 14px;
@@ -942,7 +964,7 @@ distributions-page .dp-disclosure {
  color:var(--secondary); font-size:12px; line-height:1.65; margin:0 0 27px;
 }
 distributions-page .dp-filter-panel { overflow:hidden; }
-distributions-page .dp-filter-inner { padding:24px 25px 27px; }
+distributions-page .dp-filter-inner { padding:24px 25px 25px; }
 distributions-page .dp-filter-inner > .rf-fields {
  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px 17px;
  margin:20px 0 0;
@@ -959,6 +981,15 @@ distributions-page .dp-filter-inner .rf-field :is(select,input) {
 distributions-page .dp-filter-inner .rf-field :is(select,input):focus-visible { outline:2px solid var(--text); outline-offset:2px; }
 distributions-page .dp-filter-inner .distribution-basis { width:min(440px,100%); max-width:none; margin:0; }
 distributions-page .dp-filter-inner .distribution-basis select { width:100%; }
+distributions-page .dp-filter-primary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:15px; }
+distributions-page .dp-filter-primary .rf-field { align-content:start; }
+distributions-page .dp-more-filters { margin-top:16px; border-top:1px solid var(--line-soft); }
+distributions-page .dp-more-filters > summary { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:14px 2px 0; cursor:pointer; color:var(--text); font-size:12px; font-weight:600; list-style:none; }
+distributions-page .dp-more-filters > summary::-webkit-details-marker { display:none; }
+distributions-page .dp-more-filters > summary::after { color:var(--muted); content:"+"; font-size:17px; font-weight:400; }
+distributions-page .dp-more-filters[open] > summary::after { content:"−"; }
+distributions-page .dp-more-filters > summary small { margin-left:auto; color:var(--muted); font-size:10px; font-weight:500; }
+distributions-page .dp-advanced-fields { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px; padding-top:15px; }
 distributions-page .dp-results-panel { min-width:0; margin-top:29px; }
 distributions-page .dp-results-head {
  display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between;
@@ -985,7 +1016,7 @@ distributions-page .dp-results-content {
  background:var(--panel); padding:0 18px 12px;
 }
 distributions-page .dp-results-content .financial-table-scroll { max-width:100%; overflow:auto; }
-distributions-page .dp-results-content table { font-size:12px; width:100%; border-collapse:collapse; }
+distributions-page .dp-results-content table { font-size:12px; width:100%; min-width:810px; border-collapse:collapse; }
 distributions-page .dp-results-content table caption { padding:17px 5px 14px; font-size:11px; }
 distributions-page .dp-results-content table th,
 distributions-page .dp-results-content table td {
@@ -998,8 +1029,14 @@ distributions-page .dp-results-content table thead th {
 }
 distributions-page .dp-results-content table tbody tr:hover { background:var(--hover); }
 distributions-page .dp-results-content table tbody tr > th { font-weight:650; white-space:nowrap; }
-distributions-page .dp-results-content table td:nth-child(7) { white-space:nowrap; font-weight:600; }
-distributions-page .dp-results-content table td:last-child { min-width:176px; }
+distributions-page .dp-results-content table td:nth-child(5) { font-variant-numeric:tabular-nums; }
+distributions-page .dp-results-content table td:last-child { min-width:140px; }
+distributions-page .dp-cell-lines { display:grid; gap:6px; min-width:110px; }
+distributions-page .dp-cell-lines > span { display:grid; gap:2px; }
+distributions-page .dp-cell-lines small { color:var(--muted); font-size:9px; font-weight:550; letter-spacing:.035em; text-transform:uppercase; }
+distributions-page .dp-values { min-width:145px; }
+distributions-page .dp-status { display:grid; align-content:center; gap:5px; }
+distributions-page .dp-status > a { width:max-content; max-width:100%; color:var(--secondary); font-size:11px; }
 distributions-page .dp-results-content a:not(.button) { text-decoration:underline; text-underline-offset:3px; }
 distributions-page .dp-results-content table details { margin-top:6px; font-size:11px; color:var(--secondary); }
 distributions-page .dp-results-content table details summary { cursor:pointer; }
@@ -1012,6 +1049,12 @@ distributions-page .dp-history-detail .distribution-chart {
 }
 distributions-page .dp-history-detail .distribution-chart .distribution-chart-scroll { width:100%; max-width:100%; overflow-x:auto; overscroll-behavior-inline:contain; scrollbar-width:thin; }
 distributions-page .dp-history-detail .distribution-chart svg { display:block; max-width:none; max-height:none; color:var(--text); }
+distributions-page .dp-history-detail .distribution-chart .dp-chart-bar-dividend { fill:var(--dp-series-one); }
+distributions-page .dp-history-detail .distribution-chart .dp-chart-bar-jcp { stroke:var(--dp-series-two); }
+distributions-page .dp-chart-legend { display:flex; flex-wrap:wrap; align-items:center; gap:9px 18px; margin:12px 0 7px; color:var(--secondary); font-size:11px; }
+distributions-page .dp-chart-legend > span { display:inline-flex; align-items:center; gap:7px; }
+distributions-page .dp-chart-legend i { display:inline-block; width:20px; height:0; border-top:3px solid var(--dp-series-one); border-radius:3px; }
+distributions-page .dp-chart-legend .dp-legend-jcp { border-color:var(--dp-series-two); border-top-style:dashed; }
 distributions-page .dp-history-detail .distribution-chart .distribution-gridline { stroke:var(--line); stroke-width:1; stroke-dasharray:3 5; }
 distributions-page .dp-history-detail .distribution-chart .distribution-axis-label { fill:var(--secondary); font-size:11px; font-variant-numeric:tabular-nums; }
 distributions-page .dp-history-detail .distribution-chart .distribution-period-label { fill:var(--secondary); font-size:11px; }
@@ -1036,6 +1079,23 @@ distributions-page .dp-history-embedded .dp-hero { margin-top:0; }
 }
 @media(max-width:800px) {
  distributions-page .dp-filter-inner > .rf-fields { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ distributions-page .dp-filter-primary { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ distributions-page .dp-filter-primary .distribution-basis { grid-column:1/-1; width:auto; }
+ distributions-page .dp-advanced-fields { grid-template-columns:repeat(3,minmax(0,1fr)); }
+ distributions-page .dp-results-content .financial-table-scroll { overflow:visible; }
+ distributions-page .dp-results-content table { width:100%; min-width:0; border-collapse:separate; border-spacing:0; }
+ distributions-page .dp-results-content table thead { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+ distributions-page .dp-results-content table tbody { display:grid; gap:9px; padding:9px 0; }
+ distributions-page .dp-results-content table tbody tr { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); overflow:hidden; border:1px solid var(--line-soft); border-radius:8px; background:var(--raised); }
+ distributions-page .dp-results-content table tbody tr > th { grid-column:1/-1; padding:13px 14px; border-bottom:1px solid var(--line-soft); background:var(--panel); white-space:normal; text-align:left; font-size:13px; }
+ distributions-page .dp-results-content table tbody td { min-width:0; padding:11px 13px; border-bottom:1px solid var(--line-soft); font-size:11px; line-height:1.45; white-space:normal; overflow-wrap:anywhere; }
+ distributions-page .dp-results-content table tbody td::before { content:attr(data-label); color:var(--muted); font-size:9px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; }
+ distributions-page .dp-results-content table tbody td:nth-child(3),distributions-page .dp-results-content table tbody td:last-child { grid-column:1/-1; }
+ distributions-page .dp-results-content table tbody td:last-child { border-bottom:0; }
+ distributions-page .dp-results-content .dp-cell-lines { display:grid; }
+ distributions-page .dp-results-content .dp-cell-lines small { font-size:8px; }
+ distributions-page .dp-results-content .dp-status { grid-template-columns:1fr; }
+ distributions-page .dp-results-content .dp-status > a { font-size:10px; }
 }
 @media(max-width:580px) {
  distributions-page .dp-hero { align-items:start; margin-bottom:19px; }
@@ -1044,10 +1104,11 @@ distributions-page .dp-history-embedded .dp-hero { margin-top:0; }
  distributions-page .dp-panel-heading { padding:19px 17px; }
  distributions-page .dp-filter-inner { padding:20px 17px; }
  distributions-page .dp-filter-inner > .rf-fields { grid-template-columns:minmax(0,1fr); }
+ distributions-page .dp-filter-primary { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+ distributions-page .dp-filter-primary .distribution-basis { grid-column:1/-1; }
+ distributions-page .dp-advanced-fields { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
  distributions-page .dp-results-panel { margin-top:23px; }
  distributions-page .dp-results-content { padding:0 8px 10px; }
- distributions-page .dp-results-content table { min-width:900px; }
- distributions-page .dp-results-content table td:last-child { min-width:185px; }
  distributions-page .dp-results-counter { font-size:11px; }
  distributions-page .distribution-month { padding:8px; gap:3px; }
  distributions-page .distribution-month .button { min-height:40px; font-size:11px; }
