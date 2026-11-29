@@ -12,20 +12,20 @@ for(const width of [1366,390,320])test(`microcopy do catálogo de ações em ${w
  const action=page.locator('.market-directory-action');
  await expect(toggle).toHaveAttribute('aria-expanded','false');
  await expect(title).toHaveText('Catálogo de empresas');
- await expect(count).toHaveText('65 ações disponíveis');
+ await expect(count).toHaveText('150 ações disponíveis');
  await expect(action).toHaveText('Explorar empresas');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 
  await toggle.click();
  await expect(toggle).toHaveAttribute('aria-expanded','true');
  await expect(action).toHaveText('Ocultar lista');
- await expect(page.locator('.stock-item')).toHaveCount(65);
+ await expect(page.locator('.stock-item')).toHaveCount(150);
  await page.getByLabel('Buscar ação',{exact:true}).fill('PETR4');
  await expect(count).toHaveText('1 ação disponível');
  await expect(page.locator('.stock-item')).toHaveCount(1);
  await page.getByRole('button',{name:'Limpar',exact:true}).click();
- await expect(count).toHaveText('65 ações disponíveis');
- await expect(page.locator('.stock-item')).toHaveCount(65);
+ await expect(count).toHaveText('150 ações disponíveis');
+ await expect(page.locator('.stock-item')).toHaveCount(150);
 
  await toggle.scrollIntoViewIfNeeded();
  for(const theme of ['dark','light']){

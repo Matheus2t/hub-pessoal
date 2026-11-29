@@ -16,6 +16,33 @@ Termos B3 consultados: https://www.b3.com.br/pt_br/termos-de-uso-e-protecao-de-d
 O conteudo extraido nao foi suficiente para confirmar uma licenca de ingestao;
 logo a fonte permanece bloqueada, sem alegar autorizacao.
 
+## Universo do catálogo de ações — 2026-11-29
+
+O catálogo inclui os primeiros 120 emissores distintos de uma classificação por
+valor de mercado consultada em 27/11/2026 e todos os papéis da carteira do
+Ibovespa vigente de 08/09/2026 a 31/12/2026. A classificação é uma fonte
+secundária da CalmInvest que identifica B3/CVM via bolsix.io; foi usada apenas
+para selecionar nomes e tickers representativos, sem copiar capitalizações,
+preços ou histórico. A lista ordenada e a regra de deduplicação estão em
+`docs/market-universe-2026-11.json`.
+
+Fonte da classificação: https://calminvest.com.br/rankings/acoes/valor-de-mercado/
+Fonte oficial do Ibovespa: https://www.b3.com.br/pt_br/market-data-e-indices/indices/indices-amplos/indice-ibovespa-ibovespa-composicao-da-carteira.htm
+Boletim diário BDI consultado: 29/10/2026, seção composição do Ibovespa,
+https://www.b3.com.br/data/files/32/16/34/65/4327A91096D5D9A9AC094EA8/BDI_03-20261029.pdf
+
+A composição consultada contém 76 tickers de 74 companhias. O recorte do
+ranking tem exatamente 120 empresas depois de deduplicar classes e units. A
+base não deve ser interpretada como universo permanente: mudanças de preço,
+capital social, tickers e rebalanceamentos exigem atualização da seleção.
+Consulta ou incorporação das cotações continua no widget oficial TradingView,
+com suas próprias restrições de cobertura e atraso.
+
+O lucro anual complementar vem do conjunto DFP 2025 CVM já coberto pela licença
+ODbL declarada. É um campo isolado para o diretório, não equivale à análise
+financeira completa. Identidade ausente ou conta ambígua permanece sem valor;
+detalhes de seleção e atualização estão em `docs/financial-pipeline.md`.
+
 Base derivada CVM mantem ODbL e atribuicao. Hashes das fontes efetivamente
 usadas constam no registro de emissores. Precos, proventos, licencas de RI e
 provedores alternativos ainda precisam de investigacao especifica. Nao foi

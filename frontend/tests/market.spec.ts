@@ -3,20 +3,20 @@ import { findStock, searchStocks, stocks, sectors } from '../src/market-catalog'
 
 test('local catalog resolves known companies and rejects unknown codes', () => {
   expect(findStock('itub4')?.tradingView).toBe('BMFBOVESPA:ITUB4');
-  expect(searchStocks('itau')[0].symbol).toBe('ITUB4');
+  expect(searchStocks('itau').map(stock => stock.symbol)).toEqual(['ITSA3', 'ITSA4', 'ITUB3', 'ITUB4']);
   expect(searchStocks('magazine')[0].symbol).toBe('MGLU3');
   expect(findStock('ABCD3')).toBeUndefined();
-  expect(stocks.length).toBeGreaterThanOrEqual(50);
-  expect(stocks.length).toBeLessThanOrEqual(80);
+  expect(stocks.length).toBeGreaterThanOrEqual(120);
+  expect(stocks.length).toBeLessThanOrEqual(200);
   expect(new Set(stocks.map(stock => stock.symbol)).size).toBe(stocks.length);
   expect(sectors).toHaveLength(14);
   for (const stock of stocks) {
-    expect(stock.symbol).toMatch(/^[A-Z0-9]{4}[34]$/);
+    expect(stock.symbol).toMatch(/^[A-Z0-9]{4}\d{1,2}$/);
     expect(stock.tradingView).toBe(`BMFBOVESPA:${stock.symbol}`);
     expect(stock.name.length).toBeGreaterThan(1);
     expect(sectors).toContain(stock.sector);
   }
-  expect(searchStocks('ItAÚ', 'Bancos e serviços financeiros').map(stock => stock.symbol)).toEqual(['ITUB4']);
+  expect(searchStocks('ItAÚ', 'Bancos e serviços financeiros').map(stock => stock.symbol)).toEqual(['ITSA3', 'ITSA4', 'ITUB3', 'ITUB4']);
   expect(searchStocks('itau', 'Saúde')).toHaveLength(0);
   const alphabetical = searchStocks('', '', 'name');
   expect(alphabetical[0].name).toBe('Allied');

@@ -29,7 +29,7 @@ for(const width of [1920,1366,768,390,320])test(`scroll crosses loaded chart wit
  await page.setViewportSize({width,height:1080});
  if(process.env.MARKET_SCROLL_LIVE!=='1')await isolatedProvider(page);
  await page.goto('/#/acoes');await openDirectory(page);
- await expect(page.locator('.stock-item')).toHaveCount(65);
+ await expect(page.locator('.stock-item')).toHaveCount(150);
  await expect(page.locator('tv-advanced-chart')).toBeVisible();await page.evaluate(()=>document.fonts.ready);
  if(process.env.MARKET_SCROLL_LIVE==='1')await page.waitForTimeout(10000);
  for(const theme of ['dark','light']){
@@ -84,7 +84,7 @@ test('scroll protection is released on route change with fixed market layout',as
  await page.goto('/#/acoes');
  await expect(page.locator('market-page [slot=panorama]')).toBeVisible();
  await openDirectory(page);
- await expect(page.locator('.stock-item')).toHaveCount(65);
+ await expect(page.locator('.stock-item')).toHaveCount(150);
 });
 
 test('downward page gesture reaches the catalog across loaded widgets',async({page})=>{
@@ -92,7 +92,7 @@ test('downward page gesture reaches the catalog across loaded widgets',async({pa
  if(process.env.MARKET_SCROLL_LIVE!=='1')await isolatedProvider(page);
  for(const width of [1366,390]){
   await page.setViewportSize({width,height:1080});await page.goto('/#/acoes');await openDirectory(page);
-  await expect(page.locator('.stock-item')).toHaveCount(65);await page.evaluate(()=>document.fonts.ready);
+  await expect(page.locator('.stock-item')).toHaveCount(150);await page.evaluate(()=>document.fonts.ready);
   if(process.env.MARKET_SCROLL_LIVE==='1')await page.waitForTimeout(10000);
   await page.evaluate(()=>scrollTo(0,0));await page.waitForTimeout(350);
   const before=await page.locator('[slot=directory]').evaluate(e=>e.getBoundingClientRect().y+scrollY);
@@ -114,7 +114,7 @@ test('ticker widget intrinsic height changes cannot jolt the stock directory',as
  if(process.env.MARKET_SCROLL_LIVE!=='1')await isolatedProvider(page);
  await page.setViewportSize({width:1366,height:900});
  await page.goto('/#/acoes');await openDirectory(page);
- await expect(page.locator('market-page .stock-item')).toHaveCount(65);
+ await expect(page.locator('market-page .stock-item')).toHaveCount(150);
  const ticker=page.frameLocator('iframe.market-quotes-frame').locator('tv-tickers');
  await expect(ticker).toBeVisible({timeout:30000});
  if(process.env.MARKET_SCROLL_LIVE==='1'){
@@ -135,7 +135,7 @@ test('ticker widget intrinsic height changes cannot jolt the stock directory',as
  }
  await page.reload();
  await openDirectory(page);
- await expect(page.locator('market-page .stock-item')).toHaveCount(65);
+ await expect(page.locator('market-page .stock-item')).toHaveCount(150);
 });
 
 
@@ -162,7 +162,7 @@ for(const width of [1366,390])test(`featured tickers never capture the document 
  await page.mouse.wheel(0,200);
  await expect.poll(()=>page.evaluate(()=>scrollY)).toBeGreaterThan(start+100);
  expect(await quotes.evaluate(e=>e.scrollTop)).toBe(0);
- await expect(page.locator('market-page .stock-item')).toHaveCount(65);
+ await expect(page.locator('market-page .stock-item')).toHaveCount(150);
 });
 
 test('Ações default uses isolated live ticker with stable geometry and links', async ({page}) => {
@@ -183,7 +183,7 @@ test('Ações default uses isolated live ticker with stable geometry and links',
  await expect(ticker).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
  await expect(frame).toHaveCSS('border-top-width','0px');
  await expect(page.locator('market-page [slot=chart] tv-advanced-chart')).toBeVisible();
- await expect(page.locator('market-page [slot=directory] .stock-item')).toHaveCount(65);
+ await expect(page.locator('market-page [slot=directory] .stock-item')).toHaveCount(150);
  await page.evaluate(()=>document.documentElement.dataset.theme='light');
  await expect(ticker).toHaveAttribute('theme','light');
  await ticker.evaluate(el=>el.dispatchEvent(new CustomEvent('tv-link-open',{cancelable:true,detail:{context:{symbol:'BMFBOVESPA:PETR4'}}})));

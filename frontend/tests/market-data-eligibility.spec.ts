@@ -13,7 +13,7 @@ const distributions=[...eventData('distributions'),...eventData('distributions-u
 
 test('CVM eligibility follows annual manifest coverage and keeps legitimate zero values',()=>{
  const symbols=eligibleAnnualSymbols(financial);
- expect(stocks).toHaveLength(65);
+ expect(stocks).toHaveLength(150);
  expect(symbols).toHaveLength(56);
  expect(symbols).toContain('PETR4');
  for(const symbol of ['AXIA3','BBAS3','BBDC3','BBSE3','BRAV3','BRST3','CXSE3','SANB3','UGPA3'])expect(symbols).not.toContain(symbol);

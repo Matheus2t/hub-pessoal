@@ -7,7 +7,8 @@
       "sector": "Bancos",
       "status": "ATIVO",
       "symbols": [
-        "ITUB4"
+        "ITUB4",
+        "ITUB3"
       ],
       "fca_document": "156921",
       "fca_reference": "2026-01-01",
@@ -35,7 +36,8 @@
       "sector": "Bancos",
       "status": "ATIVO",
       "symbols": [
-        "BBDC3"
+        "BBDC3",
+        "BBDC4"
       ],
       "fca_document": "158989",
       "fca_reference": "2026-01-01",
@@ -80,7 +82,8 @@
       "sector": "Bancos",
       "status": "ATIVO",
       "symbols": [
-        "SANB3"
+        "SANB3",
+        "SANB11"
       ],
       "fca_document": "156191",
       "fca_reference": "2026-01-01",
@@ -206,7 +209,8 @@
       "sector": "Energia Elétrica",
       "status": "ATIVO",
       "symbols": [
-        "CMIG3"
+        "CMIG3",
+        "CMIG4"
       ],
       "fca_document": "159067",
       "fca_reference": "2026-01-01",
@@ -220,7 +224,8 @@
       "sector": "Petróleo e Gás",
       "status": "ATIVO",
       "symbols": [
-        "PETR4"
+        "PETR4",
+        "PETR3"
       ],
       "fca_document": "156276",
       "fca_reference": "2026-01-01",
@@ -304,7 +309,8 @@
       "sector": "Metalurgia e Siderurgia",
       "status": "ATIVO",
       "symbols": [
-        "GGBR3"
+        "GGBR3",
+        "GGBR4"
       ],
       "fca_document": "159016",
       "fca_reference": "2026-01-01",
@@ -338,37 +344,6 @@
             "https://sistemaswebb3-listados.b3.com.br/listedCompaniesPage/main/25585/CMIN./overview?language=pt-br"
           ],
           "finding": "B3 identifica CMIN3 ON, CNPJ e código CVM. FCA 2024–2026 sem linha exata CMIN3.",
-          "use": "Somente fatos de identificação. Não concede licença de cotações, bases B3 ou reprodução de documentos."
-        }
-      }
-    },
-    {
-      "cnpj": "33.042.730/0001-04",
-      "cvm": 4030,
-      "name": "CIA SIDERURGICA NACIONAL",
-      "sector": "Metalurgia e Siderurgia",
-      "status": "ATIVO",
-      "symbols": [
-        "CSNA3"
-      ],
-      "fca_document": "158706",
-      "fca_reference": "2026-01-01",
-      "isin": null,
-      "subsector": null,
-      "identity_reviews": {
-        "CSNA3": {
-          "cnpj": "33.042.730/0001-04",
-          "cvm": 4030,
-          "class_name": "ON",
-          "isin": null,
-          "fca_document": "158706",
-          "fca_reference": "2026-01-01",
-          "fca_version": 1,
-          "reviewed_at": "2026-11-02",
-          "sources": [
-            "https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&Tela=99&descTipo=IPE&numProtocolo=1564291&numSequencia=1088997&numVersao=1"
-          ],
-          "finding": "Fato relevante CVM de 02/09/2026 identifica CNPJ e B3:CSNA3. Cadastro CVM confirma código ativo. FCA 2024–2026 sem linha exata CSNA3.",
           "use": "Somente fatos de identificação. Não concede licença de cotações, bases B3 ou reprodução de documentos."
         }
       }
@@ -743,38 +718,6 @@
       "subsector": null
     },
     {
-      "cnpj": "89.637.490/0001-45",
-      "cvm": 12653,
-      "name": "KLABIN S.A.",
-      "sector": "Papel e Celulose",
-      "status": "ATIVO",
-      "symbols": [
-        "KLBN3"
-      ],
-      "fca_document": "155729",
-      "fca_reference": "2026-01-01",
-      "isin": null,
-      "subsector": null,
-      "identity_reviews": {
-        "KLBN3": {
-          "cnpj": "89.637.490/0001-45",
-          "cvm": 12653,
-          "class_name": "ON",
-          "isin": "BRKLBNACNOR2",
-          "fca_document": "155729",
-          "fca_reference": "2026-01-01",
-          "fca_version": 1,
-          "reviewed_at": "2026-11-02",
-          "sources": [
-            "https://sistemaswebb3-listados.b3.com.br/listedCompaniesPage/main/12653/CODBOLSA/overview?language=pt-br",
-            "https://ri.klabin.com.br/para-o-investidor/perguntas-frequentes/"
-          ],
-          "finding": "B3 identifica KLBN3 ON, CNPJ, CVM e ISIN. RI confirma classe ordinária. FCA lista KLBN11 Unit, não se converte Unit em ON.",
-          "use": "Somente fatos de identificação. Não concede licença de cotações, bases B3 ou reprodução de documentos."
-        }
-      }
-    },
-    {
       "cnpj": "43.776.517/0001-80",
       "cvm": 14443,
       "name": "CIA SANEAMENTO BASICO EST SAO PAULO",
@@ -797,7 +740,7 @@
       "symbols": [
         "CSMG3"
       ],
-      "fca_document": "156513",
+      "fca_document": "162328",
       "fca_reference": "2026-01-01",
       "isin": null,
       "subsector": null
@@ -809,7 +752,8 @@
       "sector": "Saneamento, Serv. Água e Gás",
       "status": "ATIVO",
       "symbols": [
-        "SAPR3"
+        "SAPR3",
+        "SAPR11"
       ],
       "fca_document": "159163",
       "fca_reference": "2026-01-01",
@@ -837,7 +781,8 @@
       "sector": "Máquinas, Equipamentos, Veículos e Peças",
       "status": "ATIVO",
       "symbols": [
-        "POMO4"
+        "POMO4",
+        "POMO3"
       ],
       "fca_document": "154526",
       "fca_reference": "2026-01-01",
@@ -923,7 +868,7 @@
       "symbols": [
         "GRND3"
       ],
-      "fca_document": "157032",
+      "fca_document": "162850",
       "fca_reference": "2026-01-01",
       "isin": null,
       "subsector": null
@@ -951,7 +896,7 @@
       "symbols": [
         "SLCE3"
       ],
-      "fca_document": "158294",
+      "fca_document": "161937",
       "fca_reference": "2026-01-01",
       "isin": null,
       "subsector": null
@@ -997,20 +942,991 @@
       "fca_reference": "2026-01-01",
       "isin": null,
       "subsector": null
+    },
+    {
+      "cnpj": "61.532.644/0001-15",
+      "cvm": 7617,
+      "name": "ITAÚSA S.A.",
+      "sector": "Emp. Adm. Part. - Intermediação Financeira",
+      "status": "ATIVO",
+      "symbols": [
+        "ITSA3",
+        "ITSA4"
+      ],
+      "fca_document": "158571",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "04.423.567/0001-21",
+      "cvm": 21237,
+      "name": "ENEVA S.A",
+      "sector": "Energia Elétrica",
+      "status": "ATIVO",
+      "symbols": [
+        "ENEV3"
+      ],
+      "fca_document": "162618",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "58.119.199/0001-51",
+      "cvm": 20125,
+      "name": "BRADSAÚDE S.A.",
+      "sector": "Serviços médicos",
+      "status": "ATIVO",
+      "symbols": [
+        "SAUD3"
+      ],
+      "fca_document": "156733",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "61.585.865/0001-51",
+      "cvm": 5258,
+      "name": "Raia Drogasil S.A.",
+      "sector": "Comércio (Atacado e Varejo)",
+      "status": "ATIVO",
+      "symbols": [
+        "RADL3"
+      ],
+      "fca_document": "158356",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "00.864.214/0001-06",
+      "cvm": 15253,
+      "name": "ENERGISA S.A.",
+      "sector": "Emp. Adm. Part. - Energia Elétrica",
+      "status": "ATIVO",
+      "symbols": [
+        "ENGI11"
+      ],
+      "fca_document": "161925",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "02.149.205/0001-69",
+      "cvm": 16659,
+      "name": "PORTO SEGURO S.A.",
+      "sector": "Seguradoras e Corretoras",
+      "status": "ATIVO",
+      "symbols": [
+        "PSSA3"
+      ],
+      "fca_document": "158299",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "33.938.119/0001-69",
+      "cvm": 16616,
+      "name": "CIA DISTRIB DE GAS DO RIO DE JANEIRO-CEG",
+      "sector": "Saneamento, Serv. Água e Gás",
+      "status": "ATIVO",
+      "symbols": [
+        "CEGR3"
+      ],
+      "fca_document": "154202",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "02.998.611/0001-04",
+      "cvm": 18376,
+      "name": "ISA ENERGIA BRASIL",
+      "sector": "Energia Elétrica",
+      "status": "ATIVO",
+      "symbols": [
+        "ISAE3",
+        "ISAE4"
+      ],
+      "fca_document": "156608",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "21.389.501/0001-81",
+      "cvm": 25127,
+      "name": "Compass Gás e Energia S.A.",
+      "sector": "Emp. Adm. Part. - Saneamento, Serv. Água e Gás",
+      "status": "ATIVO",
+      "symbols": [
+        "PASS3"
+      ],
+      "fca_document": "161460",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "50.746.577/0001-15",
+      "cvm": 19836,
+      "name": "COSAN S.A.",
+      "sector": "Agricultura (Açúcar, Álcool e Cana)",
+      "status": "ATIVO",
+      "symbols": [
+        "CSAN3"
+      ],
+      "fca_document": "161172",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "61.856.571/0001-17",
+      "cvm": 15636,
+      "name": "CIA GAS DE SAO PAULO - COMGAS",
+      "sector": "Emp. Adm. Part. - Saneamento, Serv. Água e Gás",
+      "status": "ATIVO",
+      "symbols": [
+        "CGAS3"
+      ],
+      "fca_document": "158439",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "92.690.783/0001-09",
+      "cvm": 8656,
+      "name": "METALURGICA GERDAU S.A.",
+      "sector": "Emp. Adm. Part. - Metalurgia e Siderurgia",
+      "status": "ATIVO",
+      "symbols": [
+        "GOAU3",
+        "GOAU4"
+      ],
+      "fca_document": "159017",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "07.816.890/0001-53",
+      "cvm": 20982,
+      "name": "MULTIPLAN - EMPREEND IMOBILIARIOS S.A.",
+      "sector": "Emp. Adm. Part. - Const. Civil, Mat. Const. e Decoração",
+      "status": "ATIVO",
+      "symbols": [
+        "MULT3"
+      ],
+      "fca_document": "156517",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "07.859.971/0001-30",
+      "cvm": 20257,
+      "name": "TRANSMISSORA ALIANÇA DE ENERGIA ELÉTRICA S.A.",
+      "sector": "Emp. Adm. Part. - Energia Elétrica",
+      "status": "ATIVO",
+      "symbols": [
+        "TAEE11"
+      ],
+      "fca_document": "158852",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "05.878.397/0001-32",
+      "cvm": 22357,
+      "name": "ALLOS S.A.",
+      "sector": "Emp. Adm. Part. - Comércio (Atacado e Varejo)",
+      "status": "ATIVO",
+      "symbols": [
+        "ALOS3"
+      ],
+      "fca_document": "155836",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "28.594.234/0001-23",
+      "cvm": 26620,
+      "name": "Auren Energia S.A.",
+      "sector": "Energia Elétrica",
+      "status": "ATIVO",
+      "symbols": [
+        "AURE3"
+      ],
+      "fca_document": "157784",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "61.584.140/0001-49",
+      "cvm": 3190,
+      "name": "REDE ENERGIA PARTICIPAÇÕES S.A.",
+      "sector": "Energia Elétrica",
+      "status": "ATIVO",
+      "symbols": [
+        "REDE3"
+      ],
+      "fca_document": "158191",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "07.594.978/0001-78",
+      "cvm": 24260,
+      "name": "SMARTFIT ESCOLA DE GINÁSTICA E DANÇA S.A.",
+      "sector": "Brinquedos e Lazer",
+      "status": "ATIVO",
+      "symbols": [
+        "SMFT3"
+      ],
+      "fca_document": "158448",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "08.364.948/0001-38",
+      "cvm": 21490,
+      "name": "ALUPAR INVESTIMENTO S/A",
+      "sector": "Emp. Adm. Part. - Energia Elétrica",
+      "status": "ATIVO",
+      "symbols": [
+        "ALUP11"
+      ],
+      "fca_document": "161432",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "15.139.629/0001-94",
+      "cvm": 14524,
+      "name": "CIA ELETRICIDADE EST. DA BAHIA - COELBA",
+      "sector": "Energia Elétrica",
+      "status": "ATIVO",
+      "symbols": [
+        "CEEB3"
+      ],
+      "fca_document": "161796",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "11.421.994/0001-36",
+      "cvm": 25550,
+      "name": "Orizon Valorização de Resíduos S.A.",
+      "sector": "Saneamento, Serv. Água e Gás",
+      "status": "ATIVO",
+      "symbols": [
+        "ORVR3"
+      ],
+      "fca_document": "157093",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "07.237.373/0001-20",
+      "cvm": 1228,
+      "name": "BCO NORDESTE DO BRASIL S.A.",
+      "sector": "Bancos",
+      "status": "ATIVO",
+      "symbols": [
+        "BNBR3"
+      ],
+      "fca_document": "154369",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "24.990.777/0001-09",
+      "cvm": 25186,
+      "name": "GRUPO MATEUS S.A.",
+      "sector": "Emp. Adm. Part. - Comércio (Atacado e Varejo)",
+      "status": "ATIVO",
+      "symbols": [
+        "GMAT3"
+      ],
+      "fca_document": "158141",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "59.418.806/0001-47",
+      "cvm": 25208,
+      "name": "TRACK & FIELD CO S.A.",
+      "sector": "Têxtil e Vestuário",
+      "status": "ATIVO",
+      "symbols": [
+        "TFCO4"
+      ],
+      "fca_document": "158119",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "09.229.201/0001-30",
+      "cvm": 25712,
+      "name": "GPS PARTICIPAÇÕES E EMPREENDIMENTOS S.A.",
+      "sector": "Emp. Adm. Part. - Sem Setor Principal",
+      "status": "ATIVO",
+      "symbols": [
+        "GGPS3"
+      ],
+      "fca_document": "158104",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "61.079.117/0001-05",
+      "cvm": 10456,
+      "name": "ALPARGATAS S.A.",
+      "sector": "Têxtil e Vestuário",
+      "status": "ATIVO",
+      "symbols": [
+        "ALPA3"
+      ],
+      "fca_document": "155583",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "61.409.892/0001-73",
+      "cvm": 25984,
+      "name": "COMPANHIA BRASILEIRA DE ALUMÍNIO",
+      "sector": "Extração Mineral",
+      "status": "ATIVO",
+      "symbols": [
+        "CBAV3"
+      ],
+      "fca_document": "157985",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "71.673.990/0001-77",
+      "cvm": 19550,
+      "name": "NATURA COSMÉTICOS S.A.",
+      "sector": "Farmacêutico e Higiene",
+      "status": "ATIVO",
+      "symbols": [
+        "NATU3"
+      ],
+      "fca_document": "158216",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "08.294.224/0001-65",
+      "cvm": 20605,
+      "name": "JHSF PARTICIPACOES S.A.",
+      "sector": "Emp. Adm. Part. - Const. Civil, Mat. Const. e Decoração",
+      "status": "ATIVO",
+      "symbols": [
+        "JHSF3"
+      ],
+      "fca_document": "159009",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "02.328.280/0001-97",
+      "cvm": 17485,
+      "name": "ELEKTRO REDES S.A.",
+      "sector": "Energia Elétrica",
+      "status": "ATIVO",
+      "symbols": [
+        "EKTR4"
+      ],
+      "fca_document": "161212",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "60.543.816/0001-93",
+      "cvm": 8672,
+      "name": "IGUATEMI S.A.",
+      "sector": "Emp. Adm. Part. - Comércio (Atacado e Varejo)",
+      "status": "ATIVO",
+      "symbols": [
+        "IGTI11"
+      ],
+      "fca_document": "158558",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "28.195.667/0001-06",
+      "cvm": 20958,
+      "name": "BCO ABC BRASIL S.A.",
+      "sector": "Bancos",
+      "status": "ATIVO",
+      "symbols": [
+        "ABCB4"
+      ],
+      "fca_document": "159557",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "83.878.892/0001-55",
+      "cvm": 2461,
+      "name": "CENTRAIS ELET DE SANTA CATARINA S.A.",
+      "sector": "Energia Elétrica",
+      "status": "ATIVO",
+      "symbols": [
+        "CLSC3",
+        "CLSC4"
+      ],
+      "fca_document": "158509",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "03.847.461/0001-92",
+      "cvm": 18724,
+      "name": "BRADESPAR S.A.",
+      "sector": "Emp. Adm. Part. - Extração Mineral",
+      "status": "ATIVO",
+      "symbols": [
+        "BRAP3",
+        "BRAP4"
+      ],
+      "fca_document": "156684",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "60.894.730/0001-05",
+      "cvm": 14320,
+      "name": "USINAS SID DE MINAS GERAIS S.A.-USIMINAS",
+      "sector": "Metalurgia e Siderurgia",
+      "status": "ATIVO",
+      "symbols": [
+        "USIM3",
+        "USIM5"
+      ],
+      "fca_document": "154567",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "17.184.037/0001-10",
+      "cvm": 1325,
+      "name": "BCO MERCANTIL DO BRASIL S.A.",
+      "sector": "Bancos",
+      "status": "ATIVO",
+      "symbols": [
+        "BMEB3"
+      ],
+      "fca_document": "154142",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "92.702.067/0001-96",
+      "cvm": 1210,
+      "name": "BANCO DO ESTADO DO RIO GRANDE DO SUL SA",
+      "sector": "Bancos",
+      "status": "ATIVO",
+      "symbols": [
+        "BRSR3"
+      ],
+      "fca_document": "156166",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "94.813.102/0001-70",
+      "cvm": 25950,
+      "name": "Três Tentos Agroindustrial S/A",
+      "sector": "Agricultura (Açúcar, Álcool e Cana)",
+      "status": "ATIVO",
+      "symbols": [
+        "TTEN3"
+      ],
+      "fca_document": "158304",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "33.958.695/0001-78",
+      "cvm": 11592,
+      "name": "UNIPAR CARBOCLORO S.A.",
+      "sector": "Petroquímicos e Borracha",
+      "status": "ATIVO",
+      "symbols": [
+        "UNIP3"
+      ],
+      "fca_document": "161500",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "03.467.321/0001-99",
+      "cvm": 14605,
+      "name": "ENERGISA MATO GROSSO-DISTRIBUIDORA DE ENERGIA S/A",
+      "sector": "Energia Elétrica",
+      "status": "ATIVO",
+      "symbols": [
+        "ENMT3",
+        "ENMT4"
+      ],
+      "fca_document": "158180",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "51.466.860/0001-56",
+      "cvm": 20516,
+      "name": "SAO MARTINHO S.A.",
+      "sector": "Agricultura (Açúcar, Álcool e Cana)",
+      "status": "ATIVO",
+      "symbols": [
+        "SMTO3"
+      ],
+      "fca_document": "158133",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "33.376.989/0001-91",
+      "cvm": 24180,
+      "name": "IRB - BRASIL RESSEGUROS S.A.",
+      "sector": "Seguradoras e Corretoras",
+      "status": "ATIVO",
+      "symbols": [
+        "IRBR3"
+      ],
+      "fca_document": "158534",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "04.149.454/0001-80",
+      "cvm": 19453,
+      "name": "ECORODOVIAS INFRAESTRUTURA E LOGÍSTICA S.A.",
+      "sector": "Serviços Transporte e Logística",
+      "status": "ATIVO",
+      "symbols": [
+        "ECOR3"
+      ],
+      "fca_document": "158060",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "82.901.000/0001-27",
+      "cvm": 25453,
+      "name": "Intelbras S.A. Ind. de Telecomunicação Eletrônica Brasileira",
+      "sector": "Comércio (Atacado e Varejo)",
+      "status": "ATIVO",
+      "symbols": [
+        "INTB3"
+      ],
+      "fca_document": "158313",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "12.648.327/0001-53",
+      "cvm": 22675,
+      "name": "HIDROVIAS DO BRASIL S.A.",
+      "sector": "Serviços Transporte e Logística",
+      "status": "ATIVO",
+      "symbols": [
+        "HBSA3"
+      ],
+      "fca_document": "158495",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "84.693.183/0001-68",
+      "cvm": 14664,
+      "name": "SCHULZ S.A.",
+      "sector": "Metalurgia e Siderurgia",
+      "status": "ATIVO",
+      "symbols": [
+        "SHUL3"
+      ],
+      "fca_document": "156308",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "03.378.521/0001-75",
+      "cvm": 19879,
+      "name": "LIGHT S.A.",
+      "sector": "Emp. Adm. Part. - Energia Elétrica",
+      "status": "ATIVO",
+      "symbols": [
+        "LIGT3"
+      ],
+      "fca_document": "161905",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "09.305.994/0001-29",
+      "cvm": 24112,
+      "name": "AZUL S.A.",
+      "sector": "Emp. Adm. Part. - Serviços Transporte e Logística",
+      "status": "ATIVO",
+      "symbols": [
+        "AZUL3"
+      ],
+      "fca_document": "156535",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "59.105.999/0001-86",
+      "cvm": 14346,
+      "name": "WHIRLPOOL S.A.",
+      "sector": "Máquinas, Equipamentos, Veículos e Peças",
+      "status": "ATIVO",
+      "symbols": [
+        "WHRL3"
+      ],
+      "fca_document": "162809",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "09.114.805/0001-30",
+      "cvm": 25534,
+      "name": "Oceanpact Serviços Maritimos S.A.",
+      "sector": "Petróleo e Gás",
+      "status": "ATIVO",
+      "symbols": [
+        "OPCT3"
+      ],
+      "fca_document": "156325",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "07.415.333/0001-20",
+      "cvm": 25003,
+      "name": "SIMPAR S.A.",
+      "sector": "Serviços Transporte e Logística",
+      "status": "ATIVO",
+      "symbols": [
+        "SIMH3"
+      ],
+      "fca_document": "157863",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "53.153.938/0001-08",
+      "cvm": 27766,
+      "name": "União Pet Participações S.A.",
+      "sector": "Comércio (Atacado e Varejo)",
+      "status": "ATIVO",
+      "symbols": [
+        "AUAU3"
+      ],
+      "fca_document": "154793",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "33.839.910/0001-11",
+      "cvm": 24805,
+      "name": "Vivara Participações S.A.",
+      "sector": "Comércio (Atacado e Varejo)",
+      "status": "ATIVO",
+      "symbols": [
+        "VIVA3"
+      ],
+      "fca_document": "158847",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "27.093.558/0001-15",
+      "cvm": 22012,
+      "name": "MILLS LOCAÇÃO, SERVIÇOS E LOGÍSTICA S.A.",
+      "sector": "Serviços Transporte e Logística",
+      "status": "ATIVO",
+      "symbols": [
+        "MILS3"
+      ],
+      "fca_document": "162600",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "02.800.026/0001-40",
+      "cvm": 17973,
+      "name": "COGNA EDUCAÇÃO S.A.",
+      "sector": "Emp. Adm. Part. - Educação",
+      "status": "ATIVO",
+      "symbols": [
+        "COGN3"
+      ],
+      "fca_document": "156605",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "23.373.000/0001-32",
+      "cvm": 24716,
+      "name": "VAMOS LOCAÇÃO DE CAMINHÕES, MÁQUINAS E EQUIPAMENTOS S.A.",
+      "sector": "Serviços Transporte e Logística",
+      "status": "ATIVO",
+      "symbols": [
+        "VAMO3"
+      ],
+      "fca_document": "161912",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "67.620.377/0001-14",
+      "cvm": 20931,
+      "name": "MINERVA S.A.",
+      "sector": "Alimentos",
+      "status": "ATIVO",
+      "symbols": [
+        "BEEF3"
+      ],
+      "fca_document": "158318",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "16.590.234/0001-76",
+      "cvm": 22349,
+      "name": "AZZAS 2154 S.A.",
+      "sector": "Têxtil e Vestuário",
+      "status": "ATIVO",
+      "symbols": [
+        "AZZA3"
+      ],
+      "fca_document": "156640",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "33.050.071/0001-58",
+      "cvm": 3050,
+      "name": "AMPLA ENERGIA E SERVICOS S.A.",
+      "sector": "Energia Elétrica",
+      "status": "ATIVO",
+      "symbols": [
+        "CBEE3"
+      ],
+      "fca_document": "157968",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "04.902.979/0001-44",
+      "cvm": 922,
+      "name": "BCO AMAZONIA S.A.",
+      "sector": "Bancos",
+      "status": "ATIVO",
+      "symbols": [
+        "BAZA3"
+      ],
+      "fca_document": "154117",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "61.186.680/0001-74",
+      "cvm": 24600,
+      "name": "BANCO BMG S/A",
+      "sector": "Bancos",
+      "status": "ATIVO",
+      "symbols": [
+        "BMGB4"
+      ],
+      "fca_document": "158209",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "05.197.443/0001-38",
+      "cvm": 24392,
+      "name": "HAPVIDA PARTICIPAÇÕES E INVESTIMENTOS S.A.",
+      "sector": "Serviços médicos",
+      "status": "ATIVO",
+      "symbols": [
+        "HAPV3"
+      ],
+      "fca_document": "157227",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "08.402.943/0001-52",
+      "cvm": 4669,
+      "name": "GUARARAPES CONFECCOES S.A.",
+      "sector": "Têxtil e Vestuário",
+      "status": "ATIVO",
+      "symbols": [
+        "RIAA3"
+      ],
+      "fca_document": "158197",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "82.508.433/0001-17",
+      "cvm": 16861,
+      "name": "CIA CATARINENSE DE AGUAS E SANEAM.-CASAN",
+      "sector": "Saneamento, Serv. Água e Gás",
+      "status": "ATIVO",
+      "symbols": [
+        "CASN4"
+      ],
+      "fca_document": "154604",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "28.127.603/0001-78",
+      "cvm": 1155,
+      "name": "BANESTES S.A. - BCO EST ESPIRITO SANTO",
+      "sector": "Bancos",
+      "status": "ATIVO",
+      "symbols": [
+        "BEES3"
+      ],
+      "fca_document": "157138",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "89.637.490/0001-45",
+      "cvm": 12653,
+      "name": "KLABIN S.A.",
+      "sector": "Papel e Celulose",
+      "status": "ATIVO",
+      "symbols": [
+        "KLBN11"
+      ],
+      "fca_document": "162053",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
+    },
+    {
+      "cnpj": "08.807.432/0001-10",
+      "cvm": 21016,
+      "name": "YDUQS PARTICIPACOES S.A.",
+      "sector": "Emp. Adm. Part. - Educação",
+      "status": "ATIVO",
+      "symbols": [
+        "YDUQ3"
+      ],
+      "fca_document": "161203",
+      "fca_reference": "2026-01-01",
+      "isin": null,
+      "subsector": null
     }
   ],
-  "unresolved": [],
+  "unresolved": [
+    {
+      "symbol": "CSNA3",
+      "reason": "No unique active identity in latest FCA document",
+      "candidates": 0
+    },
+    {
+      "symbol": "KLBN3",
+      "reason": "No unique active identity in latest FCA document",
+      "candidates": 0
+    },
+    {
+      "symbol": "MBRF3",
+      "reason": "No unique active identity in latest FCA document",
+      "candidates": 0
+    },
+    {
+      "symbol": "EQPA3",
+      "reason": "No unique active identity in latest FCA document",
+      "candidates": 0
+    },
+    {
+      "symbol": "BPAC11",
+      "reason": "No unique active identity in latest FCA document",
+      "candidates": 0
+    }
+  ],
   "schema_version": 1,
-  "catalog_count": 65,
+  "catalog_count": 150,
   "license": "ODbL-1.0",
   "sources": [
     {
       "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/FCA/DADOS/fca_cia_aberta_2026.zip",
-      "sha256": "0e45ff882ee116ddad82a50dec0af19825864f2aa786e0451656f0a837d0ae71"
+      "sha256": "b8215ef042cef6f1a3f4f3ac71e457b773cb72a46ce1c385887b3993102d5f87"
     },
     {
       "url": "https://dados.cvm.gov.br/dados/CIA_ABERTA/CAD/DADOS/cad_cia_aberta.csv",
-      "sha256": "bbb05c733e88631ac58a327531da5544a7c112c0819197bbfe5f44e46138611c"
+      "sha256": "51a9406d74a9bf522633966a3fd214701fa9fb997dbd3953f8d4e500f48ec9a3"
     }
   ],
   "limitation": "Identity reconciliation is not financial or corporate-action coverage."

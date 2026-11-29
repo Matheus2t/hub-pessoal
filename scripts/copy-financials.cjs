@@ -8,18 +8,38 @@ fs.cpSync('frontend/public/financials', 'dist/financials', { recursive: true });
 const root = 'dist/financials';
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.json'), 'utf8'));
 const companies = {};
+const issuerSummaries = {};
 for (const [symbol, identity] of Object.entries(manifest.companies)) {
   const data = JSON.parse(fs.readFileSync(path.join(root, identity.path), 'utf8'));
   const latest = data.periods.filter(p => p.kind === 'annual' && /^\d{4}-12-31$/.test(p.end))
     .sort((a, b) => b.end.localeCompare(a.end))[0];
   if (!latest) continue;
   const finite = v => typeof v === 'number' && Number.isFinite(v) ? v : null;
-  companies[symbol] = {
+  const summary = {
     year: latest.end.slice(0, 4),
     profit: finite(latest.values.profit),
     roe: finite(latest.values.roe),
     scope: latest.document.scope,
   };
+  companies[symbol] = summary;
+  issuerSummaries[identity.cnpj] = summary;
+}
+
+// Annual results belong to the issuer, so share classes in the public catalog
+// reuse one CVM value. The supplemental 2025 snapshot covers directory-only
+// companies; full reviewed statements above remain authoritative when present.
+const registry = JSON.parse(fs.readFileSync('docs/stocks-v3-issuers.json', 'utf8'));
+const directoryProfitPath = path.join(root, 'directory-profit-2025.json');
+const directoryProfit = fs.existsSync(directoryProfitPath)
+  ? JSON.parse(fs.readFileSync(directoryProfitPath, 'utf8')) : { companies: {} };
+for (const issuer of registry.issuers) {
+  const summary = issuerSummaries[issuer.cnpj] || (() => {
+    const record = directoryProfit.companies[issuer.cnpj];
+    if (!record) return null;
+    return { year: String(record.year), profit: record.profit, roe: null, scope: record.scope };
+  })();
+  if (!summary) continue;
+  for (const symbol of issuer.symbols) companies[symbol] = summary;
 }
 fs.writeFileSync(path.join(root, 'directory-summary.json'), JSON.stringify({
   processed_at: manifest.processed_at, source: 'CVM/DFP', companies,
