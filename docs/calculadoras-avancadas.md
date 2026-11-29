@@ -52,3 +52,7 @@ Fontes oficiais consultadas para o texto explicativo: Receita Federal, [contribu
 **Validações executadas:** `npm run typecheck`, `npm run build:js`, `npm run build:css` e `git diff --check` passaram. Testes automatizados não foram executados e a inspeção visual manual da interface não foi concluída. O build de produção do Vercel concluiu em 19 segundos, ficou `READY` e o domínio `matheus2t.com.br` respondeu HTTP 200.
 
 **Próximos passos:** esclarecer se o gráfico de custo CLT deve voltar; revisar o layout de Aluguel x Financiamento; fazer a revisão visual manual e continuar a revisão das calculadoras pelo uso real.
+
+## Seletor de prazo da Amortização — 29/11/2026
+
+O seletor de prazo em “Meses/Anos” passou a usar o mesmo controle segmentado dos juros e financiamentos. A caixa nativa com lista do navegador foi removida; a borda sutil envolve apenas as opções clicáveis, sem borda no contêiner do rótulo. A conversão de prazo e os cálculos permanecem iguais. Typecheck e builds aprovados; publicação pendente.
