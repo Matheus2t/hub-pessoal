@@ -21,7 +21,7 @@ export class ResultsTable extends LightElement {
       endingRow = rows.at(-1),
       firstMonth = rows[0]?.month ?? 0,
       lastMonth = endingRow?.month ?? 0;
-    return html`<details class="panel results-details investment-details">
+    return html`<details class="results-details investment-details">
       <summary>
         <span class="summary-title">Ver evolução mês a mês</span>
         <span class="summary-count">${this.rows.length} ${this.rows.length === 1 ? "mês" : "meses"}</span>
