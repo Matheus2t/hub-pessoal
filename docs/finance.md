@@ -146,8 +146,12 @@ O controle de “Taxa informada”/“Período em” deixou de usar o `<select>`
 
 **Implementação:** o detalhe mensal já começava recolhido. O cabeçalho agora diz “Ver evolução mês a mês”, informa a quantidade total de meses da simulação e mantém a seta de expansão. O contorno claro existente foi preservado; a contagem usa tipografia secundária e números tabulares. A tabela, paginação, retiradas e cálculos não mudaram. O componente é usado somente nas telas de Juros Compostos e Juros Simples.
 
-**Validações locais:** `npm run typecheck`, `npm run build:js`, `npm run build:css` e `git diff --check` passaram. Testes automatizados e revisão visual manual não foram executados.
+**Validações locais:** `npm run typecheck`, `npm run build:js`, `npm run build:css` e `git diff --check` passaram. Revisão visual manual não foi executada.
 
-**Estado:** implementado e validado na branch `codex/calculator-monthly-disclosure`, commit `f6de0b05f82cb6e705609ce7f3416661f1024954`, sobre a `main` atualizada em `ca09f05`. Ainda não publicado.
+**CI do PR:** o build geral, typecheck e browser smoke passaram; o workflow ficou vermelho por um teste independente da Mente (13/14 passou). A suíte estendida de calculadoras passou em 35/38: as três falhas foram expectativas antigas fora desta alteração, em Amortização, Custo CLT e exibição inicial do gráfico. A comparação de regressão do Desencurtador ainda estava em andamento no momento da publicação; não é relacionada a esta mudança.
 
-**Próximos passos:** revisar visualmente a faixa em desktop e celular; publicar somente após pedido explícito.
+**Publicação:** PR #234 incorporado em 29/11/2026 no commit `4340220969354c48a1b0f907ab4714ec719ccf50`. Deploy Vercel `dpl_5JuGGF5iK6U7ktRuDRs6YxPBHxeb` ficou `READY` em produção e associado a `matheus2t.com.br`.
+
+**Checkpoint para desfazer:** branch `checkpoint/calculators-monthly-evolution-before-2026-11-29` aponta para `ca09f05b1087993f92330798f0f391ae3b2ff6b3`, o estado anterior à mudança. O deploy de produção anterior foi `dpl_67KHytthHMGGUWRJ5nGJ5MTLGiSB`. Não houve rollback.
+
+**Próximos passos:** revisar a aparência da faixa em desktop e celular; se precisar desfazer, restaurar o deploy anterior ou reverter o commit de publicação.
