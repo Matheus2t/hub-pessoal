@@ -206,10 +206,12 @@ O controle de “Taxa informada”/“Período em” deixou de usar o `<select>`
 
 **Ajuste visual identificado na revisão de produção:** o resumo ocupava uma coluna ao lado do formulário, deixando grande área vazia. O usuário prefere o formulário horizontal e uma tela mais enxuta, como nas calculadoras de juros.
 
-**Alteração em andamento:** o formulário e o resultado passam a usar faixas de largura total. Valor, prazo e taxas mensais ficam na mesma linha em telas largas e empilham em telas menores; o resumo permanece em uma linha compacta e a tabela segue recolhida.
+**Primeira correção publicada:** PR #249, integrado em 29/11/2026 no commit `bf8950162fa55db9add594829e1a824dd0f76def`; deploy Vercel `dpl_G3pftqCRm3zPyeG5muCSpFU8oZ72`, `READY`, em `matheus2t.com.br`. Formulário e resultado passaram a usar faixas de largura total. A revisão manual confirmou que o resumo ficou abaixo do formulário e sem área vazia à direita.
 
-**Checkpoint para desfazer apenas esta correção visual:** `checkpoint/private-loan-layout-before-2026-11-29`, estado de produção no commit `17f9d6391a1f88847d097ffe8a861a381b229734`. Deploy da versão anterior à correção: `dpl_BXExzcai9RuiL21B8U3eUbGAVj74`.
+**Problema remanescente observado:** depois do cálculo, os campos voltavam a empilhar verticalmente por uma regra mais específica do layout financeiro, embora a tela inicial mostrasse três colunas. A regra foi estendida ao estado de resultados e o teste de interface agora verifica que valor, prazo e taxas continuam na mesma linha em telas largas. A tabela segue recolhida; fórmulas e cálculos não mudaram.
 
-**Validação e publicação desta correção:** em andamento.
+**Checkpoint para desfazer apenas a correção atual dos campos:** `checkpoint/private-loan-fields-before-2026-11-29`, commit de produção `bf8950162fa55db9add594829e1a824dd0f76def`, deploy anterior `dpl_G3pftqCRm3zPyeG5muCSpFU8oZ72`. O checkpoint da composição inicial permanece em `checkpoint/private-loan-layout-before-2026-11-29`.
 
-**Próximos passos:** concluir testes e revisão visual, publicar o ajuste e registrar o deploy final.
+**Validação da correção atual:** `git diff --check` passou; o workflow automatizado de calculadoras ainda vai validar a linha única e a mudança visual.
+
+**Próximos passos:** concluir CI, publicar o ajuste e conferir novamente a evolução e os campos na tela de produção.
