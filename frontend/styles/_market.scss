@@ -293,14 +293,15 @@ financial-comparison .cvm-eyebrow, financial-comparison .cvm-kicker { color: var
 financial-comparison .cvm-lead { color: var(--secondary); max-width: 650px; font-size: 14px; line-height: 1.65; margin: 0; }
 financial-comparison .cvm-return { margin: 0; display: inline-flex; align-items: center; min-height: 38px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); text-decoration: none; color: var(--text); font-size: 13px; white-space: nowrap; }
 financial-comparison .cvm-return:hover { background: var(--raised); border-color: var(--secondary); }
-financial-comparison .cvm-workspace { display: grid; grid-template-columns: minmax(250px,300px) minmax(0,1fr); align-items: start; gap: 16px; }
+financial-comparison .cvm-workspace { display: grid; grid-template-columns: minmax(0,1fr); align-items: start; gap: 16px; }
 financial-comparison .cvm-result-column { display: grid; gap: 12px; min-width: 0; }
 financial-comparison .cvm-panel { min-width: 0; padding: 20px; border: 1px solid var(--line-soft); border-radius: 9px; background: var(--panel); }
-financial-comparison .cvm-selection { background: var(--raised); }
+financial-comparison .cvm-selection { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(160px,200px); align-items: end; column-gap: 16px; background: var(--raised); }
 financial-comparison .cvm-panel-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; margin-bottom: 14px; }
+financial-comparison .cvm-selection .cvm-panel-heading, financial-comparison .cvm-selection .cvm-support { grid-column: 1 / -1; }
 financial-comparison .cvm-panel-heading h2 { font-size: 18px; line-height: 1.3; font-weight: 620; letter-spacing: -.02em; margin: 5px 0 0; }
 financial-comparison .cvm-support { color: var(--secondary); font-size: 12px; line-height: 1.55; margin: 0 0 16px; }
-financial-comparison .cvm-company-grid { display: grid; grid-template-columns: 1fr; gap: 13px; margin: 0; }
+financial-comparison .cvm-company-grid { grid-column: 1 / 3; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 13px; margin: 0; }
 financial-comparison .cvm-company-grid .cvm-company-field { display: grid; align-content: start; gap: 9px; min-width: 0; }
 financial-comparison .cvm-company-grid label { font-size: 12px; font-weight: 600; color: var(--secondary); }
 financial-comparison select { width: 100%; min-height: 46px; padding: 10px 12px; font-size: 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; color: var(--text); }
@@ -310,7 +311,7 @@ financial-comparison .cvm-status,financial-comparison .cvm-empty { margin: 0; pa
 financial-comparison .cvm-error { border-style: solid; color: var(--text); }
 financial-comparison .cvm-panel-heading-responsive { align-items: center; margin-bottom: 16px; }
 financial-comparison .cvm-period { display: grid; gap: 7px; min-width: 0; color: var(--secondary); font-size: 12px; font-weight: 600; }
-financial-comparison .cvm-period-filter { margin-top: 18px; }
+financial-comparison .cvm-period-filter { grid-column: 3; width: 100%; margin: 0; align-self: end; }
 financial-comparison .cvm-period-filter select { min-height: 42px; }
 financial-comparison .cvm-context { max-width: 900px; margin: -4px 0 14px; }
 financial-comparison .cvm-table-scroll,financial-comparison .cvm-history-table { width: 100%; border: 1px solid var(--line-soft); border-radius: 7px; background: var(--panel); }
@@ -416,11 +417,9 @@ financial-comparison .cvm-documents a { color: var(--text); text-decoration: und
 @media (max-width: 980px) {
  financial-comparison .cvm-workspace { grid-template-columns: 1fr; }
  financial-comparison .cvm-supporting-grid { grid-template-columns: 1fr; }
- financial-comparison .cvm-selection { display: grid; grid-template-columns: 1fr auto; align-items: end; column-gap: 24px; }
- financial-comparison .cvm-selection .cvm-panel-heading { grid-column: 1 / -1; }
- financial-comparison .cvm-selection .cvm-support { grid-column: 1 / -1; }
- financial-comparison .cvm-company-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
- financial-comparison .cvm-period-filter { width: 180px; margin: 0; }
+ financial-comparison .cvm-selection { grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 14px; }
+ financial-comparison .cvm-company-grid { grid-column: 1 / -1; }
+ financial-comparison .cvm-period-filter { grid-column: 1 / -1; width: min(100%,220px); }
 }
 @media (max-width: 640px) {
  financial-comparison .cvm-comparison { gap: 14px; }
