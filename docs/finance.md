@@ -102,6 +102,8 @@ O controle de “Taxa informada”/“Período em” deixou de usar o `<select>`
 
 **Implementação:** branch `codex/calculator-monthly-withdrawals`. Juros Compostos, Juros Simples, esquema da API, tabela mensal, gráfico, persistência e esta documentação foram atualizados. Ainda não publicado.
 
-**Validações executadas:** `npm run typecheck`, `npm run build:js`, `npm run build:css`, `python -m compileall -q backend/app backend/migrations` e `git diff --check` concluíram com sucesso. A conferência de histórico Alembic não pôde ser executada porque o pacote `alembic` não está instalado neste runtime. Não foram executados testes automatizados nem revisão visual manual; portanto, a apresentação e os cenários financeiros ainda precisam de revisão antes da publicação.
+**Validações locais:** `npm run typecheck`, `npm run build:js`, `npm run build:css`, `python -m compileall -q backend/app backend/migrations` e `git diff --check` concluíram com sucesso. A conferência de histórico Alembic não pôde ser executada porque o pacote `alembic` não está instalado neste runtime.
+
+**CI automático do PR #231 (primeira execução):** backend Python e regressão de cópia das calculadoras passaram. A validação Playwright de calculadoras terminou em 35/38; as três falhas são seletores antigos na Amortização, no Custo CLT e no gráfico de Aposentadoria, todos fora dos arquivos desta alteração. O workflow geral passou em build, typecheck e smoke de navegador, mas falhou em uma validação da Mente fora do escopo. A comparação Playwright completa do Desencurtador ainda estava em andamento na última consulta. Não fiz revisão visual manual.
 
 **Próximos passos:** revisar visualmente o painel mensal e confirmar se a convenção de retirada em juros simples atende à expectativa; executar testes direcionados da API e das duas interfaces; depois avaliar merge, migration do banco quando aplicável e publicação.
