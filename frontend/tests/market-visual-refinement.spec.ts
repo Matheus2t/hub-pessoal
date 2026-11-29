@@ -16,7 +16,6 @@ const pages = [
   { id: 'rankings', route: '#/acoes/rankings', heading: 'Rankings por setor' },
   { id: 'contributions', route: '#/acoes/aportes', heading: 'Simulador de aportes em ações' },
   { id: 'distributions', route: '#/acoes/proventos', heading: 'Proventos' },
-  { id: 'yield', route: '#/acoes/dy', heading: 'DY — simulação manual' },
   { id: 'simulator', route: '#/acoes/simulador-dividendos', heading: 'Simulador de proventos anunciados' },
 ] as const;
 

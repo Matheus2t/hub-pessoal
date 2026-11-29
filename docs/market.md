@@ -88,3 +88,18 @@ A página `#/acoes` utiliza o layout fixo do `panel-workspace`, sem alternância
 O catálogo de 65 ações fica recolhido inicialmente em um botão acessível com `aria-expanded` e estado de abertura controlado pela página. Ao abrir **Empresas**, aparecem busca por ticker/nome, filtro de setor, ordenação e os resultados. A listagem possui, além de identidade e setor, lucro e ROE do último exercício anual disponível. A fonte é o snapshot CVM já auditado e publicado pela 2T: o build gera `/financials/directory-summary.json` a partir dos arquivos locais em `frontend/public/financials`. A versão resumida preserva o exercício e o escopo, não solicita 56 JSONs no navegador, não consulta fontes externas e não adiciona preços de mercado. Ausência de dados é mostrada como indisponibilidade (travessão), nunca zero presumido. Essas métricas pertencem ao emissor e não a cada classe de ação.
 
 Testes de navegação, catálogo recolhível, busca, indicador anual, responsividade e regressão de layout fixo ficam em `frontend/tests/market-directory.spec.ts` e nos testes adaptados da área. Mudanças nos snapshots passam a refletir nos valores do resumo no próximo build.
+
+## Ajustes da interface — 29/11/2026
+
+Estado confirmado na `main` `6e37555914667219a3409cad030b1ef145d73c97`: a página inicial tinha um iframe TradingView de 320 px para quatro ativos (`ITUB4`, `PETR4`, `VALE3` e `MGLU3`), atalhos de ferramentas no mesmo painel e o cálculo manual de DY disponível em `/acoes/dy`. Proventos e o simulador de anúncios são áreas separadas e permanecem ativos.
+
+Alterações nesta etapa:
+
+- Aumentada para 430 px a área do iframe de cotações acompanhadas, para mostrar a lista vertical completa e remover a rolagem interna observada no widget. A exibição final precisa ser conferida no site publicado, pois o conteúdo pertence ao TradingView.
+- Atalhos de Comparar empresas, Rankings por setor, Simulador de aportes e Proventos movidos para uma seção própria, em largura total, acima do painel do mercado. A seção adapta a grade para telas menores.
+- Removidos o formulário, cálculo, helper, estilos e atalhos de DY manual. O endereço antigo `#/acoes/dy` agora abre Proventos para preservar links salvos. A lista/calendário de Proventos e o simulador de anúncios continuam ativos.
+- Arquivos principais: `frontend/src/components/market-page.ts`, `frontend/src/components/app-shell.ts`, `frontend/src/components/distributions-page.ts`, `frontend/src/distributions.ts` e `frontend/styles/_market.scss`. Os testes existentes da área foram ajustados para as rotas e ferramentas atuais.
+
+Validações executadas: `npm ci`, `npm run typecheck`, `npm run build` e `git diff --check` concluíram sem erro. Playwright não foi executado nesta etapa.
+
+Checkpoint criado antes das alterações: `checkpoint/acoes-scroll-tools-dy-before-2026-11-29`, no commit-base acima. Na inspeção, a produção estava READY no deploy `dpl_Coo5rJ3YCeh7WT9SMXqPnvMvS2m1`, commit `0f9f319ad7839a2d2b8e2b8421102ecf8e00abfe`. A publicação destas alterações ainda não foi confirmada; conferir o deploy de produção depois da integração.

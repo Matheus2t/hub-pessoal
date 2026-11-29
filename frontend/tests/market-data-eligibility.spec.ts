@@ -94,8 +94,8 @@ test('comparison and distribution tools expose only their own eligible choices',
  await expect(page.getByRole('alert')).toHaveCount(0);
 
  await page.goto('/#/acoes/dy');
- await expect(page.locator('distributions-page .dy-form')).toBeVisible();
- await expect(page.locator('distributions-page select')).toHaveCount(0);
+ await expect(page).toHaveURL(/#\/acoes\/proventos$/);
+ await expect(page.getByRole('heading',{name:'Proventos',exact:true})).toBeVisible();
  await page.goto('/#/acoes/aportes');
  await expect(page.locator('market-contributions')).toBeVisible();
  await expect(page.locator('market-contributions select')).toHaveCount(0); // Simulador usa premissas manuais, sem seleção de empresa
