@@ -20,6 +20,11 @@ for (const [symbol, identity] of Object.entries(manifest.companies)) {
     profit: finite(latest.values.profit),
     roe: finite(latest.values.roe),
     scope: latest.document.scope,
+    cnpj: identity.cnpj,
+    name: identity.name,
+    cvm: identity.cvm,
+    version: latest.document.version,
+    sourceUrl: latest.document.url,
   };
   companies[symbol] = summary;
   issuerSummaries[identity.cnpj] = summary;
@@ -36,13 +41,24 @@ for (const issuer of registry.issuers) {
   const summary = issuerSummaries[issuer.cnpj] || (() => {
     const record = directoryProfit.companies[issuer.cnpj];
     if (!record) return null;
-    return { year: String(record.year), profit: record.profit, roe: null, scope: record.scope };
+    return {
+      year: String(record.year), profit: record.profit, roe: null, scope: record.scope,
+      cnpj: issuer.cnpj, name: issuer.name, cvm: issuer.cvm, version: record.version,
+      sourceUrl: `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=${record.document_id}`,
+    };
   })();
   if (!summary) continue;
   for (const symbol of issuer.symbols) companies[symbol] = summary;
 }
 fs.writeFileSync(path.join(root, 'directory-summary.json'), JSON.stringify({
-  processed_at: manifest.processed_at, source: 'CVM/DFP', companies,
+  processed_at: manifest.processed_at,
+  profit_processed_at: directoryProfit.processed_at || manifest.processed_at,
+  source: 'CVM/DFP',
+  coverage: {
+    availableTickers: Object.values(companies).filter(company => Number.isFinite(company.profit)).length,
+    catalogTickers: registry.catalog_count,
+  },
+  companies,
 }));
 fs.cpSync('frontend/public/teams', 'dist/teams', { recursive: true });
 // In public deployments, do not copy internal/pilot/diagnostic source JSON,

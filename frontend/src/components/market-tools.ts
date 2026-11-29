@@ -122,12 +122,14 @@ export class MarketContributions extends LightElement {
 @customElement('market-rankings')
 export class MarketRankings extends LightElement {
  @state() private data:FinancialData[]=[];
+ @state() private directory:DirectorySummary={companies:{},coverage:{availableTickers:0,catalogTickers:stocks.length}};
  @state() private loading=true;
  @state() private error='';
  @state() private sector='';
  @state() private metric='roe';
  @state() private date='';
  @state() private processed='';
+ @state() private completeCoverage=0;
  private controller=new AbortController();
  connectedCallback(){super.connectedCallback();void this.load()}
  disconnectedCallback(){this.controller.abort();super.disconnectedCallback()}
@@ -135,39 +137,75 @@ export class MarketRankings extends LightElement {
   try{
    const m=await manifest(this.controller.signal);
    this.processed=m.processed_at;
-   const result=await Promise.all(Object.keys(m.companies).map(s=>loadFinancial(m,s,this.controller.signal)));
+   const [result,directory]=await Promise.all([
+    Promise.all(Object.keys(m.companies).map(s=>loadFinancial(m,s,this.controller.signal))),
+    fetch('/financials/directory-summary.json',{signal:this.controller.signal}).then(async r=>r.ok?await r.json() as DirectorySummary:null).catch(()=>null),
+   ]);
    if(!this.isConnected)return;
    this.data=[...new Map(result.filter((r):r is FinancialData=>!!r).map(d=>[d.issuer.cnpj,d])).values()];
+   this.completeCoverage=new Set(Object.values(m.companies).map(c=>c.cnpj)).size;
+   if(directory?.companies)this.directory=directory;
   }catch{
-   if(this.isConnected)this.error='Não foi possível carregar a amostra CVM.';
+   if(this.isConnected)this.error='Não foi possível carregar os dados financeiros da CVM.';
   }finally{
    if(this.isConnected)this.loading=false;
   }
  }
  render(){
-  const dates=[...new Set(this.data.flatMap(d=>d.periods.filter(p=>p.kind==='annual').map(p=>p.end)))].sort();
+  const dates=[...new Set(this.data.flatMap(d=>d.periods.filter(p=>p.kind==='annual'&&/^\d{4}-12-31$/.test(p.end)).map(p=>p.end)))].sort();
   const date=this.date||dates.at(-1);
-  const sectorOf=(d:FinancialData)=>stocks.find(s=>s.symbol===d.issuer.symbol)?.sector||'Sem classificação';
-  const sectors=[...new Set(this.data.map(sectorOf))].sort();
-  const candidates=this.data.filter(d=>!this.sector||sectorOf(d)===this.sector);
-  const rows=candidates.map(d=>({d,p:d.periods.find(p=>p.kind==='annual'&&p.end===date)}))
-   .filter(r=>hasFinancialValue(r.p?.values[this.metric]))
-   .sort((a,b)=>`${sectorOf(a.d)}:${a.p!.document.scope}`.localeCompare(`${sectorOf(b.d)}:${b.p!.document.scope}`)||(b.p!.values[this.metric]!-a.p!.values[this.metric]!));
-  const groups:{sector:string;scope:string;items:typeof rows}[]=[];
-  for(const row of rows){
-   const sector=sectorOf(row.d),scope=row.p!.document.scope;
-   const group=groups.at(-1);
-   if(group&&group.sector===sector&&group.scope===scope)group.items.push(row);
-   else groups.push({sector,scope,items:[row]});
+  const year=date?.slice(0,4)||'';
+  const sectors=[...new Set(stocks.map(s=>s.sector))].sort();
+  const unit=fields[this.metric][1];
+  const detailedByCnpj=new Map(this.data.map(d=>[d.issuer.cnpj,d]));
+  const detailedBySymbol=new Map(this.data.map(d=>[d.issuer.symbol,d]));
+  const candidates:RankingRow[]=[];
+  if(this.metric==='profit'&&year==='2025'){
+   for(const stock of stocks){
+    const summary=this.directory.companies[stock.symbol];
+    const detail=summary?detailedByCnpj.get(summary.cnpj):detailedBySymbol.get(stock.symbol);
+    const period=detail?.periods.find(p=>p.kind==='annual'&&p.end===date);
+    if(!summary&&!period)continue;
+    const completeValue=period?.values.profit;
+    const summaryValue=summary?.year==='2025'?summary.profit:null;
+    const useComplete=hasFinancialValue(completeValue);
+    const value=useComplete?completeValue:summaryValue;
+    candidates.push({
+     symbol:stock.symbol,name:detail?.issuer.name||summary?.name||stock.name,
+     cnpj:summary?.cnpj||detail?.issuer.cnpj||stock.symbol,sector:stock.sector,
+     value:hasFinancialValue(value)?value:null,scope:period?.document.scope||summary?.scope||'con',end:date||`${year}-12-31`,
+     version:useComplete?period!.document.version:summary?.version||1,
+     sourceUrl:useComplete?period!.document.url:summary?.sourceUrl||'https://dados.cvm.gov.br/dataset/cia_aberta-doc-dfp',
+     sourceLabel:useComplete?`${year} · CVM v${period!.document.version}`:`DFP ${year} · CVM`,
+    });
+   }
+  }else{
+   for(const detail of this.data){
+    const period=detail.periods.find(p=>p.kind==='annual'&&p.end===date);
+    const stock=stocks.find(s=>s.symbol===detail.issuer.symbol);
+    if(!period||!stock)continue;
+    const value=period.values[this.metric];
+    candidates.push({symbol:stock.symbol,name:detail.issuer.name,cnpj:detail.issuer.cnpj,sector:stock.sector,
+     value:hasFinancialValue(value)?value:null,scope:period.document.scope,end:period.end,version:period.document.version,
+     sourceUrl:period.document.url,sourceLabel:`${year} · CVM v${period.document.version}`});
+   }
   }
-  const visibleSectors=new Set(groups.map(g=>g.sector)).size;
-  const formattedDate=date?date.split('-').reverse().join('/'):'—';
+  const sectorCandidates=candidates.filter(r=>!this.sector||r.sector===this.sector);
+  const rows=sectorCandidates.filter((r):r is RankingRow&{value:number}=>hasFinancialValue(r.value))
+   .sort((a,b)=>a.sector.localeCompare(b.sector)||a.scope.localeCompare(b.scope)||(b.value-a.value));
+  const scopeOrder=['con','ind'];
+  const groups=[...new Set(rows.map(r=>r.sector))].sort().map(sector=>{
+   const items=rows.filter(r=>r.sector===sector);
+   return {sector,items,scopes:scopeOrder.map(scope=>({scope,items:items.filter(r=>r.scope===scope)})).filter(group=>group.items.length)};
+  });
+  const formattedDate=year||'—';
+  const coverage=this.directory.coverage||{availableTickers:0,catalogTickers:stocks.length};
   return html`<div class="rk-page">
    <header class="rk-hero">
     <div>
      <p class="rk-eyebrow">DADOS CVM / ANÁLISE SETORIAL</p>
      <h1>Rankings por setor</h1>
-     <p class="rk-lead">Explore indicadores financeiros e compare empresas dentro de seus setores.</p>
+     <p class="rk-lead">Veja os indicadores disponíveis por setor. Abra apenas os grupos que quiser analisar.</p>
     </div>
     <a class="rk-back" href="#/acoes">← Voltar à lista de ações</a>
    </header>
@@ -185,6 +223,7 @@ export class MarketRankings extends LightElement {
      </div>
      <div class="rk-field"><label for="rk-metric">Indicador</label>
       <select id="rk-metric" .value=${this.metric} @change=${(e:Event)=>this.metric=(e.target as HTMLSelectElement).value}>
+       <option value="profit">Maior lucro líquido anual</option>
        <option value="roe">Maior ROE</option>
        <option value="net_margin">Maior margem líquida</option>
        <option value="roa">Maior ROA</option>
@@ -195,59 +234,70 @@ export class MarketRankings extends LightElement {
      </div>
      <div class="rk-field"><label for="rk-date">Exercício</label>
       <select id="rk-date" .value=${date||''} @change=${(e:Event)=>this.date=(e.target as HTMLSelectElement).value}>
-       ${dates.map(d=>html`<option value=${d} .selected=${d===date}>${d}</option>`)}
+       ${dates.map(d=>html`<option value=${d} .selected=${d===date}>${d.slice(0,4)}</option>`)}
       </select>
      </div>
     </div>
+    <p class="rk-coverage-note">Lucro líquido em 2025: ${coverage.availableTickers} de ${coverage.catalogTickers} ações. Nos demais indicadores e exercícios, a cobertura varia conforme as demonstrações completas.</p>
    </section>
-   ${this.loading?html`<p class="rk-status" role="status">Carregando amostra…</p>`:nothing}
+   ${this.loading?html`<p class="rk-status" role="status">Carregando dados CVM…</p>`:nothing}
    ${this.error?html`<p class="rk-status" role="alert">${this.error}</p>`:nothing}
    <div class="rk-summary" aria-label="Resumo dos rankings">
-    <div><span>Empresas com dados</span><strong>${rows.length} <small>/ ${candidates.length}</small></strong></div>
-    <div><span>Setores exibidos</span><strong>${visibleSectors}</strong></div>
+    <div><span>Ações no ranking</span><strong>${rows.length}</strong></div>
+    <div><span>Setores exibidos</span><strong>${groups.length}</strong></div>
     <div><span>Exercício selecionado</span><strong class="rk-summary-date">${formattedDate}</strong></div>
    </div>
    <details class="rk-method">
     <summary>Sobre os dados e a metodologia</summary>
     <div>
-     <p>Amostra parcial de ${this.data.length} emissores com dados CVM, não representa toda a B3. Uma classe por emissor. Ordenação somente dentro de cada setor editorial, mesmo exercício e escopo contábil. Ausência não significa zero.</p>
-     <p>${fields[this.metric][2]}</p>
-     <p>Processamento: ${this.processed}. Preço, P/L, P/VP, DY e proventos históricos próprios não têm cobertura validada nesta fonte.</p>
+     <p>O ranking considera os ativos do catálogo 2T com valor publicado para o indicador e exercício selecionados. O lucro líquido de 2025 tem cobertura para ${coverage.availableTickers} de ${coverage.catalogTickers} tickers; nos demais indicadores e exercícios, a cobertura depende das demonstrações completas de ${this.completeCoverage} emissores. Classes diferentes podem repetir o lucro da mesma companhia. Ausência não significa zero.</p>
+     <p>${this.metric==='profit'&&year==='2025'?'DFP 2025: usa a linha final de lucro líquido identificada; prioriza o consolidado e usa o individual como fallback quando necessário.':fields[this.metric][2]}</p>
+     <p>Processamento: demonstrações ${this.processed}; lucro suplementar ${this.directory.profit_processed_at||this.processed}. Preço, P/L, P/VP, DY e proventos históricos próprios não têm cobertura validada nesta fonte.</p>
     </div>
    </details>
    <section class="rk-results" aria-labelledby="rk-results-title">
     <div class="rk-section-heading rk-results-heading">
      <div><p class="rk-kicker">02 / CLASSIFICAÇÃO</p><h2 id="rk-results-title">Resultados por setor</h2></div>
-     <span class="rk-results-meta">${groups.length} grupos · ${fields[this.metric][0]} · escala própria por grupo</span>
+     <span class="rk-results-meta">${groups.length} setores · ${fields[this.metric][0]} · escala por escopo</span>
     </div>
-    ${groups.map((group,index)=>{
-     const values=group.items.map(r=>r.p!.values[this.metric]!);
-     const minimum=Math.min(0,...values),maximum=Math.max(0,...values),range=maximum-minimum||1;
-     const zero=((0-minimum)/range)*100;
-     return html`<section class="rk-group" aria-label=${`${group.sector} — ${group.scope}`}>
-     <header class="rk-group-header">
+    ${groups.map((group,index)=>html`<details class="rk-group">
+     <summary class="rk-group-header">
       <div><span class="rk-group-index">GRUPO ${String(index+1).padStart(2,'0')}</span><h3>${group.sector}</h3></div>
-      <div class="rk-group-meta"><span>${group.items.length} ${group.items.length===1?'empresa':'empresas'}</span><span class="rk-scope">${group.scope==='con'?'Consolidado':'Individual'}</span></div>
-     </header>
-     <div class="rk-chart" role="list" aria-label=${`Ranking visual de ${group.sector}, ${group.scope==='con'?'consolidado':'individual'}`}>
-      <div class="rk-chart-axis" aria-hidden="true"><span>${formatFinancial(minimum,'%')}</span>${minimum<0&&maximum>0?html`<span style=${`left:${zero}%`}>0</span>`:nothing}<span>${formatFinancial(maximum,'%')}</span></div>
-      ${group.items.map((r,i)=>{
-       const value=r.p!.values[this.metric]!,position=((value-minimum)/range)*100,start=Math.min(zero,position),width=Math.abs(position-zero);
-       const direction=value<0?'negative':'positive';
-       return html`<div class=${`rk-chart-row ${i===0?'is-leading':''}`} role="listitem">
-        <span class="rk-rank">${String(i+1).padStart(2,'0')}</span>
-        <div class="rk-chart-company"><a class="rk-company-link" href=${`#/acoes/${r.d.issuer.symbol}`}>${r.d.issuer.symbol}</a><span class="rk-company-name" title=${r.d.issuer.name}>${r.d.issuer.name}</span>
-         <div class="rk-bar-track" role="img" aria-label=${`${r.d.issuer.symbol}: ${formatFinancial(value,'%')}`}><i class=${`rk-bar rk-bar-${direction}`} style=${`left:${Math.max(0,start)}%;width:${Math.max(0,width)}%`}></i><b class="rk-zero" style=${`left:${zero}%`}></b></div>
-         <a class="rk-source" href=${r.p!.document.url} target="_blank" rel="noopener noreferrer">${r.p!.end.split('-').reverse().join('/')} · CVM v${r.p!.document.version}</a>
+      <div class="rk-group-meta"><span>${group.items.length} ${group.items.length===1?'ação':'ações'}</span>${group.scopes.map(s=>html`<span class="rk-scope">${s.scope==='con'?'Consolidado':'Individual'} · ${s.items.length}</span>`)}</div>
+     </summary>
+     <div class="rk-group-content">
+      ${group.scopes.map(scopeGroup=>{
+       const values=scopeGroup.items.map(r=>r.value);
+       const minimum=Math.min(0,...values),maximum=Math.max(0,...values),range=maximum-minimum||1;
+       const zero=((0-minimum)/range)*100;
+       return html`<section class="rk-scope-section" aria-label=${`${group.sector} — ${scopeGroup.scope==='con'?'consolidado':'individual'}`}>
+        <header class="rk-scope-heading"><h4>${scopeGroup.scope==='con'?'Consolidado':'Individual'}</h4><span>${scopeGroup.items.length} ${scopeGroup.items.length===1?'ação':'ações'}</span></header>
+        <div class="rk-chart" role="list" aria-label=${`Ranking visual de ${group.sector}, ${scopeGroup.scope==='con'?'consolidado':'individual'}`}>
+         <div class="rk-chart-axis" aria-hidden="true"><span>${formatFinancial(minimum,unit)}</span>${minimum<0&&maximum>0?html`<span style=${`left:${zero}%`}>0</span>`:nothing}<span>${formatFinancial(maximum,unit)}</span></div>
+         ${scopeGroup.items.map((r,i)=>{
+          const value=r.value,position=((value-minimum)/range)*100,start=Math.min(zero,position),width=Math.abs(position-zero);
+          const direction=value<0?'negative':'positive';
+          return html`<div class=${`rk-chart-row ${i===0?'is-leading':''}`} role="listitem">
+           <span class="rk-rank">${String(i+1).padStart(2,'0')}</span>
+           <div class="rk-chart-company"><a class="rk-company-link" href=${`#/acoes/${r.symbol}`}>${r.symbol}</a><span class="rk-company-name" title=${r.name}>${r.name}</span>
+            <div class="rk-bar-track" role="img" aria-label=${`${r.symbol}: ${formatFinancial(value,unit)}`}><i class=${`rk-bar rk-bar-${direction}`} style=${`left:${Math.max(0,start)}%;width:${Math.max(0,width)}%`}></i><b class="rk-zero" style=${`left:${zero}%`}></b></div>
+            <a class="rk-source" href=${r.sourceUrl} target="_blank" rel="noopener noreferrer">${r.sourceLabel}</a>
+           </div>
+           <strong class="rk-value">${formatFinancial(value,unit)}</strong>
+          </div>`;
+         })}
         </div>
-        <strong class="rk-value">${formatFinancial(value,'%')}</strong>
-       </div>`;
+       </section>`;
       })}
      </div>
-    </section>`;
-    })}
+    </details>`
+    )}
     ${!this.loading&&!rows.length?html`<p class="rk-status">Nenhum dado comparável neste filtro.</p>`:nothing}
    </section>
   </div>`;
  }
 }
+
+interface DirectorySummaryCompany {year:string;profit:number|null;roe:number|null;scope:string;cnpj:string;name:string;cvm?:number;version?:number;sourceUrl?:string}
+interface DirectorySummary {companies:Record<string,DirectorySummaryCompany>;coverage?:{availableTickers:number;catalogTickers:number};profit_processed_at?:string}
+interface RankingRow {symbol:string;name:string;cnpj:string;sector:string;value:number|null;scope:string;end:string;version:number;sourceUrl:string;sourceLabel:string}
