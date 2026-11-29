@@ -12,6 +12,10 @@
 4. Trabalhe em branch e mantenha a alteração dentro do escopo pedido.
 5. Ao terminar, registre decisões, evidências e pendências no documento da área. Use o [modelo de handoff](templates/HANDOFF.md) ao encerrar uma etapa que continuará em outro chat.
 
+## Publicação e checkpoint
+
+**Preferência persistente do usuário, confirmada em 29/11/2026:** quando solicitar uma implementação no projeto 2T, o usuário autoriza que ela seja validada, incorporada à `main` e publicada sem pedir uma autorização separada para publicar cada etapa. Antes de cada publicação, preserve um checkpoint do estado anterior em uma branch `checkpoint/*` e registre na documentação o commit de base e o deploy de produção anterior. Depois, confirme o estado real do novo deploy. Se o usuário pedir apenas análise/revisão ou disser para não publicar, siga essa instrução específica.
+
 ## Regras para registrar status
 
 Use estas palavras com o significado indicado:
