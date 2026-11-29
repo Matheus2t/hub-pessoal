@@ -35,6 +35,9 @@ test('empréstimo privado simula taxas mensais do contrato', async ({ page }) =>
   expect(resultBox).not.toBeNull();
   expect(resultBox!.y).toBeGreaterThan(formBox!.y);
   expect(Math.abs(resultBox!.width - formBox!.width)).toBeLessThan(2);
+  const fieldRows = await page.locator('.private-loan-fields > *').evaluateAll(elements => elements.map(element => element.getBoundingClientRect().y));
+  expect(fieldRows).toHaveLength(3);
+  expect(Math.max(...fieldRows) - Math.min(...fieldRows)).toBeLessThan(2);
   const schedule = page.locator('details.private-loan-details');
   await expect(schedule).not.toHaveAttribute('open', '');
   await schedule.locator('summary').click();
