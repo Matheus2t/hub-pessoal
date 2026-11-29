@@ -127,3 +127,9 @@ Publicação confirmada em 29/11/2026: PR #242 integrado na `main`, commit `6bb6
 O build de produção executou typecheck e `npm run build` sem erro. Playwright e testes Python não foram executados. A inspeção ao vivo de todos os 150 embeds do TradingView continua pendente; isso não bloqueia a expansão, pois a integração mantém aviso/link externo para símbolos sem cobertura e não fabrica cotações.
 
 Checkpoint criado para o registro pós-publicação: branch `checkpoint/acoes-universo-top120-after-release-before-docs-2026-11-29`, commit `6bb616e91e1691262cb2a37d13177819b23c1b18`.
+
+## Refino da seção de empresas do mesmo setor — 29/11/2026
+
+Nas páginas individuais de ações, “Empresas do mesmo setor” passa de uma faixa de links sublinhados para uma grade compacta com ticker, nome e seta discreta. Os links ficam alinhados em duas colunas e usam uma coluna em telas estreitas; a seção recebe uma divisória leve. O link externo do TradingView mantém o sublinhado. Até quatro empresas relacionadas são exibidas, sem incluir a ação atual.
+
+Arquivos: `frontend/src/components/company-sections.ts` e `frontend/styles/_market.scss`. A alteração está implementada na branch `codex/acoes-related-companies-layout`; build e publicação pendentes. Checkpoint antes da publicação: branch `checkpoint/acoes-related-companies-before-2026-11-29`, commit-base `44a5cab11cd6241bee757c96b165af1bebb06d00`. Produção anterior: deploy `dpl_72uAt1CbsnjfuSEojcUXuyAqxcN6` READY no domínio `matheus2t.com.br`, commit `6bb616e91e1691262cb2a37d13177819b23c1b18`.

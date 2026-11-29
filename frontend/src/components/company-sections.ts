@@ -16,7 +16,16 @@ export class CompanySections extends LightElement {
         ${this.section === 'financials' ? html`<p class="market-note">Deslize o painel para consultar os dados. Métricas e períodos são informados pelo TradingView.</p>` : nothing}
         ${this.section === 'profile' ? html`<market-embed kind="company-profile" .symbol=${stock.symbol}></market-embed>` : html`<tradingview-widget kind="financials" .symbol=${stock.symbol}></tradingview-widget>`}
         <p class="market-note">A cobertura varia por empresa e indicador. Se os dados não estiverem disponíveis, consulte o <a href=${`https://www.tradingview.com/symbols/BMFBOVESPA-${stock.symbol}/${this.section === 'financials' ? 'financials-overview/' : ''}`} target="_blank" rel="noopener noreferrer">TradingView</a>.</p>` : nothing}
-      ${related.length ? html`<h2 class="market-section-title">Empresas do mesmo setor</h2><div class="related-companies">${related.map(item => html`<a href=${`#/acoes/${item.symbol}`}><strong>${item.symbol}</strong> · ${item.name}</a>`)}</div>` : nothing}
+      ${related.length ? html`<section class="related-companies-section" aria-labelledby="related-companies-title">
+        <h2 id="related-companies-title" class="related-companies-title">Empresas do mesmo setor</h2>
+        <nav class="related-companies" aria-label=${`Empresas do setor ${stock.sector}`}>
+          ${related.map(item => html`<a href=${`#/acoes/${item.symbol}`}>
+            <span class="related-company-symbol">${item.symbol}</span>
+            <span class="related-company-name">${item.name}</span>
+            <span class="related-company-arrow" aria-hidden="true">↗</span>
+          </a>`)}
+        </nav>
+      </section>` : nothing}
     </div>`;
   }
 }
