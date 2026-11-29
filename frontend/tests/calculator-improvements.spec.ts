@@ -53,6 +53,7 @@ test('CLT: project a team, different regimes, years and a readable breakdown',as
  await tool.getByRole('button',{name:'Calcular custo CLT'}).click();
  await expect(tool.locator('.metric-card').first()).toContainText('equipe');
  await tool.locator('details.extended-schedule-details summary').click();
+ await tool.getByText('Ver composição do custo',{exact:true}).click();
  await expect(tool.locator('.extended-detail')).toContainText('3 pessoas');
  await tool.locator('.extended-cost-breakdown summary').click();
  await expect(tool.locator('.extended-cost-breakdown tbody tr')).toHaveCount(11);

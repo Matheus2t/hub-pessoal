@@ -36,7 +36,7 @@ test('amortization saves interest and allows payment versus term', async ({ page
   await tool.getByLabel('Taxa efetiva anual').fill('0');
   await tool.getByLabel('Parcelas restantes').fill('12');
   await tool.locator('details.extended-advanced summary').click();
-  await tool.getByLabel('Amortização única', {exact:true}).fill('600');
+  await tool.getByLabel('Valor de amortização única', {exact:true}).fill('600');
   await tool.getByLabel('Mês da amortização única').fill('1');
   await tool.getByRole('button',{name:'Simular amortização'}).click();
   await expect(tool.locator('.metric-card').nth(1)).toContainText('6 meses');
@@ -134,7 +134,7 @@ test('housing labels explain entry, equity, initial cash and who actually wins',
   await tool.getByRole('button',{name:'Comparar cenários'}).click();
   await expect(tool.locator('.metric-card').first()).toContainText('Total que você teria se comprasse');
   await expect(tool.locator('.metric-card').nth(1)).toContainText('Total investido se continuasse alugando');
-  await tool.locator('details.extended-result-details:not(.extended-limitations) summary').click();
+  await tool.locator('getByText('Ver composição dos cenários',{exact:true})').click();
   const explainer = tool.locator('.housing-explainer');
   await expect(explainer).toContainText('Entrada (vira parte do imóvel)');
   await expect(explainer).toContainText('R$ 80.000,00');
