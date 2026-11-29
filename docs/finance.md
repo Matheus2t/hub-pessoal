@@ -85,4 +85,4 @@ Implementadas na branch `codex/calculator-results-and-input-review`, criada sobr
 
 O controle de “Taxa informada”/“Período em” deixou de usar o `<select>` nativo e passou a exibir opções como botões segmentados. Removemos a borda destacada e o fundo em volta de todo o bloco do rótulo; a borda sutil agora fica apenas no conjunto clicável, sem abrir a lista branca do navegador. Aplica-se a Juros Compostos, Juros Simples, PRICE, SAC e Amortização. Conversões e cálculos não mudaram.
 
-**Validação:** typecheck e builds de JavaScript/CSS aprovados; revisão visual manual no navegador e testes automatizados não executados nesta correção. Publicação pendente.
+**Validação:** typecheck, builds de JavaScript/CSS e `git diff --check` aprovados. Testes automatizados e revisão visual manual não foram executados. Publicado pelo PR #229 no commit `a4fc594f37f5724c0f95a547d9693c671db033f3`; deploy Vercel `dpl_7v6w5Z6hq64wAZLuL6EN97Pog2CU` ficou `READY`. A página, o CSS e o JavaScript responderam HTTP 200, e os assets publicados contêm o controle segmentado.

@@ -55,4 +55,6 @@ Fontes oficiais consultadas para o texto explicativo: Receita Federal, [contribu
 
 ## Seletor de prazo da Amortização — 29/11/2026
 
-O seletor de prazo em “Meses/Anos” passou a usar o mesmo controle segmentado dos juros e financiamentos. A caixa nativa com lista do navegador foi removida; a borda sutil envolve apenas as opções clicáveis, sem borda no contêiner do rótulo. A conversão de prazo e os cálculos permanecem iguais. Typecheck e builds aprovados; publicação pendente.
+O seletor de prazo em “Meses/Anos” passou a usar o mesmo controle segmentado dos juros e financiamentos. A caixa nativa com lista do navegador foi removida; a borda sutil envolve apenas as opções clicáveis, sem borda no contêiner do rótulo. A conversão de prazo e os cálculos permanecem iguais.
+
+**Validação e publicação:** typecheck, builds JS/CSS e `git diff --check` aprovados. Testes automatizados e revisão visual manual não foram executados. PR #229 integrado no commit `a4fc594f37f5724c0f95a547d9693c671db033f3`; deploy Vercel `dpl_7v6w5Z6hq64wAZLuL6EN97Pog2CU` está `READY`, com alias `matheus2t.com.br`. Página e assets CSS/JS responderam HTTP 200 e incluem a nova unidade segmentada.
