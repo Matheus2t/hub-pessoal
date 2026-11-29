@@ -127,3 +127,15 @@ O controle de “Taxa informada”/“Período em” deixou de usar o `<select>`
 **Estado:** implementado, validado e publicado.
 
 **Próximos passos:** revisar visualmente as duas calculadoras em produção e, em outra etapa, atualizar os três seletores antigos da suíte estendida.
+
+## Simulação horizontal em Juros Simples e Compostos — 29/11/2026
+
+**Pedido confirmado pelo usuário:** aproximar a simulação do arranjo horizontal da tela inicial e reduzir a largura dos campos monetários para os parâmetros caberem na mesma linha em telas largas.
+
+**Implementação:** nas telas iniciais e no estado com resultado sem gráfico, a simulação passa a ocupar uma linha larga; no resultado, o resumo vem logo abaixo. Em telas largas, os cinco campos de Juros Compostos e os quatro de Juros Simples cabem em uma linha. Em larguras menores, os campos quebram de forma progressiva para três, duas ou uma coluna. Ao exibir o gráfico, o arranjo anterior do formulário e dos resultados é mantido. Arquivos: `compound-calculator.ts` e `_workspace.scss`, branch `codex/calculator-horizontal-simulation`.
+
+**Validações:** `npm run typecheck`, `npm run build:js`, `npm run build:css` e `git diff --check` passaram localmente. Não executei testes automatizados nem fiz revisão visual em navegador.
+
+**Estado:** implementado e validado localmente; ainda não publicado.
+
+**Próximos passos:** revisar o layout em preview em desktop e celular; publicar somente após pedido explícito.

@@ -204,7 +204,7 @@ export class CompoundCalculator extends LightElement {
         {id:'history',title:'Histórico de simulações',available:!!this.history.length,size:'large',hint:'Disponível apenas com histórico local habilitado'}
       ]}>
       <section
-        slot="form" class="workspace-panel simulation-panel"
+        slot="form" class="workspace-panel simulation-panel interest-simulation"
         aria-labelledby="simulation-title"
       >
         <div class="panel-heading">

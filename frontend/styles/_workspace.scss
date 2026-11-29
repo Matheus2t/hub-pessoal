@@ -207,6 +207,13 @@ finance-calculator .investment-simulation .finance-fields { grid-template-column
 /* With the interest chart closed, keep its result summary at content height. */
 .ws-grid[data-area="calculator-compound"][data-layout="results-summary"] .ws-cell[data-panel="summary"],
 .ws-grid[data-area="calculator-simple"][data-layout="results-summary"] .ws-cell[data-panel="summary"] { align-self:start; }
+.ws-grid[data-area="calculator-compound"][data-layout="results-summary"] .ws-cell[data-panel="form"],
+.ws-grid[data-area="calculator-compound"][data-layout="results-summary"] .ws-cell[data-panel="summary"],
+.ws-grid[data-area="calculator-simple"][data-layout="results-summary"] .ws-cell[data-panel="form"],
+.ws-grid[data-area="calculator-simple"][data-layout="results-summary"] .ws-cell[data-panel="summary"] {
+ grid-column:1/-1 !important;
+ grid-row:auto !important;
+}
 .calculator-workspace panel-workspace[data-calculator-state="results-summary"] > .workspace-panel:is(.interest-summary,.investment-summary) {
  height:auto;
  min-height:0;
@@ -258,8 +265,37 @@ finance-calculator .investment-simulation .finance-fields { grid-template-column
   /* Before a result exists, give the form a full row instead of a blank side column. */
   panel-workspace[data-calculator-state="empty"] .simulation-panel .form-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
   panel-workspace[data-calculator-state="empty"] .simulation-panel .finance-fields { grid-template-columns:repeat(3,minmax(0,1fr)); }
-  panel-workspace[data-calculator-state="empty"] finance-calculator .investment-simulation .finance-fields { grid-template-columns:repeat(2,minmax(0,1fr)); }
   panel-workspace[data-calculator-state="empty"] .simulation-panel .finance-extended-fields { grid-template-columns:repeat(4,minmax(0,1fr)); }
+}
+
+/* Interest inputs stay in one compact row on wide screens, including after calculation without a chart. */
+@media (min-width:1201px) {
+  panel-workspace:is([data-calculator-state="empty"],[data-calculator-state="results-summary"]) .interest-simulation .form-grid {
+    grid-template-columns:repeat(5,minmax(0,1fr));
+  }
+  panel-workspace:is([data-calculator-state="empty"],[data-calculator-state="results-summary"]) .investment-simulation .finance-fields {
+    grid-template-columns:repeat(4,minmax(0,1fr));
+  }
+}
+@media (min-width:901px) and (max-width:1200px) {
+  panel-workspace:is([data-calculator-state="empty"],[data-calculator-state="results-summary"]) .interest-simulation .form-grid {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+  panel-workspace:is([data-calculator-state="empty"],[data-calculator-state="results-summary"]) .investment-simulation .finance-fields {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+@media (min-width:601px) and (max-width:900px) {
+  panel-workspace:is([data-calculator-state="empty"],[data-calculator-state="results-summary"]) .interest-simulation .form-grid,
+  panel-workspace:is([data-calculator-state="empty"],[data-calculator-state="results-summary"]) .investment-simulation .finance-fields {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+@media (max-width:600px) {
+  panel-workspace:is([data-calculator-state="empty"],[data-calculator-state="results-summary"]) .interest-simulation .form-grid,
+  panel-workspace:is([data-calculator-state="empty"],[data-calculator-state="results-summary"]) .investment-simulation .finance-fields {
+    grid-template-columns:minmax(0,1fr);
+  }
 }
 
 @media (min-width:901px) and (max-width:1150px) {
