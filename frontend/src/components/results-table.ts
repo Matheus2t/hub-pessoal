@@ -18,10 +18,9 @@ export class ResultsTable extends LightElement {
       showWithdrawals = this.showWithdrawals || this.rows.some((row) => Number(row.withdrawal ?? 0) > 0);
     return html`<details class="panel results-details">
       <summary>
-        <span class="summary-title"
-          ><span class="section-index">03</span
-          ><span>Evolução do investimento</span></span
-        ><span class="details-chevron">${icon("chevron")}</span>
+        <span class="summary-title">Ver evolução mês a mês</span>
+        <span class="summary-count">${this.rows.length} ${this.rows.length === 1 ? "mês" : "meses"}</span>
+        <span class="details-chevron">${icon("chevron")}</span>
       </summary>
       <div
         class="table-scroll"
