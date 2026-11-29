@@ -21,7 +21,7 @@ Antes de alterar o projeto:
 - Registre o que mudou, arquivos relevantes, validações executadas e resultado de publicação quando aplicável. Separe claramente realizado, validado e publicado.
 - Transfira pendências ainda abertas para o documento da área; evite criar listas paralelas para o mesmo trabalho.
 - Não copie credenciais, tokens, dados pessoais desnecessários ou conteúdo sensível de conversas para o repositório.
-- Não faça merge ou publicação sem pedido explícito para essa etapa. Quando o usuário pedir publicação, siga o fluxo existente do projeto e confirme o resultado real.
+- Para mudanças do projeto 2T, aplique a preferência persistente registrada em `docs/CONTEXTO-PROJETO.md`: implemente, valide e publique após criar checkpoint do estado anterior, salvo se o usuário pedir apenas análise/revisão ou disser para não publicar. Sempre confirme o resultado real do deploy.
 
 ## Restrições de tecnologia e produto
 
