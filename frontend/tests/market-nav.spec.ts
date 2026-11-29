@@ -5,7 +5,6 @@ const entries = [
  ['Rankings por setor','#/acoes/rankings'],
  ['Simulador de aportes','#/acoes/aportes'],
  ['Proventos','#/acoes/proventos'],
- ['DY manual','#/acoes/dy'],
 ] as const;
 
 for (const width of [1366,390,320]) {
@@ -15,7 +14,7 @@ for (const width of [1366,390,320]) {
   const nav=page.getByRole('navigation',{name:'Ferramentas de análise'});
   await expect(nav).toBeVisible();
   const links=nav.getByRole('link');
-  await expect(links).toHaveCount(5);
+  await expect(links).toHaveCount(4);
   for(const [label,href] of entries){
    const link=nav.getByRole('link',{name:label,exact:true});
    await expect(link).toHaveAttribute('href',href);
@@ -41,7 +40,7 @@ test('Ações shortcuts open correct tools and highlight selected route',async({
   await page.getByRole('navigation',{name:'Ferramentas de análise'}).getByRole('link',{name:label,exact:true}).click();
   await expect(page).toHaveURL(new RegExp(href.replaceAll('/','\\/')+'$'));
   const nav=page.getByRole('navigation',{name:'Ferramentas de análise'});
-  await expect(nav.getByRole('link')).toHaveCount(5);
+  await expect(nav.getByRole('link')).toHaveCount(4);
   await expect(nav.getByRole('link',{name:label,exact:true})).toHaveAttribute('aria-current','page');
   await expect(nav.locator('[aria-current=page]')).toHaveCount(1);
   const current=nav.getByRole('link',{name:label,exact:true});
@@ -50,6 +49,6 @@ test('Ações shortcuts open correct tools and highlight selected route',async({
   expect(selectedStyle.borderColor).toBe(selectedStyle.textColor);
  }
  await page.goto('/#/acoes/ITUB4');
- await expect(page.getByRole('navigation',{name:'Ferramentas de análise'}).getByRole('link')).toHaveCount(5);
+ await expect(page.getByRole('navigation',{name:'Ferramentas de análise'}).getByRole('link')).toHaveCount(4);
  await expect(page.locator('market-page [slot=chart]')).toBeVisible();
 });
