@@ -158,12 +158,14 @@ O controle de “Taxa informada”/“Período em” deixou de usar o `<select>`
 
 ## Visual da evolução mensal em Juros Compostos e Simples — 29/11/2026
 
-**Pedido confirmado pelo usuário:** igualar a evolução mensal das duas calculadoras ao padrão visual aberto de financiamento mostrado nas imagens, com contorno claro e estrutura interna mais organizada.
+**Pedido confirmado pelo usuário:** igualar a evolução mensal das duas calculadoras ao painel aberto de financiamento mostrado nas imagens, com contorno claro e conteúdo organizado.
 
-**Implementação:** a borda do disclosure foi preservada no estado fechado. Ao abrir, a evolução passa a ter um painel interno com título, resumo do período em exibição, tabela em moldura própria e paginação. O resumo mostra aportes e juros do período, saldo final e, conforme o cenário, total investido ou retiradas. Os totais são derivados das linhas já calculadas na página visível; fórmulas, valores da tabela e navegação não mudam.
+**Implementado:** ao expandir o mês a mês, Juros Compostos e Juros Simples mostram um painel interno com título “Evolução do investimento”, resumo do período visível, tabela com moldura própria e paginação. O resumo apresenta aportes, juros, total investido ou retiradas e saldo final, conforme o cenário. Os números são agregados a partir das linhas já calculadas e visíveis na página atual. Fórmulas, dados mensais, retirada, cálculo e navegação foram preservados. Arquivos: `frontend/src/components/results-table.ts` e `frontend/styles/_finance.scss`.
 
-**Validações locais:** `npm run typecheck`, `npm run build:js`, `npm run build:css` e `git diff --check` passaram. Testes automatizados e revisão visual em navegador não foram executados.
+**Validações locais:** `npm run typecheck`, `npm run build:js`, `npm run build:css` e `git diff --check` passaram. Testes automatizados não foram executados localmente. No CI do PR, o build/typecheck/browser smoke passou; a suíte estendida de calculadoras terminou em 35/38, com três falhas de expectativas antigas em Amortização, Custo CLT e gráfico de Aluguel x Financiamento, fora desta alteração.
 
-**Estado:** implementado e validado na branch `codex/interest-evolution-ledger-visual`, sobre `main` no commit `0e3758d`. Ainda não publicado.
+**Conferência visual em produção:** abri a evolução e conferi o painel nas telas de Juros Compostos e Juros Simples em `https://matheus2t.com.br`; a moldura, os resumos, a tabela e a paginação aparecem nas duas. Verifiquei Juros Compostos no tema claro e Juros Simples no tema escuro.
 
-**Próximos passos:** publicar seguindo a preferência registrada em `docs/CONTEXTO-PROJETO.md`, criar checkpoint do estado anterior e confirmar o deploy.
+**Publicado:** PR [#235](https://github.com/Matheus2t/hub-pessoal/pull/235), merge commit `6605e4dc428c3dc648a930a1585b132a4f3d52a7`. Deploy Vercel `dpl_4UA1NBNwMesTsYuzsuWHnDoYuypD` confirmado `READY` em produção, com alias `matheus2t.com.br`.
+
+**Checkpoint para desfazer a mudança de interface:** branch `checkpoint/interest-ledger-before-2026-11-29`, no commit `0e3758da9e5cf92140b934d9373e508411452078`. O deploy de produção anterior era `dpl_5JuGGF5iK6U7ktRuDRs6YxPBHxeb`. Não houve rollback.
