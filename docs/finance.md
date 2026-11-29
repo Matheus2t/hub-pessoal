@@ -169,3 +169,17 @@ O controle de “Taxa informada”/“Período em” deixou de usar o `<select>`
 **Publicado:** PR [#235](https://github.com/Matheus2t/hub-pessoal/pull/235), merge commit `6605e4dc428c3dc648a930a1585b132a4f3d52a7`. Deploy Vercel `dpl_4UA1NBNwMesTsYuzsuWHnDoYuypD` confirmado `READY` em produção, com alias `matheus2t.com.br`.
 
 **Checkpoint para desfazer a mudança de interface:** branch `checkpoint/interest-ledger-before-2026-11-29`, no commit `0e3758da9e5cf92140b934d9373e508411452078`. O deploy de produção anterior era `dpl_5JuGGF5iK6U7ktRuDRs6YxPBHxeb`. Não houve rollback.
+
+## Contorno da faixa recolhida do mês a mês — 29/11/2026
+
+**Pedido confirmado:** a segunda imagem enviada mostra o estado atual, sem borda na faixa fechada; a primeira imagem é a referência. A faixa “Ver evolução mês a mês”, em Juros Compostos e Juros Simples, deve ficar contornada dentro do cartão externo, como “Ver parcelas e saldo devedor” nos financiamentos.
+
+**Alteração:** removida a classe redundante `panel` do elemento de detalhes em `frontend/src/components/results-table.ts`. O seletor `.workspace-panel .panel` zerava borda, fundo e espaçamento de painéis aninhados; sem essa classe, o estilo de `.results-details` mantém a borda interna clara. A mudança no componente compartilhado vale para as duas calculadoras. Nenhuma fórmula ou dado foi alterado.
+
+**Validação:** `npm run typecheck`, `npm run build:js`, `npm run build:css` e `git diff --check` passaram localmente. A suíte estendida do CI ficou em 35/38, com falhas preexistentes em Amortização (timeout ao preencher campo), Custo CLT (seletor de resumo duplicado) e gráfico de Aluguel x Financiamento (expectativa de gráfico visível). Os checks de build e saúde de produção passaram. Em produção, após simular ambas as calculadoras, confirmei visualmente a borda da faixa fechada nas duas telas.
+
+**Publicação:** PR [#237](https://github.com/Matheus2t/hub-pessoal/pull/237), commit `0f9f319ad7839a2d2b8e2b8421102ecf8e00abfe`. Deploy de produção Vercel `dpl_Coo5rJ3YCeh7WT9SMXqPnvMvS2m1` terminou `READY`, com alias `matheus2t.com.br`.
+
+**Checkpoint para desfazer:** branch `checkpoint/interest-ledger-collapsed-before-2026-11-29`, commit `51f4432abe1290a78c2467f864acd73c538a75d1`, que preserva o estado anterior a esta borda. O deploy anterior era `dpl_4UA1NBNwMesTsYuzsuWHnDoYuypD`. Não houve rollback.
+
+**Próximos passos:** nenhuma alteração visual pendente nesta solicitação. Corrigir as três expectativas antigas do CI em uma etapa separada.
