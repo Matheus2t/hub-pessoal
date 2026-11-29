@@ -9,8 +9,7 @@
 .unit-control-option:focus-visible { outline: 2px solid var(--detail); outline-offset: 2px; }
 .unit-control-option:disabled { opacity: .5; cursor: not-allowed; }
 .finance-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.private-loan-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.private-loan-rates { grid-column: 1 / -1; }
+.private-loan-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .private-loan-simulation .field-hint { max-width: 56ch; }
 .private-loan-details { border-color: var(--text); }
 .private-loan-details .loan-ledger { padding-top: 18px; }
@@ -28,7 +27,6 @@ finance-calculator { display: block; }
 @media (max-width: 700px) {
   .finance-fields { grid-template-columns: minmax(0, 1fr); }
   .private-loan-fields { grid-template-columns: minmax(0, 1fr); }
-  .private-loan-rates { grid-column: auto; }
   .unit-controls { gap: 8px; }
   .unit-control { padding: 0; }
   .chart-readout { flex-wrap: wrap; }

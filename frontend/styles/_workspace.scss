@@ -300,7 +300,7 @@ finance-calculator .investment-simulation .finance-fields { grid-template-column
 
 @media (min-width:901px) {
   panel-workspace[data-calculator-state="empty"] .private-loan-simulation .private-loan-fields {
-    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-columns:repeat(3,minmax(0,1fr));
   }
 }
 

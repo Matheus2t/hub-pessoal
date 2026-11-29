@@ -29,6 +29,12 @@ test('empréstimo privado simula taxas mensais do contrato', async ({ page }) =>
   await expect.poll(() => body).toEqual({ capital: 1000, periods: 3, rates: [2, 3, 4] });
   await expect(page.getByText('Simulação concluída')).toBeVisible();
   await expect(page.getByText('R$ 1.092,62').first()).toBeVisible();
+  const formBox = await page.locator('.private-loan-simulation').boundingBox();
+  const resultBox = await page.locator('.private-loan-summary').boundingBox();
+  expect(formBox).not.toBeNull();
+  expect(resultBox).not.toBeNull();
+  expect(resultBox!.y).toBeGreaterThan(formBox!.y);
+  expect(Math.abs(resultBox!.width - formBox!.width)).toBeLessThan(2);
   const schedule = page.locator('details.private-loan-details');
   await expect(schedule).not.toHaveAttribute('open', '');
   await schedule.locator('summary').click();

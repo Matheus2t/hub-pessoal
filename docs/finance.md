@@ -196,6 +196,20 @@ O controle de “Taxa informada”/“Período em” deixou de usar o `<select>`
 
 **Validação local:** `npm run build` passou, incluindo typecheck e builds de JavaScript/CSS. `PYTHONPATH=backend python -m pytest backend/tests/test_finance.py -q` passou (30 testes). `git diff --check` passou. O teste Playwright foi criado e adicionado ao workflow de calculadoras, mas não pôde ser executado neste runtime: o download do Chromium foi bloqueado (HTTP 403). CI e revisão visual ainda estão pendentes.
 
-**Publicação:** pendente de integração e deploy de produção. Checkpoint pré-publicação: `checkpoint/private-loan-calculator-before-2026-11-29`.
+**Publicação inicial:** PR [#246](https://github.com/Matheus2t/hub-pessoal/pull/246), incorporado em 29/11/2026 no commit `17f9d6391a1f88847d097ffe8a861a381b229734`. Deploy Vercel `dpl_BXExzcai9RuiL21B8U3eUbGAVj74` ficou `READY`, associado a `matheus2t.com.br`. O checkpoint anterior à inclusão da calculadora é `checkpoint/private-loan-calculator-before-2026-11-29`, commit `6f143f3f3ea26022d48d6c64f88678b8f0b597ed`.
+
+**CI inicial:** build, typecheck, backend nas plataformas Ubuntu e Windows, smoke visual e regressão de cópia passaram. O novo teste Playwright confirmou o envio da sequência `2; 3; 4`, o saldo final e a tabela recolhida. A suíte extensa ficou em 36/39; as três falhas são expectativas antigas em Amortização, CLT e exibição do gráfico de financiamento, já registradas como pendências anteriores em `docs/finance.md`.
 
 **Próximos passos:** concluir CI, revisar a interface em produção e registrar o commit, o deploy e a confirmação final do checkpoint.
+
+## Composição horizontal do Empréstimo privado — 29/11/2026
+
+**Ajuste visual identificado na revisão de produção:** o resumo ocupava uma coluna ao lado do formulário, deixando grande área vazia. O usuário prefere o formulário horizontal e uma tela mais enxuta, como nas calculadoras de juros.
+
+**Alteração em andamento:** o formulário e o resultado passam a usar faixas de largura total. Valor, prazo e taxas mensais ficam na mesma linha em telas largas e empilham em telas menores; o resumo permanece em uma linha compacta e a tabela segue recolhida.
+
+**Checkpoint para desfazer apenas esta correção visual:** `checkpoint/private-loan-layout-before-2026-11-29`, estado de produção no commit `17f9d6391a1f88847d097ffe8a861a381b229734`. Deploy da versão anterior à correção: `dpl_BXExzcai9RuiL21B8U3eUbGAVj74`.
+
+**Validação e publicação desta correção:** em andamento.
+
+**Próximos passos:** concluir testes e revisão visual, publicar o ajuste e registrar o deploy final.
