@@ -59,7 +59,7 @@ test('invalid period and negative values are rejected',()=>{
 
 test('catalog, reduced form and concise summary match 2T layout',async({page})=>{
  await page.goto('/#/calculadoras');
- await expect(page.locator('tool-card')).toHaveCount(10);
+ await expect(page.locator('tool-card')).toHaveCount(11);
  await page.getByRole('link',{name:'Abrir CDI x Dólar'}).click();
  const tool=page.locator('cdi-dollar-calculator');
  await expect(tool.getByRole('heading',{name:'CDI x Dólar'})).toBeVisible();
