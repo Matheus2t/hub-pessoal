@@ -1,6 +1,6 @@
 import { html, nothing } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
-import { LightElement, money, parseBrazilian } from '../ui';
+import { LightElement, icon, money, parseBrazilian } from '../ui';
 import { apiUrl } from '../config';
 import type { CalculationResult } from '../types';
 import './unit-select';
@@ -94,11 +94,16 @@ export class FinanceCalculator extends LightElement {
             <metric-card .label=${simple ? 'Capital inicial' : 'Primeira parcela'} .value=${investment?.total_invested ?? loan?.first_payment}></metric-card>
             <metric-card label="Juros totais" .value=${result.total_interest}></metric-card>
           </div>
+          <p class="result-explanation">${simple
+            ? 'Valor final = capital inicial + juros simples acumulados, sem aportes.'
+            : `Total a pagar = soma das parcelas calculadas pelo sistema ${this.kind.toUpperCase()}.`}</p>
 `:nothing}</section>
       <section slot="chart" class="workspace-panel">${investment?html`<evolution-chart .rows=${investment.evolution}></evolution-chart>`:nothing}</section>
       <section slot="table" class="workspace-panel">
         ${investment?html`<results-table .rows=${investment.evolution}></results-table>`:nothing}
-          ${loan ? html`<section class="loan-ledger" aria-label="Parcelas e saldo devedor">
+          ${loan ? html`<details class="results-details loan-schedule-details">
+            <summary><span class="summary-title">Ver parcelas e saldo devedor</span><span>${loan.schedule.length} parcelas</span><span class="details-chevron">${icon('chevron')}</span></summary>
+            <section class="loan-ledger" aria-label="Parcelas e saldo devedor">
             <header class="loan-ledger-header">
               <h2>Evolução do financiamento</h2>
             </header>
@@ -121,7 +126,8 @@ export class FinanceCalculator extends LightElement {
             <year-navigation .year=${this.tablePage+1} .years=${years}
               @year-change=${(event:CustomEvent<number>)=>this.tablePage=event.detail-1}></year-navigation>
             <p class="loan-ledger-caption">Última parcela do contrato: ${money(loan.last_payment)}. A cobrança real pode incluir tarifas, seguros e tributos não simulados.</p>
-          </section>` : nothing}
+            </section>
+          </details>` : nothing}
 
       </section></panel-workspace>`;
   }

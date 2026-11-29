@@ -27,3 +27,11 @@ Fontes de referência oficiais:
 - `#/custo-clt`
 - Presets editáveis e avisos estão em `extended-finance-calculator.ts`.
 - Testes de regressão e responsividade: `frontend/tests/extended-finance.spec.ts`.
+
+## Clareza dos resultados e formulários — 29/11/2026
+
+Na branch `codex/calculator-results-and-input-review` (base `main` em `0b4d5e5`), os resultados receberam uma explicação curta para contextualizar o número destacado. As tabelas mensais, composições longas e ressalvas começam recolhidas; o resumo principal permanece à vista.
+
+Na Amortização, os campos extras e o modo de aplicação ficam agrupados em “Amortização extra (opcional)”. O resumo da seção informa os valores ativos mesmo quando recolhida. O campo do mês só é mostrado para um valor único positivo. Os cálculos permanecem inalterados.
+
+Validações executadas: `npm run typecheck`, `npm run build:css` e `npm run build:js`, todos aprovados. Não foram executadas as suítes de testes nem feita revisão visual em navegador. Publicação não confirmada.

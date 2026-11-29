@@ -37,3 +37,27 @@ Taxas são percentuais informados pelo usuário; mês é o período de cálculo.
 - Financiamentos: primeira parcela após um mês, sem entrada; capital representa o valor já financiado. Juros e pagamentos em centavos ROUND_HALF_UP. Na última parcela ajusta-se a amortização ao saldo remanescente, encerrando em zero. PRICE pode ter pequeno ajuste final de centavos. Totais somam a tabela, não parcelas teóricas.
 
 Exemplos independentes: simples C=1000, i=1% a.m., n=3 → J=30, M=1030. PRICE C=1000, i=1%, n=3 → parcelas 340,02 / 340,02 / 340,03; total 1020,07. SAC nas mesmas condições → 343,33 / 340,00 / 336,67; total 1020,00. Taxa zero deve devolver apenas o principal, com ajuste final de centavos.
+
+## Clareza dos resultados e revisão por uso — 29/11/2026
+
+**Decisão confirmada pelo usuário:** priorizar resultados com um valor principal destacado e uma explicação curta; manter detalhes e cenários recolhidos quando forem complementares. Revisar os formulários existentes por clareza e densidade antes de planejar novas calculadoras.
+
+### Revisão da interface existente
+
+- **Juros compostos, simples, PRICE e SAC:** o valor final/total já recebe destaque visual. Faltava explicar em uma frase a composição do resultado. As tabelas de juros compostos e simples já usam `<details>` recolhido. O cronograma de PRICE/SAC era exibido aberto e foi recolhido.
+- **Amortização:** os campos de extras e a opção de reduzir prazo ou parcelas estavam misturados aos parâmetros principais. Foram agrupados em “Amortização extra (opcional)”; o resumo da seção mostra os valores ativos, o mês da amortização única só aparece quando há valor único, e a escolha entre reduzir prazo ou parcelas fica no mesmo grupo.
+- **Aposentadoria, Aluguel x Financiamento e Custo CLT:** os modos e parâmetros avançados existentes foram mantidos. Os resultados receberam uma explicação curta; as composições longas, ressalvas e tabelas mensais agora começam recolhidas.
+- **CDI × Dólar e IPCA/Inflação:** já apresentam resultado principal e divulgação progressiva para cálculo/detalhamento. Não foram alterados nesta etapa.
+
+### Alterações desta etapa
+
+Implementadas na branch `codex/calculator-results-and-input-review`, criada sobre `main` em `0b4d5e5`:
+
+- Explicação breve adicionada aos resultados das quatro calculadoras principais e às quatro calculadoras avançadas; o destaque numérico existente foi preservado.
+- Cronogramas extensos de PRICE/SAC e tabelas mensais das calculadoras avançadas passaram a começar recolhidos. Nas calculadoras avançadas, composições longas e ressalvas também ficam em seções recolhidas.
+- Campos de amortização extra foram organizados como opcionais e a seção passou a indicar os valores que estão ativos.
+- Nenhuma fórmula ou regra financeira foi alterada.
+
+**Validação local:** `npm run typecheck`, `npm run build:css` e `npm run build:js` aprovados. Não foram executadas suítes de testes nem conferida a interface em navegador nesta etapa.
+
+**Publicado:** não. O comportamento em produção não foi verificado. Próximo passo: revisar a interface em navegador e, depois, decidir se outras telas precisam de ajustes nos campos com base no uso. Nenhuma calculadora nova foi planejada.
