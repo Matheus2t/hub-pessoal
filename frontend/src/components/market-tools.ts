@@ -22,6 +22,8 @@ export class MarketContributions extends LightElement {
   const rows=results[0];
   const selected=Math.max(1,Math.min(this.selectedMonth||this.months,rows.length));
   const point=rows[selected-1],point2=results[1][selected-1];
+  const rateLabel=(rate:number)=>`${new Intl.NumberFormat('pt-BR',{maximumFractionDigits:2}).format(rate)}% a.a.`;
+  const scenarioLabel=(index:number)=>`Cenário ${index===0?'A':'B'} · ${rateLabel(this.rates[index])}`;
   const left=76,right=934,top=20,bottom=272;
   const topValue=Math.max(1,...rows.map(r=>r.invested),...results.flatMap(series=>series.map(r=>r.total)))*1.05;
   const x=(index:number)=>left+(rows.length===1?0:index/(rows.length-1))*(right-left);
@@ -31,7 +33,7 @@ export class MarketContributions extends LightElement {
   const months=[...new Set([1,Math.round(rows.length/4),Math.round(rows.length/2),Math.round(rows.length*3/4),rows.length].map(v=>Math.max(1,v)))];
   return html`<section class="mc-chart-card" aria-labelledby="mc-chart-title">
    <header class="mc-section-head"><div><span class="mc-section-eyebrow">EVOLUÇÃO DO INVESTIMENTO</span><h2 id="mc-chart-title">Patrimônio ao longo do tempo</h2></div><span class="mc-period">Horizonte · ${this.months} meses</span></header>
-   <div class="mc-chart-legend" aria-label="Séries do gráfico"><span><i class="mc-line-key mc-key-contributions"></i>Total aportado</span><span><i class="mc-line-key mc-key-one"></i>Cenário 1</span><span><i class="mc-line-key mc-key-two"></i>Cenário 2</span></div>
+   <div class="mc-chart-legend" aria-label="Séries do gráfico"><span><i class="mc-line-key mc-key-contributions"></i>Total aportado</span><span><i class="mc-line-key mc-key-one"></i>${scenarioLabel(0)}</span><span><i class="mc-line-key mc-key-two"></i>${scenarioLabel(1)}</span></div>
    <div class="mc-chart-area"><svg viewBox="0 0 980 314" role="img" aria-label="Evolução hipotética do capital investido e dos cenários em ${this.months} meses">
     ${ticks.map(frac=>html`<g><line class="mc-gridline" x1="${left}" y1="${y(topValue*frac)}" x2="${right}" y2="${y(topValue*frac)}"></line><text class="mc-axis-label" x="${left-12}" y="${y(topValue*frac)+4}" text-anchor="end">${this.compactMoney(topValue*frac)}</text></g>`)}
     ${months.map(month=>html`<text class="mc-axis-label" x="${x(month-1)}" y="300" text-anchor="${month===1?'start':month===rows.length?'end':'middle'}">${month}m</text>`)}
@@ -45,8 +47,8 @@ export class MarketContributions extends LightElement {
    <div class="mc-chart-readout" aria-live="off">
     <div><span>Mês selecionado</span><strong>${selected} de ${this.months}</strong></div>
     <div><span>Total aportado</span><strong>${money(point.invested)}</strong></div>
-    <div><span>Cenário 1</span><strong>${money(point.total)}</strong></div>
-    <div><span>Cenário 2</span><strong>${money(point2.total)}</strong></div>
+    <div class="mc-readout-one"><span>${scenarioLabel(0)}</span><strong>${money(point.total)}</strong></div>
+    <div class="mc-readout-two"><span>${scenarioLabel(1)}</span><strong>${money(point2.total)}</strong></div>
    </div>
    <label class="mc-slider-label" for="mc-month-range">Consultar mês no gráfico
     <input id="mc-month-range" type="range" min="1" max="${rows.length}" step="1" .value=${String(selected)} @input=${(e:Event)=>this.selectedMonth=Number((e.target as HTMLInputElement).value)}>
@@ -62,6 +64,7 @@ export class MarketContributions extends LightElement {
   const safeInvested=Number.isFinite(invested)&&invested>=0&&invested<=1e15?money(invested):'—';
   const summary=results.map(series=>series.at(-1)!);
   const difference=valid?summary[1].total-summary[0].total:0;
+  const rateLabel=(rate:number)=>`${new Intl.NumberFormat('pt-BR',{maximumFractionDigits:2}).format(rate)}% a.a.`;
   return html`<div class="mc-page">
    <header class="mc-hero">
     <div class="mc-hero-copy"><p class="mc-eyebrow">AÇÕES / PROJEÇÕES</p><h1>Simulador de aportes em ações</h1><p class="mc-lead">Compare dois cenários de valorização com aportes mensais e dividendos hipotéticos.</p></div>
@@ -98,7 +101,7 @@ export class MarketContributions extends LightElement {
     <header class="mc-results-heading"><div><span class="mc-section-eyebrow">COMPARAÇÃO</span><h2 id="mc-results-title">Resultado da simulação</h2></div><span class="mc-results-caption">Premissas constantes ao longo do prazo</span></header>
     ${valid?html`<div class="mc-result-grid">
      <article class="mc-result-card mc-result-invested"><span class="mc-result-eyebrow">CAPITAL APORTADO</span><strong>${money(summary[0].invested)}</strong><p>Valor inicial + aportes mensais</p></article>
-     ${summary.map((last,i)=>html`<article class="mc-result-card"><span class="mc-result-eyebrow">CENÁRIO ${i+1}</span><h3>Patrimônio projetado:</h3><strong>${money(last.total)}</strong><p>Ganho sobre aportes: ${money(last.total-last.invested)}</p></article>`)}
+     ${summary.map((last,i)=>html`<article class=${`mc-result-card mc-result-series-${i+1}`}><span class="mc-result-eyebrow">CENÁRIO ${i===0?'A':'B'} · ${rateLabel(this.rates[i])}</span><h3>Patrimônio projetado</h3><strong>${money(last.total)}</strong><p>Ganho sobre aportes: ${money(last.total-last.invested)}</p></article>`)}
      <article class="mc-result-card mc-result-difference"><span class="mc-result-eyebrow">DIFERENÇA ENTRE CENÁRIOS</span><strong>${money(Math.abs(difference))}</strong><p>${difference>=0?'Cenário 2 acima do cenário 1':'Cenário 1 acima do cenário 2'}</p></article>
     </div>
     ${this.renderChart(results)}
@@ -106,7 +109,7 @@ export class MarketContributions extends LightElement {
      <summary><span><strong>Evolução mensal</strong><small>Consulte os ${this.months} meses da projeção</small></span><span class="mc-detail-chevron" aria-hidden="true">⌄</span></summary>
      <div class="mc-history-scroll" role="region" aria-label="Tabela de evolução mensal" tabindex="0">
       <table><thead><tr><th scope="col">Mês</th><th scope="col">Total investido</th><th scope="col">Cenário 1</th><th scope="col">Cenário 2</th>${!this.reinvest?html`<th scope="col">Dividendos em caixa (1 / 2)</th>`:nothing}</tr></thead>
-       <tbody>${results[0].map((r,i)=>html`<tr><th scope="row">${r.month}</th><td>${money(r.invested)}</td><td>${money(r.total)}</td><td>${money(results[1][i].total)}</td>${!this.reinvest?html`<td>${money(r.cash)} / ${money(results[1][i].cash)}</td>`:nothing}</tr>`)}</tbody>
+       <tbody>${results[0].map((r,i)=>html`<tr><th scope="row">${r.month}</th><td>${money(r.invested)}</td><td>${money(r.total)} <small>${rateLabel(this.rates[0])}</small></td><td>${money(results[1][i].total)} <small>${rateLabel(this.rates[1])}</small></td>${!this.reinvest?html`<td>${money(r.cash)} / ${money(results[1][i].cash)}</td>`:nothing}</tr>`)}</tbody>
       </table>
      </div>
     </details>`:html`<div class="mc-empty" role="status">Preencha valores válidos para visualizar o comparativo.</div>`}
@@ -215,25 +218,34 @@ export class MarketRankings extends LightElement {
    <section class="rk-results" aria-labelledby="rk-results-title">
     <div class="rk-section-heading rk-results-heading">
      <div><p class="rk-kicker">02 / CLASSIFICAÇÃO</p><h2 id="rk-results-title">Resultados por setor</h2></div>
-     <span class="rk-results-meta">${groups.length} grupos · ${fields[this.metric][0]}</span>
+     <span class="rk-results-meta">${groups.length} grupos · ${fields[this.metric][0]} · escala própria por grupo</span>
     </div>
-    ${groups.map((group,index)=>html`<section class="rk-group" aria-label=${`${group.sector} — ${group.scope}`}>
+    ${groups.map((group,index)=>{
+     const values=group.items.map(r=>r.p!.values[this.metric]!);
+     const minimum=Math.min(0,...values),maximum=Math.max(0,...values),range=maximum-minimum||1;
+     const zero=((0-minimum)/range)*100;
+     return html`<section class="rk-group" aria-label=${`${group.sector} — ${group.scope}`}>
      <header class="rk-group-header">
-      <div><span class="rk-group-index">SETOR ${String(index+1).padStart(2,'0')}</span><h3>${group.sector}</h3></div>
+      <div><span class="rk-group-index">GRUPO ${String(index+1).padStart(2,'0')}</span><h3>${group.sector}</h3></div>
       <div class="rk-group-meta"><span>${group.items.length} ${group.items.length===1?'empresa':'empresas'}</span><span class="rk-scope">${group.scope==='con'?'Consolidado':'Individual'}</span></div>
      </header>
-     <div class="financial-table-scroll rk-table-wrap" tabindex="0" role="region" aria-label=${`Ranking de ${group.sector}`}>
-      <table class="rk-table">
-       <thead><tr><th scope="col">Posição</th><th scope="col">Empresa</th><th scope="col">Valor calculado</th><th scope="col">Referência / fonte</th></tr></thead>
-       <tbody>${group.items.map((r,i)=>html`<tr>
-        <td class="rk-rank">${String(i+1).padStart(2,'0')}</td>
-        <th scope="row" class="rk-company"><a href=${`#/acoes/${r.d.issuer.symbol}`}>${r.d.issuer.symbol}</a></th>
-        <td class="rk-value">${formatFinancial(r.p!.values[this.metric],'%')}</td>
-        <td class="rk-source"><a href=${r.p!.document.url} target="_blank" rel="noopener noreferrer">${r.p!.end.split('-').reverse().join('/')} · CVM v${r.p!.document.version}</a></td>
-       </tr>`)}</tbody>
-      </table>
+     <div class="rk-chart" role="list" aria-label=${`Ranking visual de ${group.sector}, ${group.scope==='con'?'consolidado':'individual'}`}>
+      <div class="rk-chart-axis" aria-hidden="true"><span>${formatFinancial(minimum,'%')}</span>${minimum<0&&maximum>0?html`<span style=${`left:${zero}%`}>0</span>`:nothing}<span>${formatFinancial(maximum,'%')}</span></div>
+      ${group.items.map((r,i)=>{
+       const value=r.p!.values[this.metric]!,position=((value-minimum)/range)*100,start=Math.min(zero,position),width=Math.abs(position-zero);
+       const direction=value<0?'negative':'positive';
+       return html`<div class=${`rk-chart-row ${i===0?'is-leading':''}`} role="listitem">
+        <span class="rk-rank">${String(i+1).padStart(2,'0')}</span>
+        <div class="rk-chart-company"><a class="rk-company-link" href=${`#/acoes/${r.d.issuer.symbol}`}>${r.d.issuer.symbol}</a><span class="rk-company-name" title=${r.d.issuer.name}>${r.d.issuer.name}</span>
+         <div class="rk-bar-track" role="img" aria-label=${`${r.d.issuer.symbol}: ${formatFinancial(value,'%')}`}><i class=${`rk-bar rk-bar-${direction}`} style=${`left:${Math.max(0,start)}%;width:${Math.max(0,width)}%`}></i><b class="rk-zero" style=${`left:${zero}%`}></b></div>
+         <a class="rk-source" href=${r.p!.document.url} target="_blank" rel="noopener noreferrer">${r.p!.end.split('-').reverse().join('/')} · CVM v${r.p!.document.version}</a>
+        </div>
+        <strong class="rk-value">${formatFinancial(value,'%')}</strong>
+       </div>`;
+      })}
      </div>
-    </section>`)}
+    </section>`;
+    })}
     ${!this.loading&&!rows.length?html`<p class="rk-status">Nenhum dado comparável neste filtro.</p>`:nothing}
    </section>
   </div>`;
