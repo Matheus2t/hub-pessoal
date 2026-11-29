@@ -57,7 +57,7 @@ const calculators = [
   { route: 'price', selector: 'finance-calculator', button: 'Calcular', resultState: 'results-summary', tableTitle: 'Evolução do financiamento' },
   { route: 'sac', selector: 'finance-calculator', button: 'Calcular', resultState: 'results-summary', tableTitle: 'Evolução do financiamento' },
   { route: 'aposentadoria', selector: 'extended-finance-calculator', button: 'Projetar aposentadoria', resultState: 'results-chart', tableTitle: 'Evolução da aposentadoria' },
-  { route: 'aluguel-vs-financiamento', selector: 'extended-finance-calculator', button: 'Comparar cenários', resultState: 'results-chart', tableTitle: 'Comparação de cenários' },
+  { route: 'aluguel-vs-financiamento', selector: 'extended-finance-calculator', button: 'Comparar cenários', resultState: 'results-chart', tableTitle: 'Como os valores evoluem mês a mês' },
   { route: 'amortizacao', selector: 'extended-finance-calculator', button: 'Simular amortização', resultState: 'results-chart', tableTitle: 'Evolução da amortização' },
   { route: 'custo-clt', selector: 'extended-finance-calculator', button: 'Calcular custo CLT', resultState: 'results-chart', tableTitle: 'Evolução do custo CLT' },
 ] as const;
@@ -91,10 +91,12 @@ for (const calculator of calculators) {
       await expect(tool.locator('results-table summary small')).toHaveCount(0);
       monthlyTable = tool.locator('results-table table');
     } else if (calculator.route === 'price' || calculator.route === 'sac') {
+      await tool.locator('details.loan-schedule-details summary').click();
       await expect(tool.locator('.loan-ledger-header h2')).toHaveText(calculator.tableTitle);
       await expect(tool.locator('.loan-ledger-header p')).toHaveCount(0);
       monthlyTable = tool.locator('.loan-ledger table');
     } else {
+      await tool.locator('details.extended-schedule-details summary').click();
       await expect(tool.locator('.extended-table-top h2')).toHaveText(calculator.tableTitle);
       await expect(tool.locator('.extended-table-kicker,.extended-table-count')).toHaveCount(0);
       monthlyTable = tool.locator('.extended-table table');
@@ -207,6 +209,7 @@ test('year pagination stays compact for 50 years and exposes every page', async 
   await page.goto('/#/custo-clt');
   const clt = page.locator('extended-finance-calculator');
   await clt.getByRole('button', { name: 'Calcular custo CLT' }).click();
+  await clt.locator('details.extended-schedule-details summary').click();
   const fiveYearPagination = clt.locator('year-navigation');
   expect(await fiveYearPagination.locator('.year-page-button:not(.year-page-arrow)').allTextContents()).toEqual(['1', '2', '3', '4', '5']);
   await expect(fiveYearPagination.getByRole('button', { name: 'Ano anterior' })).toBeDisabled();
