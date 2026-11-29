@@ -102,4 +102,8 @@ Alterações nesta etapa:
 
 Validações executadas: `npm ci`, `npm run typecheck`, `npm run build` e `git diff --check` concluíram sem erro. Playwright não foi executado nesta etapa.
 
-Checkpoint criado antes das alterações: `checkpoint/acoes-scroll-tools-dy-before-2026-11-29`, no commit-base acima. Na inspeção, a produção estava READY no deploy `dpl_Coo5rJ3YCeh7WT9SMXqPnvMvS2m1`, commit `0f9f319ad7839a2d2b8e2b8421102ecf8e00abfe`. A publicação destas alterações ainda não foi confirmada; conferir o deploy de produção depois da integração.
+Checkpoint criado antes das alterações: `checkpoint/acoes-scroll-tools-dy-before-2026-11-29`, no commit-base acima. Na inspeção, a produção estava READY no deploy `dpl_Coo5rJ3YCeh7WT9SMXqPnvMvS2m1`, commit `0f9f319ad7839a2d2b8e2b8421102ecf8e00abfe`.
+
+A primeira tentativa de publicação, após o PR #239, falhou no Sass (`BUILD_UTILS_SPAWN_65`, `Invalid UTF-8` em `_market.scss`): a transferência do arquivo pelo conector criou um blob incorreto, apesar de o checkout local estar válido. O conteúdo em UTF-8 foi restaurado e conferido pelo hash Git no PR #240. O deploy anterior, `dpl_5vKYmEYEjCgmabbgXwRR4y6FHxu1`, terminou em ERROR; não recebeu alias de produção.
+
+Publicação confirmada: PR #240 integrado no commit `6043076e0c3790d9a59d5da43d8422960dffaccc`; deploy `dpl_8iMLrNaRZktwjA8rTA1SrmZzkgcQ` READY, com alias `matheus2t.com.br`. A inspeção direta da página publicada confirmou os quatro símbolos visíveis no painel de cotações sem rolagem interna, as quatro ferramentas em faixa própria acima do painel, ausência de link para DY manual e redirecionamento de `#/acoes/dy` para Proventos. Nenhuma pendência desta etapa.
