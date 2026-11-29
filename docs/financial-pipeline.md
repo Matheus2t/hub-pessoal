@@ -16,6 +16,10 @@ O diretório público contém um número anual de lucro líquido mesmo para emis
 
 Na expansão do catálogo de 29/11/2026, o registro CVM reconcilia 130 emissores únicos e o snapshot encontrou lucro para 129. A falta de um resultado inequívoco é mantida como indisponível. O build de `scripts/copy-financials.cjs` preserva os snapshots completos como fonte prioritária, associa valores ao CNPJ quando a identidade está confirmada e replica o lucro do emissor nas classes de ação registradas. Os outros símbolos do diretório ficam sem valor se não tiverem nem identidade atual reconciliada nem snapshot completo anterior. Estado compilado: 146/150 códigos com lucro anual e quatro indisponíveis (MBRF3, EQPA3, SMTO3 e BPAC11). ROE do complemento é null. Isso não altera o manifesto de análise completa nem os filtros das ferramentas.
 
+### Uso dos dados ampliados nos Rankings por setor — 29/11/2026
+
+`scripts/copy-financials.cjs` também publica `dist/financials/directory-summary.json` com ticker, CNPJ, lucro, ROE, escopo e referência de fonte. A página de Rankings usa esse arquivo apenas para o indicador de lucro líquido anual em 2025, permitindo 146/150 tickers no agrupamento setorial. Classes diferentes da mesma empresa podem repetir o valor societário. Nos demais indicadores, os Rankings continuam limitados à cobertura de demonstrações completas no manifesto; os campos e exercícios sem valor permanecem fora da classificação.
+
 ## Regras contábeis
 
 Maior VERSAO do documento por emissor/data, sem mistura de versões entre demonstrações; consolidado é padrão se disponível, individual explicitamente identificado quando não há consolidado. Conta duplicada idêntica é deduplicada; valores conflitantes interrompem publicação. Não há fallback silencioso a versão inferior. Metadados guardam ID, data de recebimento, referência, URL do documento e do ZIP. Evidência por métrica guarda conta, demonstração, escala original, valor original, início/fim e ordem do exercício. Escala MIL multiplica por 1000; UNIDADE mantém, usando Decimal. Outras moedas/escalas são rejeitadas.
