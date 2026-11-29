@@ -72,47 +72,51 @@ export class FinancialComparison extends LightElement {
  const date=this.period||common.at(-1);const periods=this.data.map(d=>d.periods.find(p=>p.kind==='annual'&&p.end===date));
  const mainIndicators=['profit','profit_growth','roe','equity'];
  const extraIndicators=['revenue','revenue_growth','net_margin','loans_equity'];
+ const sectors=this.data.map(d=>stocks.find(stock=>stock.symbol===d.issuer.symbol)?.sector).filter(Boolean);
+ const scopes=periods.map(p=>p?.document.scope).filter(Boolean);
+ const contextNotes=[new Set(sectors).size>1?'Setores diferentes.': '',new Set(scopes).size>1?'Escopos contábeis diferentes.':''].filter(Boolean);
  return html`<div class="cvm-comparison">
   <header class="cvm-hero">
    <div>
     <p class="cvm-eyebrow">FUNDAMENTOS / CVM</p>
     <h1>Comparar fundamentos</h1>
-    <p class="cvm-lead">Duas empresas. Quatro indicadores essenciais. Dados contábeis anuais.</p>
+    <p class="cvm-lead">Duas empresas, lado a lado. Indicadores anuais da CVM.</p>
    </div>
    <a class="market-back cvm-return" href="#/acoes">← Voltar à lista de ações</a>
   </header>
+  <div class="cvm-workspace">
   <section class="cvm-panel cvm-selection" aria-labelledby="cvm-selection-title">
    <div class="cvm-panel-heading">
-    <div><p class="cvm-kicker">EMPRESAS</p><h2 id="cvm-selection-title">Escolha as duas empresas</h2></div>
-    <span class="cvm-selection-count">2 empresas</span>
+    <div><p class="cvm-kicker">EMPRESAS</p><h2 id="cvm-selection-title">Escolha o par</h2></div>
    </div>
-   <p class="cvm-support">Cada empresa aparece uma vez, mesmo que tenha mais de uma classe de ação.</p>
+   <p class="cvm-support">Empresas com dados anuais comparáveis da CVM.</p>
    <div class="financial-controls cvm-company-grid">
-    ${this.selected.map((s,i)=>html`<div class="cvm-company-field"><label for=${`cvm-company-${i}`}>Empresa ${i+1}</label>
+    ${this.selected.map((s,i)=>html`<div class="cvm-company-field"><label for=${`cvm-company-${i}`}>Empresa ${i===0?'A':'B'}</label>
      <select id=${`cvm-company-${i}`} .value=${s} @change=${(e:Event)=>{this.selected=this.selected.map((v,j)=>i===j?(e.target as HTMLSelectElement).value:v);void this.load();}}>
       ${!s?html`<option value="">Selecione uma empresa</option>`:nothing}
       ${this.eligibleStocks.filter(stock=>stock.symbol===s||!this.selected.includes(stock.symbol)).map(stock=>html`<option value=${stock.symbol} .selected=${s===stock.symbol}>${stock.symbol} · ${stock.name}</option>`)}
      </select>
     </div>`)}
    </div>
+   ${common.length?html`<label class="cvm-period cvm-period-filter" for="cvm-common-period">Exercício comum
+    <select id="cvm-common-period" .value=${date||''} @change=${(e:Event)=>{this.period=(e.target as HTMLSelectElement).value;}}>
+     ${common.map(d=>html`<option value=${d} .selected=${d===date}>${d.split('-')[0]}</option>`)}
+    </select>
+   </label>`:nothing}
   </section>
+  <div class="cvm-result-column">
   ${this.loading?html`<p class="cvm-status" role="status">Carregando comparação…</p>`:nothing}
   ${this.error?html`<p class="cvm-status cvm-error" role="alert">${this.error}</p>`:nothing}
   ${!this.loading&&this.data.length>=2&&common.length?html`
    <section class="cvm-panel cvm-indicators" aria-labelledby="cvm-indicators-title">
     <div class="cvm-panel-heading cvm-panel-heading-responsive">
-     <div><p class="cvm-kicker">COMPARAÇÃO</p><h2 id="cvm-indicators-title">Indicadores principais</h2></div>
-     <div class="cvm-period"><label for="cvm-common-period">Exercício comum</label>
-      <select id="cvm-common-period" .value=${date||''} @change=${(e:Event)=>{this.period=(e.target as HTMLSelectElement).value;}}>
-       ${common.map(d=>html`<option value=${d} .selected=${d===date}>${d}</option>`)}
-      </select>
-     </div>
+     <div><p class="cvm-kicker">${date?.slice(0,4)} · CVM</p><h2 id="cvm-indicators-title">Principais indicadores</h2></div>
     </div>
-    <p class="market-note cvm-context">Dados anuais da CVM. Diferenças de setor ou escopo contábil podem limitar a comparação.</p>
-    <div class="financial-table-scroll cvm-table-scroll" tabindex="0" role="region" aria-label="Tabela comparativa de indicadores financeiros">
-     <table class="cvm-table">
+    ${contextNotes.length?html`<p class="market-note cvm-context">${contextNotes.join(' ')} Compare com cautela.</p>`:nothing}
+    <div class="financial-table-scroll cvm-table-scroll cvm-main-table-wrap" tabindex="0" role="region" aria-label="Indicadores financeiros das duas empresas">
+     <table class="cvm-table cvm-main-table">
       <thead><tr><th scope="col">Indicador</th>
-       ${this.data.map((d,i)=>html`<th scope="col"><span class="cvm-ticker">${d.issuer.symbol}</span><span class="cvm-company-name">${d.issuer.name}</span><span class="cvm-period-caption">${periods[i]?.end?.split("-").reverse().join("/") || "Não disponível"}</span></th>`)}
+       ${this.data.map((d,i)=>html`<th scope="col"><span class="cvm-company-side">Empresa ${i===0?'A':'B'}</span><span class="cvm-ticker">${d.issuer.symbol}</span><span class="cvm-company-name">${d.issuer.name}</span></th>`)}
       </tr></thead>
       <tbody>${mainIndicators.map(k=>html`<tr><th scope="row"><span title=${fields[k][2]}>${fields[k][0]}</span></th>${periods.map(p=>html`<td>${formatFinancial(p?.values[k],fields[k][1])}</td>`)}</tr>`)}</tbody>
      </table>
@@ -130,6 +134,10 @@ export class FinancialComparison extends LightElement {
      <p>Escopos consolidados e individuais podem não ser equivalentes. ROE usa o lucro anual e o patrimônio médio; crescimento depende de base comparativa positiva. Dados contábeis não representam retorno da ação nem recomendação de investimento.</p>
     </details>
    </section>
+  `:!this.loading?html`<div class="cvm-empty" role="status">Selecione duas empresas com pelo menos um exercício comum. Dados ausentes não representam zero.</div>`:nothing}
+  </div>
+  </div>
+  <div class="cvm-supporting-grid">
    <details class="cvm-secondary-details cvm-history-details"><summary>Ver evolução histórica</summary>${this.history()}</details>
    <details class="cvm-secondary-details cvm-source-details">
     <summary>Ver fontes da CVM</summary>
@@ -137,7 +145,7 @@ export class FinancialComparison extends LightElement {
      ${this.data.map((d,i)=>html`<li><strong>${d.issuer.symbol}</strong><span>Recebido em ${periods[i]?.document.received}</span><a href=${periods[i]?.document.url||'#'} target="_blank" rel="noopener noreferrer">Documento oficial</a></li>`)}
     </ul></section>
    </details>
-  `:!this.loading?html`<div class="cvm-empty" role="status">Selecione duas empresas com pelo menos um exercício comum. Dados ausentes não representam zero.</div>`:nothing}
+  </div>
  </div>`;
  }
  private history(){
