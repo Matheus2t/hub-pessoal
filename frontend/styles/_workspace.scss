@@ -298,6 +298,12 @@ finance-calculator .investment-simulation .finance-fields { grid-template-column
   }
 }
 
+@media (min-width:901px) {
+  panel-workspace[data-calculator-state="empty"] .private-loan-simulation .private-loan-fields {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+
 @media (min-width:901px) and (max-width:1150px) {
   finance-calculator .loan-simulation .finance-fields { grid-template-columns:minmax(0,1fr); }
 }

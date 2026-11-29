@@ -41,7 +41,7 @@ for (const theme of ['dark', 'light']) {
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
       if (route === 'calculadoras') {
         await expect(page.locator('.category-filters')).toHaveCount(0);
-        await expect(page.locator('calculator-catalog tool-card')).toHaveCount(8);
+        await expect(page.locator('calculator-catalog tool-card')).toHaveCount(11);
         await check();
         await page.screenshot({ path: `test-results/catalog-${theme}.png` });
       } else if (route === 'acoes/comparar') {

@@ -1,7 +1,7 @@
 import type { IconName } from "./ui";
 import { backgroundRemoverPreviewEnabled, linkResolverPreviewEnabled, utilitiesCatalogEnabled } from "./utilities/flags";
 import { isLearnDelayedReviewPreviewEnabled,isLearnDiagnosticPreviewEnabled,isLearnIntegrationPreviewEnabled,isLearnListeningV13PreviewEnabled,isLearnPilotPreviewEnabled } from "./learn/pilot-preview";
-export type Page = "mind" | "games" | "call" | "sports" | "learn" | "learnEn" | "learnRu" | "learnInvalid" | "overview" | "calculator" | "simple" | "price" | "sac" | "retirement" | "housing" | "amortization" | "clt" | "cdiDollar" | "ipca" | "catalog" | "market" | "fixedIncome" | "utilities" | "utilityLink" | "utilityBackground" | "76ers" | "spfc" | "barcelona";
+export type Page = "mind" | "games" | "call" | "sports" | "learn" | "learnEn" | "learnRu" | "learnInvalid" | "overview" | "calculator" | "simple" | "price" | "sac" | "retirement" | "housing" | "amortization" | "clt" | "cdiDollar" | "ipca" | "privateLoan" | "catalog" | "market" | "fixedIncome" | "utilities" | "utilityLink" | "utilityBackground" | "76ers" | "spfc" | "barcelona";
 export interface Tool {
   id: string;
   name: string;
@@ -29,6 +29,7 @@ export const tools: Tool[] = [
   { id: 'clt', name: 'Custo de funcionário CLT', category: 'Calculadoras', description: 'Salário, encargos e benefícios do empregador.', icon: 'calculator', href: '#/custo-clt' },
   { id: 'cdiDollar', name: 'CDI x Dólar', category: 'Calculadoras', description: 'Veja até que alta do dólar o CDI líquido consegue compensar.', icon: 'calculator', href: '#/cdi-vs-dolar' },
   { id: 'ipca', name: 'IPCA e Inflação', category: 'Calculadoras', description: 'Corrija valores entre meses e compare o poder de compra.', icon: 'calculator', href: '#/ipca' },
+  { id: 'privateLoan', name: 'Empréstimo privado', category: 'Calculadoras', description: 'Simule o saldo com taxas mensais definidas no contrato.', icon: 'calculator', href: '#/emprestimo-privado' },
 ];
 export const pages: Record<Page, { title: string; section: string }> = {
   mind: {title:'Mente',section:'Conhecimento'},
@@ -52,6 +53,7 @@ export const pages: Record<Page, { title: string; section: string }> = {
   clt: { title: 'Custo de funcionário CLT', section: 'Calculadoras' },
   cdiDollar: { title: 'CDI x Dólar', section: 'Calculadoras' },
   ipca: { title: 'IPCA e Inflação', section: 'Calculadoras' },
+  privateLoan: { title: 'Empréstimo privado', section: 'Calculadoras' },
   catalog: { title: 'Calculadoras', section: 'Calculadoras' },
   market: { title: 'Mercado de Ações', section: 'Ações' },
   simple: { title: 'Juros simples', section: 'Calculadoras' },
@@ -78,6 +80,7 @@ export const currentPage = (): Page =>
   location.hash === '#/custo-clt' ? 'clt' :
   location.hash === '#/cdi-vs-dolar' ? 'cdiDollar' :
   location.hash === '#/ipca' ? 'ipca' : /^#\/acoes(?:\/.*)?$/.test(location.hash) ? 'market' :
+  location.hash === '#/emprestimo-privado' ? 'privateLoan' :
   location.hash === '#/juros-simples' ? 'simple' : location.hash === '#/price' ? 'price' : location.hash === '#/sac' ? 'sac' : location.hash === "#/calculadora"
     ? "calculator"
     : "overview";
