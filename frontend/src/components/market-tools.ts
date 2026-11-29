@@ -1,4 +1,4 @@
-import {html,nothing} from 'lit';
+import {html,nothing,svg} from 'lit';
 import {customElement,state} from 'lit/decorators.js';
 import {LightElement,money} from '../ui';
 import {projectContributions} from '../market-tools';
@@ -35,8 +35,8 @@ export class MarketContributions extends LightElement {
    <header class="mc-section-head"><div><span class="mc-section-eyebrow">EVOLUÇÃO DO INVESTIMENTO</span><h2 id="mc-chart-title">Patrimônio ao longo do tempo</h2></div><span class="mc-period">Horizonte · ${this.months} meses</span></header>
    <div class="mc-chart-legend" aria-label="Séries do gráfico"><span><i class="mc-line-key mc-key-contributions"></i>Total aportado</span><span><i class="mc-line-key mc-key-one"></i>${scenarioLabel(0)}</span><span><i class="mc-line-key mc-key-two"></i>${scenarioLabel(1)}</span></div>
    <div class="mc-chart-area"><svg viewBox="0 0 980 314" role="img" aria-label="Evolução hipotética do capital investido e dos cenários em ${this.months} meses">
-    ${ticks.map(frac=>html`<g><line class="mc-gridline" x1="${left}" y1="${y(topValue*frac)}" x2="${right}" y2="${y(topValue*frac)}"></line><text class="mc-axis-label" x="${left-12}" y="${y(topValue*frac)+4}" text-anchor="end">${this.compactMoney(topValue*frac)}</text></g>`)}
-    ${months.map(month=>html`<text class="mc-axis-label" x="${x(month-1)}" y="300" text-anchor="${month===1?'start':month===rows.length?'end':'middle'}">${month}m</text>`)}
+    ${ticks.map(frac=>svg`<g><line class="mc-gridline" x1="${left}" y1="${y(topValue*frac)}" x2="${right}" y2="${y(topValue*frac)}"></line><text class="mc-axis-label" x="${left-12}" y="${y(topValue*frac)+4}" text-anchor="end">${this.compactMoney(topValue*frac)}</text></g>`)}
+    ${months.map(month=>svg`<text class="mc-axis-label" x="${x(month-1)}" y="300" text-anchor="${month===1?'start':month===rows.length?'end':'middle'}">${month}m</text>`)}
     <path class="mc-chart-path mc-path-contributions" d="${path(rows,'invested')}"></path>
     <path class="mc-chart-path mc-path-one" d="${path(rows,'total')}"></path>
     <path class="mc-chart-path mc-path-two" d="${path(results[1],'total')}"></path>
