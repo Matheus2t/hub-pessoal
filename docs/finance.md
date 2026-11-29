@@ -155,3 +155,15 @@ O controle de “Taxa informada”/“Período em” deixou de usar o `<select>`
 **Checkpoint para desfazer:** branch `checkpoint/calculators-monthly-evolution-before-2026-11-29` aponta para `ca09f05b1087993f92330798f0f391ae3b2ff6b3`, o estado anterior à mudança. O deploy de produção anterior foi `dpl_67KHytthHMGGUWRJ5nGJ5MTLGiSB`. Não houve rollback.
 
 **Próximos passos:** revisar a aparência da faixa em desktop e celular; se precisar desfazer, restaurar o deploy anterior ou reverter o commit de publicação.
+
+## Visual da evolução mensal em Juros Compostos e Simples — 29/11/2026
+
+**Pedido confirmado pelo usuário:** igualar a evolução mensal das duas calculadoras ao padrão visual aberto de financiamento mostrado nas imagens, com contorno claro e estrutura interna mais organizada.
+
+**Implementação:** a borda do disclosure foi preservada no estado fechado. Ao abrir, a evolução passa a ter um painel interno com título, resumo do período em exibição, tabela em moldura própria e paginação. O resumo mostra aportes e juros do período, saldo final e, conforme o cenário, total investido ou retiradas. Os totais são derivados das linhas já calculadas na página visível; fórmulas, valores da tabela e navegação não mudam.
+
+**Validações locais:** `npm run typecheck`, `npm run build:js`, `npm run build:css` e `git diff --check` passaram. Testes automatizados e revisão visual em navegador não foram executados.
+
+**Estado:** implementado e validado na branch `codex/interest-evolution-ledger-visual`, sobre `main` no commit `0e3758d`. Ainda não publicado.
+
+**Próximos passos:** publicar seguindo a preferência registrada em `docs/CONTEXTO-PROJETO.md`, criar checkpoint do estado anterior e confirmar o deploy.
