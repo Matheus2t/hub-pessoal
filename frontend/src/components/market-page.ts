@@ -88,7 +88,7 @@ export class MarketPage extends LightElement {
   // Shared local navigation: the active tool remains discoverable on its own route.
   private renderAnalysisLinks(active = '', home = false) {
     const links = [
-      {id:'COMPARAR',href:'#/acoes/comparar',label:'Comparar empresas',detail:'Dados CVM'},
+      {id:'COMPARAR',href:'#/acoes/comparar',label:'Comparar ações',detail:'Fundamentos CVM'},
       {id:'RANKINGS',href:'#/acoes/rankings',label:'Rankings por setor',detail:''},
       {id:'APORTES',href:'#/acoes/aportes',label:'Simulador de aportes',detail:''},
       {id:'PROVENTOS',href:'#/acoes/proventos',label:'Proventos',detail:'Arquivo CVM'},

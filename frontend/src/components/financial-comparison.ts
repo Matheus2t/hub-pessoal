@@ -6,7 +6,7 @@ import {manifest,loadFinancial,eligibleAnnualSymbols,fields,formatFinancial,type
 
 @customElement('financial-comparison')
 export class FinancialComparison extends LightElement {
- @state() private selected=['PETR4','VALE3','',''];
+ @state() private selected=['PETR4','VALE3'];
  @state() private eligibleStocks:typeof stocks=[];
  @state() private data:FinancialData[]=[];
  @state() private error='';
@@ -31,30 +31,67 @@ export class FinancialComparison extends LightElement {
    this.chartObserver.observe(target);
   }
  }
- private async load(){this.controller?.abort();const controller=this.controller=new AbortController();this.loading=true;this.error='';try{const m=await manifest(controller.signal);const available=new Set(eligibleAnnualSymbols(m));this.eligibleStocks=stocks.filter(stock=>available.has(stock.symbol));const symbols=new Set(this.eligibleStocks.map(stock=>stock.symbol));if(!this.initialized){const initial=this.selected.filter(symbol=>symbols.has(symbol));for(const stock of this.eligibleStocks)if(initial.length<2&&!initial.includes(stock.symbol))initial.push(stock.symbol);this.selected=[...initial.slice(0,4),...Array(Math.max(0,4-initial.length)).fill('')];this.initialized=true;}else this.selected=this.selected.map(symbol=>symbols.has(symbol)?symbol:'');const result=await Promise.all(this.selected.filter(Boolean).map(s=>loadFinancial(m,s,controller.signal)));if(controller.signal.aborted)return;const unique=new Map<string,FinancialData>();for(const d of result)if(d)unique.set(d.issuer.cnpj,d);this.data=[...unique.values()];if(result.some(d=>!d))this.error='Os dados CVM selecionados deixaram de estar disponíveis. Escolha outra empresa.';if(this.eligibleStocks.length<2)this.error='Não há emissores com cobertura anual suficiente para comparar.';this.period='';}catch(e){if((e as Error).name!=='AbortError')this.error=(e as Error).message;}finally{if(!controller.signal.aborted)this.loading=false;}}
+ private async load(){
+  this.controller?.abort();
+  const controller=this.controller=new AbortController();
+  this.loading=true;this.error='';
+  try{
+   const m=await manifest(controller.signal);
+   const available=new Set(eligibleAnnualSymbols(m));
+   const seenIssuers=new Set<string>();
+   this.eligibleStocks=stocks.filter(stock=>{
+    if(!available.has(stock.symbol))return false;
+    const cnpj=m.companies[stock.symbol]?.cnpj;
+    if(!cnpj||seenIssuers.has(cnpj))return false;
+    seenIssuers.add(cnpj);
+    return true;
+   });
+   const symbols=new Set(this.eligibleStocks.map(stock=>stock.symbol));
+   if(!this.initialized){
+    const initial=this.selected.filter(symbol=>symbols.has(symbol));
+    for(const stock of this.eligibleStocks)if(initial.length<2&&!initial.includes(stock.symbol))initial.push(stock.symbol);
+    this.selected=[...initial.slice(0,2),...Array(Math.max(0,2-initial.length)).fill('')];
+    this.initialized=true;
+   }else this.selected=this.selected.map(symbol=>symbols.has(symbol)?symbol:'');
+   const result=await Promise.all(this.selected.filter(Boolean).map(s=>loadFinancial(m,s,controller.signal)));
+   if(controller.signal.aborted)return;
+   const unique=new Map<string,FinancialData>();
+   for(const data of result)if(data)unique.set(data.issuer.cnpj,data);
+   this.data=[...unique.values()];
+   if(result.some(data=>!data))this.error='Os dados CVM selecionados deixaram de estar disponíveis. Escolha outra empresa.';
+   if(this.eligibleStocks.length<2)this.error='Não há emissores com cobertura anual suficiente para comparar.';
+   this.period='';
+  }catch(e){
+   if((e as Error).name!=='AbortError')this.error=(e as Error).message;
+  }finally{
+   if(!controller.signal.aborted)this.loading=false;
+  }
+ }
  render(){
  const common=this.data[0]?.periods.filter(p=>p.kind==='annual'&&this.data.every(d=>d.periods.some(other=>other.kind==='annual'&&other.end===p.end))).map(p=>p.end)||[];
  const date=this.period||common.at(-1);const periods=this.data.map(d=>d.periods.find(p=>p.kind==='annual'&&p.end===date));
+ const mainIndicators=['profit','profit_growth','roe','equity'];
+ const extraIndicators=['revenue','revenue_growth','net_margin','loans_equity'];
  return html`<div class="cvm-comparison">
   <header class="cvm-hero">
    <div>
-    <p class="cvm-eyebrow">DADOS CVM / COMPARAÇÃO</p>
-    <h1>Comparação financeira</h1>
-    <p class="cvm-lead">Compare resultados, indicadores e evolução anual de empresas brasileiras.</p>
+    <p class="cvm-eyebrow">FUNDAMENTOS / CVM</p>
+    <h1>Comparar fundamentos</h1>
+    <p class="cvm-lead">Duas empresas. Quatro indicadores essenciais. Dados contábeis anuais.</p>
    </div>
    <a class="market-back cvm-return" href="#/acoes">← Voltar à lista de ações</a>
   </header>
   <section class="cvm-panel cvm-selection" aria-labelledby="cvm-selection-title">
    <div class="cvm-panel-heading">
-    <div><p class="cvm-kicker">01 / EMPRESAS</p><h2 id="cvm-selection-title">Selecione as empresas</h2></div>
-    <span class="cvm-selection-count">${this.selected.filter(Boolean).length} de 4 posições</span>
+    <div><p class="cvm-kicker">EMPRESAS</p><h2 id="cvm-selection-title">Escolha as duas empresas</h2></div>
+    <span class="cvm-selection-count">2 empresas</span>
    </div>
-   <p class="cvm-support">Dados contábeis anuais da CVM. Cada emissor aparece uma vez, independentemente da classe da ação.</p>
+   <p class="cvm-support">Cada empresa aparece uma vez, mesmo que tenha mais de uma classe de ação.</p>
    <div class="financial-controls cvm-company-grid">
     ${this.selected.map((s,i)=>html`<div class="cvm-company-field"><label for=${`cvm-company-${i}`}>Empresa ${i+1}</label>
      <select id=${`cvm-company-${i}`} .value=${s} @change=${(e:Event)=>{this.selected=this.selected.map((v,j)=>i===j?(e.target as HTMLSelectElement).value:v);void this.load();}}>
-      <option value="" .selected=${!s}>${i>=2?'Opcional':'Selecione'}</option>
-      ${this.eligibleStocks.map(stock=>html`<option value=${stock.symbol} .selected=${s===stock.symbol}>${stock.symbol} · ${stock.name}</option>`)}
+      ${!s?html`<option value="">Selecione uma empresa</option>`:nothing}
+      ${this.eligibleStocks.filter(stock=>stock.symbol===s||!this.selected.includes(stock.symbol)).map(stock=>html`<option value=${stock.symbol} .selected=${s===stock.symbol}>${stock.symbol} · ${stock.name}</option>`)}
      </select>
     </div>`)}
    </div>
@@ -64,29 +101,43 @@ export class FinancialComparison extends LightElement {
   ${!this.loading&&this.data.length>=2&&common.length?html`
    <section class="cvm-panel cvm-indicators" aria-labelledby="cvm-indicators-title">
     <div class="cvm-panel-heading cvm-panel-heading-responsive">
-     <div><p class="cvm-kicker">02 / INDICADORES</p><h2 id="cvm-indicators-title">Resultados financeiros</h2></div>
+     <div><p class="cvm-kicker">COMPARAÇÃO</p><h2 id="cvm-indicators-title">Indicadores principais</h2></div>
      <div class="cvm-period"><label for="cvm-common-period">Exercício comum</label>
       <select id="cvm-common-period" .value=${date||''} @change=${(e:Event)=>{this.period=(e.target as HTMLSelectElement).value;}}>
        ${common.map(d=>html`<option value=${d} .selected=${d===date}>${d}</option>`)}
       </select>
      </div>
     </div>
-    <p class="market-note cvm-context">Setores e estruturas contábeis podem ser diferentes. Receita e margens industriais ficam indisponíveis para bancos. ROE usa PL médio e inclui não controladores.</p>
+    <p class="market-note cvm-context">Dados anuais da CVM. Diferenças de setor ou escopo contábil podem limitar a comparação.</p>
     <div class="financial-table-scroll cvm-table-scroll" tabindex="0" role="region" aria-label="Tabela comparativa de indicadores financeiros">
      <table class="cvm-table">
       <thead><tr><th scope="col">Indicador</th>
-       ${this.data.map((d,i)=>html`<th scope="col"><span class="cvm-ticker">${d.issuer.symbol}</span><span class="cvm-period-caption">${periods[i]?.end?.split("-").reverse().join("/") || "Não disponível"}</span></th>`)}
+       ${this.data.map((d,i)=>html`<th scope="col"><span class="cvm-ticker">${d.issuer.symbol}</span><span class="cvm-company-name">${d.issuer.name}</span><span class="cvm-period-caption">${periods[i]?.end?.split("-").reverse().join("/") || "Não disponível"}</span></th>`)}
       </tr></thead>
-      <tbody>${['revenue','profit','equity','roe','net_margin','revenue_growth','profit_growth','loans_equity'].map(k=>html`<tr><th scope="row"><span title=${fields[k][2]}>${fields[k][0]}</span></th>${periods.map(p=>html`<td>${formatFinancial(p?.values[k],fields[k][1])}</td>`)}</tr>`)}</tbody>
+      <tbody>${mainIndicators.map(k=>html`<tr><th scope="row"><span title=${fields[k][2]}>${fields[k][0]}</span></th>${periods.map(p=>html`<td>${formatFinancial(p?.values[k],fields[k][1])}</td>`)}</tr>`)}</tbody>
      </table>
     </div>
-    <p class="market-note cvm-footnote">Comparação de valores consolidados e individuais não deve ser tratada como equivalente. Consulte a metodologia de cada emissor em sua análise.</p>
+    <details class="cvm-secondary-details cvm-extra-indicators">
+     <summary>Ver outros indicadores</summary>
+     <div class="financial-table-scroll cvm-table-scroll" tabindex="0" role="region" aria-label="Outros indicadores financeiros">
+      <table class="cvm-table"><thead><tr><th scope="col">Indicador</th>${this.data.map((d,i)=>html`<th scope="col"><span class="cvm-ticker">${d.issuer.symbol}</span><span class="cvm-company-name">${d.issuer.name}</span><span class="cvm-period-caption">${periods[i]?.end?.split("-").reverse().join("/") || "Não disponível"}</span></th>`)}</tr></thead>
+       <tbody>${extraIndicators.map(k=>html`<tr><th scope="row"><span title=${fields[k][2]}>${fields[k][0]}</span></th>${periods.map(p=>html`<td>${formatFinancial(p?.values[k],fields[k][1])}</td>`)}</tr>`)}</tbody>
+      </table>
+     </div>
+    </details>
+    <details class="cvm-secondary-details cvm-reading-notes">
+     <summary>Como interpretar</summary>
+     <p>Escopos consolidados e individuais podem não ser equivalentes. ROE usa o lucro anual e o patrimônio médio; crescimento depende de base comparativa positiva. Dados contábeis não representam retorno da ação nem recomendação de investimento.</p>
+    </details>
    </section>
-   ${this.history()}
-   <section class="cvm-documents" aria-label="Documentos de referência"><h3>Fontes da comparação</h3>
-    <ul>${this.data.map((d,i)=>html`<li><strong>${d.issuer.symbol}</strong><span>Recebido em ${periods[i]?.document.received}</span><a href=${periods[i]?.document.url||'#'} target="_blank" rel="noopener noreferrer">Documento oficial CVM</a></li>`)}</ul>
-   </section>
-  `:!this.loading?html`<div class="cvm-empty" role="status">Selecione de dois a quatro emissores com dados no mesmo exercício. Ausência não representa zero.</div>`:nothing}
+   <details class="cvm-secondary-details cvm-history-details"><summary>Ver evolução histórica</summary>${this.history()}</details>
+   <details class="cvm-secondary-details cvm-source-details">
+    <summary>Ver fontes da CVM</summary>
+    <section class="cvm-documents" aria-label="Documentos de referência"><ul>
+     ${this.data.map((d,i)=>html`<li><strong>${d.issuer.symbol}</strong><span>Recebido em ${periods[i]?.document.received}</span><a href=${periods[i]?.document.url||'#'} target="_blank" rel="noopener noreferrer">Documento oficial</a></li>`)}
+    </ul></section>
+   </details>
+  `:!this.loading?html`<div class="cvm-empty" role="status">Selecione duas empresas com pelo menos um exercício comum. Dados ausentes não representam zero.</div>`:nothing}
  </div>`;
  }
  private history(){
