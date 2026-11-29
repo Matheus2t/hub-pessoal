@@ -55,7 +55,7 @@ Implementadas na branch `codex/calculator-results-and-input-review`, criada sobr
 
 - Explicação breve adicionada aos resultados das quatro calculadoras principais e às quatro calculadoras avançadas; o destaque numérico existente foi preservado.
 - Cronogramas extensos de PRICE/SAC e tabelas mensais das calculadoras avançadas passaram a começar recolhidos. Nas calculadoras avançadas, composições longas e ressalvas também ficam em seções recolhidas.
-- Campos de amortização extra foram organizados como opcionais e a seção passou a indicar os valores que estão ativos.
+- Campos de amortização extra foram organizados como opcionais; o campo de amortização única agora começa em `0`, sem antecipação ativa por padrão. A seção indica os valores ativos.
 - Nenhuma fórmula ou regra financeira foi alterada.
 
 **Validações:** `npm run typecheck`, `npm run build:css` e `npm run build:js` aprovados; workflow específico de calculadoras passou em 38/38 testes Playwright. A comparação geral concluiu com 62 falhas na base e 68 na versão proposta; as 6 adicionais eram do `calculator-panel-alignment.spec.ts`, que esperava cronogramas recolhidos visíveis e usava o título antigo do comparador. Os seletores desses testes foram atualizados no commit `df16b9d`; a suíte geral ainda não foi executada novamente. A tentativa local da especificação de alinhamento não iniciou porque o binário Chromium do Playwright não está disponível neste ambiente. Não houve revisão manual visual em navegador.
