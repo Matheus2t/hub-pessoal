@@ -6,6 +6,8 @@ on:
       - 'frontend/src/cdi-dollar.ts'
       - 'backend/app/ipca.py'
       - 'backend/app/main.py'
+      - 'backend/app/finance.py'
+      - 'backend/tests/test_finance.py'
       - 'backend/tests/test_ipca.py'
       - 'frontend/src/ipca-calculator.ts'
       - 'frontend/src/components/ipca-inflation-calculator.ts'
@@ -17,15 +19,19 @@ on:
       - 'frontend/src/components/year-navigation.ts'
       - 'frontend/src/components/results-table.ts'
       - 'frontend/src/components/finance-calculator.ts'
+      - 'frontend/src/components/private-loan-calculator.ts'
       - 'frontend/styles/_finance.scss'
+      - 'frontend/styles/_workspace.scss'
       - 'frontend/tests/finance.spec.ts'
       - 'frontend/tests/calculator-improvements.spec.ts'
       - 'frontend/src/components/extended-finance-calculator.ts'
       - 'frontend/src/catalog.ts'
       - 'frontend/src/components/app-shell.ts'
+      - 'frontend/src/components/sidebar.ts'
       - 'frontend/styles/_extended-finance.scss'
       - 'frontend/styles/main.scss'
       - 'frontend/tests/extended-finance.spec.ts'
+      - 'frontend/tests/private-loan.spec.ts'
       - '.github/workflows/extended-finance-validation.yml'
 permissions:
   contents: read
@@ -47,4 +53,4 @@ jobs:
         env:
           PW_CHANNEL: chromium
           BASE_URL: http://127.0.0.1:8123
-        run: npx playwright test frontend/tests/extended-finance.spec.ts frontend/tests/calculator-improvements.spec.ts frontend/tests/cdi-dollar.spec.ts frontend/tests/ipca.spec.ts
+        run: npx playwright test frontend/tests/extended-finance.spec.ts frontend/tests/calculator-improvements.spec.ts frontend/tests/cdi-dollar.spec.ts frontend/tests/ipca.spec.ts frontend/tests/private-loan.spec.ts

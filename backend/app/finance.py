@@ -1,6 +1,6 @@
 """Database-independent financial calculations; see docs/finance.md."""
 from decimal import Decimal, localcontext
-from typing import Literal
+from typing import Annotated, Literal
 from fastapi import APIRouter
 from pydantic import BaseModel, Field
 from .calculator import money
@@ -14,6 +14,13 @@ class FinanceInput(BaseModel):
     monthly_withdrawal: Decimal = Field(default=Decimal('0'), ge=0, le=1_000_000_000, max_digits=12, decimal_places=2)
     period_unit: Literal['months', 'years'] = 'months'
     rate_unit: Literal['monthly', 'annual'] = 'monthly'
+
+PrivateLoanRate = Annotated[Decimal, Field(ge=0, le=100)]
+
+class PrivateLoanInput(BaseModel):
+    capital: Decimal = Field(gt=0, le=1_000_000_000, max_digits=12, decimal_places=2)
+    periods: int = Field(ge=1, le=600)
+    rates: list[PrivateLoanRate] = Field(min_length=1, max_length=600)
 
 def normalized(data: FinanceInput, simple=False):
     n = data.periods * (12 if data.period_unit == 'years' else 1)
@@ -67,6 +74,29 @@ def compute(kind: str, data: FinanceInput):
             total_interest += interest
             rows.append(dict(month=month, payment=money(amortization+interest), amortization=amortization, interest=interest, balance=balance))
         return dict(total_paid=money(capital+total_interest), total_interest=money(total_interest), first_payment=rows[0]['payment'], last_payment=rows[-1]['payment'], schedule=rows)
+
+def compute_private_loan(data: PrivateLoanInput):
+    if len(data.rates) not in (1, data.periods):
+        from fastapi import HTTPException
+        raise HTTPException(422, 'Informe uma taxa mensal ou uma taxa para cada mês do contrato.')
+    with localcontext() as ctx:
+        # Até 100% ao mês por 600 meses ainda cabe com folga ao arredondar em centavos.
+        ctx.prec = 220
+        balance = money(data.capital)
+        total_interest = Decimal('0.00')
+        rows = []
+        for month in range(1, data.periods + 1):
+            rate = data.rates[0] if len(data.rates) == 1 else data.rates[month - 1]
+            interest = money(balance * rate / Decimal(100))
+            balance = money(balance + interest)
+            total_interest = money(total_interest + interest)
+            rows.append(dict(month=month, rate=rate, interest=interest, balance=balance))
+        return dict(capital=money(data.capital), periods=data.periods, final_amount=balance,
+                    total_interest=total_interest, schedule=rows)
+
+@router.post('/private-loan')
+def private_loan(data: PrivateLoanInput):
+    return compute_private_loan(data)
 
 @router.post('/{kind}')
 def finance(kind: Literal['simple', 'price', 'sac'], data: FinanceInput):

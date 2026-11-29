@@ -5,7 +5,7 @@ import "./team-shortcuts";
 import type { Page } from "../catalog";
 import { utilitiesCatalogEnabled } from "../utilities/flags";
 
-const toolPages: Page[] = ["call", "catalog", "calculator", "simple", "price", "sac", "retirement", "housing", "amortization", "clt", "market", "fixedIncome", "utilities", "utilityLink", "utilityBackground", "learn", "learnEn", "learnRu", "learnInvalid"];
+const toolPages: Page[] = ["call", "catalog", "calculator", "simple", "price", "sac", "retirement", "housing", "amortization", "clt", "privateLoan", "market", "fixedIncome", "utilities", "utilityLink", "utilityBackground", "learn", "learnEn", "learnRu", "learnInvalid"];
 
 @customElement("app-sidebar")
 export class AppSidebar extends LightElement {
@@ -32,7 +32,7 @@ export class AppSidebar extends LightElement {
         <summary class="nav-item" aria-current=${toolPages.includes(this.page) ? "page" : "false"}>Áreas</summary>
         <div class="areas-list" aria-label="Áreas da plataforma">
           <a href="#/call" aria-current=${this.page === "call" ? "page" : "false"}>Call</a>
-          <a href="#/calculadoras" aria-current=${this.page === "catalog" || ["calculator", "simple", "price", "sac", "retirement", "housing", "amortization", "clt"].includes(this.page) ? "page" : "false"}>Calculadoras</a>
+          <a href="#/calculadoras" aria-current=${this.page === "catalog" || ["calculator", "simple", "price", "sac", "retirement", "housing", "amortization", "clt", "privateLoan"].includes(this.page) ? "page" : "false"}>Calculadoras</a>
           <a href="#/acoes" aria-current=${this.page === "market" ? "page" : "false"}>Mercado de Ações</a>
           <a href="#/renda-fixa" aria-current=${this.page === "fixedIncome" ? "page" : "false"}>Renda Fixa</a>
           ${utilitiesCatalogEnabled() ? html`<a href="#/utilitarios" aria-current=${["utilities", "utilityLink", "utilityBackground"].includes(this.page) ? "page" : "false"}>Utilitários</a>` : nothing}

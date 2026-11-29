@@ -1,7 +1,7 @@
 from decimal import Decimal
 import pytest
 from fastapi.testclient import TestClient
-from app.finance import FinanceInput, compute
+from app.finance import FinanceInput, PrivateLoanInput, compute, compute_private_loan
 from app.main import app, calculate
 from app.schemas import CalculationInput
 
@@ -53,3 +53,27 @@ def test_invalid_input(updates):
 def test_public_api_no_db(kind):
     response = client.post('/api/finance/' + kind, json=dict(capital=1000, rate=1, periods=3))
     assert response.status_code == 200
+
+def test_private_loan_variable_monthly_contract_rates():
+    result = compute_private_loan(PrivateLoanInput(capital='1000', periods=3, rates=['2', '3', '4']))
+    assert result['final_amount'] == Decimal('1092.62')
+    assert result['total_interest'] == Decimal('92.62')
+    assert [row['interest'] for row in result['schedule']] == list(map(Decimal, ['20.00', '30.60', '42.02']))
+    assert [row['balance'] for row in result['schedule']] == list(map(Decimal, ['1020.00', '1050.60', '1092.62']))
+
+def test_private_loan_one_rate_repeats_for_every_month():
+    result = compute_private_loan(PrivateLoanInput(capital='1000', periods=3, rates=['2']))
+    assert result['final_amount'] == Decimal('1061.21')
+    assert [row['rate'] for row in result['schedule']] == [Decimal('2')] * 3
+
+def test_private_loan_public_api_and_schedule_validation():
+    response = client.post('/api/finance/private-loan', json=dict(capital=1000, periods=3, rates=[2, 3, 4]))
+    assert response.status_code == 200
+    assert response.json()['final_amount'] == 1092.62
+    invalid = client.post('/api/finance/private-loan', json=dict(capital=1000, periods=3, rates=[2, 3]))
+    assert invalid.status_code == 422
+
+@pytest.mark.parametrize('rates', [[], [-1], [101]])
+def test_private_loan_rejects_invalid_rates(rates):
+    response = client.post('/api/finance/private-loan', json=dict(capital=1000, periods=1, rates=rates))
+    assert response.status_code == 422

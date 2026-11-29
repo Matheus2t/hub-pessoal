@@ -183,3 +183,19 @@ O controle de “Taxa informada”/“Período em” deixou de usar o `<select>`
 **Checkpoint para desfazer:** branch `checkpoint/interest-ledger-collapsed-before-2026-11-29`, commit `51f4432abe1290a78c2467f864acd73c538a75d1`, que preserva o estado anterior a esta borda. O deploy anterior era `dpl_4UA1NBNwMesTsYuzsuWHnDoYuypD`. Não houve rollback.
 
 **Próximos passos:** nenhuma alteração visual pendente nesta solicitação. Corrigir as três expectativas antigas do CI em uma etapa separada.
+
+## Empréstimo privado — 29/11/2026
+
+**Pedido confirmado:** adicionar uma calculadora simples para simular empréstimos entre pessoas particulares. O nome da ferramenta é **Empréstimo privado**. A tela trata somente da projeção financeira do contrato: não inclui cobrança, multas, penalidades nem pagamentos intermediários.
+
+**Regras confirmadas:** informar valor emprestado, prazo em meses e taxas mensais. Uma taxa única é repetida durante todo o prazo; para variar, o usuário informa uma taxa por mês, separada por ponto e vírgula (por exemplo, `2; 3; 4`). Uma sequência variável precisa ter exatamente o mesmo número de taxas que o prazo. Cada taxa incide sobre o saldo atualizado do mês anterior, e os juros são capitalizados mensalmente e arredondados para centavos. O prazo máximo é 600 meses e a taxa mensal aceita vai de 0% a 100%.
+
+**Implementação:** a ferramenta aparece no catálogo e usa a mesma estrutura de painel das calculadoras financeiras. O resultado destaca saldo projetado, valor emprestado e juros do contrato; a evolução mensal começa recolhida e mostra taxa, juros e saldo em páginas de até 12 meses. A API calcula a simulação sem persistir os dados.
+
+**Arquivos alterados:** `frontend/src/catalog.ts`, `frontend/src/components/app-shell.ts`, `frontend/src/components/sidebar.ts`, novo `frontend/src/components/private-loan-calculator.ts`, `frontend/styles/_finance.scss`, `frontend/styles/_workspace.scss`, `frontend/tests/private-loan.spec.ts`, expectativas do catálogo em `frontend/tests/navigation.spec.ts`, `frontend/tests/monochrome.spec.ts`, `frontend/tests/cdi-dollar.spec.ts`, `frontend/tests/extended-finance.spec.ts` e `frontend/tests/ipca.spec.ts`, `.github/workflows/extended-finance-validation.yml`, `backend/app/finance.py`, `backend/tests/test_finance.py` e esta documentação.
+
+**Validação local:** `npm run build` passou, incluindo typecheck e builds de JavaScript/CSS. `PYTHONPATH=backend python -m pytest backend/tests/test_finance.py -q` passou (30 testes). `git diff --check` passou. O teste Playwright foi criado e adicionado ao workflow de calculadoras, mas não pôde ser executado neste runtime: o download do Chromium foi bloqueado (HTTP 403). CI e revisão visual ainda estão pendentes.
+
+**Publicação:** pendente de integração e deploy de produção. Checkpoint pré-publicação: `checkpoint/private-loan-calculator-before-2026-11-29`.
+
+**Próximos passos:** concluir CI, revisar a interface em produção e registrar o commit, o deploy e a confirmação final do checkpoint.
