@@ -120,10 +120,10 @@ O controle de “Taxa informada”/“Período em” deixou de usar o `<select>`
 
 **Pedido confirmado pelo usuário:** quando o gráfico estiver oculto nas calculadoras de Juros Compostos e Juros Simples, remover o grande espaço escuro vazio e reorganizar o resultado para continuar limpo e informativo.
 
-**Implementação:** no estado sem gráfico, o painel de resultados deixa de esticar até a altura do formulário e passa a ocupar somente a altura do conteúdo. O botão “Mostrar gráfico” foi movido para a linha do título/status, junto às ações do resumo. A composição com o gráfico aberto permanece no layout anterior. Alterados `compound-calculator.ts`, `finance-calculator.ts` e `_workspace.scss` na branch `codex/calculator-summary-without-chart`.
+**Implementação e publicação:** no estado sem gráfico, o painel de resultados deixa de esticar até a altura do formulário e passa a ocupar somente a altura do conteúdo. O botão “Mostrar gráfico” foi movido para a linha do título/status, junto às ações do resumo. A composição com o gráfico aberto permanece no layout anterior. Alterados `compound-calculator.ts`, `finance-calculator.ts` e `_workspace.scss` na branch `codex/calculator-summary-without-chart`. PR #232 foi integrado em 29/11/2026 no commit `fcec5a7bd5d60c14dead11292c4aa923fa1daa14`; publicado no deploy Vercel `dpl_mTKruyEo7WiVBChNqEKEw2Kh2xTv`, estado `READY`, associado a `matheus2t.com.br`.
 
-**Validações:** `npm run typecheck`, `npm run build:js`, `npm run build:css` e `git diff --check` passaram. Não executei testes automatizados nem fiz revisão visual em navegador nesta etapa.
+**Validações:** `npm run typecheck`, `npm run build:js`, `npm run build:css` e `git diff --check` passaram localmente. No CI do PR, o build e a regressão de cópia passaram; a suíte estendida ficou em 35/38 por três expectativas antigas em Amortização, Custo CLT e gráfico de Aluguel x Financiamento, sem relação com as duas calculadoras alteradas. Não executei testes localmente nem revisão visual em navegador. Em produção, página, bundle e CSS responderam HTTP 200; o bundle contém as ações de resultado e o CSS contém o estado compacto sem gráfico.
 
-**Estado:** implementado e validado localmente; ainda não publicado.
+**Estado:** implementado, validado e publicado.
 
-**Próximos passos:** revisar as duas telas em preview e, após confirmação do usuário, publicar.
+**Próximos passos:** revisar visualmente as duas calculadoras em produção e, em outra etapa, atualizar os três seletores antigos da suíte estendida.
