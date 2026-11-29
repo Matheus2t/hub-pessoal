@@ -2,6 +2,7 @@ import { html, nothing } from "lit";
 import { customElement, state } from "lit/decorators.js";
 import { LightElement, decimal, icon, money, parseBrazilian } from "../ui";
 import { apiUrl } from "../config";
+import { convertPeriod, convertRate, formatUnitNumber, periodAsMonths } from "../calculator-units";
 import type {
   CalculationInput,
   CalculationResult,
@@ -47,13 +48,13 @@ const fieldDefinitions: {
 ];
 @customElement("compound-calculator")
 export class CompoundCalculator extends LightElement {
-  @state() private rateUnit = 'monthly';
-  @state() private periodUnit = 'months';
+  @state() private rateUnit = 'annual';
+  @state() private periodUnit = 'years';
   @state() private values: Record<Field, string> = {
     initial_capital: "1.000,00",
     monthly_contribution: "300,00",
-    monthly_rate: "0,80",
-    months: "24",
+    monthly_rate: "10,0339",
+    months: "2",
   };
   @state() private errors: Partial<Record<Field, string>> = {};
   @state() private result?: CalculationResult;
@@ -70,6 +71,26 @@ export class CompoundCalculator extends LightElement {
   private change(event: CustomEvent<{ name: Field; value: string }>) {
     this.values = { ...this.values, [event.detail.name]: event.detail.value };
     this.errors = { ...this.errors, [event.detail.name]: "" };
+    if (this.result) this.stale = true;
+  }
+  private changeUnit(event: CustomEvent<{ name: string; value: string }>) {
+    if (event.detail.name === 'rate') {
+      const next = event.detail.value as 'monthly' | 'annual';
+      const current = parseBrazilian(this.values.monthly_rate);
+      if (Number.isFinite(current)) this.values = {
+        ...this.values,
+        monthly_rate: formatUnitNumber(convertRate(current, this.rateUnit as 'monthly' | 'annual', next)),
+      };
+      this.rateUnit = next;
+    } else {
+      const next = event.detail.value as 'months' | 'years';
+      const current = parseBrazilian(this.values.months);
+      if (Number.isFinite(current)) this.values = {
+        ...this.values,
+        months: formatUnitNumber(convertPeriod(current, this.periodUnit as 'months' | 'years', next), 4),
+      };
+      this.periodUnit = next;
+    }
     if (this.result) this.stale = true;
   }
   private format(event: CustomEvent<Field>) {
@@ -108,8 +129,9 @@ export class CompoundCalculator extends LightElement {
       if (!Number.isFinite(value) || value < 0)
         this.errors[name] = "Informe um número válido, maior ou igual a zero.";
     }
-    if (!Number.isInteger(body.months) || body.months < 1 || body.months > (this.periodUnit === 'years' ? 50 : 600))
-      this.errors.months = this.periodUnit === 'years' ? 'Informe um prazo inteiro entre 1 e 50 anos.' : "Informe um prazo inteiro entre 1 e 600 meses.";
+    const months = periodAsMonths(body.months, this.periodUnit as 'months' | 'years');
+    if (!Number.isInteger(months) || months < 1 || months > 600)
+      this.errors.months = this.periodUnit === 'years' ? 'Informe um prazo de até 50 anos; frações representam meses.' : "Informe um prazo inteiro entre 1 e 600 meses.";
     if (Object.keys(this.errors).length) {
       this.errors = { ...this.errors };
       await this.updateComplete;
@@ -121,6 +143,7 @@ export class CompoundCalculator extends LightElement {
       this.querySelector<HTMLInputElement>('[aria-invalid="true"]')?.focus();
       return;
     }
+    body.months = months;
     this.loading = true;
     this.controller = new AbortController();
     const timer = window.setTimeout(() => this.controller?.abort(), 30000);
@@ -128,7 +151,7 @@ export class CompoundCalculator extends LightElement {
       const response = await fetch(apiUrl("/api/calculations"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...body, rate_unit: this.rateUnit, period_unit: this.periodUnit }),
+        body: JSON.stringify({ ...body, rate_unit: this.rateUnit, period_unit: 'months' }),
         signal: this.controller.signal,
       });
       if (!response.ok) {
@@ -187,7 +210,7 @@ export class CompoundCalculator extends LightElement {
           @field-input=${this.change}
           @field-blur=${this.format}
         >
-          <div class="unit-controls" @unit-change=${(event: CustomEvent) => { if (event.detail.name === 'rate') this.rateUnit = event.detail.value; else this.periodUnit = event.detail.value; if (this.result) this.stale = true; }}>
+          <div class="unit-controls" @unit-change=${this.changeUnit}>
             <unit-select label="Taxa informada" name="rate" .value=${this.rateUnit} .disabled=${this.loading} .options=${[['monthly', 'Mensal'], ['annual', 'Anual efetiva']]}></unit-select>
             <unit-select label="Período em" name="period" .value=${this.periodUnit} .disabled=${this.loading} .options=${[['months', 'Meses'], ['years', 'Anos']]}></unit-select>
           </div>
@@ -198,10 +221,10 @@ export class CompoundCalculator extends LightElement {
                   .name=${f.name}
                   .label=${f.name === 'monthly_rate' && this.rateUnit === 'annual' ? 'Taxa de juros anual' : f.label}
                   .unit=${f.name === 'monthly_rate' && this.rateUnit === 'annual' ? '% a.a.' : f.name === 'months' && this.periodUnit === 'years' ? 'anos' : f.unit}
-                  .hint=${f.name === 'monthly_rate' && this.rateUnit === 'annual' ? 'Rendimento anual esperado' : f.name === 'months' && this.periodUnit === 'years' ? 'Informe de 1 a 50 anos inteiros' : f.hint}
+                  .hint=${f.name === 'monthly_rate' && this.rateUnit === 'annual' ? 'Rendimento anual efetivo esperado' : f.name === 'months' && this.periodUnit === 'years' ? 'Use frações se quiser informar menos de um ano (1 ano = 12 meses).' : f.hint}
                   .value=${this.values[f.name]}
                   .error=${this.errors[f.name] || ""}
-                  .integer=${f.name === "months"}
+                  .integer=${f.name === "months" && this.periodUnit === 'months'}
                   .disabled=${this.loading}
                 ></form-field>`,
             )}

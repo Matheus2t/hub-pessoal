@@ -32,3 +32,7 @@ Limitações: correção de poder de compra média da cesta do IPCA, não signif
 ## CDI x Dólar
 
 No mesmo PR a ferramenta CDI x Dólar mantém sua fórmula de rendimento e tributação, mas coloca o gráfico em painel expansível sob o resultado, reduzindo a densidade visual inicial. A tabela e os encargos detalhados também continuam opcionais.
+
+## Refinamento da tabela mensal — 29/11/2026
+
+No commit `bdc3154`, na branch `codex/calculators-annual-default-and-clarity` (base `origin/main` em `e8528e6`), o contêiner rolável do IPCA mês a mês recebeu uma borda externa destacada e cantos arredondados, usando o token visual `--border-highlight`. Cálculos e dados da tabela não mudaram. Build JS e CSS aprovados; testes automatizados e revisão manual no navegador não executados/concluídos. Não publicado.

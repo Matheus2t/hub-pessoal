@@ -64,3 +64,19 @@ Implementadas na branch `codex/calculator-results-and-input-review`, criada sobr
 
 
 **Correção publicada em 29/11/2026:** PR #226 incorporado no commit `f3e5a15802fbddf4d8e639457ddac6dad188cd72`. O campo opcional de amortização única inicia em zero; o resumo informa “sem valor único”. O Vercel concluiu o deploy de produção como `READY`, com alias `matheus2t.com.br`. A suíte específica da calculadora passou em 38/38 testes; as fórmulas não mudaram.
+
+## Revisão dos formulários e padrão de unidades — 29/11/2026
+
+**Estado desta etapa:** implementado no commit `bdc3154`, na branch `codex/calculators-annual-default-and-clarity`, baseada em `origin/main` no commit `e8528e6`. Esta etapa ainda não foi publicada.
+
+- Juros compostos, juros simples, PRICE e SAC passam a iniciar com taxa anual e prazo em anos. Os seletores foram reorganizados em controles compactos. Ao alternar unidades, o valor é convertido para preservar a taxa equivalente e o mesmo prazo; juros simples usam conversão proporcional e os demais usam taxa anual efetiva. O prazo visual pode conter fração de ano, convertido para parcelas mensais inteiras. As fórmulas de cálculo não mudaram.
+- Os presets iniciais foram ajustados para manter aproximadamente os cenários anteriores: juros compostos, 0,80% a.m. e 24 meses; juros simples, 1% a.m. e 12 meses; PRICE/SAC, 1% a.m. e 12 parcelas.
+- O gráfico da Aposentadoria foi retirado; resumo e evolução mensal recolhida continuam disponíveis. No Custo CLT, o gráfico também foi retirado conforme o pedido de simplificação, mas há um comentário posterior elogiando-o; a decisão de mantê-lo ou restaurá-lo permanece aberta. Layout de Aluguel x Financiamento foi deixado para a etapa seguinte, conforme orientação do usuário.
+- Na Amortização, o prazo começa em anos e permite alternar para meses. A seção opcional agora trata apenas de antecipações; sem antecipações, resultado e tabela mostram a amortização regular do saldo.
+- Custo CLT ganhou explicações recolhidas dos encargos e uma explicação por regime, inclusive sobre a CPP fora do DAS no Anexo IV. As alíquotas e fórmulas existentes não foram alteradas; a interface esclarece que não estima o DAS.
+- CDI × Dólar e IPCA/Inflação receberam borda externa destacada nas tabelas mês a mês, alinhada ao acabamento dos painéis financeiros.
+- A revisão de clareza foi qualitativa, baseada nos formulários, nos rótulos atuais e nos problemas apontados pelo usuário. Não há medição de uso por telemetria registrada nesta etapa.
+
+**Validações executadas:** `npm run typecheck`, `npm run build:js` e `npm run build:css` concluíram com sucesso. Não foram executados testes automatizados. A revisão visual manual no navegador não foi concluída: o navegador remoto bloqueou o endereço local de prévia (`127.0.0.1`).
+
+**Próximos passos:** decidir se o gráfico da calculadora CLT deve permanecer (o pedido mencionou removê-lo e também elogiou esse gráfico); revisar o layout inicial de Aluguel x Financiamento; executar validações de navegador antes de abrir para revisão e publicar.

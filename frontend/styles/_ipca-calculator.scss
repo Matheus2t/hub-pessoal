@@ -36,7 +36,7 @@ ipca-inflation-calculator {display:block;min-width:0;max-width:100%;}
 .ipca-calculator .ipca-year-nav label {display:grid;gap:4px;color:var(--secondary);font-size:11px;}
 .ipca-calculator .ipca-year-nav select {min-height:40px;min-width:108px;background:var(--raised);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:8px;}
 .ipca-calculator .ipca-year-nav button {min-height:40px;}
-.ipca-calculator .ipca-table-shell .table-scroll {max-width:100%;overflow-x:auto;}
+.ipca-calculator .ipca-table-shell .table-scroll {max-width:100%;overflow-x:auto;border:1px solid var(--border-highlight);border-radius:8px;background:var(--panel);}
 .ipca-calculator .ipca-table-shell table {width:100%;min-width:560px;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums;}
 .ipca-calculator .ipca-table-shell th,.ipca-calculator .ipca-table-shell td {padding:12px 10px;border-bottom:1px solid var(--line-soft);white-space:nowrap;text-align:right;}
 .ipca-calculator .ipca-table-shell th:first-child,.ipca-calculator .ipca-table-shell td:first-child {text-align:left;}

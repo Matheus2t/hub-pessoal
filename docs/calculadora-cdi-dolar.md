@@ -18,3 +18,7 @@ Referências:
 ## Interface simplificada (2026-11)
 
 O prazo padrão pode ser escolhido diretamente: **6 meses, 1, 2, 3, 5 ou 10 anos** (anos tratados como 365 dias corridos neste modelo) ou **personalizado em dias**. A escolha usa o mesmo campo `days` do motor, sem mudar a fórmula financeira. Os quatro campos principais ficam visíveis; percentual do CDI e tributação foram movidos para **Opções avançadas**. Resultados destacam o câmbio de equilíbrio, diferença entre CDI e dólar, enquanto a memória de cálculo e a tabela mensal ficam acessíveis por expansão. O detalhamento mensal continua permitindo salto por ano.
+
+## Refinamento da tabela mensal — 29/11/2026
+
+No commit `bdc3154`, na branch `codex/calculators-annual-default-and-clarity` (base `origin/main` em `e8528e6`), o contêiner rolável da evolução mês a mês recebeu uma borda externa destacada e cantos arredondados, usando o token visual `--border-highlight`. Cálculos e dados da tabela não mudaram. Build JS e CSS aprovados; testes automatizados e revisão manual no navegador não executados/concluídos. Não publicado.
