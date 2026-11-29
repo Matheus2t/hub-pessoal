@@ -67,7 +67,7 @@ Implementadas na branch `codex/calculator-results-and-input-review`, criada sobr
 
 ## Revisão dos formulários e padrão de unidades — 29/11/2026
 
-**Estado desta etapa:** implementado no commit `bdc3154`, na branch `codex/calculators-annual-default-and-clarity`, baseada em `origin/main` no commit `e8528e6`. Esta etapa ainda não foi publicada.
+**Estado desta etapa:** implementado e publicado pelo PR #227. O commit de produção é `452ada37ee5539b56dd5597322e136628eb3da35`; o deploy Vercel `dpl_HrUTBTfkB8DXiCK723L381JjVZdR` está `READY`, com alias `matheus2t.com.br`.
 
 - Juros compostos, juros simples, PRICE e SAC passam a iniciar com taxa anual e prazo em anos. Os seletores foram reorganizados em controles compactos. Ao alternar unidades, o valor é convertido para preservar a taxa equivalente e o mesmo prazo; juros simples usam conversão proporcional e os demais usam taxa anual efetiva. O prazo visual pode conter fração de ano, convertido para parcelas mensais inteiras. As fórmulas de cálculo não mudaram.
 - Os presets iniciais foram ajustados para manter aproximadamente os cenários anteriores: juros compostos, 0,80% a.m. e 24 meses; juros simples, 1% a.m. e 12 meses; PRICE/SAC, 1% a.m. e 12 parcelas.
@@ -77,6 +77,6 @@ Implementadas na branch `codex/calculator-results-and-input-review`, criada sobr
 - CDI × Dólar e IPCA/Inflação receberam borda externa destacada nas tabelas mês a mês, alinhada ao acabamento dos painéis financeiros.
 - A revisão de clareza foi qualitativa, baseada nos formulários, nos rótulos atuais e nos problemas apontados pelo usuário. Não há medição de uso por telemetria registrada nesta etapa.
 
-**Validações executadas:** `npm run typecheck`, `npm run build:js` e `npm run build:css` concluíram com sucesso. Não foram executados testes automatizados. A revisão visual manual no navegador não foi concluída: o navegador remoto bloqueou o endereço local de prévia (`127.0.0.1`).
+**Validações executadas:** `npm run typecheck`, `npm run build:js`, `npm run build:css` e `git diff --check` concluíram com sucesso. Testes automatizados não foram executados e a revisão visual manual da interface não foi concluída. O build de produção do Vercel concluiu em 19 segundos, ficou `READY` e `matheus2t.com.br` respondeu HTTP 200.
 
-**Próximos passos:** decidir se o gráfico da calculadora CLT deve permanecer (o pedido mencionou removê-lo e também elogiou esse gráfico); revisar o layout inicial de Aluguel x Financiamento; executar validações de navegador antes de abrir para revisão e publicar.
+**Próximos passos:** decidir se o gráfico da calculadora CLT deve permanecer (o pedido mencionou removê-lo e também elogiou esse gráfico); revisar o layout inicial de Aluguel x Financiamento; concluir a revisão visual manual e seguir a revisão das calculadoras pelo uso real.

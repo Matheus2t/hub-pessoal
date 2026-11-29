@@ -21,4 +21,4 @@ O prazo padrão pode ser escolhido diretamente: **6 meses, 1, 2, 3, 5 ou 10 anos
 
 ## Refinamento da tabela mensal — 29/11/2026
 
-No commit `bdc3154`, na branch `codex/calculators-annual-default-and-clarity` (base `origin/main` em `e8528e6`), o contêiner rolável da evolução mês a mês recebeu uma borda externa destacada e cantos arredondados, usando o token visual `--border-highlight`. Cálculos e dados da tabela não mudaram. Build JS e CSS aprovados; testes automatizados e revisão manual no navegador não executados/concluídos. Não publicado.
+No commit `bdc3154`, o contêiner rolável da evolução mês a mês recebeu uma borda externa destacada e cantos arredondados, usando o token visual `--border-highlight`. Cálculos e dados da tabela não mudaram. Publicado pelo PR #227 no commit `452ada37ee5539b56dd5597322e136628eb3da35`; deploy Vercel `dpl_HrUTBTfkB8DXiCK723L381JjVZdR` ficou `READY` e `matheus2t.com.br` respondeu HTTP 200. Builds JS/CSS e typecheck passaram; testes automatizados e revisão visual manual não foram executados/concluídos.
