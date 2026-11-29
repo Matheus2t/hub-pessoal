@@ -134,7 +134,7 @@ test('housing labels explain entry, equity, initial cash and who actually wins',
   await tool.getByRole('button',{name:'Comparar cenários'}).click();
   await expect(tool.locator('.metric-card').first()).toContainText('Total que você teria se comprasse');
   await expect(tool.locator('.metric-card').nth(1)).toContainText('Total investido se continuasse alugando');
-  await tool.locator('details.extended-result-details summary').click();
+  await tool.locator('details.extended-result-details:not(.extended-limitations) summary').click();
   const explainer = tool.locator('.housing-explainer');
   await expect(explainer).toContainText('Entrada (vira parte do imóvel)');
   await expect(explainer).toContainText('R$ 80.000,00');
