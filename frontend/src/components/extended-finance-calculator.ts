@@ -58,7 +58,7 @@ const configurations: Record<Kind, { title: string; button: string; note: string
       field('principal','Saldo devedor inicial','R$','250.000,00',1e10,false,false,0.01),
       field('annualRate','Taxa efetiva anual','% a.a.','11',100),
       field('months','Parcelas restantes','meses','240',600,false,true,1),
-      field('extraLump','Valor de amortização única','R$','20.000,00',1e10,true,false,0,'Pagamento extra feito uma vez, após a parcela do mês escolhido.'),
+      field('extraLump','Valor de amortização única','R$','0',1e10,true,false,0,'Pagamento extra feito uma vez, após a parcela do mês escolhido.'),
       field('extraMonth','Mês da amortização única','mês','12',600,true,true,1,'Após qual parcela aplicar o valor único.'),
       field('extraMonthly','Amortização extra mensal','R$','0',1e8,true,false,0,'Valor adicional pago todos os meses, após a parcela.'),
     ]

@@ -32,6 +32,8 @@ Fontes de referência oficiais:
 
 Na branch `codex/calculator-results-and-input-review` (base `main` em `0b4d5e5`), os resultados receberam uma explicação curta para contextualizar o número destacado. As tabelas mensais, composições longas e ressalvas começam recolhidas; o resumo principal permanece à vista.
 
-Na Amortização, os campos extras e o modo de aplicação ficam agrupados em “Amortização extra (opcional)”. O resumo da seção informa os valores ativos mesmo quando recolhida. O campo do mês só é mostrado para um valor único positivo. Os cálculos permanecem inalterados.
+Na Amortização, os campos extras e o modo de aplicação ficam agrupados em “Amortização extra (opcional)”. O campo de amortização única começa em `0`, para não ativar uma antecipação sem escolha do usuário; o resumo recolhido indica “sem valor único”. O campo do mês só é mostrado para um valor único positivo. Os cálculos permanecem inalterados.
+
+Correção solicitada em 29/11/2026: o valor inicial da amortização única foi ajustado para zero e o teste verifica o campo e o resumo recolhido. Validação e publicação desta correção: pendentes.
 
 Validações: `npm run typecheck`, `npm run build:css` e `npm run build:js` aprovados; 38/38 testes da suíte específica de calculadoras passaram no GitHub Actions. A comparação geral encontrou 6 falhas adicionais nos testes de alinhamento, todos por expectativas antigas de cronogramas abertos e do título do comparador; os testes foram atualizados no commit `df16b9d`, sem alterar a interface. A comparação completa ainda não foi repetida. A tentativa local da especificação de alinhamento não iniciou porque o binário Chromium do Playwright não está disponível neste ambiente. Não houve revisão manual visual em navegador. PR #225 foi incorporado no commit `20cd909` e publicado em produção pelo Vercel. Próximos passos: rerodar a comparação completa e revisar o uso real antes de planejar novas calculadoras.

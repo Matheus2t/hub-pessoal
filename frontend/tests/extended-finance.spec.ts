@@ -35,7 +35,10 @@ test('amortization saves interest and allows payment versus term', async ({ page
   await tool.getByLabel('Saldo devedor inicial').fill('1.200');
   await tool.getByLabel('Taxa efetiva anual').fill('0');
   await tool.getByLabel('Parcelas restantes').fill('12');
-  await tool.locator('details.extended-advanced summary').click();
+  const optionalSummary = tool.locator('details.extended-advanced summary');
+  await expect(optionalSummary).toContainText('sem valor único');
+  await optionalSummary.click();
+  await expect(tool.getByLabel('Valor de amortização única', {exact:true})).toHaveValue('0');
   await tool.getByLabel('Valor de amortização única', {exact:true}).fill('600');
   await tool.getByLabel('Mês da amortização única').fill('1');
   await tool.getByRole('button',{name:'Simular amortização'}).click();
