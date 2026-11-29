@@ -493,6 +493,12 @@ results-table .results-details { border-color: var(--text); }
   list-style: none;
   cursor: pointer;
 }
+.results-details .summary-count {
+  color: var(--secondary);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
 .results-details summary::-webkit-details-marker {
   display: none;
 }
