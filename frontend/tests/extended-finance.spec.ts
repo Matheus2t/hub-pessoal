@@ -23,6 +23,7 @@ test('retirement requires a future age and keeps monthly detail', async ({ page 
   await tool.getByLabel('Idade de aposentadoria').fill('31');
   await tool.getByRole('button',{name:'Projetar aposentadoria'}).click();
   await expect(tool.locator('.metric-card').first()).toContainText('Aporte mensal necessário');
+  await tool.locator('details.extended-schedule-details summary').click();
   await expect(tool.locator('.extended-table tbody tr')).toHaveCount(12);
   await tool.getByRole('button',{name:'Quero testar um aporte'}).click();
   await expect(tool.getByLabel('Aporte mensal que pretendo investir')).toBeVisible();
@@ -34,7 +35,8 @@ test('amortization saves interest and allows payment versus term', async ({ page
   await tool.getByLabel('Saldo devedor inicial').fill('1.200');
   await tool.getByLabel('Taxa efetiva anual').fill('0');
   await tool.getByLabel('Parcelas restantes').fill('12');
-  await tool.getByLabel('Amortização única', {exact:true}).fill('600');
+  await tool.locator('details.extended-advanced summary').click();
+  await tool.getByLabel('Valor de amortização única', {exact:true}).fill('600');
   await tool.getByLabel('Mês da amortização única').fill('1');
   await tool.getByRole('button',{name:'Simular amortização'}).click();
   await expect(tool.locator('.metric-card').nth(1)).toContainText('6 meses');
@@ -65,6 +67,7 @@ test('housing compare uses same capital and monthly cashflow', async ({ page }) 
   await tool.getByLabel('Por quantos anos comparar?').fill('2');
   await tool.getByRole('button',{name:'Comparar cenários'}).click();
   await expect(tool.locator('.metric-card')).toHaveCount(3);
+  await tool.locator('details.extended-schedule-details summary').click();
   await expect(tool.locator('.extended-table tbody tr')).toHaveCount(12);
   await tool.locator('year-navigation').getByRole('button',{name:'Ano 2',exact:true}).click();
   await expect(tool.locator('.extended-table tbody tr').first()).toContainText('13');
@@ -131,6 +134,7 @@ test('housing labels explain entry, equity, initial cash and who actually wins',
   await tool.getByRole('button',{name:'Comparar cenários'}).click();
   await expect(tool.locator('.metric-card').first()).toContainText('Total que você teria se comprasse');
   await expect(tool.locator('.metric-card').nth(1)).toContainText('Total investido se continuasse alugando');
+  await tool.getByText('Ver composição dos cenários',{exact:true}).click();
   const explainer = tool.locator('.housing-explainer');
   await expect(explainer).toContainText('Entrada (vira parte do imóvel)');
   await expect(explainer).toContainText('R$ 80.000,00');
@@ -140,6 +144,7 @@ test('housing labels explain entry, equity, initial cash and who actually wins',
   await explainer.getByText('Como chegamos ao total de quem compra?').click();
   await expect(explainer).toContainText('Menos: dívida restante com o banco');
   await expect(explainer).toContainText('Mais: investimentos acumulados pelo comprador');
+  await tool.locator('details.extended-schedule-details summary').click();
   await expect(tool.locator('.extended-table thead')).toContainText('Dívida ainda a pagar');
   await expect(tool.locator('.housing-chart-explanation')).toBeVisible();
   await tool.getByLabel('Aluguel por mês (hoje)').fill('3100');

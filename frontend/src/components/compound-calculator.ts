@@ -268,6 +268,7 @@ export class CompoundCalculator extends LightElement {
                   glyph="layers"
                 ></metric-card>
               </div>
+              <p class="result-explanation">Patrimônio final = capital inicial + aportes realizados + juros acumulados.</p>
 ` : nothing}
       </section>
       <section slot="chart" class="workspace-panel">${this.result?html`<evolution-chart .rows=${this.result.evolution}></evolution-chart>`:nothing}</section>

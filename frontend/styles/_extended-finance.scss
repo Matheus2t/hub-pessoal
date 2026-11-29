@@ -12,6 +12,14 @@ extended-finance-calculator { display:block; min-width:0; max-width:100%; }
 .extended-calculator .extended-advanced { border-top:1px solid var(--line-soft); margin-top:24px; padding-top:4px; }
 .extended-calculator .extended-advanced summary { cursor:pointer; color:var(--secondary); padding:16px 0; font-weight:600; font-size:13px; }
 .extended-calculator .extended-advanced[open] summary { color:var(--text); }
+.extended-calculator .extended-advanced summary span { display:block; margin-top:5px; color:var(--muted); font-size:12px; font-weight:500; line-height:1.5; }
+.extended-calculator .amortization-mode { margin:4px 0 12px; }
+.extended-calculator .extended-result-details { margin-top:14px; border-top:1px solid var(--line-soft); }
+.extended-calculator .extended-result-details summary { cursor:pointer; padding:12px 0; color:var(--text); font-size:12px; font-weight:600; }
+.extended-calculator .extended-result-details p { margin:0 0 12px; color:var(--secondary); font-size:13px; line-height:1.65; }
+.extended-calculator .extended-schedule-details { margin:0; }
+.extended-calculator .extended-schedule-details > summary { padding:16px 18px; }
+.extended-calculator .extended-schedule-details[open] > .extended-table { border:0; border-top:1px solid var(--line); border-radius:0; }
 .extended-calculator .extended-advanced .finance-extended-fields { padding-bottom:8px; }
 .extended-calculator .extended-note { margin:22px 0 0; line-height:1.65; }
 .extended-calculator .form-bottom { justify-content:stretch; }

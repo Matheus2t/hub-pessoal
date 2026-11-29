@@ -12,6 +12,7 @@ test('goal retirement is calculated from desired income, not a frozen contributi
  await expect(preview.locator('strong')).not.toHaveText(original);
  await tool.getByRole('button',{name:'Projetar aposentadoria'}).click();
  await expect(tool.locator('.metric-card').first()).toContainText((await preview.locator('strong').innerText()).replace('/mês','').trim());
+ await tool.locator('details.extended-schedule-details summary').click();
  const periods=tool.locator('year-navigation');
  await periods.getByRole('button',{name:'Ano 35',exact:true}).click();
  await expect(periods.getByRole('button',{name:'Ano 35',exact:true})).toHaveAttribute('aria-current','page');
@@ -33,6 +34,7 @@ test('all extended tables offer direct year selection and monthly rows',async({p
   await page.goto('/#/'+path);
   const tool=page.locator('extended-finance-calculator');
   await tool.getByRole('button',{name:action}).click();
+  await tool.locator('details.extended-schedule-details summary').click();
   await expect(tool.locator('.extended-table tbody tr')).toHaveCount(12);
   const nav=tool.locator('year-navigation');
   await nav.locator('.year-page-button:not(.year-page-arrow):not(.year-page-jump)').last().click();
@@ -50,6 +52,8 @@ test('CLT: project a team, different regimes, years and a readable breakdown',as
  await tool.getByLabel('Regime tributário').selectOption('simples');
  await tool.getByRole('button',{name:'Calcular custo CLT'}).click();
  await expect(tool.locator('.metric-card').first()).toContainText('equipe');
+ await tool.locator('details.extended-schedule-details summary').click();
+ await tool.getByText('Ver composição do custo',{exact:true}).click();
  await expect(tool.locator('.extended-detail')).toContainText('3 pessoas');
  await tool.locator('.extended-cost-breakdown summary').click();
  await expect(tool.locator('.extended-cost-breakdown tbody tr')).toHaveCount(11);
@@ -68,6 +72,7 @@ test('PRICE and SAC ledger is open and jumps directly to last year',async({page}
   await page.goto('/#/'+path);
   const tool=page.locator('finance-calculator');
   await tool.getByRole('button',{name:'Calcular'}).click();
+  await tool.locator('details.loan-schedule-details summary').click();
   const ledger=tool.locator('.loan-ledger');
   await expect(ledger.getByRole('heading',{name:'Evolução do financiamento'})).toBeVisible();
   await expect(ledger.locator('tbody tr')).toHaveCount(12);
