@@ -29,6 +29,18 @@ extended-finance-calculator { display:block; min-width:0; max-width:100%; }
 .extended-calculator .metric-card strong, .extended-calculator .metric-card.accent strong { font-size:clamp(20px,2.6vw,32px); line-height:1.2; }
 .extended-calculator .extended-detail { padding:18px 22px; margin-top:12px; border:1px solid var(--line-soft); color:var(--secondary); background:var(--panel); border-radius:8px; font-size:13px; line-height:1.8; }
 .extended-calculator .extended-detail strong { color:var(--text); font-weight:650; }
+.extended-calculator .amortization-core-note { margin:0 0 16px; padding:10px 12px; border-left:2px solid var(--border-highlight); color:var(--secondary); font-size:12px; line-height:1.55; }
+.extended-calculator .amortization-optional-note { margin:0 0 14px; color:var(--secondary); font-size:12px; line-height:1.6; }
+.extended-calculator .clt-regime-note { margin:-9px 0 15px; color:var(--secondary); font-size:12px; line-height:1.6; }
+.extended-calculator .clt-tax-glossary { margin:13px 0; border-top:1px solid var(--line-soft); padding-top:2px; color:var(--text); }
+.extended-calculator .clt-tax-glossary summary { cursor:pointer; padding:11px 0; font-size:12px; font-weight:650; }
+.extended-calculator .clt-tax-glossary dl { display:grid; gap:0; margin:0; }
+.extended-calculator .clt-tax-glossary dl > div { display:grid; grid-template-columns:minmax(110px,.7fr) minmax(0,1.8fr); gap:12px; padding:9px 0; border-bottom:1px solid var(--line-soft); }
+.extended-calculator .clt-tax-glossary dt { color:var(--text); font-size:12px; font-weight:600; }
+.extended-calculator .clt-tax-glossary dd,.extended-calculator .clt-tax-glossary p { margin:0; color:var(--secondary); font-size:12px; line-height:1.6; }
+.extended-calculator .clt-tax-glossary p { margin-top:12px; }
+.extended-calculator .clt-tax-glossary a { display:inline-block; margin-top:10px; color:var(--secondary); font-size:12px; text-decoration:underline; text-underline-offset:2px; }
+.extended-calculator .unit-controls.single-unit { grid-template-columns:minmax(0,1fr); max-width:270px; margin-bottom:12px; }
 .extended-calculator .extended-chart { border:1px solid var(--line); border-radius:8px; background:var(--panel); padding:24px; min-width:0; overflow:hidden; height:100%; }
 .extended-calculator .extended-chart-legend { display:flex; flex-wrap:wrap; gap:18px; color:var(--secondary); font-size:13px; font-weight:550; margin-bottom:14px; }
 .extended-calculator .extended-chart-legend span { display:inline-flex; align-items:center; gap:8px; }
@@ -64,6 +76,7 @@ extended-finance-calculator { display:block; min-width:0; max-width:100%; }
   .extended-calculator .extended-chart { padding:15px; }
   .extended-calculator .extended-table { padding:14px; }
   .extended-calculator .simulation-panel { padding:18px; }
+  .extended-calculator .clt-tax-glossary dl > div { grid-template-columns:minmax(0,1fr); gap:4px; }
 }
 
 /* Gráficos financeiros das Calculadoras: superfície escura e leitura interativa. */

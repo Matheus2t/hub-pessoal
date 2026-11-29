@@ -2,6 +2,7 @@ import { html, nothing } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 import { LightElement, icon, money, parseBrazilian } from '../ui';
 import { apiUrl } from '../config';
+import { convertPeriod, convertRate, formatUnitNumber, periodAsMonths } from '../calculator-units';
 import type { CalculationResult } from '../types';
 import './unit-select';
 import './form-field';
@@ -15,9 +16,9 @@ type LoanResult = { total_paid: string; total_interest: string; first_payment: s
 @customElement('finance-calculator')
 export class FinanceCalculator extends LightElement {
   @property() kind: 'simple' | 'price' | 'sac' = 'simple';
-  @state() private values = { capital: '1.000,00', rate: '1', periods: '12' };
-  @state() private periodUnit = 'months';
-  @state() private rateUnit = 'monthly';
+  @state() private values = { capital: '1.000,00', rate: '12', periods: '1' };
+  @state() private periodUnit = 'years';
+  @state() private rateUnit = 'annual';
   @state() private error = '';
   @state() private loading = false;
   @state() private stale = false;
@@ -27,16 +28,41 @@ export class FinanceCalculator extends LightElement {
   connectedCallback() { super.connectedCallback(); this.classList.add('workspace-v2', 'calculator-workspace'); }
   disconnectedCallback() { super.disconnectedCallback(); this.controller?.abort(); }
   protected willUpdate(changes: Map<PropertyKey, unknown>) {
-    if (changes.has('kind')) { this.controller?.abort(); this.result = undefined; this.error = ''; this.stale = false; this.tablePage = 0; }
+    if (changes.has('kind')) {
+      this.controller?.abort(); this.result = undefined; this.error = ''; this.stale = false; this.tablePage = 0;
+      this.values = { capital: '1.000,00', rate: this.kind === 'simple' ? '12' : '12,68250301', periods: '1' };
+      this.periodUnit = 'years'; this.rateUnit = 'annual';
+    }
   }
   private changed() { this.stale = !!this.result; this.error = ''; }
+  private changeUnit(event: CustomEvent<{ name: string; value: string }>) {
+    if (event.detail.name === 'period') {
+      const next = event.detail.value as 'months' | 'years';
+      const current = parseBrazilian(this.values.periods);
+      if (Number.isFinite(current)) this.values = {
+        ...this.values,
+        periods: formatUnitNumber(convertPeriod(current, this.periodUnit as 'months' | 'years', next), 4),
+      };
+      this.periodUnit = next;
+    } else {
+      const next = event.detail.value as 'monthly' | 'annual';
+      const current = parseBrazilian(this.values.rate);
+      if (Number.isFinite(current)) this.values = {
+        ...this.values,
+        rate: formatUnitNumber(convertRate(current, this.rateUnit as 'monthly' | 'annual', next, this.kind === 'simple')),
+      };
+      this.rateUnit = next;
+    }
+    this.changed();
+  }
   private async calculate(event: Event) {
     event.preventDefault();
     if (this.loading) return;
     const capital = parseBrazilian(this.values.capital), rate = parseBrazilian(this.values.rate), periods = parseBrazilian(this.values.periods);
+    const months = periodAsMonths(periods, this.periodUnit as 'months' | 'years');
     if (!Number.isFinite(capital) || capital <= 0 || capital > 1e9 || Math.abs(capital * 100 - Math.round(capital * 100)) > 0.0001) this.error = 'Informe um capital entre R$ 0,01 e R$ 1 bilhão, com até duas casas decimais.';
     else if (!Number.isFinite(rate) || rate < 0 || rate > 100) this.error = 'Informe uma taxa entre 0% e 100%.';
-    else if (!Number.isInteger(periods) || periods < 1 || periods > (this.periodUnit === 'years' ? 50 : 600)) this.error = 'Informe de 1 a 600 meses ou de 1 a 50 anos inteiros.';
+    else if (!Number.isInteger(months) || months < 1 || months > 600) this.error = this.periodUnit === 'years' ? 'Informe um prazo de até 50 anos; frações representam meses.' : 'Informe um prazo inteiro entre 1 e 600 meses.';
     else this.error = '';
     if (this.error) return;
     this.loading = true;
@@ -44,7 +70,7 @@ export class FinanceCalculator extends LightElement {
     const timer = setTimeout(() => this.controller?.abort(), 30000);
     try {
       const response = await fetch(apiUrl(`/api/finance/${this.kind}`), { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: this.controller.signal,
-        body: JSON.stringify({ capital, rate, periods, period_unit: this.periodUnit, rate_unit: this.rateUnit }) });
+        body: JSON.stringify({ capital, rate, periods: months, period_unit: 'months', rate_unit: this.rateUnit }) });
       if (!response.ok) throw new Error(response.status === 422 ? 'Revise os valores informados.' : 'Não foi possível calcular. Tente novamente.');
       this.result = await response.json(); this.stale = false; this.tablePage = 0;
     } catch (error) { this.error = error instanceof Error && error.name !== 'AbortError' ? error.message : 'O serviço demorou a responder. Tente novamente.'; }
@@ -73,14 +99,14 @@ export class FinanceCalculator extends LightElement {
       <section slot="form" class="workspace-panel simulation-panel ${simple ? 'investment-simulation' : 'loan-simulation'}" aria-label="Simulação">
         <div class="panel-heading"><h2>Simulação</h2></div>
         <form novalidate @submit=${this.calculate} @field-input=${(event: CustomEvent) => { this.values = { ...this.values, [event.detail.name]: event.detail.value }; this.changed(); }}>
-          <div class="unit-controls" @unit-change=${(event: CustomEvent) => { if (event.detail.name === 'period') this.periodUnit = event.detail.value; else this.rateUnit = event.detail.value; this.changed(); }}>
+          <div class="unit-controls" @unit-change=${this.changeUnit}>
             <unit-select label="Taxa informada" name="rate" .value=${this.rateUnit} .disabled=${this.loading} .options=${[['monthly', 'Mensal'], ['annual', 'Anual']]}></unit-select>
             <unit-select label="Período em" name="period" .value=${this.periodUnit} .disabled=${this.loading} .options=${[['months', 'Meses'], ['years', 'Anos']]}></unit-select>
           </div>
           <div class="form-grid finance-fields">
             <form-field name="capital" .label=${simple ? 'Capital inicial' : 'Valor financiado'} unit="R$" .value=${this.values.capital} .disabled=${this.loading}></form-field>
             <form-field name="rate" .label=${this.rateUnit === 'monthly' ? 'Taxa mensal' : 'Taxa anual'} unit="%" .value=${this.values.rate} .disabled=${this.loading}></form-field>
-            <form-field name="periods" label="Prazo" .unit=${this.periodUnit === 'years' ? 'anos' : 'meses'} .integer=${true} .value=${this.values.periods} .disabled=${this.loading}></form-field>
+            <form-field name="periods" label="Prazo" .unit=${this.periodUnit === 'years' ? 'anos' : 'meses'} .hint=${this.periodUnit === 'years' ? 'Frações de ano representam meses (1,5 ano = 18 meses).' : 'Informe um prazo entre 1 e 600 meses.'} .integer=${this.periodUnit === 'months'} .value=${this.values.periods} .disabled=${this.loading}></form-field>
           </div>
           <div class="form-bottom"><p class="form-note">${simple ? 'Juros sobre o capital inicial, sem aportes.' : 'Primeira parcela após um mês. Sem tarifas, seguros ou IOF.'}</p><button class="button primary" ?disabled=${this.loading}>${this.loading ? 'Calculando…' : 'Calcular'}</button></div>
           ${this.error ? html`<p class="message error" role="alert">${this.error}</p>` : nothing}

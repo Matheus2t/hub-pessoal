@@ -1,7 +1,7 @@
-.unit-controls { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 20px; }
-.unit-control { display: flex; align-items: center; gap: 10px; color: var(--secondary); font-size: 13px; }
-.unit-control select { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; color: var(--text); font: inherit; min-height: 42px; padding: 8px 12px; }
-.unit-control select:focus-visible { outline: 2px solid var(--detail); outline-offset: 3px; }
+.unit-controls { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin-bottom: 18px; }
+.unit-control { display: grid; align-content: start; gap: 7px; min-width: 0; padding: 10px 12px; border: 1px solid var(--border-highlight); border-radius: 8px; background: var(--raised); color: var(--secondary); font-size: 11px; font-weight: 650; line-height: 1.35; }
+.unit-control select { width: 100%; min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; color: var(--text); font: 550 13px var(--font-body); min-height: 38px; padding: 7px 10px; }
+.unit-control select:focus-visible { outline: 2px solid var(--detail); outline-offset: 2px; }
 .finance-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .form-bottom { justify-content: flex-end; }
 .form-bottom > .form-note { margin-right: auto; }
@@ -16,12 +16,12 @@ finance-calculator { display: block; }
 }
 @media (max-width: 700px) {
   .finance-fields { grid-template-columns: minmax(0, 1fr); }
-  .unit-controls { gap: 12px; }
-  .unit-control { flex-direction: column; align-items: stretch; gap: 6px; }
-  unit-select { flex: 1; min-width: 0; }
+  .unit-controls { gap: 8px; }
+  .unit-control { padding: 9px; }
   .chart-readout { flex-wrap: wrap; }
   .chart-readout small { width: 100%; }
 }
+@media (max-width: 360px) { .unit-controls { grid-template-columns: minmax(0,1fr); } }
 
 /* 2T · Direct year navigation shared by every calculator. */
 year-navigation {display:block;min-width:0;}

@@ -37,3 +37,18 @@ Na Amortização, os campos extras e o modo de aplicação ficam agrupados em �
 Correção solicitada em 29/11/2026: o valor inicial da amortização única foi ajustado para zero e o teste verifica o campo e o resumo recolhido. PR #226 foi incorporado no commit `f3e5a15802fbddf4d8e639457ddac6dad188cd72`; a suíte específica passou em 38/38 testes e o deploy de produção no Vercel está `READY`, com alias `matheus2t.com.br`. Nenhuma fórmula foi alterada.
 
 Validações: `npm run typecheck`, `npm run build:css` e `npm run build:js` aprovados; 38/38 testes da suíte específica de calculadoras passaram no GitHub Actions. A comparação geral encontrou 6 falhas adicionais nos testes de alinhamento, todos por expectativas antigas de cronogramas abertos e do título do comparador; os testes foram atualizados no commit `df16b9d`, sem alterar a interface. A comparação completa ainda não foi repetida. A tentativa local da especificação de alinhamento não iniciou porque o binário Chromium do Playwright não está disponível neste ambiente. Não houve revisão manual visual em navegador. PR #225 foi incorporado no commit `20cd909` e publicado em produção pelo Vercel. Próximos passos: rerodar a comparação completa e revisar o uso real antes de planejar novas calculadoras.
+
+## Revisão visual e clareza dos campos — 29/11/2026
+
+**Estado desta etapa:** implementado na branch `codex/calculators-annual-default-and-clarity`, baseada em `origin/main` no commit `e8528e6`. Não publicado.
+
+- **Aposentadoria:** gráfico removido para reduzir informação na tela inicial; resumo, explicação curta e tabela mensal recolhida permanecem.
+- **Aluguel x Financiamento:** o usuário considera o layout inicial confuso e pediu para simplificá-lo. Redesign adiado para a próxima etapa, conforme “depois a gente arruma”.
+- **Amortização:** prazo começa em anos (20 anos no preset), com conversão para meses se selecionada. A tela esclarece que cada parcela normal já amortiza o saldo; a área recolhida agora é chamada “Pagamentos antecipados (opcional)” e contém somente valores adicionais. Sem antecipação, o resultado mostra juros previstos, primeira parcela e prazo, e a tabela exibe parcela, juros, amortização e saldo. A comparação e o gráfico só aparecem se houver antecipação. Fórmulas permanecem iguais.
+- **Custo CLT:** adicionados texto por regime e um dicionário recolhido para CPP/INSS patronal, RAT/FAP, terceiros, FGTS e descontos do trabalhador. A tela informa que o simulador estima a folha, não calcula o DAS, e que no Anexo IV a CPP fica fora do DAS. Valores e regras de cálculo não foram alterados. A remoção do gráfico foi aplicada ao pedido de simplificação; há uma observação conflitante do usuário elogiando esse mesmo gráfico, então a decisão de mantê-lo ou restaurá-lo segue aberta.
+
+Fontes oficiais consultadas para o texto explicativo: Receita Federal, [contribuição previdenciária no Anexo IV do Simples Nacional](https://www.gov.br/receitafederal/pt-br/assuntos/orientacao-tributaria/cobrancas-e-intimacoes/contribuicao-previdenciaria-anexo-iv-do-simples-nacional) e [Perguntas e Respostas do Simples Nacional](https://www8.receita.fazenda.gov.br/SimplesNacional/Arquivos/manual/PerguntaoSN.pdf). O texto da interface não substitui o enquadramento fiscal da empresa.
+
+**Validações executadas:** `npm run typecheck`, `npm run build:js` e `npm run build:css` passaram. Testes automatizados não foram executados. A inspeção manual no navegador remoto não foi concluída porque a política do navegador não permitiu abrir a prévia local em `127.0.0.1`.
+
+**Próximos passos:** esclarecer se o gráfico de custo CLT deve voltar; revisar o layout de Aluguel x Financiamento; validar a interface em navegador e decidir a publicação.
