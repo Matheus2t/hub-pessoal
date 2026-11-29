@@ -139,3 +139,15 @@ O controle de “Taxa informada”/“Período em” deixou de usar o `<select>`
 **Estado:** implementado, validado e publicado.
 
 **Próximos passos:** revisar visualmente as duas telas em desktop e celular e ajustar se a proporção dos campos precisar de refinamento.
+
+## Cabeçalho da evolução mensal — 29/11/2026
+
+**Pedido confirmado pelo usuário:** apresentar a evolução mensal de Juros Compostos e Juros Simples no padrão visual do cronograma de financiamento, com a faixa de abertura mais clara e compacta.
+
+**Implementação:** o detalhe mensal já começava recolhido. O cabeçalho agora diz “Ver evolução mês a mês”, informa a quantidade total de meses da simulação e mantém a seta de expansão. O contorno claro existente foi preservado; a contagem usa tipografia secundária e números tabulares. A tabela, paginação, retiradas e cálculos não mudaram. O componente é usado somente nas telas de Juros Compostos e Juros Simples.
+
+**Validações locais:** `npm run typecheck`, `npm run build:js`, `npm run build:css` e `git diff --check` passaram. Testes automatizados e revisão visual manual não foram executados.
+
+**Estado:** implementado e validado na branch `codex/calculator-monthly-disclosure`, commit `f6de0b05f82cb6e705609ce7f3416661f1024954`, sobre a `main` atualizada em `ca09f05`. Ainda não publicado.
+
+**Próximos passos:** revisar visualmente a faixa em desktop e celular; publicar somente após pedido explícito.
