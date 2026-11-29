@@ -46,7 +46,7 @@ for (const width of [1920, 1366, 1024, 768, 390, 320]) {
       const quotes = workspace.locator('[data-panel="quotes"]');
       const panorama = workspace.locator('[data-panel="panorama"]');
       await expect(page.locator('tv-advanced-chart')).toHaveAttribute('symbol', 'BMFBOVESPA:IBOV');
-      await expect(page.locator('.market-home-tools nav a')).toHaveCount(5);
+      await expect(page.locator('.market-home-tools nav a')).toHaveCount(4);
       await expect(page.locator('.market-home-tools nav')).toHaveAttribute('aria-label', 'Ferramentas de análise');
       // Every shortcut must look and behave like a link, even without hover or with keyboard navigation.
       expect(await page.locator('.market-home-tools nav a').evaluateAll(nodes => nodes.every(node => {
@@ -59,8 +59,14 @@ for (const width of [1920, 1366, 1024, 768, 390, 320]) {
           && arrow?.getAttribute('aria-hidden') === 'true';
       }))).toBe(true);
       expect(await page.locator('.market-home-tools nav a').evaluateAll(nodes => nodes.map(node => (node as HTMLAnchorElement).getAttribute('href')))).toEqual([
-        '#/acoes/comparar', '#/acoes/rankings', '#/acoes/aportes', '#/acoes/proventos', '#/acoes/dy',
+        '#/acoes/comparar', '#/acoes/rankings', '#/acoes/aportes', '#/acoes/proventos',
       ]);
+      const toolsBox = await page.locator('.market-home-tools').boundingBox();
+      const workspaceBox = await workspace.boundingBox();
+      expect(toolsBox && workspaceBox).toBeTruthy();
+      expect(toolsBox!.y + toolsBox!.height).toBeLessThanOrEqual(workspaceBox!.y + 1);
+      await expect(page.locator('.market-home-watchlist .market-home-tools')).toHaveCount(0);
+      await expect(page.locator('.market-quotes-frame')).toHaveCSS('height', '430px');
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 
       const chartBox = await chart.boundingBox();
@@ -68,18 +74,6 @@ for (const width of [1920, 1366, 1024, 768, 390, 320]) {
       const panoramaBox = await panorama.boundingBox();
       expect(chartBox && quotesBox && panoramaBox).toBeTruthy();
       if (width > 900) {
-        // Closed rail: keep full-size clickable shortcuts while avoiding excess vertical gaps.
-        const compactTools = await page.locator('.market-home-tools').evaluate(section => {
-          const heading = section.querySelector('h3')!;
-          const nav = section.querySelector('nav')!;
-          return {
-            margin: getComputedStyle(section).marginTop,
-            padding: getComputedStyle(section).paddingTop,
-            titleGap: getComputedStyle(heading).marginBottom,
-            rowGap: getComputedStyle(nav).rowGap,
-          };
-        });
-        expect(compactTools).toEqual({ margin: '8px', padding: '8px', titleGap: '6px', rowGap: '4px' });
         expect(chartBox!.x).toBeLessThan(quotesBox!.x);
         expect(Math.abs(chartBox!.y - quotesBox!.y)).toBeLessThan(4);
         expect(Math.abs(chartBox!.y + chartBox!.height - (panoramaBox!.y + panoramaBox!.height))).toBeLessThan(115);

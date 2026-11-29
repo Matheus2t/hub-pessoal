@@ -191,7 +191,7 @@ market-page.market-terminal .market-quotes-frame {
   display: block;
   width: 100%;
   max-width: 100%;
-  height: 320px;
+  height: 430px;
   border: 0;
   outline: 0;
   box-shadow: none;
@@ -487,13 +487,12 @@ market-rankings .rk-status { border:1px dashed var(--line); border-radius:8px; p
  market-rankings .rk-table .rk-source { grid-column:2/-1; grid-row:2; text-align:left; }
 }
 
-/* Ações: keep the Ibovespa chart dominant and use the adjacent rail for existing tools. */
+/* Ações: keep the Ibovespa chart dominant and the quote rail dedicated to quotes. */
 market-page.market-terminal panel-workspace[area="actions-overview"] [slot="quotes"] {
   height: auto;
   min-height: 0;
 }
-/* Fill the small bottom gap next to the index chart with more room for live quotes.
-   This affects only the expanded-panorama desktop layout; closed and mobile stay unchanged. */
+/* Let live quotes use the remaining space when the secondary panorama is expanded. */
 @media (min-width:901px) {
   market-page.market-terminal panel-workspace[area="actions-overview"][panorama-open] [slot="quotes"] {
     height: 100%;
@@ -501,25 +500,28 @@ market-page.market-terminal panel-workspace[area="actions-overview"] [slot="quot
     flex-direction: column;
   }
   market-page.market-terminal panel-workspace[area="actions-overview"][panorama-open] .market-quotes-frame {
-    flex: 1 1 320px;
+    flex: 1 1 430px;
     min-height: 0;
   }
 }
 market-page.market-terminal .market-home-watchlist > h2 { margin-bottom: 10px; }
-market-page.market-terminal .market-home-tools { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line-soft); }
-/* Ações homepage: compact, unmistakably interactive shortcuts, not bare text links. */
-market-page.market-terminal .market-home-tools h3 {
-  margin: 0 0 10px; font-size: 13px; font-weight: 650; color: var(--text);
+/* Ações homepage: full-width shortcuts stay separate from the watchlist rail. */
+market-page.market-terminal .market-home-tools {
+  margin: 12px 0 20px; padding-top: 12px; border-top: 1px solid var(--line-soft);
+}
+market-page.market-terminal .market-home-tools h2 {
+  margin: 0 0 9px; font-size: 13px; font-weight: 650; color: var(--text);
 }
 market-page.market-terminal .market-home-tools .ws-analysis-links {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px;
-  overflow: visible; margin: 0; border: 0; font-size: 12px;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
+  overflow: visible; margin: 0; border: 0; font-size: 13px;
 }
 market-page.market-terminal .market-home-tools .ws-analysis-links a {
   display: flex; justify-content: space-between; align-items: center; gap: 6px;
-  min-height: 40px; padding: 8px 10px; border: 1px solid var(--line-soft);
-  border-radius: 7px; background: var(--raised); color: var(--text);
-  text-align: left; white-space: normal; line-height: 1.35; font-size: 12px; font-weight: 550;
+  min-height: 44px; padding: 9px 12px; border: 1px solid var(--line-soft);
+  border-radius: 6px; background: var(--raised); color: var(--text);
+  text-align: left; white-space: normal; line-height: 1.35; font-size: 13px; font-weight: 550;
+  border-bottom-width: 1px;
   transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 market-page.market-terminal .market-home-tools .ws-analysis-links .market-tool-arrow {
@@ -534,25 +536,8 @@ market-page.market-terminal .market-home-tools .ws-analysis-links a:hover .marke
 market-page.market-terminal .market-home-tools .ws-analysis-links a:focus-visible {
   outline: 2px solid var(--focus); outline-offset: 2px;
 }
-@media (max-width: 360px) {
-  market-page.market-terminal .market-home-tools .ws-analysis-links { grid-template-columns: 1fr; }
-}
 @media (prefers-reduced-motion: reduce) {
   market-page.market-terminal .market-home-tools .ws-analysis-links a { transition: none; }
-}
-/* Keep the collapsed rail aligned with the Ibovespa after adding five clickable shortcuts.
-   Preserve the 40px targets and the TradingView iframe; reclaim only excess vertical spacing. */
-@media (min-width: 901px) {
-  market-page.market-terminal panel-workspace[area="actions-overview"]:not([panorama-open]) .market-home-tools {
-    margin-top: 8px;
-    padding-top: 8px;
-  }
-  market-page.market-terminal panel-workspace[area="actions-overview"]:not([panorama-open]) .market-home-tools h3 {
-    margin-bottom: 6px;
-  }
-  market-page.market-terminal panel-workspace[area="actions-overview"]:not([panorama-open]) .market-home-tools .ws-analysis-links {
-    row-gap: 4px;
-  }
 }
 market-page.market-terminal .market-home-panorama { padding-block: 13px; }
 market-page.market-terminal .market-home-panorama .market-panorama { margin: 0; }
@@ -650,12 +635,14 @@ market-page.market-terminal .market-directory-source { color: var(--secondary); 
   market-page.market-terminal .market-home-panorama { padding-block: 12px; }
 }
 @media (max-width: 900px) {
-  market-page.market-terminal .market-home-tools .ws-analysis-links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  market-page.market-terminal .market-home-tools .ws-analysis-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
-  market-page.market-terminal .market-home-tools .ws-analysis-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   market-page.market-terminal .market-home-panorama .market-panorama summary { align-items: flex-start; flex-wrap: wrap; }
   market-page.market-terminal .market-home-panorama .market-panorama summary small { margin-left: 0; margin-right: auto; }
+}
+@media (max-width: 360px) {
+  market-page.market-terminal .market-home-tools .ws-analysis-links { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
   market-page.market-terminal .market-directory-action::after { transition: none; }
@@ -842,7 +829,7 @@ market-contributions .mc-empty { border:1px dashed var(--line); border-radius:8p
 @media (prefers-reduced-motion:reduce) { market-contributions :is(.mc-control,.mc-detail-chevron) { transition:none; } }
 
 
-/* Proventos e DY manual · refinamento editorial 2T (interfaces locais). */
+/* Proventos · refinamento editorial 2T. */
 distributions-page { display:block; min-width:0; }
 distributions-page .dp-eyebrow {
  display:block; color:var(--muted); font-size:11px; font-weight:650;
@@ -878,78 +865,6 @@ distributions-page .dp-panel-heading h2 {
  font-size:20px; line-height:1.25; font-weight:600; letter-spacing:-.03em; margin:6px 0 0;
 }
 distributions-page .dp-panel-meta { color:var(--secondary); font-size:12px; line-height:1.5; }
-
-/* DY: formulário e resultado com composição própria. */
-distributions-page .dy-page { min-width:0; }
-distributions-page .dy-layout {
- display:grid; grid-template-columns:minmax(0,1.7fr) minmax(275px,.85fr); gap:14px;
- align-items:stretch;
-}
-distributions-page .dy-form { min-width:0; overflow:hidden; }
-distributions-page .dy-form-content { padding:26px 25px 27px; }
-distributions-page .dp-group-label { font-size:13px; font-weight:620; line-height:1.5; margin:0 0 15px; }
-distributions-page .dy-primary-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
-distributions-page .dy-date-fields { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
-distributions-page .dy-field {
- display:flex; flex-direction:column; gap:9px; min-width:0;
- font-size:12px; line-height:1.4; font-weight:550; color:var(--secondary);
-}
-distributions-page .dy-field > span:first-child { min-height:33px; }
-distributions-page .dy-input {
- display:flex; align-items:center; background:var(--raised); border:1px solid var(--line);
- border-radius:6px; min-height:50px; overflow:hidden;
-}
-distributions-page .dy-input > span {
- display:flex; align-items:center; justify-content:center; align-self:stretch;
- min-width:52px; border-right:1px solid var(--line-soft); color:var(--muted);
- font-size:12px; font-weight:550;
-}
-distributions-page .dy-field :is(input[type=number],input[type=date]) {
- background:var(--raised); border:1px solid var(--line); border-radius:6px;
- color:var(--text); min-width:0; width:100%; min-height:50px;
- padding:10px 13px; font:550 13px var(--font-body); font-variant-numeric:tabular-nums;
-}
-distributions-page .dy-input input[type=number] { border:0; background:transparent; font-size:15px; padding-inline:14px; }
-distributions-page .dy-field input:focus-visible { outline:2px solid var(--text); outline-offset:2px; }
-distributions-page .dy-input:focus-within { outline:1px solid var(--text); outline-offset:1px; border-color:var(--text); }
-distributions-page .dy-input input:focus-visible { outline:0; }
-distributions-page .dy-field input::-webkit-inner-spin-button { -webkit-appearance:none; }
-distributions-page .dy-input input[type=number] { appearance:textfield; }
-distributions-page .dp-field-divider { height:1px; background:var(--line-soft); margin:27px 0 22px; }
-distributions-page .dy-form-actions { display:flex; align-items:center; flex-wrap:wrap; gap:14px; margin-top:26px; }
-distributions-page .button.dy-submit {
- display:inline-flex; align-items:center; justify-content:space-between; gap:27px;
- padding:14px 18px; min-height:50px; border-radius:6px;
- border:1px solid var(--accent-strong); color:var(--on-accent);
- background:var(--accent-strong); font:650 13px var(--font-body);
-}
-distributions-page .button.dy-submit:hover { background:var(--accent-hover); border-color:var(--accent-hover); }
-distributions-page .dy-submit span { font-size:17px; font-weight:400; }
-distributions-page .dy-form-actions > span { color:var(--muted); font-size:11px; }
-distributions-page .dy-error { border-left:2px solid var(--text); background:var(--raised); padding:12px 14px; margin-top:16px; font-size:13px; }
-distributions-page .dy-result {
- min-width:0; padding:24px; display:flex; flex-direction:column; background:var(--raised);
-}
-distributions-page .dy-result h2 { font-size:19px; letter-spacing:-.035em; font-weight:600; line-height:1.25; margin:7px 0 0; }
-distributions-page .dy-number {
- padding:23px 0 20px; margin-top:20px; border-top:1px solid var(--line-soft); border-bottom:1px solid var(--line-soft);
- display:grid; gap:6px; font-variant-numeric:tabular-nums;
-}
-distributions-page .dy-number span { color:var(--secondary); font-size:12px; }
-distributions-page .dy-number strong { font-size:clamp(37px,4vw,56px); line-height:1.08; font-weight:650; letter-spacing:-.055em; }
-distributions-page .dy-number-empty strong { color:var(--muted); }
-distributions-page .dy-result-text { font-size:12px; line-height:1.6; color:var(--secondary); margin:11px 0 21px; }
-distributions-page .dy-formula { margin-top:auto; padding-top:20px; }
-distributions-page .dy-formula > div { font-size:14px; font-weight:600; line-height:1.7; margin-top:10px; }
-distributions-page .dy-formula > div span { color:var(--muted); padding-inline:2px; font-weight:400; }
-distributions-page .dy-formula p,distributions-page .dy-context { font-size:11px; line-height:1.7; color:var(--secondary); margin-top:8px; }
-distributions-page .dy-context { margin-top:19px; border-top:1px solid var(--line-soft); padding-top:15px; }
-distributions-page .dy-method {
- display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:15px;
-}
-distributions-page .dy-method > div { border:1px solid var(--line-soft); border-radius:8px; background:var(--panel); padding:22px; min-width:0; }
-distributions-page .dy-method h3 { font-size:14px; font-weight:600; margin:11px 0 7px; }
-distributions-page .dy-method p { color:var(--secondary); font-size:12px; line-height:1.6; }
 
 /* Proventos: consulta, filtros e tabela dentro de seções com hierarquia clara. */
 distributions-page .dp-history { margin:0; }
@@ -1054,31 +969,18 @@ distributions-page .dp-history-embedded .dp-hero h2 { font-size:26px; }
 distributions-page .dp-history-embedded .dp-hero { margin-top:0; }
 
 /* Narrow desktop and touch: components collapse without global horizontal overflow. */
-@media(max-width:1100px) {
- distributions-page .dy-layout { grid-template-columns:minmax(0,1.25fr) minmax(235px,.8fr); }
- distributions-page .dy-date-fields { grid-template-columns:repeat(2,minmax(0,1fr)); }
- distributions-page .dy-result { padding:20px; }
-}
 @media(max-width:600px) {
  distributions-page .dp-history-detail .distribution-chart { padding:16px; }
  distributions-page .dp-history-detail .distribution-chart svg text { display:initial; }
 }
 @media(max-width:800px) {
- distributions-page .dy-layout { grid-template-columns:minmax(0,1fr); }
- distributions-page .dy-result { min-height:280px; }
- distributions-page .dy-method { grid-template-columns:minmax(0,1fr); gap:10px; }
  distributions-page .dp-filter-inner > .rf-fields { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 @media(max-width:580px) {
  distributions-page .dp-hero { align-items:start; margin-bottom:19px; }
  distributions-page .dp-hero h1 { font-size:30px; }
  distributions-page .dp-lead { font-size:13px; }
- distributions-page .dy-primary-fields,distributions-page .dy-date-fields { grid-template-columns:minmax(0,1fr); }
- distributions-page .dy-field > span:first-child { min-height:0; }
- distributions-page .dy-form-content { padding:20px 17px; }
  distributions-page .dp-panel-heading { padding:19px 17px; }
- distributions-page .dy-form-actions { align-items:stretch; flex-direction:column; }
- distributions-page .dy-form-actions .dy-submit { width:100%; }
  distributions-page .dp-filter-inner { padding:20px 17px; }
  distributions-page .dp-filter-inner > .rf-fields { grid-template-columns:minmax(0,1fr); }
  distributions-page .dp-results-panel { margin-top:23px; }

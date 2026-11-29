@@ -92,7 +92,6 @@ export class MarketPage extends LightElement {
       {id:'RANKINGS',href:'#/acoes/rankings',label:'Rankings por setor',detail:''},
       {id:'APORTES',href:'#/acoes/aportes',label:'Simulador de aportes',detail:''},
       {id:'PROVENTOS',href:'#/acoes/proventos',label:'Proventos',detail:'Arquivo CVM'},
-      {id:'DY',href:'#/acoes/dy',label:'DY manual',detail:''},
     ];
     return html`<nav class="ws-analysis-links" aria-label="Ferramentas de análise">
       ${links.map(link=>html`<a href=${link.href} aria-current=${active===link.id?'page':nothing} title=${link.detail?`${link.label} · ${link.detail}`:link.label}>${link.label}${home?html`<span class="market-tool-arrow" aria-hidden="true">↗</span>`:nothing}</a>`)}
@@ -101,7 +100,6 @@ export class MarketPage extends LightElement {
   render() {
     if (this.symbol === 'SIMULADOR-DIVIDENDOS') return html`<distributions-host mode="simulator"></distributions-host>`;
     if (this.symbol === 'PROVENTOS') return html`${this.renderAnalysisLinks('PROVENTOS')}<distributions-host mode="history"></distributions-host>`;
-    if (this.symbol === 'DY') return html`${this.renderAnalysisLinks('DY')}<distributions-host mode="dy"></distributions-host>`;
     if (this.symbol === 'RANKINGS') return html`${this.renderAnalysisLinks('RANKINGS')}<market-rankings></market-rankings>`;
     if (this.symbol === 'APORTES') return html`${this.renderAnalysisLinks('APORTES')}<market-contributions></market-contributions>`;
     if (this.symbol === 'COMPARAR') return html`${this.renderAnalysisLinks('COMPARAR')}<financial-comparison></financial-comparison>`;
@@ -122,6 +120,7 @@ export class MarketPage extends LightElement {
     ];
     return html`<header class="ws-page-heading"><div><p class="ws-context">${stock?'Ações / '+stock.sector:'Mercado brasileiro'}</p><h1>${stock?stock.symbol:'Mercado de Ações'}</h1>${stock?html`<h2 class="ws-company-name">${stock.name}</h2>`:nothing}</div>${stock?html`<a class="market-back" href="#/acoes">← Voltar à lista de ações</a>`:nothing}</header>
       ${stock?this.renderAnalysisLinks():nothing}
+      ${!stock?html`<section class="market-home-tools" aria-labelledby="market-home-tools-title"><h2 id="market-home-tools-title">Ferramentas</h2>${this.renderAnalysisLinks('',true)}</section>`:nothing}
       <panel-workspace fixed-layout area=${stock?'actions-company':'actions-overview'} .panels=${panels} ?panorama-open=${!stock && this.panorama}>
        <section slot="chart" class="workspace-panel ws-main-chart"><header class="ws-panel-heading"><h2>${stock?'Gráfico · '+stock.symbol:'Ibovespa'}</h2>${stock?html`<div class="market-chart-modes" role="group" aria-label="Tipo de gráfico"><button class="button secondary" aria-pressed=${!this.advanced} @click=${()=>{this.advanced=false}}>Simples</button><button class="button secondary" aria-pressed=${this.advanced} @click=${()=>{this.advanced=true}}>Avançado</button></div>`:nothing}</header>
         ${!stock||this.advanced?html`<market-embed kind="advanced-chart" .symbol=${stock?.symbol||'IBOV'}></market-embed>`:html`<tradingview-widget kind="overview" .symbol=${stock.symbol}></tradingview-widget>`}
@@ -129,9 +128,7 @@ export class MarketPage extends LightElement {
        ${stock?html`<section slot="financial" class="workspace-panel"><financial-analysis .symbol=${stock.symbol}></financial-analysis></section>
         <section slot="company" class="workspace-panel"><company-sections .symbol=${stock.symbol}></company-sections></section>
         <section slot="distributions" class="workspace-panel market-distributions"><button class="button secondary" aria-expanded=${this.distributions} @click=${()=>this.distributions=!this.distributions}>${this.distributions?'Fechar proventos':'Dividendos e JCP'}</button>${this.distributions?html`<distributions-host .symbol=${stock.symbol}></distributions-host>`:nothing}</section>`:html`
-        <section slot="quotes" class="workspace-panel market-home-watchlist"><h2>Ações acompanhadas</h2><iframe class="market-quotes-frame" title="TradingView — cotações acompanhadas" src="/ticker-isolated.html" loading="eager"></iframe>
-          <section class="market-home-tools" aria-labelledby="market-home-tools-title"><h3 id="market-home-tools-title">Ferramentas</h3>${this.renderAnalysisLinks('',true)}</section>
-        </section>
+        <section slot="quotes" class="workspace-panel market-home-watchlist"><h2>Ações acompanhadas</h2><iframe class="market-quotes-frame" title="TradingView — cotações acompanhadas" src="/ticker-isolated.html" loading="eager"></iframe></section>
         <section slot="panorama" class="workspace-panel market-home-panorama"><details class="market-panorama" @toggle=${(e:Event)=>{this.panorama=(e.target as HTMLDetailsElement).open}}><summary><span>Panorama do mercado</span><small>Ibovespa e ativos selecionados</small></summary>${this.panorama?html`<market-embed kind="market-overview"></market-embed><p class="market-note">Índice e ativos brasileiros selecionados. Não representa um ranking da B3.</p>`:nothing}</details></section>
         <section slot="directory" class="workspace-panel market-directory-panel">
          <div class="market-directory">

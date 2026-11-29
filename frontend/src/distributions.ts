@@ -3,7 +3,6 @@ export interface Distribution {
 }
 export const distributionKind=(kind:string)=>kind==='jcp'?'JCP':'Dividendos';
 export const distributionStatus=(status:Distribution['status'])=>({reported:'Informado no FRE',scheduled:'Programado no aviso',paid:'Liquidação confirmada',cancelled:'Cancelado'})[status];
-export function manualYield(proceeds:number,price:number){if(!Number.isFinite(proceeds)||proceeds<0||!Number.isFinite(price)||price<=0)throw Error('Informe proventos não negativos e preço maior que zero.');return proceeds/price*100}
 export function selectDistributions(events:Distribution[],symbol='',kind='',year='',status='',dateKey:'payment_date'|'record_date'|'ex_date'='payment_date',from='',to=''){
  return events.filter(e=>(!symbol||e.symbol===symbol)&&(!kind||e.kind===kind)&&(!status||e.status===status)&&(!year||e[dateKey]?.startsWith(year))&&(!from||!!e[dateKey]&&e[dateKey]!>=from)&&(!to||!!e[dateKey]&&e[dateKey]!<=to)).sort((a,b)=>(a[dateKey]||'9999').localeCompare(b[dateKey]||'9999')||a.symbol.localeCompare(b.symbol)||(a.id||'').localeCompare(b.id||''));
 }
