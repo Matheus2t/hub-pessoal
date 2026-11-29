@@ -14,7 +14,7 @@
 - Tipos TypeScript e modelos Pydantic futuros; testes de contrato e bloqueio.
 - Documentação de arquitetura, escopo, segurança e release.
 
-## Fase 2 — Motor do Desencurtador (implementado; CI aprovado, aguardando revisão do PR)
+## Fase 2 — Motor do Desencurtador (implementado e integrado em `main`)
 
 1. Definir política de esquemas, portas, limites e respostas.
 2. Implementar cliente HTTP com redirecionamentos manuais e timeouts/budgets.
@@ -26,7 +26,7 @@
 
 Validação histórica da Fase 2 no GitHub Actions: suíte Python aprovada no Ubuntu (439 aprovados, 5 ignorados) e Windows (443 aprovados, 1 ignorado), além de typecheck, build e browser smoke tests. Naquela execução local, o sandbox bloqueou o socketpair e não houve handshake TLS real; a limitação foi superada nesta Fase 3 com servidor TLS controlado em loopback.
 
-## Fase 3 — Interface do Desencurtador (implementada nesta branch; PR aguardando revisão)
+## Fase 3 — Interface do Desencurtador (implementada e integrada em `main`)
 
 - Integrar página Lit ao endpoint local com estados por resposta, validação básica, cancelamento e limite do cliente.
 - Apresentar somente destino final confirmado, status HTTP observado, avisos e saltos realmente registrados; sem navegação ou persistência de URLs.
@@ -42,6 +42,10 @@ Selecionar armazenamento privado temporário, autorização, URLs assinadas, lim
 
 Comparar modelos/candidatos, incluindo BiRefNet e alternativas, com conjunto de avaliação autorizado. Medir qualidade, bordas, cabelo/transparência, latência, GPU, memória e custo. Isolar processamento e validar limpeza/cancelamento.
 
-## Fase 6 — Homologação e lançamento (não iniciada)
+## Fase 6 — Homologação e lançamento (modo restrito publicado; modo genérico pendente)
 
-Revisão de segurança, acessibilidade, limites, privacidade, observabilidade, testes de abuso, política de retenção, custo operacional e plano de rollback. Ativar uma flag por ferramenta apenas após aprovação e deployment apropriado.
+- PR #192 liberou o modo público restrito; em 29/11/2026, a UI e as capabilities foram observadas em produção. A página exibe a allowlist HTTPS e informa que o destino final não é visitado nem verificado.
+- O WAF ativo limita a rota do resolvedor a 5 requisições por 60 segundos por IP. A regra é regional e não substitui uma cota global.
+- Uma tentativa intermediária de produção para `main` (`33e232b`) falhou e foi substituída pelo deployment `READY` de `806dff5`; as capabilities do Shrink seguem habilitadas. O commit atual `6d353` alterou somente documentação de Mercado de Ações.
+- Esta etapa de auditoria não fez resolução real nem rodou testes de código; os checks `production-health` e `frontend` do merge da PR #192 constam como aprovados.
+- O modo genérico segue pendente: comprovar egress de rede, proteção global e financeira, revisão independente, testes externos explicitamente autorizados e rollback antes de alterar os gates.

@@ -26,13 +26,17 @@ A resposta contém `status`, URL original, última URL alcançada, status HTTP f
 - A tela permite cancelar, limita a espera no cliente, impede que uma resposta antiga substitua uma nova e não salva o endereço. O navegador não abre o destino nem faz requisição a ele.
 - Exibe o percurso observado, avisos, protocolo e status HTTP. URLs são texto simples renderizado pelo Lit.
 
-## Ativação local e gate para publicação
+## Ativação local e modos públicos
 
-Por padrão, todas as flags são `false`. Localmente, as flags base e cliente loopback continuam obrigatórios. No Vercel, além das flags base, o servidor requer `LINK_RESOLVER_PUBLIC_ENABLED=true`, `LINK_RESOLVER_PUBLIC_RATE_LIMIT_CONFIRMED=true` e `LINK_RESOLVER_PUBLIC_EGRESS_CONFIRMED=true`. A UI requer `LINK_RESOLVER_PUBLIC_UI_ENABLED=true` durante o build público e consulta as capacidades reais da API. O Removedor de Fundo não aparece no catálogo público e continua sem endpoint público. A rota é omitida do OpenAPI.
+Por padrão, todas as flags são `false`. Localmente, as flags base e cliente loopback continuam obrigatórios. No Vercel, o modo genérico para URLs arbitrárias requer `LINK_RESOLVER_PUBLIC_ENABLED=true`, `LINK_RESOLVER_PUBLIC_RATE_LIMIT_CONFIRMED=true` e `LINK_RESOLVER_PUBLIC_EGRESS_CONFIRMED=true`, além das flags base. O modo público restrito requer `LINK_RESOLVER_RESTRICTED_PUBLIC_ENABLED=true` e a confirmação de rate limit; permite somente HTTPS/443 nos seis encurtadores aprovados e não conecta ao domínio final. A UI requer `LINK_RESOLVER_PUBLIC_UI_ENABLED=true` no build e consulta as capabilities reais da API. O Removedor de Fundo continua sem endpoint público. A rota é omitida do OpenAPI.
 
 As flags de confirmação são uma trava operacional, não detecção automática de WAF ou rede. Só configure-as depois de verificar os controles externos. O WAF do Vercel pode devolver HTTP 429 antes da função; o limite local de quatro consultas simultâneas também responde 429 e `Retry-After`, mas não é distribuído.
 
 Não há persistência, histórico, consulta de reputação, autenticação de salas ou integração com banco.
+
+## Estado atual de produção — 29/11/2026
+
+A UI pública está no alias `dpl_8Sat9FVnXh4qUXKffUz5bQCFCo8N` (`READY`, commit `806dff5`) e a API de capabilities respondeu HTTP 200 com o resolvedor habilitado após o deployment atual. A produção usa o modo restrito; a tentativa anterior em `33e232b` falhou e foi substituída pelo deployment atual. O commit atual de `main` (`6d353`) alterou somente documentação de Mercado de Ações. O modo genérico acima continua fechado. A regra WAF ativa limita a rota POST a 5 requisições por 60 segundos por IP. Esta auditoria não enviou URL para resolução real nem rodou testes de código.
 
 ## Evidência e limitações
 

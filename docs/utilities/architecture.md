@@ -10,6 +10,10 @@
 - O motor do link está em `link_security.py`, `link_transport.py` e `link_resolver.py`: política URL/DNS, conexão a IP validado, redirecionamentos manuais e orçamento temporal. Nenhuma URL é persistida nem registrada em log.
 - A tela consome a API somente após validar a flag de build e capacidades do backend. A URL é enviada no corpo da requisição e não é persistida pelo aplicativo nem incluída em logs de aplicação. Não há rota pública de upload, histórico, reputação ou execução de IA.
 
+## Estado de produção verificado — 29/11/2026
+
+O modo restrito está ativo no alias de produção `dpl_8Sat9FVnXh4qUXKffUz5bQCFCo8N` (`READY`, commit `806dff5`): a UI e `GET /api/utilities/capabilities` mostram o resolvedor habilitado. A tentativa anterior em `33e232b` falhou e foi substituída pelo deployment atual. O commit atual de `main` (`6d353`) alterou somente documentação de Mercado de Ações. A configuração ativa do WAF limita `POST /api/utilities/links/resolve` a 5 requisições por 60 segundos por IP. Os defaults abaixo continuam falsos no código; produção habilita somente o modo restrito. O modo público genérico permanece fechado.
+
 ## Rotas locais
 
 - `/#/utilitarios`: catálogo.
@@ -28,11 +32,11 @@ As três flags locais do frontend/backend começam em `false`:
 | `LINK_RESOLVER_ENABLED` | Habilita a rota local do motor de links. |
 | `BACKGROUND_REMOVER_ENABLED` | Habilita a rota local do protótipo de imagem. |
 
-No backend público, `LINK_RESOLVER_PUBLIC_ENABLED`, `LINK_RESOLVER_PUBLIC_RATE_LIMIT_CONFIRMED` e `LINK_RESOLVER_PUBLIC_EGRESS_CONFIRMED` também precisam estar explicitamente ativos; são gates operacionais, não verificações automáticas do WAF/rede. O frontend público usa somente `LINK_RESOLVER_PUBLIC_UI_ENABLED`, lida durante o build Vercel.
+No backend público genérico, `LINK_RESOLVER_PUBLIC_ENABLED`, `LINK_RESOLVER_PUBLIC_RATE_LIMIT_CONFIRMED` e `LINK_RESOLVER_PUBLIC_EGRESS_CONFIRMED` precisam estar explicitamente ativos. O modo público restrito usa `LINK_RESOLVER_RESTRICTED_PUBLIC_ENABLED` e `LINK_RESOLVER_PUBLIC_RATE_LIMIT_CONFIRMED`, permite apenas os seis encurtadores HTTPS da allowlist e nunca consulta o host final informado. As flags de confirmação são gates operacionais, não verificações automáticas do WAF/rede. O frontend público usa somente `LINK_RESOLVER_PUBLIC_UI_ENABLED`, lida durante o build Vercel.
 
 Limites do motor (fixos no máximo: 8 redirecionamentos, 12 s total, 3 s para conexão/leitura, 16 KiB em cabeçalhos de resposta e body JSON de 4 KiB): `LINK_RESOLVER_MAX_REDIRECTS`, `LINK_RESOLVER_TOTAL_TIMEOUT_SECONDS`, `LINK_RESOLVER_CONNECT_TIMEOUT_SECONDS` e `LINK_RESOLVER_READ_TIMEOUT_SECONDS`. A leitura do body tem deadline de 3 s. O limite de concorrência é quatro por processo, com HTTP 429 e `Retry-After`; não substitui rate limiting distribuído.
 
-No build Vercel, as flags públicas ficam desabilitadas por padrão. `LINK_RESOLVER_PUBLIC_UI_ENABLED=true` pode expor somente o catálogo e a interface do resolvedor; a API ainda exige gates próprios de servidor. O Removedor permanece inacessível fora do loopback. Nenhuma configuração da Vercel foi alterada nesta preparação.
+No build Vercel, as flags públicas ficam desabilitadas por padrão. `LINK_RESOLVER_PUBLIC_UI_ENABLED=true` pode expor somente o catálogo e a interface do resolvedor; a API ainda exige gates próprios de servidor. A observação de produção em 29/11/2026 confirmou a UI e o modo restrito habilitados; os gates do modo genérico seguem fechados. O Removedor permanece inacessível fora do loopback. Registro da preparação original; o WAF e as flags do modo restrito foram configurados depois, conforme o estado de produção acima.
 
 Para pré-visualizar no PowerShell, configure as variáveis no processo local antes de iniciar `npm run dev`. Repita as flags no processo FastAPI e inicie-o em `127.0.0.1:8000`. Para habilitar somente o catálogo, defina apenas `UTILITIES_ENABLED=true`; as flags de ferramenta podem ser habilitadas separadamente. Os valores podem ser removidos ao encerrar o terminal.
 
