@@ -1,0 +1,697 @@
+{
+  "as_of": "2026-11-29",
+  "market_cap_selection": {
+    "company_count": 120,
+    "source": "https://calminvest.com.br/rankings/acoes/valor-de-mercado/",
+    "source_updated_at": "2026-11-27",
+    "source_provider": "B3 / CVM via bolsix.io, as reported by CalmInvest",
+    "selection_rule": "Scan security ranking in descending market capitalization, keep the first listed security for each distinct company, and stop after 120 companies. No market-cap values are copied into 2T.",
+    "entries": [
+      {
+        "rank": 1,
+        "symbol": "PETR3",
+        "name": "Petrobras"
+      },
+      {
+        "rank": 3,
+        "symbol": "ITUB3",
+        "name": "Itaú Unibanco"
+      },
+      {
+        "rank": 5,
+        "symbol": "VALE3",
+        "name": "Vale"
+      },
+      {
+        "rank": 6,
+        "symbol": "ABEV3",
+        "name": "Ambev"
+      },
+      {
+        "rank": 7,
+        "symbol": "BPAC11",
+        "name": "BTG Pactual"
+      },
+      {
+        "rank": 9,
+        "symbol": "WEGE3",
+        "name": "WEG"
+      },
+      {
+        "rank": 10,
+        "symbol": "BBDC3",
+        "name": "Bradesco"
+      },
+      {
+        "rank": 12,
+        "symbol": "ITSA3",
+        "name": "Itaúsa"
+      },
+      {
+        "rank": 14,
+        "symbol": "AXIA3",
+        "name": "AXIA Energia"
+      },
+      {
+        "rank": 15,
+        "symbol": "VIVT3",
+        "name": "Telefônica Brasil"
+      },
+      {
+        "rank": 16,
+        "symbol": "SBSP3",
+        "name": "Sabesp"
+      },
+      {
+        "rank": 17,
+        "symbol": "SANB11",
+        "name": "Santander Brasil"
+      },
+      {
+        "rank": 20,
+        "symbol": "BBAS3",
+        "name": "Banco do Brasil"
+      },
+      {
+        "rank": 21,
+        "symbol": "RDOR3",
+        "name": "Rede D’Or"
+      },
+      {
+        "rank": 22,
+        "symbol": "EMBJ3",
+        "name": "Embraer"
+      },
+      {
+        "rank": 23,
+        "symbol": "BBSE3",
+        "name": "BB Seguridade"
+      },
+      {
+        "rank": 24,
+        "symbol": "SUZB3",
+        "name": "Suzano"
+      },
+      {
+        "rank": 25,
+        "symbol": "CXSE3",
+        "name": "Caixa Seguridade"
+      },
+      {
+        "rank": 26,
+        "symbol": "ENEV3",
+        "name": "Eneva"
+      },
+      {
+        "rank": 27,
+        "symbol": "TIMS3",
+        "name": "TIM"
+      },
+      {
+        "rank": 28,
+        "symbol": "PRIO3",
+        "name": "PRIO"
+      },
+      {
+        "rank": 29,
+        "symbol": "CPFE3",
+        "name": "CPFL Energia"
+      },
+      {
+        "rank": 30,
+        "symbol": "GGBR3",
+        "name": "Gerdau"
+      },
+      {
+        "rank": 32,
+        "symbol": "CPLE3",
+        "name": "Copel"
+      },
+      {
+        "rank": 33,
+        "symbol": "EQTL3",
+        "name": "Equatorial"
+      },
+      {
+        "rank": 34,
+        "symbol": "SAUD3",
+        "name": "Bradsaúde"
+      },
+      {
+        "rank": 35,
+        "symbol": "VBBR3",
+        "name": "Vibra Energia"
+      },
+      {
+        "rank": 36,
+        "symbol": "CMIG3",
+        "name": "Cemig"
+      },
+      {
+        "rank": 38,
+        "symbol": "RENT3",
+        "name": "Localiza"
+      },
+      {
+        "rank": 40,
+        "symbol": "EGIE3",
+        "name": "Engie Brasil"
+      },
+      {
+        "rank": 41,
+        "symbol": "UGPA3",
+        "name": "Ultrapar"
+      },
+      {
+        "rank": 42,
+        "symbol": "MOTV3",
+        "name": "Motiva"
+      },
+      {
+        "rank": 43,
+        "symbol": "RAIL3",
+        "name": "Rumo"
+      },
+      {
+        "rank": 44,
+        "symbol": "RADL3",
+        "name": "Raia Drogasil"
+      },
+      {
+        "rank": 45,
+        "symbol": "ENGI11",
+        "name": "Energisa"
+      },
+      {
+        "rank": 48,
+        "symbol": "PSSA3",
+        "name": "Porto Seguro"
+      },
+      {
+        "rank": 49,
+        "symbol": "CMIN3",
+        "name": "CSN Mineração"
+      },
+      {
+        "rank": 50,
+        "symbol": "MBRF3",
+        "name": "MBRF Global Foods"
+      },
+      {
+        "rank": 51,
+        "symbol": "CEGR3",
+        "name": "Companhia Distribuidora de Gás do Rio de Janeiro"
+      },
+      {
+        "rank": 52,
+        "symbol": "CSMG3",
+        "name": "Copasa"
+      },
+      {
+        "rank": 53,
+        "symbol": "KLBN11",
+        "name": "Klabin"
+      },
+      {
+        "rank": 56,
+        "symbol": "ISAE3",
+        "name": "ISA Energia"
+      },
+      {
+        "rank": 58,
+        "symbol": "TOTS3",
+        "name": "TOTVS"
+      },
+      {
+        "rank": 59,
+        "symbol": "PASS3",
+        "name": "Compass Gás e Energia"
+      },
+      {
+        "rank": 60,
+        "symbol": "HYPE3",
+        "name": "Hypera"
+      },
+      {
+        "rank": 61,
+        "symbol": "CSAN3",
+        "name": "Cosan"
+      },
+      {
+        "rank": 62,
+        "symbol": "CGAS3",
+        "name": "Comgás"
+      },
+      {
+        "rank": 63,
+        "symbol": "GOAU3",
+        "name": "Metalúrgica Gerdau"
+      },
+      {
+        "rank": 65,
+        "symbol": "MULT3",
+        "name": "Multiplan"
+      },
+      {
+        "rank": 66,
+        "symbol": "ASAI3",
+        "name": "Assaí"
+      },
+      {
+        "rank": 67,
+        "symbol": "TAEE11",
+        "name": "Taesa"
+      },
+      {
+        "rank": 70,
+        "symbol": "ALOS3",
+        "name": "Allos"
+      },
+      {
+        "rank": 71,
+        "symbol": "AURE3",
+        "name": "Auren Energia"
+      },
+      {
+        "rank": 72,
+        "symbol": "FLRY3",
+        "name": "Fleury"
+      },
+      {
+        "rank": 73,
+        "symbol": "REDE3",
+        "name": "Rede Energia Participações"
+      },
+      {
+        "rank": 74,
+        "symbol": "SMFT3",
+        "name": "Smart Fit"
+      },
+      {
+        "rank": 75,
+        "symbol": "ALUP11",
+        "name": "Alupar"
+      },
+      {
+        "rank": 78,
+        "symbol": "CEEB3",
+        "name": "Coelba"
+      },
+      {
+        "rank": 79,
+        "symbol": "EQPA3",
+        "name": "Equatorial Pará"
+      },
+      {
+        "rank": 80,
+        "symbol": "SAPR11",
+        "name": "Sanepar"
+      },
+      {
+        "rank": 83,
+        "symbol": "ORVR3",
+        "name": "Orizon"
+      },
+      {
+        "rank": 84,
+        "symbol": "BNBR3",
+        "name": "Banco do Nordeste"
+      },
+      {
+        "rank": 85,
+        "symbol": "LREN3",
+        "name": "Lojas Renner"
+      },
+      {
+        "rank": 86,
+        "symbol": "GMAT3",
+        "name": "Grupo Mateus"
+      },
+      {
+        "rank": 87,
+        "symbol": "TFCO4",
+        "name": "Track & Field"
+      },
+      {
+        "rank": 88,
+        "symbol": "CYRE3",
+        "name": "Cyrela"
+      },
+      {
+        "rank": 90,
+        "symbol": "GGPS3",
+        "name": "GPS"
+      },
+      {
+        "rank": 91,
+        "symbol": "CURY3",
+        "name": "Cury"
+      },
+      {
+        "rank": 92,
+        "symbol": "SLCE3",
+        "name": "SLC Agrícola"
+      },
+      {
+        "rank": 93,
+        "symbol": "ALPA3",
+        "name": "Alpargatas"
+      },
+      {
+        "rank": 95,
+        "symbol": "MGLU3",
+        "name": "Magazine Luiza"
+      },
+      {
+        "rank": 96,
+        "symbol": "CBAV3",
+        "name": "CBA"
+      },
+      {
+        "rank": 97,
+        "symbol": "NATU3",
+        "name": "Natura"
+      },
+      {
+        "rank": 98,
+        "symbol": "JHSF3",
+        "name": "JHSF"
+      },
+      {
+        "rank": 99,
+        "symbol": "EKTR4",
+        "name": "Elektro Redes"
+      },
+      {
+        "rank": 100,
+        "symbol": "IGTI11",
+        "name": "Iguatemi"
+      },
+      {
+        "rank": 103,
+        "symbol": "ABCB4",
+        "name": "ABC Brasil"
+      },
+      {
+        "rank": 104,
+        "symbol": "CLSC3",
+        "name": "Celesc"
+      },
+      {
+        "rank": 106,
+        "symbol": "BRAP3",
+        "name": "Bradespar"
+      },
+      {
+        "rank": 108,
+        "symbol": "USIM3",
+        "name": "Usiminas"
+      },
+      {
+        "rank": 110,
+        "symbol": "BMEB3",
+        "name": "Banco Mercantil do Brasil"
+      },
+      {
+        "rank": 112,
+        "symbol": "BRAV3",
+        "name": "Brava Energia"
+      },
+      {
+        "rank": 113,
+        "symbol": "BRSR3",
+        "name": "Banrisul"
+      },
+      {
+        "rank": 115,
+        "symbol": "TTEN3",
+        "name": "3tentos"
+      },
+      {
+        "rank": 116,
+        "symbol": "FRAS3",
+        "name": "Frasle Mobility"
+      },
+      {
+        "rank": 117,
+        "symbol": "UNIP3",
+        "name": "Unipar"
+      },
+      {
+        "rank": 118,
+        "symbol": "ENMT3",
+        "name": "Energisa Mato Grosso"
+      },
+      {
+        "rank": 120,
+        "symbol": "SMTO3",
+        "name": "São Martinho"
+      },
+      {
+        "rank": 121,
+        "symbol": "MDIA3",
+        "name": "M. Dias Branco"
+      },
+      {
+        "rank": 122,
+        "symbol": "IRBR3",
+        "name": "IRB-Brasil"
+      },
+      {
+        "rank": 123,
+        "symbol": "DIRR3",
+        "name": "Direcional"
+      },
+      {
+        "rank": 124,
+        "symbol": "ECOR3",
+        "name": "EcoRodovias"
+      },
+      {
+        "rank": 125,
+        "symbol": "INTB3",
+        "name": "Intelbras"
+      },
+      {
+        "rank": 126,
+        "symbol": "HBSA3",
+        "name": "Hidrovias do Brasil"
+      },
+      {
+        "rank": 127,
+        "symbol": "CSNA3",
+        "name": "CSN"
+      },
+      {
+        "rank": 128,
+        "symbol": "DASA3",
+        "name": "Dasa"
+      },
+      {
+        "rank": 129,
+        "symbol": "SHUL3",
+        "name": "Schulz"
+      },
+      {
+        "rank": 130,
+        "symbol": "LIGT3",
+        "name": "Light"
+      },
+      {
+        "rank": 131,
+        "symbol": "AZUL3",
+        "name": "Azul"
+      },
+      {
+        "rank": 132,
+        "symbol": "POMO3",
+        "name": "Marcopolo"
+      },
+      {
+        "rank": 134,
+        "symbol": "LEVE3",
+        "name": "Mahle Metal Leve"
+      },
+      {
+        "rank": 135,
+        "symbol": "WHRL3",
+        "name": "Whirlpool"
+      },
+      {
+        "rank": 137,
+        "symbol": "OPCT3",
+        "name": "OceanPact"
+      },
+      {
+        "rank": 138,
+        "symbol": "SIMH3",
+        "name": "Simpar"
+      },
+      {
+        "rank": 139,
+        "symbol": "AUAU3",
+        "name": "Petz Cobasi"
+      },
+      {
+        "rank": 140,
+        "symbol": "VIVA3",
+        "name": "Vivara"
+      },
+      {
+        "rank": 141,
+        "symbol": "MILS3",
+        "name": "Mills"
+      },
+      {
+        "rank": 142,
+        "symbol": "COGN3",
+        "name": "Cogna"
+      },
+      {
+        "rank": 143,
+        "symbol": "VAMO3",
+        "name": "Vamos"
+      },
+      {
+        "rank": 144,
+        "symbol": "VULC3",
+        "name": "Vulcabras"
+      },
+      {
+        "rank": 145,
+        "symbol": "GRND3",
+        "name": "Grendene"
+      },
+      {
+        "rank": 146,
+        "symbol": "BEEF3",
+        "name": "Minerva"
+      },
+      {
+        "rank": 147,
+        "symbol": "AZZA3",
+        "name": "Azzas 2154"
+      },
+      {
+        "rank": 148,
+        "symbol": "CBEE3",
+        "name": "Ampla Energia"
+      },
+      {
+        "rank": 149,
+        "symbol": "BAZA3",
+        "name": "Banco da Amazônia"
+      },
+      {
+        "rank": 150,
+        "symbol": "BMGB4",
+        "name": "Banco BMG"
+      },
+      {
+        "rank": 151,
+        "symbol": "HAPV3",
+        "name": "Hapvida"
+      },
+      {
+        "rank": 152,
+        "symbol": "RIAA3",
+        "name": "Lojas Riachuelo"
+      },
+      {
+        "rank": 153,
+        "symbol": "CASN4",
+        "name": "Casan"
+      },
+      {
+        "rank": 154,
+        "symbol": "BEES3",
+        "name": "Banestes"
+      }
+    ]
+  },
+  "ibovespa": {
+    "valid_from": "2026-09-08",
+    "valid_through": "2026-12-31",
+    "security_count": 76,
+    "company_count": 74,
+    "source": "https://arquivos.b3.com.br/bdi/download/bdi/2026-10-29/BDI_02_20261029.pdf",
+    "symbols": [
+      "ABEV3",
+      "ALOS3",
+      "ASAI3",
+      "AURE3",
+      "AXIA3",
+      "AZZA3",
+      "B3SA3",
+      "BBAS3",
+      "BBDC3",
+      "BBDC4",
+      "BBSE3",
+      "BEEF3",
+      "BPAC11",
+      "BRAP4",
+      "BRAV3",
+      "CEAB3",
+      "CMIG4",
+      "CMIN3",
+      "COGN3",
+      "CPFE3",
+      "CPLE3",
+      "CSAN3",
+      "CSMG3",
+      "CSNA3",
+      "CURY3",
+      "CXSE3",
+      "CYRE3",
+      "DIRR3",
+      "EGIE3",
+      "EMBJ3",
+      "ENEV3",
+      "ENGI11",
+      "EQTL3",
+      "FLRY3",
+      "GGBR4",
+      "GOAU4",
+      "HAPV3",
+      "HYPE3",
+      "IGTI11",
+      "ISAE4",
+      "ITSA4",
+      "ITUB4",
+      "KLBN11",
+      "LREN3",
+      "MBRF3",
+      "MGLU3",
+      "MOTV3",
+      "MRVE3",
+      "MULT3",
+      "NATU3",
+      "PETR3",
+      "PETR4",
+      "POMO4",
+      "PRIO3",
+      "PSSA3",
+      "RADL3",
+      "RAIL3",
+      "RDOR3",
+      "RENT3",
+      "SANB11",
+      "SBSP3",
+      "SMFT3",
+      "SUZB3",
+      "TAEE11",
+      "TEND3",
+      "TIMS3",
+      "TOTS3",
+      "UGPA3",
+      "USIM5",
+      "VALE3",
+      "VAMO3",
+      "VBBR3",
+      "VIVA3",
+      "VIVT3",
+      "WEGE3",
+      "YDUQ3"
+    ]
+  }
+}

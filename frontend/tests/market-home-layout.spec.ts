@@ -118,7 +118,7 @@ for (const width of [1920, 1366, 1024, 768, 390, 320]) {
         expect(Math.abs(restoredChart!.y - restoredQuotes!.y)).toBeLessThan(4);
       }
       await page.locator('.market-directory-toggle').click();
-      await expect(page.locator('.stock-item')).toHaveCount(65);
+      await expect(page.locator('.stock-item')).toHaveCount(150);
       await expect(page.getByLabel('Buscar ação', { exact: true })).toBeVisible();
       if (width > 930) {
         const fields = await page.evaluate(() => {

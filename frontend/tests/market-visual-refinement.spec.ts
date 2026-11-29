@@ -59,7 +59,7 @@ for (const width of [1920, 1366, 1024, 768, 390, 320]) {
         if (view.id === 'overview') {
           const directory = page.locator('.market-directory-toggle');
           await directory.click();
-          await expect(page.locator('.stock-directory .stock-item')).toHaveCount(65);
+          await expect(page.locator('.stock-directory .stock-item')).toHaveCount(150);
           expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
         }
         if (view.id === 'company') {

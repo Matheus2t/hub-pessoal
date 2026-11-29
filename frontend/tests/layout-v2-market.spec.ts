@@ -12,7 +12,7 @@ for(const width of [1920,1366,768,390,320])test(`market terminal fixed and direc
  await expect(page.locator('.market-search')).toHaveCount(0);
  await expect(w.locator('[data-panel=panorama]')).toHaveAttribute('style',/span 4/);
  await page.locator('.market-directory-toggle').click();
- await expect(page.locator('.stock-item')).toHaveCount(65);
+ await expect(page.locator('.stock-item')).toHaveCount(150);
  await expect(page.getByLabel('Buscar ação',{exact:true})).toBeVisible();
  await page.reload();
  await expect(page.locator('.market-directory-toggle')).toHaveAttribute('aria-expanded','false');
