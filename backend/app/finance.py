@@ -11,6 +11,7 @@ class FinanceInput(BaseModel):
     capital: Decimal = Field(gt=0, le=1_000_000_000, max_digits=12, decimal_places=2)
     rate: Decimal = Field(ge=0, le=100)
     periods: int = Field(ge=1, le=600)
+    monthly_withdrawal: Decimal = Field(default=Decimal('0'), ge=0, le=1_000_000_000, max_digits=12, decimal_places=2)
     period_unit: Literal['months', 'years'] = 'months'
     rate_unit: Literal['monthly', 'annual'] = 'monthly'
 
@@ -31,12 +32,30 @@ def compute(kind: str, data: FinanceInput):
         capital = money(data.capital)
         rows = []
         if kind == 'simple':
-            previous = Decimal(0)
+            principal = capital
+            accrued_interest = Decimal('0.00')
+            gross_interest = Decimal('0.00')
+            raw_interest = Decimal(0)
+            total_withdrawn = Decimal('0.00')
+            withdrawal_shortfall = Decimal('0.00')
             for month in range(1, n + 1):
-                total = money(capital * rate * month)
-                rows.append(dict(month=month, interest=money(total-previous), deposit=Decimal(0), invested=capital, balance=capital+total))
-                previous = total
-            return dict(final_amount=capital+previous, total_invested=capital, total_interest=previous, evolution=rows)
+                raw_interest += principal * rate
+                next_gross_interest = money(raw_interest)
+                interest = money(next_gross_interest-gross_interest)
+                gross_interest = next_gross_interest
+                accrued_interest = money(accrued_interest+interest)
+                balance = money(principal+accrued_interest)
+                withdrawal = money(min(data.monthly_withdrawal, balance))
+                withdrawal_shortfall = money(withdrawal_shortfall+data.monthly_withdrawal-withdrawal)
+                from_interest = min(withdrawal, accrued_interest)
+                accrued_interest = money(accrued_interest-from_interest)
+                principal = money(principal-(withdrawal-from_interest))
+                total_withdrawn = money(total_withdrawn+withdrawal)
+                rows.append(dict(month=month, interest=interest, deposit=Decimal(0), withdrawal=withdrawal, invested=capital, balance=money(principal+accrued_interest)))
+            return dict(final_amount=money(principal+accrued_interest), total_invested=capital, total_interest=gross_interest, monthly_withdrawal=data.monthly_withdrawal, total_withdrawn=total_withdrawn, withdrawal_shortfall=withdrawal_shortfall, evolution=rows)
+        if data.monthly_withdrawal:
+            from fastapi import HTTPException
+            raise HTTPException(422, 'Retiradas mensais estão disponíveis apenas em juros simples.')
         payment = money(capital / n if rate == 0 else capital * rate / (1 - (1 + rate) ** -n))
         balance = capital
         total_interest = Decimal(0)

@@ -128,6 +128,7 @@ market-page.workspace-v2 { display: block; }
  .table-panel,.history-panel { margin: 0; }
 }
 finance-calculator.calculator-workspace .field-hint:not(.field-error) { display: none; }
+finance-calculator .investment-simulation .finance-fields { grid-template-columns:repeat(2,minmax(0,1fr)); }
 @media(max-width:600px) { .calculator-workspace {
  .metrics-grid { grid-template-columns: 1fr; gap: 18px; }
  metric-card { border-bottom: 1px solid var(--ws-border); padding-bottom: 12px; }
@@ -238,6 +239,7 @@ finance-calculator.calculator-workspace .field-hint:not(.field-error) { display:
 @media (min-width:901px) {
   /* With no chart, use the available width to form a balanced input/results pair. */
   finance-calculator .loan-simulation .finance-fields { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  finance-calculator .investment-simulation .finance-fields { grid-template-columns:repeat(2,minmax(0,1fr)); }
   finance-calculator .loan-summary { display:flex; flex-direction:column; }
   finance-calculator .loan-summary .metrics-grid { grid-template-columns:minmax(0,1fr); flex:1; align-content:space-evenly; gap:4px; }
   finance-calculator .loan-summary .metrics-grid > metric-card:not(:last-child) { padding:10px 0 12px; border:0; border-bottom:1px solid var(--line-soft); }
@@ -246,6 +248,7 @@ finance-calculator.calculator-workspace .field-hint:not(.field-error) { display:
   /* Before a result exists, give the form a full row instead of a blank side column. */
   panel-workspace[data-calculator-state="empty"] .simulation-panel .form-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
   panel-workspace[data-calculator-state="empty"] .simulation-panel .finance-fields { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  panel-workspace[data-calculator-state="empty"] finance-calculator .investment-simulation .finance-fields { grid-template-columns:repeat(2,minmax(0,1fr)); }
   panel-workspace[data-calculator-state="empty"] .simulation-panel .finance-extended-fields { grid-template-columns:repeat(4,minmax(0,1fr)); }
 }
 

@@ -34,6 +34,12 @@ const fieldDefinitions: {
     hint: "Valor investido todos os meses",
   },
   {
+    name: "monthly_withdrawal",
+    label: "Retirada mensal (opcional)",
+    unit: "R$",
+    hint: "Opcional. Retirada ao fim do mês, limitada ao saldo disponível.",
+  },
+  {
     name: "monthly_rate",
     label: "Taxa de juros mensal",
     unit: "% a.m.",
@@ -53,6 +59,7 @@ export class CompoundCalculator extends LightElement {
   @state() private values: Record<Field, string> = {
     initial_capital: "1.000,00",
     monthly_contribution: "300,00",
+    monthly_withdrawal: "0,00",
     monthly_rate: "10,0339",
     months: "2",
   };
@@ -176,6 +183,7 @@ export class CompoundCalculator extends LightElement {
     this.values = {
       initial_capital: "",
       monthly_contribution: "",
+      monthly_withdrawal: "",
       monthly_rate: "",
       months: "",
     };
@@ -278,24 +286,27 @@ export class CompoundCalculator extends LightElement {
                   glyph="chart"
                 ></metric-card
                 ><metric-card
-                  label="Total investido"
-                  .value=${this.result.total_invested}
+                  .label=${Number(this.result.monthly_withdrawal) > 0 ? "Total retirado" : "Total investido"}
+                  .value=${Number(this.result.monthly_withdrawal) > 0 ? this.result.total_withdrawn : this.result.total_invested}
                   detail=""
                   glyph="wallet"
                 ></metric-card
                 ><metric-card
-                  label="Juros acumulados"
+                  label="Juros gerados"
                   .value=${this.result.total_interest}
                   detail=""
                   tone="positive"
                   glyph="layers"
                 ></metric-card>
               </div>
-              <p class="result-explanation">Patrimônio final = capital inicial + aportes realizados + juros acumulados.</p>
+              <p class="result-explanation">${Number(this.result.monthly_withdrawal) > 0
+                ? 'Saldo final = capital + aportes + juros gerados − retiradas. A retirada ocorre ao fim do mês, depois dos juros, e é limitada ao saldo disponível.'
+                : 'Patrimônio final = capital inicial + aportes realizados + juros gerados.'}</p>
+              ${Number(this.result.withdrawal_shortfall) > 0 ? html`<p class="message" role="status">Ficou faltando, no total, ${money(this.result.withdrawal_shortfall)} para atender às retiradas; cada uma foi limitada ao saldo disponível.</p>` : nothing}
 ` : nothing}
       </section>
       <section slot="chart" class="workspace-panel">${this.result?html`<evolution-chart .rows=${this.result.evolution}></evolution-chart>`:nothing}</section>
-      <section slot="table" class="workspace-panel">${this.result?html`<results-table .rows=${this.result.evolution}></results-table>`:nothing}</section>
+      <section slot="table" class="workspace-panel">${this.result?html`<results-table .rows=${this.result.evolution} .showWithdrawals=${Number(this.result.monthly_withdrawal) > 0}></results-table>`:nothing}</section>
       <div slot="history">      ${this.history.length
         ? html`<section class="panel history-panel">
             <div class="panel-heading"><h2>Histórico de simulações</h2></div>

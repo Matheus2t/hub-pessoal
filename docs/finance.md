@@ -86,3 +86,22 @@ Implementadas na branch `codex/calculator-results-and-input-review`, criada sobr
 O controle de “Taxa informada”/“Período em” deixou de usar o `<select>` nativo e passou a exibir opções como botões segmentados. Removemos a borda destacada e o fundo em volta de todo o bloco do rótulo; a borda sutil agora fica apenas no conjunto clicável, sem abrir a lista branca do navegador. Aplica-se a Juros Compostos, Juros Simples, PRICE, SAC e Amortização. Conversões e cálculos não mudaram.
 
 **Validação:** typecheck, builds de JavaScript/CSS e `git diff --check` aprovados. Testes automatizados e revisão visual manual não foram executados. Publicado pelo PR #229 no commit `a4fc594f37f5724c0f95a547d9693c671db033f3`; deploy Vercel `dpl_7v6w5Z6hq64wAZLuL6EN97Pog2CU` ficou `READY`. A página, o CSS e o JavaScript responderam HTTP 200, e os assets publicados contêm o controle segmentado.
+
+## Retiradas mensais e evolução — 29/11/2026
+
+**Pedido confirmado pelo usuário:** destacar com borda clara o painel de evolução mês a mês, seguindo a imagem enviada, e permitir retiradas mensais em Juros Compostos e Juros Simples.
+
+### Regra da simulação
+
+- O campo **Retirada mensal** começa em zero. Quando informado, o valor é retirado ao fim de cada mês, após o cálculo dos juros. A retirada efetiva nunca excede o saldo disponível; o resultado informa o total solicitado que não pôde ser retirado.
+- Em **Juros Compostos**, os juros incidem sobre o saldo do início do mês; aporte e retirada são aplicados no fim do mês. A tabela registra a retirada efetiva. O total investido permanece sendo a soma bruta do capital inicial e dos aportes, enquanto “Juros gerados” soma os juros do período, mesmo quando parte deles é retirada.
+- Em **Juros Simples**, não há aportes. A cada mês, os juros incidem sobre o capital ainda aplicado, sem capitalização dos juros acumulados. A retirada usa primeiro os juros acumulados e depois reduz o capital. Essa convenção deixa explícito como uma retirada afeta os juros simples dos meses seguintes.
+- Os gráficos passam a calcular a série de juros pela soma dos juros mensais, para continuar representando o total gerado quando há retiradas.
+- A borda clara usa o token monocromático de texto e fica no contorno do painel de evolução mensal; os seletores de taxa e prazo permanecem sem alteração.
+- O histórico SQLAlchemy registra também a retirada mensal. A migration Alembic `002_add_monthly_withdrawal` adiciona a coluna com zero para registros existentes. Ambientes com `DATABASE_URL` precisam executar `alembic -c backend/alembic.ini upgrade head` manualmente antes de gravar novas simulações; a implantação Vercel documentada não executa migrations e mantém histórico público desativado.
+
+**Implementação:** branch `codex/calculator-monthly-withdrawals`. Juros Compostos, Juros Simples, esquema da API, tabela mensal, gráfico, persistência e esta documentação foram atualizados. Ainda não publicado.
+
+**Validações executadas:** `npm run typecheck`, `npm run build:js`, `npm run build:css`, `python -m compileall -q backend/app backend/migrations` e `git diff --check` concluíram com sucesso. A conferência de histórico Alembic não pôde ser executada porque o pacote `alembic` não está instalado neste runtime. Não foram executados testes automatizados nem revisão visual manual; portanto, a apresentação e os cenários financeiros ainda precisam de revisão antes da publicação.
+
+**Próximos passos:** revisar visualmente o painel mensal e confirmar se a convenção de retirada em juros simples atende à expectativa; executar testes direcionados da API e das duas interfaces; depois avaliar merge, migration do banco quando aplicável e publicação.
