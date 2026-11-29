@@ -34,4 +34,4 @@ Na branch `codex/calculator-results-and-input-review` (base `main` em `0b4d5e5`)
 
 Na Amortização, os campos extras e o modo de aplicação ficam agrupados em “Amortização extra (opcional)”. O resumo da seção informa os valores ativos mesmo quando recolhida. O campo do mês só é mostrado para um valor único positivo. Os cálculos permanecem inalterados.
 
-Validações executadas: `npm run typecheck`, `npm run build:css` e `npm run build:js`, todos aprovados. Não foram executadas as suítes de testes nem feita revisão visual em navegador. Publicação não confirmada.
+Validações: `npm run typecheck`, `npm run build:css` e `npm run build:js` aprovados; 38/38 testes da suíte específica de calculadoras passaram no GitHub Actions. Na hora da publicação, a comparação geral candidate ainda estava executando. Não houve revisão manual visual em navegador. PR #225 foi incorporado no commit `20cd909` e publicado em produção pelo Vercel. Próximos passos: revisar uso real e identificar campos confusos ou excesso de informação antes de planejar novas calculadoras.
