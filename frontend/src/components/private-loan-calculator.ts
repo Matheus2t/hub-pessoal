@@ -90,9 +90,9 @@ export class PrivateLoanCalculator extends LightElement {
     const rateText = (rate: string) => `${new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 8 }).format(Number(rate))}%`;
     return html`<div class="ws-page-heading"><h1>Empréstimo privado</h1></div>
       <panel-workspace fixed-layout .area=${'calculator-private-loan'} .panels=${[
-        { id: 'form', title: 'Simulação', required: true, essential: true, size: 'small', resizable: false, role: 'form' },
+        { id: 'form', title: 'Simulação', required: true, essential: true, size: 'large', resizable: false, role: 'form' },
         { id: 'empty', title: 'Resultados', required: true, available: !result, size: 'medium', resizable: false },
-        { id: 'summary', title: 'Resumo do contrato', essential: true, available: !!result, size: 'medium' },
+        { id: 'summary', title: 'Resumo do contrato', essential: true, available: !!result, size: 'large' },
         { id: 'table', title: 'Evolução mês a mês', available: !!result, size: 'large' },
       ]}>
         <section slot="form" class="workspace-panel simulation-panel private-loan-simulation" aria-label="Dados do empréstimo privado">
