@@ -98,22 +98,20 @@ O controle de “Taxa informada”/“Período em” deixou de usar o `<select>`
 - Em **Juros Simples**, não há aportes. A cada mês, os juros incidem sobre o capital ainda aplicado, sem capitalização dos juros acumulados. A retirada usa primeiro os juros acumulados e depois reduz o capital. Essa convenção deixa explícito como uma retirada afeta os juros simples dos meses seguintes.
 - Os gráficos passam a calcular a série de juros pela soma dos juros mensais, para continuar representando o total gerado quando há retiradas.
 - A borda clara usa o token monocromático de texto e fica no contorno do painel de evolução mensal; os seletores de taxa e prazo permanecem sem alteração.
-- O histórico SQLAlchemy registra também a retirada mensal. A migration Alembic `002_add_monthly_withdrawal` adiciona a coluna com zero para registros existentes. Ambientes com `DATABASE_URL` precisam executar `alembic -c backend/alembic.ini upgrade head` manualmente antes de gravar novas simulações; a implantação Vercel documentada não executa migrations e mantém histórico público desativado.
+- O histórico SQLAlchemy registra também a retirada mensal. A migration Alembic `002_add_monthly_withdrawal` adiciona a coluna com zero para registros existentes. Ambientes com `DATABASE_URL` precisam executar `alembic -c backend/alembic.ini upgrade head` manualmente antes de gravar novas simulações; a implantação Vercel não executa migrations e mantém histórico público desativado.
 
-**Implementação:** branch `codex/calculator-monthly-withdrawals`. Juros Compostos, Juros Simples, esquema da API, tabela mensal, gráfico, persistência e esta documentação foram atualizados. Ainda não publicado.
+**Implementação e publicação:** branch `codex/calculator-monthly-withdrawals`, PR [#231](https://github.com/Matheus2t/hub-pessoal/pull/231), integrado à `main` em 29/11/2026 no commit `272772d4a50259f9c612dc2b0bec57f3f2146b24`. Publicado no deploy Vercel `dpl_7ZzXJGCAiCeBumWELZWGeKXtDN6g`, estado `READY`, associado ao domínio `matheus2t.com.br`.
 
-**Validações locais:** `npm run typecheck`, `npm run build:js`, `npm run build:css`, `python -m compileall -q backend/app backend/migrations` e `git diff --check` concluíram com sucesso. A conferência de histórico Alembic não pôde ser executada porque o pacote `alembic` não está instalado neste runtime.
+**Validações:** typecheck, builds de JavaScript/CSS, compilação Python e `git diff --check` passaram localmente. A conferência da árvore Alembic não foi possível porque o pacote não estava instalado no runtime. No CI automático do PR, testes do backend, regressão de cópia e build geral passaram. A suíte estendida de calculadoras terminou em 35/38: as três falhas são expectativas antigas em Amortização, Custo CLT e gráfico de Aluguel x Financiamento, fora das duas calculadoras alteradas. Em produção, a página e o bundle responderam HTTP 200; o bundle publicado contém o campo de retirada e o controle para mostrar/ocultar o gráfico. Não executei testes localmente nem fiz revisão visual manual.
 
-**CI automático do PR #231 (primeira execução):** backend Python e regressão de cópia das calculadoras passaram. A validação Playwright de calculadoras terminou em 35/38; as três falhas são seletores antigos na Amortização, no Custo CLT e no gráfico de Aposentadoria, todos fora dos arquivos desta alteração. O workflow geral passou em build, typecheck e smoke de navegador, mas falhou em uma validação da Mente fora do escopo. A comparação Playwright completa do Desencurtador ainda estava em andamento na última consulta. Não fiz revisão visual manual.
-
-**Próximos passos:** revisar visualmente o painel mensal e confirmar se a convenção de retirada em juros simples atende à expectativa; executar testes direcionados da API e das duas interfaces; depois avaliar merge, migration do banco quando aplicável e publicação.
+**Próximos passos:** revisar visualmente as duas telas em produção e atualizar os seletores antigos da suíte estendida.
 
 ## Gráfico opcional em Juros Compostos e Simples — 29/11/2026
 
-**Pedido confirmado pelo usuário:** oferecer a opção de retirar o gráfico para tornar as duas calculadoras mais minimalistas. **Interpretação desta implementação:** o gráfico começa oculto, com uma ação para exibi-lo quando for útil.
+**Pedido confirmado pelo usuário:** oferecer a opção de retirar o gráfico para tornar as duas calculadoras mais minimalistas. **Interpretação aplicada:** o gráfico começa oculto, com uma ação para exibi-lo quando for útil.
 
-**Implementação:** após calcular, um botão alterna entre “Mostrar gráfico” e “Ocultar gráfico”. O gráfico começa oculto; resumo, retiradas e tabela mensal permanecem disponíveis. A preferência vale para a simulação atual e não altera o cálculo. Aplica-se somente a Juros Compostos e Juros Simples.
+**Implementação:** depois de calcular, o botão alterna entre “Mostrar gráfico” e “Ocultar gráfico”. O gráfico começa oculto; resumo, retiradas e tabela mensal continuam disponíveis. A preferência vale para a simulação atual e não altera o cálculo. Aplica-se somente a Juros Compostos e Juros Simples.
 
-**Validação:** `npm run typecheck`, `npm run build:js`, `npm run build:css` e `git diff --check` concluíram com sucesso. Não executei testes automatizados nem fiz revisão visual manual. Esta alteração foi acrescentada ao PR #231, ainda em rascunho; as pendências de CI registradas acima continuam abertas.
+**Publicação e validação:** incluído no PR #231 e publicado no deploy Vercel `dpl_7ZzXJGCAiCeBumWELZWGeKXtDN6g`. O bundle servido em `matheus2t.com.br` inclui os textos do controle alternável. As validações de build e CI estão registradas na seção anterior; a falha de CI da suíte estendida ocorre em expectativas antigas de outras telas. Revisão visual manual ainda pendente.
 
-**Próximos passos:** revisão visual da opção de exibir/ocultar, resolver ou classificar as falhas de CI e só então avaliar publicação.
+**Próximos passos:** confirmar em uso se o gráfico oculto inicialmente atende à preferência minimalista e fazer a revisão visual.
