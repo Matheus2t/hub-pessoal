@@ -266,17 +266,18 @@ export class CompoundCalculator extends LightElement {
         </form>
       </section>
       <section slot="empty" class="workspace-panel calculator-empty" aria-live="polite"><div><h2>Resultados</h2><p>${this.loading?'Preparando sua simulação…':'Preencha os campos e simule.'}</p></div></section>
-      <section slot="summary" class="workspace-panel" aria-live="polite" aria-busy=${this.loading}>
+      <section slot="summary" class="workspace-panel interest-summary" aria-live="polite" aria-busy=${this.loading}>
         ${this.result ? html`<div class="section-heading result-heading">
                 <div>
                   <p class="eyebrow">SEU CENÁRIO</p>
                   <h2>Resultados</h2>
                 </div>
-                <span class="result-status ${this.stale ? "stale" : ""}"
+                <div class="result-actions"><span class="result-status ${this.stale ? "stale" : ""}"
                   >${icon(this.stale ? "info" : "check")}${this.stale
                     ? "Parâmetros alterados. Simule novamente."
-                    : "Simulação concluída"}</span
-                >
+                    : "Simulação concluída"}</span>
+                  <button type="button" class="button secondary chart-toggle" aria-controls="compound-evolution-chart" aria-expanded=${this.showChart} @click=${() => this.showChart = !this.showChart}>${this.showChart ? 'Ocultar gráfico' : 'Mostrar gráfico'}</button>
+                </div>
               </div>
               <div class="metrics-grid">
                 <metric-card
@@ -304,7 +305,6 @@ export class CompoundCalculator extends LightElement {
                 ? 'Saldo final = capital + aportes + juros gerados − retiradas. A retirada ocorre ao fim do mês, depois dos juros, e é limitada ao saldo disponível.'
                 : 'Patrimônio final = capital inicial + aportes realizados + juros gerados.'}</p>
               ${Number(this.result.withdrawal_shortfall) > 0 ? html`<p class="message" role="status">Ficou faltando, no total, ${money(this.result.withdrawal_shortfall)} para atender às retiradas; cada uma foi limitada ao saldo disponível.</p>` : nothing}
-              <button type="button" class="button secondary chart-toggle" aria-controls="compound-evolution-chart" aria-expanded=${this.showChart} @click=${() => this.showChart = !this.showChart}>${this.showChart ? 'Ocultar gráfico' : 'Mostrar gráfico'}</button>
 ` : nothing}
       </section>
       <section id="compound-evolution-chart" slot="chart" class="workspace-panel">${this.result?html`<evolution-chart .rows=${this.result.evolution}></evolution-chart>`:nothing}</section>

@@ -115,3 +115,15 @@ O controle de “Taxa informada”/“Período em” deixou de usar o `<select>`
 **Publicação e validação:** incluído no PR #231 e publicado no deploy Vercel `dpl_7ZzXJGCAiCeBumWELZWGeKXtDN6g`. O bundle servido em `matheus2t.com.br` inclui os textos do controle alternável. As validações de build e CI estão registradas na seção anterior; a falha de CI da suíte estendida ocorre em expectativas antigas de outras telas. Revisão visual manual ainda pendente.
 
 **Próximos passos:** confirmar em uso se o gráfico oculto inicialmente atende à preferência minimalista e fazer a revisão visual.
+
+## Resumo compacto sem gráfico — 29/11/2026
+
+**Pedido confirmado pelo usuário:** quando o gráfico estiver oculto nas calculadoras de Juros Compostos e Juros Simples, remover o grande espaço escuro vazio e reorganizar o resultado para continuar limpo e informativo.
+
+**Implementação:** no estado sem gráfico, o painel de resultados deixa de esticar até a altura do formulário e passa a ocupar somente a altura do conteúdo. O botão “Mostrar gráfico” foi movido para a linha do título/status, junto às ações do resumo. A composição com o gráfico aberto permanece no layout anterior. Alterados `compound-calculator.ts`, `finance-calculator.ts` e `_workspace.scss` na branch `codex/calculator-summary-without-chart`.
+
+**Validações:** `npm run typecheck`, `npm run build:js`, `npm run build:css` e `git diff --check` passaram. Não executei testes automatizados nem fiz revisão visual em navegador nesta etapa.
+
+**Estado:** implementado e validado localmente; ainda não publicado.
+
+**Próximos passos:** revisar as duas telas em preview e, após confirmação do usuário, publicar.

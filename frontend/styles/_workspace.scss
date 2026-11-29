@@ -119,6 +119,8 @@ market-page.workspace-v2 { display: block; }
  .result-heading { margin: 0 0 16px; gap: 12px; flex-wrap: wrap; }
  .result-heading h2 { font-size: 17px; }
  .result-status { font-size: 12px; }
+ .result-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+ .result-actions .chart-toggle { margin: 0; }
  .metrics-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; margin: 0; border: 0; padding: 0; background: transparent; }
  .metric-card,.metric-card.accent,.metric-card:not(.accent) { padding: 0; border: 0; background: transparent; min-width: 0; }
  .metric-card strong,.metric-card.accent strong { font-size: clamp(21px,2vw,30px); overflow-wrap: anywhere; }
@@ -201,6 +203,14 @@ finance-calculator .investment-simulation .finance-fields { grid-template-column
 
 /* Calculator result rows share one height without leaving a void under the form. */
 .ws-grid[data-area^="calculator-"] { align-items:stretch; }
+
+/* With the interest chart closed, keep its result summary at content height. */
+.ws-grid[data-area="calculator-compound"][data-layout="results-summary"] .ws-cell[data-panel="summary"],
+.ws-grid[data-area="calculator-simple"][data-layout="results-summary"] .ws-cell[data-panel="summary"] { align-self:start; }
+.calculator-workspace panel-workspace[data-calculator-state="results-summary"] > .workspace-panel:is(.interest-summary,.investment-summary) {
+ height:auto;
+ min-height:0;
+}
 
 /* Calculator result rows use the same height for the form and its output group. */
 .calculator-workspace .simulation-panel { display:flex; flex-direction:column; }
