@@ -22,6 +22,7 @@ export class FinanceCalculator extends LightElement {
   @state() private error = '';
   @state() private loading = false;
   @state() private stale = false;
+  @state() private showChart = false;
   @state() private result?: CalculationResult | LoanResult;
   @state() private tablePage = 0;
   private controller?: AbortController;
@@ -29,7 +30,7 @@ export class FinanceCalculator extends LightElement {
   disconnectedCallback() { super.disconnectedCallback(); this.controller?.abort(); }
   protected willUpdate(changes: Map<PropertyKey, unknown>) {
     if (changes.has('kind')) {
-      this.controller?.abort(); this.result = undefined; this.error = ''; this.stale = false; this.tablePage = 0;
+      this.controller?.abort(); this.result = undefined; this.error = ''; this.stale = false; this.showChart = false; this.tablePage = 0;
       this.values = { capital: '1.000,00', rate: this.kind === 'simple' ? '12' : '12,68250301', periods: '1', monthly_withdrawal: '0,00' };
       this.periodUnit = 'years'; this.rateUnit = 'annual';
     }
@@ -95,7 +96,7 @@ export class FinanceCalculator extends LightElement {
         {id:'form',title:'Simulação',required:true,essential:true,size:'small',resizable:false,role:'form'},
         {id:'empty',title:'Resultados',required:true,available:!result,size:'medium',resizable:false},
         {id:'summary',title:'Resumo financeiro',essential:true,available:!!result,size:'medium'},
-        {id:'chart',title:'Gráfico de evolução',essential:true,available:!!investment,size:'medium',hint:'Disponível em juros simples'},
+        {id:'chart',title:'Gráfico de evolução',essential:true,available:!!investment && this.showChart,size:'medium',hint:'Disponível em juros simples'},
         {id:'table',title:simple?'Tabela mensal':'Parcelas e saldo devedor',available:!!result,size:'large'}
       ]}>
       <section slot="form" class="workspace-panel simulation-panel ${simple ? 'investment-simulation' : 'loan-simulation'}" aria-label="Simulação">
@@ -129,8 +130,9 @@ export class FinanceCalculator extends LightElement {
               : 'Juros simples são calculados sobre o capital inicial, sem aportes. Uma retirada pode ser informada para cada mês.'
             : `Total a pagar = soma das parcelas calculadas pelo sistema ${this.kind.toUpperCase()}.`}</p>
           ${investment && Number(investment.withdrawal_shortfall) > 0 ? html`<p class="message" role="status">Ficou faltando, no total, ${money(investment.withdrawal_shortfall)} para atender às retiradas; cada uma foi limitada ao saldo disponível.</p>` : nothing}
+          ${simple ? html`<button type="button" class="button secondary chart-toggle" aria-controls="simple-evolution-chart" aria-expanded=${this.showChart} @click=${() => this.showChart = !this.showChart}>${this.showChart ? 'Ocultar gráfico' : 'Mostrar gráfico'}</button>` : nothing}
 `:nothing}</section>
-      <section slot="chart" class="workspace-panel">${investment?html`<evolution-chart .rows=${investment.evolution}></evolution-chart>`:nothing}</section>
+      <section id="simple-evolution-chart" slot="chart" class="workspace-panel">${investment?html`<evolution-chart .rows=${investment.evolution}></evolution-chart>`:nothing}</section>
       <section slot="table" class="workspace-panel">
         ${investment?html`<results-table .rows=${investment.evolution} .showWithdrawals=${simple && Number(investment.monthly_withdrawal) > 0}></results-table>`:nothing}
           ${loan ? html`<details class="results-details loan-schedule-details">

@@ -107,3 +107,13 @@ O controle de “Taxa informada”/“Período em” deixou de usar o `<select>`
 **CI automático do PR #231 (primeira execução):** backend Python e regressão de cópia das calculadoras passaram. A validação Playwright de calculadoras terminou em 35/38; as três falhas são seletores antigos na Amortização, no Custo CLT e no gráfico de Aposentadoria, todos fora dos arquivos desta alteração. O workflow geral passou em build, typecheck e smoke de navegador, mas falhou em uma validação da Mente fora do escopo. A comparação Playwright completa do Desencurtador ainda estava em andamento na última consulta. Não fiz revisão visual manual.
 
 **Próximos passos:** revisar visualmente o painel mensal e confirmar se a convenção de retirada em juros simples atende à expectativa; executar testes direcionados da API e das duas interfaces; depois avaliar merge, migration do banco quando aplicável e publicação.
+
+## Gráfico opcional em Juros Compostos e Simples — 29/11/2026
+
+**Pedido confirmado pelo usuário:** oferecer a opção de retirar o gráfico para tornar as duas calculadoras mais minimalistas. **Interpretação desta implementação:** o gráfico começa oculto, com uma ação para exibi-lo quando for útil.
+
+**Implementação:** após calcular, um botão alterna entre “Mostrar gráfico” e “Ocultar gráfico”. O gráfico começa oculto; resumo, retiradas e tabela mensal permanecem disponíveis. A preferência vale para a simulação atual e não altera o cálculo. Aplica-se somente a Juros Compostos e Juros Simples.
+
+**Validação:** `npm run typecheck`, `npm run build:js`, `npm run build:css` e `git diff --check` concluíram com sucesso. Não executei testes automatizados nem fiz revisão visual manual. Esta alteração foi acrescentada ao PR #231, ainda em rascunho; as pendências de CI registradas acima continuam abertas.
+
+**Próximos passos:** revisão visual da opção de exibir/ocultar, resolver ou classificar as falhas de CI e só então avaliar publicação.
