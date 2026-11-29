@@ -58,6 +58,6 @@ Implementadas na branch `codex/calculator-results-and-input-review`, criada sobr
 - Campos de amortização extra foram organizados como opcionais e a seção passou a indicar os valores que estão ativos.
 - Nenhuma fórmula ou regra financeira foi alterada.
 
-**Validações:** `npm run typecheck`, `npm run build:css` e `npm run build:js` aprovados; workflow de calculadoras aprovou 38/38 testes Playwright. A comparação geral passou na revisão base; a execução candidate ainda estava em andamento no momento da publicação. Não houve revisão manual visual em navegador.
+**Validações:** `npm run typecheck`, `npm run build:css` e `npm run build:js` aprovados; workflow específico de calculadoras passou em 38/38 testes Playwright. A comparação geral concluiu com 62 falhas na base e 68 na versão proposta; as 6 adicionais eram do `calculator-panel-alignment.spec.ts`, que esperava cronogramas recolhidos visíveis e usava o título antigo do comparador. Os seletores desses testes foram atualizados no commit `df16b9d`; a suíte geral ainda não foi executada novamente. Não houve revisão manual visual em navegador.
 
-**Publicado:** sim. PR #225 incorporado em `20cd909` e publicado em produção no Vercel. Próximos passos: revisar as calculadoras existentes pelo uso real, anotar campos confusos e excesso de informação e só então decidir se faz sentido planejar ferramentas novas.
+**Publicado:** sim. PR #225 incorporado no commit `20cd909` e publicado em produção no Vercel. Próximos passos: rerodar a comparação completa com os testes alinhados à interface e revisar as calculadoras existentes pelo uso real antes de planejar ferramentas novas.
