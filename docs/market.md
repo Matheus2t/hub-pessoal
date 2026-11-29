@@ -151,3 +151,10 @@ Publicado em 29/11/2026 pelo PR #247, integrado à `main` no commit `e2cb1618c23
 A comparação passa a ocupar a largura completa abaixo da faixa de controles. Empresa A, Empresa B e exercício comum ficam alinhados no desktop; em telas estreitas, os campos se empilham. O ajuste evita comprimir a tabela ao lado da seleção e mantém os indicadores, cálculos, dados e detalhes recolhidos.
 
 Arquivo: `frontend/styles/_market.scss`. Publicado pelo PR #248, integrado na `main` no commit `a05a37797807ccbca046787805674a75d455d452`. Deploy Vercel `dpl_HfyisyoXNeKhWeE259Vkw7EtJxty` ficou READY e recebeu os aliases `matheus2t.com.br` e `matheus2t.vercel.app`; a página publicada foi conferida visualmente em desktop. `npm run build` (inclui typecheck) e `git diff --check` passaram localmente. Playwright, testes Python e inspeção visual em celular não foram executados. Checkpoint pré-alteração: branch `checkpoint/stock-comparison-responsive-prod-before-2026-11-29`, commit-base `17f9d6391a1f88847d097ffe8a861a381b229734` (produção anterior). Produção anterior: deploy `dpl_BXExzcai9RuiL21B8U3eUbGAVj74`, READY em `matheus2t.com.br`, commit `17f9d6391a1f88847d097ffe8a861a381b229734`.
+
+
+## Gráficos do comparador — 29/11/2026
+
+A evolução histórica identifica cada série por Empresa A/B, ticker e nome da companhia; linha, marcador e cartão de leitura usam a mesma cor. Foram ajustados contraste e legibilidade nos temas claro e escuro. Dados, cálculos, controles, tabela e demais áreas do comparador permaneceram inalterados.
+
+Arquivos: `frontend/src/components/financial-comparison.ts` e `frontend/styles/_market.scss`. Publicado pelo PR #251, integrado em `main` no commit `2f34488bbeaaa504b98907c7f7b4c22fa7335b08`. Deploy Vercel `dpl_6jzQLySHbvNAiVvSX99vCupkQqoz` ficou READY e recebeu `matheus2t.com.br` e `matheus2t.vercel.app`; o comparador foi conferido visualmente no domínio de produção. `npm run build` (inclui typecheck) passou. Playwright e testes Python não foram executados. Checkpoint anterior: `checkpoint/comparison-charts-before-2026-11-29`, commit-base `abbf3b0605015e35ff0717afadb17ba8de9ae529`.
