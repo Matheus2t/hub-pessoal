@@ -21,4 +21,4 @@ O prazo padrão pode ser escolhido diretamente: **6 meses, 1, 2, 3, 5 ou 10 anos
 
 ## Refinamento da tabela mensal — 29/11/2026
 
-Na branch `codex/calculators-annual-default-and-clarity` (base `origin/main` em `e8528e6`), o contêiner rolável da evolução mês a mês recebeu uma borda externa destacada e cantos arredondados, usando o token visual `--border-highlight`. Cálculos e dados da tabela não mudaram. Build JS e CSS aprovados; testes automatizados e revisão manual no navegador não executados/concluídos. Não publicado.
+No commit `bdc3154`, na branch `codex/calculators-annual-default-and-clarity` (base `origin/main` em `e8528e6`), o contêiner rolável da evolução mês a mês recebeu uma borda externa destacada e cantos arredondados, usando o token visual `--border-highlight`. Cálculos e dados da tabela não mudaram. Build JS e CSS aprovados; testes automatizados e revisão manual no navegador não executados/concluídos. Não publicado.

@@ -40,7 +40,7 @@ Validações: `npm run typecheck`, `npm run build:css` e `npm run build:js` apro
 
 ## Revisão visual e clareza dos campos — 29/11/2026
 
-**Estado desta etapa:** implementado na branch `codex/calculators-annual-default-and-clarity`, baseada em `origin/main` no commit `e8528e6`. Não publicado.
+**Estado desta etapa:** implementado no commit `bdc3154`, na branch `codex/calculators-annual-default-and-clarity`, baseada em `origin/main` no commit `e8528e6`. Não publicado.
 
 - **Aposentadoria:** gráfico removido para reduzir informação na tela inicial; resumo, explicação curta e tabela mensal recolhida permanecem.
 - **Aluguel x Financiamento:** o usuário considera o layout inicial confuso e pediu para simplificá-lo. Redesign adiado para a próxima etapa, conforme “depois a gente arruma”.
