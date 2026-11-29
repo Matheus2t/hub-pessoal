@@ -132,10 +132,10 @@ O controle de “Taxa informada”/“Período em” deixou de usar o `<select>`
 
 **Pedido confirmado pelo usuário:** aproximar a simulação do arranjo horizontal da tela inicial e reduzir a largura dos campos monetários para os parâmetros caberem na mesma linha em telas largas.
 
-**Implementação:** nas telas iniciais e no estado com resultado sem gráfico, a simulação passa a ocupar uma linha larga; no resultado, o resumo vem logo abaixo. Em telas largas, os cinco campos de Juros Compostos e os quatro de Juros Simples cabem em uma linha. Em larguras menores, os campos quebram de forma progressiva para três, duas ou uma coluna. Ao exibir o gráfico, o arranjo anterior do formulário e dos resultados é mantido. Arquivos: `compound-calculator.ts` e `_workspace.scss`, branch `codex/calculator-horizontal-simulation`, código no commit `724163a5851ceaffa7f5b72f1e97bcc4d8de8c6b`.
+**Implementação e publicação:** nas telas iniciais e no estado sem gráfico após a simulação, a simulação ocupa uma faixa de largura total; o resumo fica logo abaixo. Em telas largas, os cinco campos de Juros Compostos e os quatro de Juros Simples cabem em uma linha; em telas menores, a grade se adapta. Ao exibir o gráfico, o layout anterior dos resultados é mantido. Arquivos: `compound-calculator.ts` e `_workspace.scss`, branch `codex/calculator-horizontal-simulation`, implementação no commit `724163a5851ceaffa7f5b72f1e97bcc4d8de8c6b`. PR #233 integrado à `main` em 29/11/2026 no commit `0a118e10e077b31abcedf9d01dc5e07397f0ebcf`. Publicado no deploy Vercel `dpl_67KHytthHMGGUWRJ5nGJ5MTLGiSB`, estado `READY`, associado ao domínio `matheus2t.com.br`.
 
-**Validações:** `npm run typecheck`, `npm run build:js`, `npm run build:css` e `git diff --check` passaram localmente. Não executei testes automatizados nem fiz revisão visual em navegador.
+**Validações:** `npm run typecheck`, `npm run build:js`, `npm run build:css` e `git diff --check` passaram localmente. No CI do PR, build e regressão de cópia passaram; a comparação automatizada do Desencurtador ainda estava em andamento na última consulta. Não executei testes localmente nem fiz revisão visual em navegador. Em produção, a página, o bundle e o CSS responderam HTTP 200; o bundle e o CSS contêm os seletores para o formulário horizontal e o estado sem gráfico.
 
-**Estado:** implementado e validado localmente; ainda não publicado.
+**Estado:** implementado, validado e publicado.
 
-**Próximos passos:** revisar o layout em preview em desktop e celular; publicar somente após pedido explícito.
+**Próximos passos:** revisar visualmente as duas telas em desktop e celular e ajustar se a proporção dos campos precisar de refinamento.
