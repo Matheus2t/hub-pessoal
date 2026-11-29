@@ -118,7 +118,7 @@ export class FinanceCalculator extends LightElement {
       </section>
 
       <section slot="empty" class="workspace-panel calculator-empty" aria-live="polite"><div><h2>Resultados</h2><p>${this.loading?'Calculando…':'Preencha os campos e calcule.'}</p></div></section>
-      <section slot="summary" class="workspace-panel ${simple ? 'investment-summary' : 'loan-summary'}" aria-live="polite" aria-busy=${this.loading}>${result?html`<div class="section-heading result-heading"><h2>Resultados</h2><span class="result-status">${this.stale ? 'Valores alterados. Calcule novamente.' : 'Simulação concluída'}</span></div>
+      <section slot="summary" class="workspace-panel ${simple ? 'investment-summary' : 'loan-summary'}" aria-live="polite" aria-busy=${this.loading}>${result?html`<div class="section-heading result-heading"><h2>Resultados</h2><div class="result-actions"><span class="result-status">${this.stale ? 'Valores alterados. Calcule novamente.' : 'Simulação concluída'}</span>${simple ? html`<button type="button" class="button secondary chart-toggle" aria-controls="simple-evolution-chart" aria-expanded=${this.showChart} @click=${() => this.showChart = !this.showChart}>${this.showChart ? 'Ocultar gráfico' : 'Mostrar gráfico'}</button>` : nothing}</div></div>
           <div class="metrics-grid">
             <metric-card tone="accent" .label=${simple ? 'Valor final' : 'Total a pagar'} .value=${investment?.final_amount ?? loan?.total_paid}></metric-card>
             <metric-card .label=${simple && Number(investment?.monthly_withdrawal) > 0 ? 'Total retirado' : simple ? 'Capital inicial' : 'Primeira parcela'} .value=${simple && Number(investment?.monthly_withdrawal) > 0 ? investment?.total_withdrawn : investment?.total_invested ?? loan?.first_payment}></metric-card>
@@ -130,7 +130,6 @@ export class FinanceCalculator extends LightElement {
               : 'Juros simples são calculados sobre o capital inicial, sem aportes. Uma retirada pode ser informada para cada mês.'
             : `Total a pagar = soma das parcelas calculadas pelo sistema ${this.kind.toUpperCase()}.`}</p>
           ${investment && Number(investment.withdrawal_shortfall) > 0 ? html`<p class="message" role="status">Ficou faltando, no total, ${money(investment.withdrawal_shortfall)} para atender às retiradas; cada uma foi limitada ao saldo disponível.</p>` : nothing}
-          ${simple ? html`<button type="button" class="button secondary chart-toggle" aria-controls="simple-evolution-chart" aria-expanded=${this.showChart} @click=${() => this.showChart = !this.showChart}>${this.showChart ? 'Ocultar gráfico' : 'Mostrar gráfico'}</button>` : nothing}
 `:nothing}</section>
       <section id="simple-evolution-chart" slot="chart" class="workspace-panel">${investment?html`<evolution-chart .rows=${investment.evolution}></evolution-chart>`:nothing}</section>
       <section slot="table" class="workspace-panel">
