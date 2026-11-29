@@ -200,18 +200,18 @@ O controle de “Taxa informada”/“Período em” deixou de usar o `<select>`
 
 **CI inicial:** build, typecheck, backend nas plataformas Ubuntu e Windows, smoke visual e regressão de cópia passaram. O novo teste Playwright confirmou o envio da sequência `2; 3; 4`, o saldo final e a tabela recolhida. A suíte extensa ficou em 36/39; as três falhas são expectativas antigas em Amortização, CLT e exibição do gráfico de financiamento, já registradas como pendências anteriores em `docs/finance.md`.
 
-**Próximos passos:** concluir CI, revisar a interface em produção e registrar o commit, o deploy e a confirmação final do checkpoint.
+**Estado final:** implementação publicada e conferida em produção. As correções visuais e seus registros finais estão na seção “Composição horizontal do Empréstimo privado”.
 
 ## Composição horizontal do Empréstimo privado — 29/11/2026
 
-**Ajuste visual identificado na revisão de produção:** o resumo ocupava uma coluna ao lado do formulário, deixando grande área vazia. O usuário prefere o formulário horizontal e uma tela mais enxuta, como nas calculadoras de juros.
+**Pedido confirmado:** deixar a calculadora no padrão horizontal das demais, sem uma coluna vazia ao lado. O usuário prefere uma tela enxuta, mantendo a tabela mensal recolhida.
 
-**Primeira correção publicada:** PR #249, integrado em 29/11/2026 no commit `bf8950162fa55db9add594829e1a824dd0f76def`; deploy Vercel `dpl_G3pftqCRm3zPyeG5muCSpFU8oZ72`, `READY`, em `matheus2t.com.br`. Formulário e resultado passaram a usar faixas de largura total. A revisão manual confirmou que o resumo ficou abaixo do formulário e sem área vazia à direita.
+**Alterações concluídas:** formulário e resultado ocupam linhas completas; em telas largas, valor, prazo e taxas permanecem na mesma linha tanto antes quanto depois do cálculo. Em telas estreitas os campos se empilham. O resumo fica abaixo do formulário, os três valores aparecem juntos e a evolução mensal pode ser aberta. Nenhuma regra financeira mudou.
 
-**Problema remanescente observado:** depois do cálculo, os campos voltavam a empilhar verticalmente por uma regra mais específica do layout financeiro, embora a tela inicial mostrasse três colunas. A regra foi estendida ao estado de resultados e o teste de interface agora verifica que valor, prazo e taxas continuam na mesma linha em telas largas. A tabela segue recolhida; fórmulas e cálculos não mudaram.
+**Publicação:** PR #249 integrado no commit `bf8950162fa55db9add594829e1a824dd0f76def`, deploy Vercel `dpl_G3pftqCRm3zPyeG5muCSpFU8oZ72` (`READY`). Após revisão ao vivo, a segunda correção foi integrada pelo PR #250 no commit `abbf3b0605015e35ff0717afadb17ba8de9ae529` e publicada no deploy `dpl_3xwdboJfL2R9iZDwWz551fqbqwzA` (`READY`), com alias `matheus2t.com.br`.
 
-**Checkpoint para desfazer apenas a correção atual dos campos:** `checkpoint/private-loan-fields-before-2026-11-29`, commit de produção `bf8950162fa55db9add594829e1a824dd0f76def`, deploy anterior `dpl_G3pftqCRm3zPyeG5muCSpFU8oZ72`. O checkpoint da composição inicial permanece em `checkpoint/private-loan-layout-before-2026-11-29`.
+**Validações:** build de produção e regressão de cópia passaram; o teste Playwright da calculadora passou incluindo a posição horizontal dos campos após calcular. A suíte estendida registrou 36 aprovados e três falhas antigas, fora do Empréstimo privado: timeout em Amortização, seletor ambíguo em CLT e gráfico de financiamento recolhido. Na revisão visual manual da versão final, o cenário de R$ 1.000,00 por 3 meses a 2%, 3% e 4% apresentou saldo de R$ 1.092,62 e juros de R$ 92,62; a tabela mostrou os três meses corretamente.
 
-**Validação da correção atual:** `git diff --check` passou; o workflow automatizado de calculadoras ainda vai validar a linha única e a mudança visual.
+**Checkpoints:** `checkpoint/private-loan-fields-before-2026-11-29` retorna à produção imediatamente anterior ao ajuste final (commit `bf8950162fa55db9add594829e1a824dd0f76def`, deploy `dpl_G3pftqCRm3zPyeG5muCSpFU8oZ72`). `checkpoint/private-loan-layout-before-2026-11-29` retorna ao estado antes da primeira correção visual (commit `17f9d6391a1f88847d097ffe8a861a381b229734`, deploy `dpl_BXExzcai9RuiL21B8U3eUbGAVj74`). O checkpoint anterior à criação da calculadora permanece em `checkpoint/private-loan-calculator-before-2026-11-29`.
 
-**Próximos passos:** concluir CI, publicar o ajuste e conferir novamente a evolução e os campos na tela de produção.
+**Próximos passos:** nenhum ajuste pendente dentro do escopo confirmado.
