@@ -162,6 +162,7 @@ export class FinancialComparison extends LightElement {
   const activeIndex=Math.min(this.activeHistoryPoint<0?dates.length-1:this.activeHistoryPoint,dates.length-1);
   const axisValue=(v:number)=>this.normalized?v.toLocaleString('pt-BR',{maximumFractionDigits:0}):formatFinancial(v,fields[this.historyMetric][1]);
   const displayValue=(v:number|null)=>v==null?'Não disponível':this.normalized?v.toLocaleString('pt-BR',{maximumFractionDigits:2}):formatFinancial(v,fields[this.historyMetric][1]);
+  const chartCompanyNames=this.data.map(d=>stocks.find(stock=>stock.symbol===d.issuer.symbol)?.name??d.issuer.name);
   const marker=(j:number,cx:number,cy:number,pointIndex:number,active:boolean)=>{
    const size=active?5:3.5,cls=`cvm-chart-point cvm-series-${j+1}${active?' is-active':''}`;
    if(j===1)return svg`<rect class=${cls} x=${cx-size} y=${cy-size} width=${size*2} height=${size*2} tabindex="0" aria-label=${`${this.data[j].issuer.symbol}, ${dates[pointIndex]}, ${displayValue(series[j][pointIndex])}`} @focus=${()=>this.activeHistoryPoint=pointIndex} @pointerenter=${()=>this.activeHistoryPoint=pointIndex}><title>${this.data[j].issuer.symbol} · ${dates[pointIndex]} · ${displayValue(series[j][pointIndex])}</title></rect>`;
@@ -180,6 +181,9 @@ export class FinancialComparison extends LightElement {
     <label class="financial-normalize"><input type="checkbox" .checked=${this.normalized} @change=${(e:Event)=>this.normalized=(e.target as HTMLInputElement).checked}> Normalizar em base 100</label>
    </div>
    <p class="market-note cvm-chart-note">Comparação limitada a períodos compatíveis; lacunas não são interpoladas. Base 100 exige valor inicial positivo e não representa retorno da ação.</p>
+   <div class="cvm-chart-legend" role="list" aria-label="Empresas no gráfico">
+    ${this.data.map((d,i)=>html`<div class="cvm-legend-item cvm-series-${i+1}" role="listitem"><span class="cvm-legend-mark" aria-hidden="true"></span><span class="cvm-legend-copy"><small>Empresa ${String.fromCharCode(65+i)}</small><strong>${d.issuer.symbol}</strong><span>${chartCompanyNames[i]}</span></span></div>`)}
+   </div>
    <div class="cvm-chart-canvas">
     ${this.normalized&&base<0?html`<p class="cvm-empty">Sem base positiva comum para normalizar.</p>`:!hasValues?html`<p class="cvm-empty">Não há valores compatíveis para este indicador no período selecionado.</p>`:html`<svg viewBox=${`0 0 ${width} ${height}`} role="group" aria-label="Comparação histórica financeira">
       ${Array.from({length:5},(_,i)=>{const value=max-(max-min)*i/4,py=top+(bottom-top)*i/4;return svg`<g><line class="cvm-chart-gridline" x1=${left} x2=${right} y1=${py} y2=${py}></line><text class="cvm-chart-axis-label" x=${left-8} y=${py+4} text-anchor="end">${axisValue(value)}</text></g>`})}
@@ -191,10 +195,7 @@ export class FinancialComparison extends LightElement {
    </div>
    <div class="cvm-chart-readout" role="status" aria-live="polite">
     <span class="cvm-chart-readout-date">${dates[activeIndex]} <small>Exercício ${dates[activeIndex]?.slice(0,4)}</small></span>
-    ${this.data.map((d,i)=>html`<span class="cvm-chart-readout-value cvm-series-${i+1}"><strong>${d.issuer.symbol}</strong><b>${displayValue(series[i][activeIndex])}</b></span>`)}
-   </div>
-   <div class="cvm-chart-legend" aria-label="Identificação das séries">
-    ${this.data.map((d,i)=>html`<span class="cvm-legend-item cvm-series-${i+1}"><span class="cvm-legend-mark" aria-hidden="true"></span><strong>${d.issuer.symbol}</strong></span>`)}
+    ${this.data.map((d,i)=>html`<span class="cvm-chart-readout-value cvm-series-${i+1}"><strong>Empresa ${String.fromCharCode(65+i)} · ${d.issuer.symbol}</strong><small>${chartCompanyNames[i]}</small><b>${displayValue(series[i][activeIndex])}</b></span>`)}
    </div>
    <label class="cvm-chart-inspector" for="cvm-history-point">Consultar exercício
     <input id="cvm-history-point" type="range" min="0" max=${dates.length-1} .value=${String(activeIndex)} aria-valuetext=${`Exercício ${dates[activeIndex]}`} @input=${(e:Event)=>this.activeHistoryPoint=Number((e.target as HTMLInputElement).value)}>
