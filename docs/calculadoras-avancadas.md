@@ -40,7 +40,7 @@ Validações: `npm run typecheck`, `npm run build:css` e `npm run build:js` apro
 
 ## Revisão visual e clareza dos campos — 29/11/2026
 
-**Estado desta etapa:** implementado no commit `bdc3154`, na branch `codex/calculators-annual-default-and-clarity`, baseada em `origin/main` no commit `e8528e6`. Não publicado.
+**Estado desta etapa:** implementado e publicado pelo PR #227. O commit de produção é `452ada37ee5539b56dd5597322e136628eb3da35`; o deploy Vercel `dpl_HrUTBTfkB8DXiCK723L381JjVZdR` está `READY`, com alias `matheus2t.com.br`.
 
 - **Aposentadoria:** gráfico removido para reduzir informação na tela inicial; resumo, explicação curta e tabela mensal recolhida permanecem.
 - **Aluguel x Financiamento:** o usuário considera o layout inicial confuso e pediu para simplificá-lo. Redesign adiado para a próxima etapa, conforme “depois a gente arruma”.
@@ -49,6 +49,6 @@ Validações: `npm run typecheck`, `npm run build:css` e `npm run build:js` apro
 
 Fontes oficiais consultadas para o texto explicativo: Receita Federal, [contribuição previdenciária no Anexo IV do Simples Nacional](https://www.gov.br/receitafederal/pt-br/assuntos/orientacao-tributaria/cobrancas-e-intimacoes/contribuicao-previdenciaria-anexo-iv-do-simples-nacional) e [Perguntas e Respostas do Simples Nacional](https://www8.receita.fazenda.gov.br/SimplesNacional/Arquivos/manual/PerguntaoSN.pdf). O texto da interface não substitui o enquadramento fiscal da empresa.
 
-**Validações executadas:** `npm run typecheck`, `npm run build:js` e `npm run build:css` passaram. Testes automatizados não foram executados. A inspeção manual no navegador remoto não foi concluída porque a política do navegador não permitiu abrir a prévia local em `127.0.0.1`.
+**Validações executadas:** `npm run typecheck`, `npm run build:js`, `npm run build:css` e `git diff --check` passaram. Testes automatizados não foram executados e a inspeção visual manual da interface não foi concluída. O build de produção do Vercel concluiu em 19 segundos, ficou `READY` e o domínio `matheus2t.com.br` respondeu HTTP 200.
 
-**Próximos passos:** esclarecer se o gráfico de custo CLT deve voltar; revisar o layout de Aluguel x Financiamento; validar a interface em navegador e decidir a publicação.
+**Próximos passos:** esclarecer se o gráfico de custo CLT deve voltar; revisar o layout de Aluguel x Financiamento; fazer a revisão visual manual e continuar a revisão das calculadoras pelo uso real.
