@@ -80,3 +80,9 @@ Implementadas na branch `codex/calculator-results-and-input-review`, criada sobr
 **Validações executadas:** `npm run typecheck`, `npm run build:js`, `npm run build:css` e `git diff --check` concluíram com sucesso. Testes automatizados não foram executados e a revisão visual manual da interface não foi concluída. O build de produção do Vercel concluiu em 19 segundos, ficou `READY` e `matheus2t.com.br` respondeu HTTP 200.
 
 **Próximos passos:** decidir se o gráfico da calculadora CLT deve permanecer (o pedido mencionou removê-lo e também elogiou esse gráfico); revisar o layout inicial de Aluguel x Financiamento; concluir a revisão visual manual e seguir a revisão das calculadoras pelo uso real.
+
+## Seletor de unidades — 29/11/2026
+
+O controle de “Taxa informada”/“Período em” deixou de usar o `<select>` nativo e passou a exibir opções como botões segmentados. Removemos a borda destacada e o fundo em volta de todo o bloco do rótulo; a borda sutil agora fica apenas no conjunto clicável, sem abrir a lista branca do navegador. Aplica-se a Juros Compostos, Juros Simples, PRICE, SAC e Amortização. Conversões e cálculos não mudaram.
+
+**Validação:** typecheck e builds de JavaScript/CSS aprovados; revisão visual manual no navegador e testes automatizados não executados nesta correção. Publicação pendente.
