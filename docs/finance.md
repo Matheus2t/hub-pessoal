@@ -132,7 +132,7 @@ O controle de “Taxa informada”/“Período em” deixou de usar o `<select>`
 
 **Pedido confirmado pelo usuário:** aproximar a simulação do arranjo horizontal da tela inicial e reduzir a largura dos campos monetários para os parâmetros caberem na mesma linha em telas largas.
 
-**Implementação:** nas telas iniciais e no estado com resultado sem gráfico, a simulação passa a ocupar uma linha larga; no resultado, o resumo vem logo abaixo. Em telas largas, os cinco campos de Juros Compostos e os quatro de Juros Simples cabem em uma linha. Em larguras menores, os campos quebram de forma progressiva para três, duas ou uma coluna. Ao exibir o gráfico, o arranjo anterior do formulário e dos resultados é mantido. Arquivos: `compound-calculator.ts` e `_workspace.scss`, branch `codex/calculator-horizontal-simulation`.
+**Implementação:** nas telas iniciais e no estado com resultado sem gráfico, a simulação passa a ocupar uma linha larga; no resultado, o resumo vem logo abaixo. Em telas largas, os cinco campos de Juros Compostos e os quatro de Juros Simples cabem em uma linha. Em larguras menores, os campos quebram de forma progressiva para três, duas ou uma coluna. Ao exibir o gráfico, o arranjo anterior do formulário e dos resultados é mantido. Arquivos: `compound-calculator.ts` e `_workspace.scss`, branch `codex/calculator-horizontal-simulation`, código no commit `724163a5851ceaffa7f5b72f1e97bcc4d8de8c6b`.
 
 **Validações:** `npm run typecheck`, `npm run build:js`, `npm run build:css` e `git diff --check` passaram localmente. Não executei testes automatizados nem fiz revisão visual em navegador.
 
