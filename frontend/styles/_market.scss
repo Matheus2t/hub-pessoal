@@ -614,8 +614,9 @@ market-page.market-terminal .market-home-panorama .market-panorama summary small
 market-page.market-terminal .market-home-panorama .market-embed-mount { height: 530px; }
 market-page.market-terminal .market-home-panorama .market-panorama > .market-embed { margin-top: 14px; }
 market-page.market-terminal .market-home-panorama .market-note { margin: 10px 0 0; font-size: 11px; }
-market-page.market-terminal .market-directory-panel {
-  padding: 0; border: 1px solid var(--text); border-radius: 10px;
+market-page.market-terminal .market-directory-panel { padding: 0; }
+market-page.market-terminal .market-directory {
+  margin: 16px 20px; border: 1px solid var(--text); border-radius: 10px;
   background: var(--panel); overflow: hidden;
 }
 market-page.market-terminal .market-directory-toggle {
