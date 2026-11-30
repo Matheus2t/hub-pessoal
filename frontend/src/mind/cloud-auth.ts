@@ -66,9 +66,9 @@ async function authRequest(path: string, init: RequestInit) {
     headers: { apikey: key, "Content-Type": "application/json", ...(init.headers ?? {}) },
   });
 }
-async function refresh(session: CloudSession): Promise<CloudSession> {
+async function refresh(session: CloudSession, signal?: AbortSignal): Promise<CloudSession> {
   const response = await authRequest("/auth/v1/token?grant_type=refresh_token", {
-    method: "POST", body: JSON.stringify({ refresh_token: session.refresh_token }),
+    method: "POST", body: JSON.stringify({ refresh_token: session.refresh_token }), signal,
   });
   if (!response.ok) {
     storeSession(null);
@@ -78,10 +78,14 @@ async function refresh(session: CloudSession): Promise<CloudSession> {
   storeSession(fresh);
   return fresh;
 }
-async function tokenSession(): Promise<CloudSession> {
+async function tokenSession(signal?: AbortSignal): Promise<CloudSession> {
   const old = readSession();
   if (!old) throw new Error("É necessário entrar na sua conta.");
-  return Date.now() >= old.expires_at ? refresh(old) : old;
+  return Date.now() >= old.expires_at ? refresh(old, signal) : old;
+}
+/** The backend independently verifies this bearer token and admin status before broad link resolution. */
+export async function mindAccessToken(signal?: AbortSignal): Promise<string> {
+  return (await tokenSession(signal)).access_token;
 }
 /** Every request is authorized independently by Supabase RLS and Storage policies. */
 export async function mindApi(path: string, init: RequestInit = {}): Promise<Response> {

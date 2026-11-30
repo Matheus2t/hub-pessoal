@@ -98,7 +98,7 @@ async def resolve_link(
 
     if restricted_public and not _approved_shortener(current):
         return _result("blocked_url", original_url, None, None, [], [],
-                       "O serviço público aceita apenas encurtadores HTTPS conhecidos.")
+                       "Sem login, o serviço aceita apenas encurtadores HTTPS aprovados. Entre na conta administradora para analisar outros endereços públicos.")
 
     deadline = time.monotonic() + min(settings.link_resolver_total_timeout_seconds, 8.0 if restricted_public else 12.0)
     max_redirects = min(settings.link_resolver_max_redirects, 4 if restricted_public else 8)

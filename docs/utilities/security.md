@@ -1,10 +1,10 @@
 # Segurança dos Utilitários
 
-## Estado atual em produção — 29/11/2026
+## Estado verificado em 30/11/2026
 
-O modo restrito do Desencurtador está publicado no alias `dpl_8Sat9FVnXh4qUXKffUz5bQCFCo8N` (`READY`, commit `806dff5`). A tentativa anterior em `33e232b` falhou e foi substituída por esse deployment; `main` avançou depois com somente uma atualização de documentação de Mercado de Ações. A UI e `GET /api/utilities/capabilities` continuam acessíveis e habilitados. O WAF tem regra ativa de 5 requisições por 60 segundos por IP para o POST do resolvedor. A aplicação permite contatos apenas com `bit.ly`, `tinyurl.com`, `is.gd`, `v.gd`, `t.co` e `rb.gy` por HTTPS/443; não consulta o host final informado pelo encurtador. Limites públicos: 4 redirecionamentos, 8 segundos, body de 4 KiB lido em até 3 segundos, connect/read de até 3 segundos e 4 consultas simultâneas por processo.
+A produção permanece no deployment `dpl_DourCExWQJ6iBNnpeh9VtKK4VwdK` (`READY`, commit `5a10d35`) com alias `matheus2t.com.br`. Capabilities responde HTTP 200 com o Desencurtador habilitado. Sem login, a aplicação consulta somente os seis encurtadores aprovados por HTTPS/443 e não acessa o host final. O WAF limita o POST a 5 requisições por 60 segundos por IP; a regra é regional. Limites: body de 4 KiB e deadline de leitura 3 s; connect/read até 3 s; no modo restrito, até 4 redirecionamentos e 8 s; 4 consultas simultâneas por processo.
 
-O modo genérico de resolução para hosts arbitrários continua fechado porque egress independente e limite global não foram comprovados. Nesta verificação não foi resolvido nenhum link público nem executada suíte de testes. Veja também o estado de produção em `production-readiness.md`.
+A branch `feature/shrink-admin-access` implementa login pela sessão existente da Mente e validação administrativa server-side para o modo amplo. Esse modo não estava publicado nesta verificação. Nenhuma URL externa real foi resolvida. Testes Python focados (124), typecheck e build passaram; o Playwright não executou porque o Edge local não está instalado e o CDN de Chromium retornou 403. Veja `production-readiness.md` para os próximos passos e o estado de publicação.
 
 
 
@@ -18,7 +18,7 @@ O modo genérico de resolução para hosts arbitrários continua fechado porque 
 - Corpo HTTP da API limitado a 4 KiB, com deadline de leitura de três segundos; cabeçalhos de resposta externa limitados a 16 KiB; até quatro chamadas simultâneas por processo. Não há banco, histórico, cookies do usuário nem persistência. O código de log registra só o tipo da falha, sem URL, query, cabeçalhos ou mensagem de exceção.
 - A resposta sempre define `reputation_checked=false`; não declara que o destino é seguro. HTTP 404/500 são apresentados como status HTTP final efetivamente observado.
 - A interface envia a URL à API 2T configurada (loopback durante a prévia local), com `credentials: omit`, `cache: no-store` e `referrerPolicy: no-referrer`; cancelamento aborta a requisição. Não abre o destino, não cria link clicável e não persiste a entrada. Respostas são interpoladas como texto pelo Lit.
-- Localmente, a API exige as flags base, cliente loopback e Origin loopback quando fornecido. No Vercel, o modo genérico continua 404 por padrão e requer `LINK_RESOLVER_PUBLIC_ENABLED`, `LINK_RESOLVER_PUBLIC_RATE_LIMIT_CONFIRMED` e `LINK_RESOLVER_PUBLIC_EGRESS_CONFIRMED`, além das flags base. O modo restrito requer `LINK_RESOLVER_RESTRICTED_PUBLIC_ENABLED` e a confirmação do rate limit, e só acessa os seis hosts aprovados. As confirmações não verificam por si só a configuração operacional. A rota não aparece no OpenAPI.
+- Localmente, a API exige as flags base, cliente loopback e Origin loopback quando fornecido. No Vercel, visitantes continuam restritos a `LINK_RESOLVER_RESTRICTED_PUBLIC_ENABLED` + confirmação de rate limit e à lista de seis hosts aprovados. A branch acrescenta `LINK_RESOLVER_ADMIN_ENABLED`: URLs de outros domínios só são processadas com bearer token validado no Supabase Auth e no RPC `mind_is_admin`. `LINK_RESOLVER_PUBLIC_ENABLED` e `LINK_RESOLVER_PUBLIC_EGRESS_CONFIRMED` não abrem um modo genérico anônimo. As flags de confirmação não verificam por si só a configuração operacional. A rota não aparece no OpenAPI.
 
 ## Evidência e limites restantes do resolvedor
 
@@ -40,4 +40,4 @@ O modo genérico de resolução para hosts arbitrários continua fechado porque 
 
 ## Proteção estrutural do frontend
 
-As flags começam desabilitadas. UI pública e API têm gates independentes. A ativação do modo genérico para qualquer host permanece bloqueada até existir política de egress adequada, proteção contra abuso com alcance global, orçamento aprovado e testes externos autorizados. O modo restrito descrito no estado atual já está publicado e não acessa os hosts finais. O WAF é externo ao código, por região e pode gerar custo após as cotas incluídas.
+As flags começam desabilitadas. UI pública e API têm gates independentes. Visitantes anônimos permanecem no modo restrito; o modo amplo exige a conta administradora da Mente e valida a sessão no servidor em cada requisição. Ambos os caminhos mantêm a política anti-SSRF: todos os endereços A/AAAA devem ser públicos, cada salto é revalidado e o transporte usa IP fixado com TLS verificado. O modo amplo ainda não tem filtro de egress independente nem limite global de requisições confirmado; o WAF é externo ao código, regional e pode gerar custo após as cotas incluídas.

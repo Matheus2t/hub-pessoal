@@ -42,10 +42,11 @@ Selecionar armazenamento privado temporário, autorização, URLs assinadas, lim
 
 Comparar modelos/candidatos, incluindo BiRefNet e alternativas, com conjunto de avaliação autorizado. Medir qualidade, bordas, cabelo/transparência, latência, GPU, memória e custo. Isolar processamento e validar limpeza/cancelamento.
 
-## Fase 6 — Homologação e lançamento (modo restrito publicado; modo genérico pendente)
+## Fase 6 — Lançamento e acesso administrativo (restrito publicado; admin em andamento)
 
-- PR #192 liberou o modo público restrito; em 29/11/2026, a UI e as capabilities foram observadas em produção. A página exibe a allowlist HTTPS e informa que o destino final não é visitado nem verificado.
-- O WAF ativo limita a rota do resolvedor a 5 requisições por 60 segundos por IP. A regra é regional e não substitui uma cota global.
-- Uma tentativa intermediária de produção para `main` (`33e232b`) falhou e foi substituída pelo deployment `READY` de `806dff5`; as capabilities do Shrink seguem habilitadas. O commit atual `6d353` alterou somente documentação de Mercado de Ações.
-- Esta etapa de auditoria não fez resolução real nem rodou testes de código; os checks `production-health` e `frontend` do merge da PR #192 constam como aprovados.
-- O modo genérico segue pendente: comprovar egress de rede, proteção global e financeira, revisão independente, testes externos explicitamente autorizados e rollback antes de alterar os gates.
+- Em 30/11/2026, a produção foi confirmada no deployment `dpl_DourCExWQJ6iBNnpeh9VtKK4VwdK` (`READY`, commit `5a10d35`), com alias `matheus2t.com.br` e capabilities habilitadas. `main` está em `da38441`; depois do deploy só `docs/market.md` mudou.
+- O modo anônimo restrito da PR #192 permanece ativo: seis hosts HTTPS/443, sem acesso ao domínio final. O WAF limita 5 requisições por 60 segundos por IP; é regional.
+- A branch `feature/shrink-admin-access` implementa login pela sessão da Mente e verificação server-side da conta e do RPC `mind_is_admin`. A sessão administrativa pode seguir outros domínios públicos; redes privadas/locais/reservadas e portas fora de 80/443 continuam bloqueadas.
+- Validação da branch: 124 testes Python focados, typecheck e build passaram. Playwright ficou bloqueado porque o Edge não está instalado e o CDN do Chromium respondeu HTTP 403. Não houve consulta a links reais.
+- Próximo passo: abrir PR e aguardar CI. Após merge, ativar a flag administrativa somente em produção e confirmar deployment READY e `admin_login_enabled=true` nas capabilities. Até então, o modo amplo não está publicado.
+- A resolução genérica anônima continua fechada. O modo administrativo mantém o WAF regional atual e os controles SSRF/IP implementados; egress independente e cota global não foram comprovados.

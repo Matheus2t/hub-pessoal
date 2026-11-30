@@ -3,6 +3,7 @@ import asyncio
 import httpx
 from fastapi import HTTPException
 from pydantic import ValidationError
+from pydantic import SecretStr
 from starlette.requests import Request
 
 from app import main
@@ -58,11 +59,13 @@ def test_utility_flags_default_to_disabled(monkeypatch):
         "UTILITIES_ENABLED", "LINK_RESOLVER_ENABLED", "BACKGROUND_REMOVER_ENABLED",
         "LINK_RESOLVER_PUBLIC_ENABLED", "LINK_RESOLVER_PUBLIC_RATE_LIMIT_CONFIRMED",
         "LINK_RESOLVER_PUBLIC_EGRESS_CONFIRMED", "LINK_RESOLVER_RESTRICTED_PUBLIC_ENABLED",
+        "LINK_RESOLVER_ADMIN_ENABLED", "MIND_SUPABASE_URL", "MIND_SUPABASE_PUBLISHABLE_KEY",
     ):
         monkeypatch.delenv(variable, raising=False)
     defaults = Settings(_env_file=None)
     assert defaults.utilities_enabled is False
     assert defaults.link_resolver_enabled is False
+    assert defaults.link_resolver_admin_enabled is False
     assert defaults.background_remover_enabled is False
 
 
@@ -92,6 +95,7 @@ def test_local_capabilities_reflect_independent_flags(monkeypatch):
     assert response.model_dump() == {
         "utilities_enabled": True,
         "link_resolver_enabled": True,
+        "admin_login_enabled": False,
         "background_remover_enabled": False,
     }
 
@@ -162,6 +166,7 @@ def test_capability_schema_rejects_extra_fields():
         UtilityCapabilities(
             utilities_enabled=True,
             link_resolver_enabled=False,
+            admin_login_enabled=False,
             background_remover_enabled=False,
             secret="must not be accepted",
         )
@@ -191,7 +196,7 @@ def test_vercel_runtime_stays_closed_without_all_public_release_gates(monkeypatc
     asyncio.run(run())
 
 
-def test_vercel_public_gates_allow_only_the_resolver_and_never_the_background_tool(monkeypatch):
+def test_legacy_generic_public_gates_do_not_enable_anonymous_resolution(monkeypatch):
     _set_link_flags(monkeypatch)
     monkeypatch.setenv("VERCEL", "1")
     for setting in (
@@ -202,26 +207,11 @@ def test_vercel_public_gates_allow_only_the_resolver_and_never_the_background_to
         monkeypatch.setattr(settings, setting, True)
     monkeypatch.setattr(settings, "background_remover_enabled", True)
 
-    response = capabilities(capability_request(
-        client=("203.0.113.10", 43120), origin="https://matheus2t.com.br"
-    ))
-    assert response.model_dump() == {
-        "utilities_enabled": True,
-        "link_resolver_enabled": True,
-        "background_remover_enabled": False,
-    }
-
-    from app.utilities import router as router_module
-
-    async def fake_resolve(url, **kwargs):
-        assert kwargs.get("restricted_public") is True
-        return LinkResolveResponse(
-            status="resolved", original_url=url, final_url="https://example.com/",
-            final_status_code=200, redirect_count=0, redirects=[],
-            security={"https": True, "warnings": [], "reputation_checked": False},
-        )
-
-    monkeypatch.setattr(router_module, "resolve_link", fake_resolve)
+    with pytest.raises(HTTPException) as error:
+        capabilities(capability_request(
+            client=("203.0.113.10", 43120), origin="https://matheus2t.com.br"
+        ))
+    assert error.value.status_code == 404
 
     async def run():
         transport = httpx.ASGITransport(app=main.app, client=("203.0.113.10", 43120))
@@ -230,10 +220,130 @@ def test_vercel_public_gates_allow_only_the_resolver_and_never_the_background_to
                 "/api/utilities/links/resolve", json={"url": "https://example.com/"},
                 headers={"Origin": "https://matheus2t.com.br"},
             )
-        assert response.status_code == 200
-        assert response.json()["final_url"] == "https://example.com/"
+        assert response.status_code == 404
 
     asyncio.run(run())
+
+
+def _enable_admin_resolver(monkeypatch):
+    _set_link_flags(monkeypatch)
+    monkeypatch.setattr(settings, "link_resolver_admin_enabled", True)
+    monkeypatch.setattr(settings, "link_resolver_public_rate_limit_confirmed", True)
+    monkeypatch.setattr(settings, "mind_supabase_url", "https://admin-test.supabase.co")
+    monkeypatch.setattr(settings, "mind_supabase_publishable_key", SecretStr("sb_publishable_test-key"))
+
+
+def test_mind_admin_session_is_verified_by_auth_and_admin_rpc(monkeypatch):
+    from app.utilities import router as router_module
+
+    _enable_admin_resolver(monkeypatch)
+    observed = []
+
+    def handler(request):
+        observed.append((request.url.path, request.headers.get("authorization"), request.headers.get("apikey")))
+        if request.url.path == "/auth/v1/user":
+            return httpx.Response(200, json={"id": "admin-user-id"})
+        if request.url.path == "/rest/v1/rpc/mind_is_admin":
+            return httpx.Response(200, json=True)
+        return httpx.Response(404)
+
+    result = asyncio.run(router_module._verify_mind_admin(
+        "test-access-token", transport=httpx.MockTransport(handler)
+    ))
+    assert result is True
+    assert observed == [
+        ("/auth/v1/user", "Bearer test-access-token", "sb_publishable_test-key"),
+        ("/rest/v1/rpc/mind_is_admin", "Bearer test-access-token", "sb_publishable_test-key"),
+    ]
+
+
+def test_mind_admin_verifier_distinguishes_non_admin_and_rejects_untrusted_config(monkeypatch):
+    from app.utilities import router as router_module
+
+    _enable_admin_resolver(monkeypatch)
+    handler = httpx.MockTransport(lambda request: httpx.Response(
+        200, json={"id": "regular-user"} if request.url.path == "/auth/v1/user" else False
+    ))
+    assert asyncio.run(router_module._verify_mind_admin("valid-user-token", transport=handler)) is False
+
+    monkeypatch.setattr(settings, "mind_supabase_url", "https://auth.attacker.example")
+    assert router_module._admin_resolver_ready() is False
+    assert asyncio.run(router_module._verify_mind_admin("valid-user-token")) is None
+
+
+def test_vercel_admin_session_unlocks_generic_resolution_and_checks_each_request(monkeypatch):
+    _enable_admin_resolver(monkeypatch)
+    monkeypatch.setenv("VERCEL", "1")
+    monkeypatch.setattr(settings, "link_resolver_restricted_public_enabled", False)
+    from app.utilities import router as router_module
+
+    assert capabilities(capability_request(client=("203.0.113.10", 43120))).model_dump() == {
+        "utilities_enabled": True,
+        "link_resolver_enabled": True,
+        "admin_login_enabled": True,
+        "background_remover_enabled": False,
+    }
+    verified = []
+    called = []
+
+    async def verify(token):
+        verified.append(token)
+        return True
+
+    async def fake_resolve(url, **kwargs):
+        called.append((url, kwargs))
+        return LinkResolveResponse(
+            status="resolved", original_url=url, final_url="https://public-site.example/page",
+            final_status_code=200, redirect_count=1,
+            redirects=[{"url": url, "status_code": 302}],
+            security={"https": True, "warnings": [], "reputation_checked": False},
+        )
+
+    monkeypatch.setattr(router_module, "_verify_mind_admin", verify)
+    monkeypatch.setattr(router_module, "resolve_link", fake_resolve)
+
+    async def run():
+        transport = httpx.ASGITransport(app=main.app, client=("203.0.113.10", 43120))
+        async with httpx.AsyncClient(transport=transport, base_url="https://matheus2t.com.br") as client:
+            response = await client.post(
+                "/api/utilities/links/resolve", json={"url": "https://new-domain.example/s"},
+                headers={"Authorization": "Bearer admin-token"},
+            )
+        assert response.status_code == 200
+    asyncio.run(run())
+    assert verified == ["admin-token"]
+    assert called == [("https://new-domain.example/s", {"restricted_public": False})]
+
+
+def test_vercel_broad_mode_rejects_invalid_or_non_admin_sessions(monkeypatch):
+    _enable_admin_resolver(monkeypatch)
+    monkeypatch.setenv("VERCEL", "1")
+    monkeypatch.setattr(settings, "link_resolver_restricted_public_enabled", False)
+    from app.utilities import router as router_module
+
+    async def verify(_token):
+        return False
+
+    called = []
+
+    async def fake_resolve(url, **kwargs):
+        called.append((url, kwargs))
+        raise AssertionError("The resolver must not run for a non-admin.")
+
+    monkeypatch.setattr(router_module, "_verify_mind_admin", verify)
+    monkeypatch.setattr(router_module, "resolve_link", fake_resolve)
+
+    async def run():
+        transport = httpx.ASGITransport(app=main.app, client=("203.0.113.10", 43120))
+        async with httpx.AsyncClient(transport=transport, base_url="https://matheus2t.com.br") as client:
+            response = await client.post(
+                "/api/utilities/links/resolve", json={"url": "https://new-domain.example/s"},
+                headers={"Authorization": "Bearer user-token"},
+            )
+        assert response.status_code == 403
+        assert response.json()["detail"] == "Esta conta não possui permissão administrativa."
+    asyncio.run(run())
+    assert called == []
 
 
 def test_local_concurrency_limit_returns_retryable_429(monkeypatch):
@@ -461,7 +571,8 @@ def test_vercel_restricted_mode_requires_waf_and_never_enables_background_or_bro
     monkeypatch.setattr(settings, "background_remover_enabled", True)
     response = capabilities(capability_request(client=("203.0.113.10", 43120)))
     assert response.model_dump() == {
-        "utilities_enabled": True, "link_resolver_enabled": True, "background_remover_enabled": False,
+        "utilities_enabled": True, "link_resolver_enabled": True,
+        "admin_login_enabled": False, "background_remover_enabled": False,
     }
 
     from app.utilities import router as router_module

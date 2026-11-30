@@ -1,18 +1,17 @@
 # Desencurtador — preparação para produção
 
-## Estado atual verificado em 29/11/2026
+## Estado verificado em 30/11/2026 — antes da publicação da autenticação
 
-- **Branch e código:** a branch padrão está no commit `6d35371139bc3ceca474f545a556080bdb355179` (29/11/2026); esse commit altera somente `docs/market.md`. O código publicado do Desencurtador permanece igual ao integrado pela PR #192 (`005d91f`, 19/11/2026).
-- **Checkpoint antes desta atualização documental:** `checkpoint/shrink-docs-before-2026-11-29-6d353` preserva `6d35371139bc3ceca474f545a556080bdb355179`. O alias atual aponta para `dpl_8Sat9FVnXh4qUXKffUz5bQCFCo8N` (`READY`, commit `806dff5`); o commit `6d353` só atualizou documentação de Mercado de Ações e não gerou novo deployment. A tentativa anterior de deploy em `33e232b` terminou em `ERROR`, mas foi substituída pelo deployment READY de `806dff5`. Esta etapa altera somente documentação; nenhum código ou flag foi alterado.
-- **Produção:** o alias `matheus2t.com.br` aponta para `dpl_8Sat9FVnXh4qUXKffUz5bQCFCo8N` (`READY`, commit `806dff5`). A tentativa anterior em `33e232b` ficou `ERROR` e foi substituída pelo deployment atual. O commit atual de `main` (`6d353`) mudou somente documentação de Mercado de Ações. A página [Desencurtador](https://matheus2t.com.br/#/utilitarios/desencurtador) está acessível no alias READY.
-- **API de capacidades:** após o deployment atual, `GET /api/utilities/capabilities` no domínio de produção respondeu HTTP 200 com `utilities_enabled=true`, `link_resolver_enabled=true` e `background_remover_enabled=false`. A interface mostra que aceita somente links HTTPS de `bit.ly`, `tinyurl.com`, `is.gd`, `v.gd`, `t.co` e `rb.gy`.
-- **Proteção operacional:** o firewall ativo tem regra válida de `deny` para `POST /api/utilities/links/resolve`, limitada a 5 requisições por 60 segundos por IP. Isso não é uma cota global entre regiões.
-- **Modo efetivo:** a allowlist de aplicação limita conexões aos encurtadores aprovados. O destino final não é consultado; é apenas apresentado como informado pelo encurtador, sem status HTTP final nem verificação de segurança/reputação. O modo público genérico para URLs arbitrárias continua fechado.
-- **Limites mantidos:** no modo público restrito, até 4 redirecionamentos e 8 segundos; body JSON de 4 KiB com deadline de leitura de 3 segundos; connect/read de no máximo 3 segundos; até 4 consultas simultâneas por processo. As flags de origem permanecem desligadas por padrão.
-- **Flags de produção:** a listagem sem valores confirmou as chaves `UTILITIES_ENABLED`, `LINK_RESOLVER_ENABLED`, `LINK_RESOLVER_RESTRICTED_PUBLIC_ENABLED`, `LINK_RESOLVER_PUBLIC_RATE_LIMIT_CONFIRMED` e `LINK_RESOLVER_PUBLIC_UI_ENABLED` em produção. Valores secretos ou completos não foram copiados. A resposta de capabilities comprova o estado efetivo do runtime.
-- **Verificações nesta etapa:** página pública e resposta de capabilities observadas; deployment, domínio, nomes das flags e regra WAF consultados; código e PR #192 conferidos. No merge da PR #192, os checks `production-health` e `frontend` passaram e o status Vercel foi `success`. Nesta etapa não executei testes de código nem enviei uma URL para resolução real.
+- **Branch e código publicado:** `main` está em `da38441de6777c881611d9e468e7d4ee5919f9ce`; desde o deployment de produção, só `docs/market.md` mudou. O deployment atual é `dpl_DourCExWQJ6iBNnpeh9VtKK4VwdK` (`READY`, commit `5a10d35`) e recebeu o alias `matheus2t.com.br`.
+- **Produção:** a página [Desencurtador](https://matheus2t.com.br/#/utilitarios/desencurtador) está acessível. `GET /api/utilities/capabilities` respondeu HTTP 200 com `utilities_enabled=true`, `link_resolver_enabled=true` e `background_remover_enabled=false`.
+- **Modo efetivo:** sem login, somente os seis encurtadores HTTPS/443 aprovados; a aplicação não acessa o host final. A interface não afirma reputação ou segurança do destino.
+- **Proteção operacional e limites:** WAF `deny` no POST com 5 requisições por 60 segundos por IP (regional, não global); body JSON até 4 KiB lido em até 3 s; até 4 consultas simultâneas por processo; modo restrito até 4 redirecionamentos e 8 s; connect/read até 3 s.
+- **Flags de produção:** `UTILITIES_ENABLED`, `LINK_RESOLVER_ENABLED`, `LINK_RESOLVER_RESTRICTED_PUBLIC_ENABLED`, `LINK_RESOLVER_PUBLIC_RATE_LIMIT_CONFIRMED`, `LINK_RESOLVER_PUBLIC_UI_ENABLED` e `MIND_CLOUD_ENABLED` estão configuradas. As variáveis de URL e chave publicável da Mente existem; valores não foram lidos nem copiados. `LINK_RESOLVER_ADMIN_ENABLED` ainda não estava configurada, então a autenticação ampla ainda não estava publicada.
+- **Implementação desta branch:** `feature/shrink-admin-access` adiciona validação server-side do token da Mente e do RPC `mind_is_admin`, login/saída na UI e capability `admin_login_enabled`. O modo anônimo continua restrito; o modo amplo só é executado por uma sessão administrativa validada. Os bloqueios de rede e limites existentes permanecem.
+- **Validações executadas:** 124 testes Python focados aprovados; `npm run typecheck` e `npm run build` aprovados. Playwright não executou: Edge não está instalado; o download de Chromium retornou HTTP 403. Nenhuma URL externa real foi resolvida. A publicação deste código ainda não foi confirmada.
+- **Próximos passos:** enviar a branch para PR, aguardar os checks da CI; depois integrar, configurar `LINK_RESOLVER_ADMIN_ENABLED=true` somente em produção e confirmar deployment/capabilities no alias. Não testar domínios externos reais sem alvo explicitamente autorizado.
 
-> Os registros de 18/11 abaixo são históricos. Afirmativas de que o Desencurtador público estava bloqueado aplicavam-se ao modo genérico; foram superadas pela liberação restrita da PR #192.
+> As fotos de 18/11 e 29/11 abaixo descrevem somente o estado daquelas datas. O modo restrito foi liberado pela PR #192; esta branch acrescenta um modo amplo limitado ao administrador, sem abrir acesso genérico anônimo.
 
 
 ## Classificação
@@ -45,14 +44,13 @@ Vercel Static IPs dão endereços de origem estáveis para allowlists; isso não
 
 ## Gates e modos de produção
 
-Flags backend, todas necessárias no ambiente Vercel:
+Flags de base e modo anônimo restrito:
 
 ```text
 UTILITIES_ENABLED=true
 LINK_RESOLVER_ENABLED=true
-LINK_RESOLVER_PUBLIC_ENABLED=true
+LINK_RESOLVER_RESTRICTED_PUBLIC_ENABLED=true
 LINK_RESOLVER_PUBLIC_RATE_LIMIT_CONFIRMED=true
-LINK_RESOLVER_PUBLIC_EGRESS_CONFIRMED=true
 ```
 
 Flag para expor a navegação e a interface no build público:
@@ -61,7 +59,7 @@ Flag para expor a navegação e a interface no build público:
 LINK_RESOLVER_PUBLIC_UI_ENABLED=true
 ```
 
-Os defaults no código são `false`; isso não descreve sozinho o ambiente de produção. O modo restrito usa `LINK_RESOLVER_RESTRICTED_PUBLIC_ENABLED=true` junto das flags base e da confirmação de rate limit. O modo genérico continua dependendo de `LINK_RESOLVER_PUBLIC_ENABLED=true` e `LINK_RESOLVER_PUBLIC_EGRESS_CONFIRMED=true`. A flag frontend sozinha nunca autoriza requisições. As flags `*_CONFIRMED` são confirmações explícitas de operação, não verificam automaticamente a configuração do painel. Só podem ser ativadas depois de demonstrar que os controles correspondentes estão ativos e monitorados. Se o WAF ou a política de rede forem removidos, o ambiente precisa desligar primeiro os gates públicos.
+No modo amplo administrativo, a flag `LINK_RESOLVER_ADMIN_ENABLED=true` é adicional às flags base e à confirmação de rate limit. Também exige `MIND_SUPABASE_URL` e `MIND_SUPABASE_PUBLISHABLE_KEY`, presentes em produção e validados pelo servidor. O token do usuário é conferido no Supabase Auth e no RPC `mind_is_admin` em toda consulta. Não há liberação ampla para visitantes anônimos: `LINK_RESOLVER_PUBLIC_ENABLED` e `LINK_RESOLVER_PUBLIC_EGRESS_CONFIRMED` não destravam esse caminho. A flag frontend sozinha nunca autoriza requisições. As flags `*_CONFIRMED` são confirmações explícitas de operação, não verificam automaticamente a configuração do painel. Se o WAF for removido, desligar os gates antes da mudança.
 
 O Vercel WAF oferece rate limiting por IP com fixed window nos planos documentados; contadores são por região e tráfego em várias regiões pode superar o limite por região. Hobby permite uma regra de rate limit no projeto e inclui uma cota publicada de um milhão de requests permitidos; a documentação também lista US$ 0,50 por milhão de requests permitidos. Confirmar preços atuais/consumo e a regra disponível no projeto antes de habilitar. A configuração de produção observada em 29/11 aplica a regra somente a `POST /api/utilities/links/resolve`, por IP e método, com 5 requisições por 60 segundos e ação `deny`. A proteção é regional, não uma cota global; monitoramento, consumo e impacto de NAT continuam relevantes.
 
@@ -77,14 +75,14 @@ O Vercel WAF oferece rate limiting por IP com fixed window nos planos documentad
 - A integração TLS existente usa servidor local controlado. Isso prova o handshake e a pinagem no teste, mas não substitui revisão independente de SSRF nem homologação externa.
 - O conector Vercel no escopo disponível não encontrou o projeto `matheus2t` pelo nome nem pelo repositório `Matheus2t/hub-pessoal`. Não foi possível verificar o plano, regras WAF, flags, deployment, custo efetivo ou configurações de egress do projeto exato. Não foi consultado outro projeto como substituto.
 
-## Pendências para manter o modo restrito e considerar o modo genérico
+## Pendências operacionais após habilitar o modo administrativo
 
 1. Manter a verificação do projeto/domínio correto antes de mudanças. Em 29/11, projeto, domínio, deployment e regra WAF ativa foram confirmados; plano, alertas e consumo atuais não foram reavaliados.
-2. Para habilitar URLs arbitrárias, comprovar política de egress de rede. A allowlist de aplicação protege o modo restrito, mas não é uma política externa de egress.
-3. Definir proteção contra abuso global e fail-closed antes de expandir o escopo. A regra WAF ativa limita 5 solicitações por minuto por IP, mas é regional e não garante uma cota global.
+2. A política externa de egress continua não comprovada. O modo administrativo depende da validação de todos os A/AAAA, pinagem ao IP público, TLS e bloqueio de redes não públicas no código; isso não equivale a um filtro de egress da plataforma.
+3. A regra WAF ativa limita 5 solicitações por minuto por IP, mas é regional e não garante uma cota global. O semáforo de quatro chamadas também é por processo.
 4. Aprovar orçamento de função e rate limiting; a operação não é ilimitada nem se presume gratuita.
-5. Antes de qualquer teste público de resolução, usar apenas endpoints de teste autorizados. Nenhuma URL foi resolvida nesta auditoria.
-6. Executar revisão de segurança independente e checklist de privacidade, CSP/CORS, monitoramento e rollback antes da ativação.
+5. Antes de qualquer teste público de resolução, usar apenas endpoints de teste autorizados. Nenhuma URL foi resolvida nesta etapa.
+6. Aguardar checks da PR e confirmar deployment/capabilities antes de declarar publicação. Verificar rollback e manter o toggle `LINK_RESOLVER_ADMIN_ENABLED` como desligamento rápido.
 
 ## Referências operacionais
 

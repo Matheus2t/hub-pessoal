@@ -5,7 +5,8 @@ function isCapabilities(value: unknown): value is UtilityCapabilities {
   if (!value || typeof value !== "object") return false;
   const candidate = value as Record<string, unknown>;
   return ["utilities_enabled", "link_resolver_enabled", "background_remover_enabled"]
-    .every(key => typeof candidate[key] === "boolean");
+    .every(key => typeof candidate[key] === "boolean") &&
+    (candidate.admin_login_enabled === undefined || typeof candidate.admin_login_enabled === "boolean");
 }
 
 export async function loadUtilityCapabilities(signal?: AbortSignal): Promise<CapabilitiesResult> {
@@ -95,10 +96,12 @@ function retryAfterSeconds(value: string | null): number | undefined {
   return Math.max(0, Math.ceil((timestamp - Date.now()) / 1000));
 }
 
-export async function resolveUtilityLink(url: string, signal: AbortSignal): Promise<LinkResolveResponse> {
+export async function resolveUtilityLink(url: string, signal: AbortSignal, accessToken?: string): Promise<LinkResolveResponse> {
+  const headers: Record<string, string> = { "Content-Type": "application/json", Accept: "application/json" };
+  if (accessToken) headers.Authorization = "Bearer " + accessToken;
   const response = await fetch(apiUrl("/api/utilities/links/resolve"), {
     method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    headers,
     body: JSON.stringify({ url }),
     cache: "no-store",
     credentials: "omit",

@@ -28,18 +28,26 @@ A resposta contém `status`, URL original, última URL alcançada, status HTTP f
 
 ## Ativação local e modos públicos
 
-Por padrão, todas as flags são `false`. Localmente, as flags base e cliente loopback continuam obrigatórios. No Vercel, o modo genérico para URLs arbitrárias requer `LINK_RESOLVER_PUBLIC_ENABLED=true`, `LINK_RESOLVER_PUBLIC_RATE_LIMIT_CONFIRMED=true` e `LINK_RESOLVER_PUBLIC_EGRESS_CONFIRMED=true`, além das flags base. O modo público restrito requer `LINK_RESOLVER_RESTRICTED_PUBLIC_ENABLED=true` e a confirmação de rate limit; permite somente HTTPS/443 nos seis encurtadores aprovados e não conecta ao domínio final. A UI requer `LINK_RESOLVER_PUBLIC_UI_ENABLED=true` no build e consulta as capabilities reais da API. O Removedor de Fundo continua sem endpoint público. A rota é omitida do OpenAPI.
+Por padrão, todas as flags são `false`. Localmente, a API exige as flags base e origem loopback. No Vercel, o modo anônimo restrito usa `LINK_RESOLVER_RESTRICTED_PUBLIC_ENABLED` e `LINK_RESOLVER_PUBLIC_RATE_LIMIT_CONFIRMED`: aceita somente HTTPS/443 nos seis encurtadores aprovados e não acessa o domínio final.
 
-As flags de confirmação são uma trava operacional, não detecção automática de WAF ou rede. Só configure-as depois de verificar os controles externos. O WAF do Vercel pode devolver HTTP 429 antes da função; o limite local de quatro consultas simultâneas também responde 429 e `Retry-After`, mas não é distribuído.
+O modo amplo usa `LINK_RESOLVER_ADMIN_ENABLED`, as flags base e a confirmação do rate limit. Cada requisição com `Authorization: Bearer` é verificada no servidor pelo Supabase Auth e pela função `mind_is_admin`; a interface usa a mesma sessão administrativa da Mente. Só uma sessão administrativa válida permite seguir URLs HTTP/HTTPS de domínios públicos. O modo não usa `LINK_RESOLVER_PUBLIC_ENABLED` nem transforma o resolvedor genérico em acesso anônimo. Portas fora de 80/443, IPs privados/locais/reservados e respostas DNS que incluam qualquer IP não público continuam bloqueados.
+
+A UI requer `LINK_RESOLVER_PUBLIC_UI_ENABLED=true` no build e consulta as capabilities reais da API, incluindo `admin_login_enabled`. O Removedor de Fundo continua sem endpoint público. A rota é omitida do OpenAPI.
+
+O gate administrativo também requer `MIND_SUPABASE_URL` e `MIND_SUPABASE_PUBLISHABLE_KEY` válidos. O backend não guarda tokens, não os registra e valida a conta administrativa em cada consulta. As flags de confirmação são uma trava operacional, não detecção automática de WAF ou rede. O WAF do Vercel pode devolver HTTP 429 antes da função; o limite local de quatro consultas simultâneas também responde 429 e `Retry-After`, mas não é distribuído.
 
 Não há persistência, histórico, consulta de reputação, autenticação de salas ou integração com banco.
 
-## Estado atual de produção — 29/11/2026
+## Produção antes da nova etapa — verificada em 30/11/2026
 
-A UI pública está no alias `dpl_8Sat9FVnXh4qUXKffUz5bQCFCo8N` (`READY`, commit `806dff5`) e a API de capabilities respondeu HTTP 200 com o resolvedor habilitado após o deployment atual. A produção usa o modo restrito; a tentativa anterior em `33e232b` falhou e foi substituída pelo deployment atual. O commit atual de `main` (`6d353`) alterou somente documentação de Mercado de Ações. O modo genérico acima continua fechado. A regra WAF ativa limita a rota POST a 5 requisições por 60 segundos por IP. Esta auditoria não enviou URL para resolução real nem rodou testes de código.
+O deployment de produção `dpl_DourCExWQJ6iBNnpeh9VtKK4VwdK` (`READY`, commit `5a10d35`) recebeu os aliases `matheus2t.com.br` e `matheus2t.vercel.app`. `GET /api/utilities/capabilities` respondeu HTTP 200 com `utilities_enabled=true`, `link_resolver_enabled=true` e `background_remover_enabled=false`. O `main` consultado está em `da38441`; desde o deployment, só `docs/market.md` mudou. A produção permanece no modo restrito: seis encurtadores HTTPS, sem visita ao host final. O WAF ativo limita o POST a 5 requisições por 60 segundos por IP.
+
+As flags de produção confirmadas são `UTILITIES_ENABLED`, `LINK_RESOLVER_ENABLED`, `LINK_RESOLVER_RESTRICTED_PUBLIC_ENABLED`, `LINK_RESOLVER_PUBLIC_RATE_LIMIT_CONFIRMED`, `LINK_RESOLVER_PUBLIC_UI_ENABLED` e `MIND_CLOUD_ENABLED`. As variáveis de URL e chave publicável da Mente existem em produção; seus valores não foram lidos nem copiados. `LINK_RESOLVER_ADMIN_ENABLED` ainda não existia e a nova autenticação **não estava publicada** quando esta branch foi iniciada.
+
+Na branch `feature/shrink-admin-access`, implementei autenticação administrativa no backend e na interface. Validações já executadas nesta branch: 124 testes Python focados, `npm run typecheck` e `npm run build`, todos aprovados. O Playwright não iniciou porque o Edge configurado não está instalado; o Chromium não pôde ser baixado (CDN respondeu 403). Nenhum destino externo real foi consultado. A publicação ainda não foi confirmada.
 
 ## Evidência e limitações
 
 Os testes em `backend/tests/test_link_*.py` cobrem política de URL/IP/DNS, backend HTTPCore controlado, redirects, respostas HTTP, loops/limites, timeout/TLS, integração ASGI e bloqueios. Um servidor TLS efêmero em loopback percorre a rota FastAPI, o resolvedor e o transporte com IP fixado: certificado confiado explicitamente valida sucesso; hostname incompatível e cadeia não confiável retornam `tls_error`. O backend do teste redireciona o socket validado para loopback, sem tráfego externo.
 
-O Playwright cobre respostas controladas da API e, em teste separado, inicia a API real local para validar o caminho navegador→FastAPI→handshake TLS em loopback. Isso não é homologação contra destinos públicos. O limite de concorrência é por processo, sem limitador de taxa distribuído. A ferramenta não prova que um link seja benigno ou livre de phishing.
+O Playwright cobre respostas controladas da API e, em teste separado, inicia a API real local para validar o caminho navegador→FastAPI→handshake TLS em loopback. Isso não é homologação contra destinos públicos. O limite de concorrência é por processo; o WAF é regional e não impõe cota global. A autenticação prova a conta administrativa, não a reputação do endereço. A ferramenta não prova que um link seja benigno ou livre de phishing.

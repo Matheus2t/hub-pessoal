@@ -4,6 +4,7 @@ import { serveBuiltSite } from "./helpers/serve-built-site";
 
 const previewBuild = /^(1|true|yes)$/i.test(process.env.UTILITIES_ENABLED ?? "") &&
   /^(1|true|yes)$/i.test(process.env.LINK_RESOLVER_ENABLED ?? "") && process.env.VERCEL !== "1";
+const mindCloudBuild = /^(1|true|yes)$/i.test(process.env.MIND_CLOUD_ENABLED ?? "");
 const originalUrl = "https://short.example/s/abc";
 
 function resolved(overrides: Partial<LinkResolveResponse> = {}): LinkResolveResponse {
@@ -69,6 +70,66 @@ test("submits JSON with Enter, shows confirmed destination and a truthful HTTP 4
   await expect(page.locator(".link-path-list")).toContainText("HTTP 302");
   await expect(page.locator(".link-path-list")).toContainText("Destino final");
   await expect(page.getByRole("button", { name: /Copiar endereço/ })).toBeVisible();
+});
+
+test("uses the same Mente administrator session for broad public resolution", async ({ page }) => {
+  test.skip(!previewBuild || !mindCloudBuild, "Compile com as flags de Utilitários e MIND_CLOUD_ENABLED=true.");
+  await serveBuiltSite(page);
+  const supabase = "https://mocktestproj.supabase.co";
+  const adminId = "2b765c2c-b187-4f03-98d6-5d4ac671fc04";
+  const authPaths: string[] = [];
+  await page.route(supabase + "/**", async route => {
+    const request = route.request();
+    const url = new URL(request.url());
+    authPaths.push(url.pathname);
+    if (url.pathname === "/auth/v1/token") {
+      await route.fulfill({ status: 200, json: {
+        access_token: "admin-access-token", refresh_token: "refresh-token", expires_in: 3600,
+        user: { id: adminId },
+      } });
+    } else if (url.pathname === "/auth/v1/user") {
+      await route.fulfill({ status: 200, json: { id: adminId } });
+    } else if (url.pathname === "/rest/v1/rpc/mind_is_admin") {
+      await route.fulfill({ status: 200, json: true });
+    } else if (url.pathname === "/auth/v1/logout") {
+      await route.fulfill({ status: 204, body: "" });
+    } else {
+      await route.fulfill({ status: 404, body: "" });
+    }
+  });
+  await page.route("**/api/utilities/capabilities", route => route.fulfill({
+    status: 200,
+    json: { utilities_enabled: true, link_resolver_enabled: true, admin_login_enabled: true, background_remover_enabled: false },
+  }));
+  let resolverAuth: string | undefined;
+  let resolverBody: unknown;
+  await page.route("**/api/utilities/links/resolve", async route => {
+    resolverAuth = route.request().headers().authorization;
+    resolverBody = route.request().postDataJSON();
+    await route.fulfill({ status: 200, json: resolved({
+      original_url: "https://new-domain.example/short",
+      final_url: "https://public-site.example/page",
+    }) });
+  });
+
+  await page.goto("/#/utilitarios/desencurtador");
+  await page.getByRole("button", { name: "Entrar como administrador" }).click();
+  await page.getByRole("textbox", { name: "E-mail" }).fill("admin@example.com");
+  await page.getByLabel("Senha").fill("test-password");
+  await page.locator(".link-admin-login").getByRole("button", { name: "Entrar" }).click();
+  await expect(page.locator(".link-admin-session")).toContainText("Conta administradora conectada");
+
+  const input = page.getByRole("textbox", { name: "Endereço" });
+  await input.fill("https://new-domain.example/short");
+  await page.getByRole("button", { name: "Analisar endereço" }).click();
+  await expect(page.getByRole("heading", { name: "public-site.example", exact: true })).toBeVisible();
+  expect(resolverAuth).toBe("Bearer admin-access-token");
+  expect(resolverBody).toEqual({ url: "https://new-domain.example/short" });
+  expect(authPaths).toContain("/rest/v1/rpc/mind_is_admin");
+
+  await page.getByRole("button", { name: "Sair da conta" }).click();
+  await expect(page.getByRole("button", { name: "Entrar como administrador" })).toBeVisible();
+  expect(authPaths).toContain("/auth/v1/logout");
 });
 
 test("public restricted outcome reports an unvisited final URL without fabricating status", async ({ page }) => {

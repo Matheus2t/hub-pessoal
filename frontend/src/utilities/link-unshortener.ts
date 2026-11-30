@@ -1,11 +1,12 @@
 import { html, nothing } from "lit";
 import { customElement, state } from "lit/decorators.js";
 import { LightElement } from "../ui";
+import { mindAccessToken, mindCloudEnabled, restoreMindSession, signInMind, signOutMind } from "../mind/cloud-auth";
 import { loadUtilityCapabilities, resolveUtilityLink, UtilityApiError } from "./api";
 import { frontendUtilityAccess } from "./flags";
 import type { CapabilitiesResult, LinkResolveResponse } from "./types";
 
-const CLIENT_TIMEOUT_MS = 14_000;
+const CLIENT_TIMEOUT_MS = 20_000;
 
 @customElement("utility-link-unshortener")
 export class UtilityLinkUnshortener extends LightElement {
@@ -17,7 +18,15 @@ export class UtilityLinkUnshortener extends LightElement {
   @state() private result: LinkResolveResponse | null = null;
   @state() private loading = false;
   @state() private copyMessage = "";
+  @state() private authenticated = false;
+  @state() private checkingSession = false;
+  @state() private loginVisible = false;
+  @state() private authBusy = false;
+  @state() private loginEmail = "";
+  @state() private loginPassword = "";
+  @state() private authMessage = "";
 
+  private active = false;
   private capabilitiesController?: AbortController;
   private requestController?: AbortController;
   private requestSequence = 0;
@@ -25,6 +34,7 @@ export class UtilityLinkUnshortener extends LightElement {
 
   connectedCallback() {
     super.connectedCallback();
+    this.active = true;
     if (!frontendUtilityAccess().linkResolver) {
       this.checkingCapabilities = false;
       this.capabilities = { state: "disabled" };
@@ -35,10 +45,12 @@ export class UtilityLinkUnshortener extends LightElement {
       if (!this.isConnected) return;
       this.capabilities = result;
       this.checkingCapabilities = false;
+      if (this.adminLoginAvailable) void this.restoreAdminSession();
     });
   }
 
   disconnectedCallback() {
+    this.active = false;
     this.requestSequence++;
     this.capabilitiesController?.abort();
     this.requestController?.abort();
@@ -51,6 +63,11 @@ export class UtilityLinkUnshortener extends LightElement {
       this.capabilities.state === "enabled" &&
       this.capabilities.capabilities.utilities_enabled &&
       this.capabilities.capabilities.link_resolver_enabled;
+  }
+
+  private get adminLoginAvailable(): boolean {
+    return this.serviceReady && mindCloudEnabled() && this.capabilities.state === "enabled" &&
+      this.capabilities.capabilities.admin_login_enabled === true;
   }
 
   private get serviceMessage(): string {
@@ -68,9 +85,51 @@ export class UtilityLinkUnshortener extends LightElement {
     if (!this.capabilities.capabilities.utilities_enabled || !this.capabilities.capabilities.link_resolver_enabled) {
       return local ? "O Desencurtador está desativado neste backend local." : "O Desencurtador está desativado.";
     }
+    if (this.adminLoginAvailable) return this.authenticated
+      ? "Conta administradora conectada. O servidor valida a permissão em cada análise e bloqueia redes privadas e locais."
+      : "Sem login, aceita apenas encurtadores aprovados. Entre com a conta da Mente para seguir redirecionamentos em outros sites públicos.";
     return local
       ? "A URL é enviada à API 2T. A aplicação não guarda consultas nem verifica reputação."
-      : "Aceita links HTTPS de bit.ly, tinyurl.com, is.gd, v.gd, t.co e rb.gy. Não visita o destino final nem verifica reputação.";
+      : "Aceita apenas HTTPS dos encurtadores aprovados; não visita o destino final nem verifica reputação.";
+  }
+
+  private async restoreAdminSession() {
+    if (!this.adminLoginAvailable) return;
+    this.checkingSession = true;
+    const allowed = await restoreMindSession();
+    if (!this.active) return;
+    this.checkingSession = false;
+    this.authenticated = allowed;
+  }
+
+  private async login(event: Event) {
+    event.preventDefault();
+    if (this.authBusy || !this.adminLoginAvailable) return;
+    this.authBusy = true;
+    this.authMessage = "";
+    try {
+      await signInMind(this.loginEmail.trim(), this.loginPassword);
+      if (!this.active) return;
+      this.loginPassword = "";
+      this.authenticated = true;
+      this.loginVisible = false;
+      this.authMessage = "Conta administradora conectada.";
+    } catch (error) {
+      if (!this.active) return;
+      this.authMessage = error instanceof Error ? error.message : "Não foi possível entrar na conta da Mente.";
+    } finally {
+      this.authBusy = false;
+    }
+  }
+
+  private async logout() {
+    await signOutMind();
+    if (!this.active) return;
+    this.authenticated = false;
+    this.loginPassword = "";
+    this.loginVisible = false;
+    this.authMessage = "Sessão encerrada.";
+    this.result = null;
   }
 
   private onInput(event: Event) {
@@ -134,7 +193,18 @@ export class UtilityLinkUnshortener extends LightElement {
     }, CLIENT_TIMEOUT_MS);
 
     try {
-      this.result = await resolveUtilityLink(this.inputValue.trim(), controller.signal);
+      let accessToken: string | undefined;
+      if (this.authenticated) {
+        try {
+          accessToken = await mindAccessToken(controller.signal);
+        } catch {
+          this.authenticated = false;
+          this.loginVisible = true;
+          this.requestMessage = "Sua sessão da Mente expirou. Entre novamente para analisar outros sites públicos.";
+          return;
+        }
+      }
+      this.result = await resolveUtilityLink(this.inputValue.trim(), controller.signal, accessToken);
       if (!this.isCurrentRequest(sequence)) return;
       this.requestMessage = "";
       focusResult = true;
@@ -145,12 +215,20 @@ export class UtilityLinkUnshortener extends LightElement {
           ? "A consulta excedeu o tempo limite. Tente novamente."
           : "Análise cancelada.";
       } else if (error instanceof UtilityApiError) {
+        if (error.status === 401 || error.status === 403) {
+          this.authenticated = false;
+          this.loginVisible = this.adminLoginAvailable;
+          this.loginPassword = "";
+          void signOutMind();
+        }
         this.requestMessage = error.kind === "rate_limited"
           ? error.retryAfterSeconds === undefined
             ? "Muitas consultas em sequência. Aguarde um pouco e tente novamente."
             : `Muitas consultas em sequência. Tente novamente em ${error.retryAfterSeconds} s.`
           : error.kind === "disabled"
           ? "O serviço de análise está desativado neste ambiente."
+          : error.status === 401 || error.status === 403
+            ? "A sessão administrativa não foi aceita. Entre novamente com a conta da Mente."
           : error.kind === "invalid_response"
             ? "O backend retornou uma resposta inválida. Tente novamente."
             : error.status === 408
@@ -242,7 +320,7 @@ export class UtilityLinkUnshortener extends LightElement {
   private resultMessage(result: LinkResolveResponse): string {
     if (result.status === "destination_identified")
       return "O encurtador informou este destino. A página final não foi acessada nem verificada.";
-    if (result.status !== "resolved") return this.statusMessage(result.status);
+    if (result.status !== "resolved") return this.resultStatusMessage(result);
     if (result.final_status_code !== null && result.final_status_code >= 400) {
       return `Destino identificado, mas o servidor respondeu com HTTP ${result.final_status_code}.`;
     }
@@ -265,6 +343,14 @@ export class UtilityLinkUnshortener extends LightElement {
       service_unavailable: "O serviço de análise está indisponível. Tente novamente mais tarde.",
     };
     return messages[status];
+  }
+
+  private resultStatusMessage(result: LinkResolveResponse): string {
+    if (result.status === "blocked_url" && result.security.warnings.some(warning =>
+      warning.toLocaleLowerCase("pt-BR").includes("sem login"))) {
+      return "Sem login, só é possível analisar os encurtadores aprovados. Entre com a conta da Mente para outros sites públicos.";
+    }
+    return this.statusMessage(result.status);
   }
 
   private displayWarning(warning: string): string {
@@ -336,6 +422,33 @@ export class UtilityLinkUnshortener extends LightElement {
     </section>`;
   }
 
+  private renderAdminAccess() {
+    if (!this.adminLoginAvailable) return nothing;
+    if (this.checkingSession) return html`<p class="link-admin-session" role="status">Verificando a sessão da Mente…</p>`;
+    if (this.authenticated) return html`<div class="link-admin-access link-admin-access--signed-in">
+      <p class="link-admin-session" role="status">Conta administradora conectada.</p>
+      <button class="button link-admin-toggle" type="button" @click=${this.logout} ?disabled=${this.authBusy || this.loading}>Sair da conta</button>
+      ${this.authMessage ? html`<span class="link-admin-message" role="status">${this.authMessage}</span>` : nothing}
+    </div>`;
+    return html`<section class="link-admin-access" aria-label="Acesso administrativo">
+      <div class="link-admin-copy">
+        <p class="utilities-eyebrow">ACESSO ADMINISTRATIVO</p>
+        <p>Para analisar outros sites públicos, entre com a mesma conta da Mente.</p>
+      </div>
+      ${this.loginVisible ? html`<form class="link-admin-login" @submit=${this.login}>
+        <label>E-mail<input type="email" autocomplete="username" required .value=${this.loginEmail}
+          ?disabled=${this.authBusy} @input=${(event: Event) => this.loginEmail = (event.currentTarget as HTMLInputElement).value} /></label>
+        <label>Senha<input type="password" autocomplete="current-password" required .value=${this.loginPassword}
+          ?disabled=${this.authBusy} @input=${(event: Event) => this.loginPassword = (event.currentTarget as HTMLInputElement).value} /></label>
+        <div class="link-admin-actions">
+          <button class="button link-admin-submit" type="submit" ?disabled=${this.authBusy}>${this.authBusy ? "Entrando…" : "Entrar"}</button>
+          <button class="button link-admin-cancel" type="button" ?disabled=${this.authBusy} @click=${() => { this.loginVisible = false; this.loginPassword = ""; this.authMessage = ""; }}>Cancelar</button>
+        </div>
+        ${this.authMessage ? html`<p class="link-admin-message" role="alert">${this.authMessage}</p>` : nothing}
+      </form>` : html`<button class="button link-admin-toggle" type="button" @click=${() => { this.loginVisible = true; this.authMessage = ""; }}>Entrar como administrador</button>`}
+    </section>`;
+  }
+
   render() {
     const serviceReady = this.serviceReady;
     const disabled = !serviceReady || this.loading;
@@ -343,7 +456,7 @@ export class UtilityLinkUnshortener extends LightElement {
       <header class="utilities-heading">
         <p class="utilities-eyebrow"><a href="#/utilitarios">Utilitários</a> / ${frontendUtilityAccess().loopback ? "PRÉVIA LOCAL" : "SERVIÇO"}</p>
         <h1 id="utility-link-title">Desencurtador de Links</h1>
-        <p>Descubra o destino de links encurtados antes de acessá-los.</p>
+        <p>Descubra para onde os links redirecionam antes de abrir o destino.</p>
       </header>
 
       <section class="link-resolver-panel" aria-label="Analisar endereço">
@@ -359,8 +472,9 @@ export class UtilityLinkUnshortener extends LightElement {
             ${this.loading ? html`<span class="link-progress-mark" aria-hidden="true"></span>Analisando…` : "Analisar endereço"}
           </button>
           ${this.loading ? html`<button class="button link-cancel-button" type="button" @click=${this.cancelRequest}>Cancelar</button>` : nothing}
-          <span id="link-address-help" class="link-input-help">Aceita endereços HTTP e HTTPS. O destino não será aberto automaticamente.</span>
+          <span id="link-address-help" class="link-input-help">Aceita HTTP e HTTPS. A análise não abre o destino no seu navegador.</span>
         </form>
+        ${this.renderAdminAccess()}
         ${this.validationMessage ? html`<p id="link-address-error" class="link-validation-error" role="alert">${this.validationMessage}</p>` : nothing}
         <p class="link-service-status" role="status" aria-live="polite">${this.loading ? "Analisando o endereço…" : this.requestMessage || this.serviceMessage}</p>
       </section>

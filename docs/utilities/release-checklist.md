@@ -1,28 +1,29 @@
 # Checklist de liberação — Utilitários
 
-## Estado verificado em 29/11/2026 — `main` / `6d353`
+## Estado verificado em 30/11/2026 — produção `5a10d35`; `main` `da38441`
 
-- [x] PR #192 integrada; modo público restrito está publicado no alias atual `dpl_8Sat9FVnXh4qUXKffUz5bQCFCo8N` (`READY`, commit `806dff5`).
-- [x] O commit atual de `main` (`6d353`) só alterou documentação de Mercado de Ações; a tentativa anterior de deploy em `33e232b` foi substituída pelo deploy READY em `806dff5`.
+- [x] Modo público restrito publicado no deployment `dpl_DourCExWQJ6iBNnpeh9VtKK4VwdK` (`READY`, commit `5a10d35`) com alias `matheus2t.com.br`.
+- [x] `main` em `da38441`; após o deployment, só `docs/market.md` mudou.
 - [x] Página de produção acessível e API de capabilities respondendo HTTP 200 com o Desencurtador habilitado.
 - [x] Regra WAF ativa e válida para `POST /api/utilities/links/resolve`: 5 requisições por 60 segundos por IP.
 - [x] Allowlist de seis encurtadores HTTPS; a aplicação não visita o destino final e não afirma reputação.
 - [x] Removedor de Fundo segue desabilitado em produção.
-- [ ] Nenhuma resolução pública real foi executada nesta etapa; não foram fornecidos alvos autorizados para essa verificação.
-- [ ] O modo genérico para URLs arbitrárias segue fechado até comprovar egress compatível, limites globais/financeiros e revisão operacional.
+- [x] A branch `feature/shrink-admin-access` passou 124 testes Python focados, `npm run typecheck` e `npm run build`.
+- [ ] Checks da PR ainda não foram executados. Playwright local não pôde iniciar: Edge ausente e download do Chromium bloqueado com HTTP 403.
+- [ ] `LINK_RESOLVER_ADMIN_ENABLED` ainda não está configurada e a autenticação ampla não está publicada.
+- [x] Nenhuma URL real foi resolvida; não foi fornecido alvo externo autorizado.
 
-## Pendências para mudanças além do modo restrito publicado
+## Pendências da autenticação administrativa
 
-- [ ] Concluir revisão independente de SSRF e confirmar política de egress compatível com a arquitetura escolhida.
+- [ ] Abrir PR e aguardar CI do backend e frontend.
+- [ ] Após integração, adicionar `LINK_RESOLVER_ADMIN_ENABLED=true` somente ao ambiente de produção.
+- [ ] Confirmar deployment READY no domínio correto e `admin_login_enabled=true` via capabilities.
+- [x] Reaproveitar autorização server-side via Supabase Auth e `mind_is_admin`; não confiar no estado da UI.
+- [x] Manter bloqueio de todas as respostas DNS com endereços não públicos, revalidar cada redirect e conectar ao IP validado.
 - [x] Confirmar que a regra WAF está ativa no projeto correto para o modo restrito atual.
-- [ ] Monitorar a regra, os limites do plano, o custo e o impacto de NAT; o WAF conta por região.
-- [ ] Definir como o serviço falha fechado se os controles operacionais forem removidos ou ficarem indisponíveis.
-- [ ] Confirmar orçamento de funções, tráfego de saída e rate limiting; não presumir custo zero.
-- [ ] Definir privacidade, retenção, exclusão, limites, custos e suporte operacional.
-- [ ] Testar produção no projeto e ambiente corretos; validar falhas e rollback.
-- [ ] Confirmar CSP, CORS e configuração de domínio sem confiar em flags frontend como controle de segurança.
-- [ ] Homologar apenas URLs externas de teste especificamente autorizadas; nenhum alvo foi fornecido nesta preparação.
-- [ ] Obter aprovação explícita antes de ampliar o modo atual para URLs arbitrárias ou liberar outra ferramenta.
+- [ ] Monitorar o WAF, cotas/custos e efeito de NAT; contadores são regionais e o semáforo é por processo.
+- [ ] Manter teste externo de resolução condicionado a um destino de teste autorizado.
+- [ ] Confirmar deployment e rollback antes de declarar a etapa publicada.
 
 ## Removedor de Fundo
 

@@ -14,6 +14,10 @@ class Settings(BaseSettings):
     link_resolver_restricted_public_enabled: bool=False
     link_resolver_public_rate_limit_confirmed: bool=False
     link_resolver_public_egress_confirmed: bool=False
+    # Broad URL resolution is available only to a server-verified Mente administrator.
+    link_resolver_admin_enabled: bool=False
+    mind_supabase_url: str|None=None
+    mind_supabase_publishable_key: SecretStr|None=None
     background_remover_enabled: bool=False
     link_resolver_max_redirects: int=Field(default=8,ge=0,le=8)
     link_resolver_total_timeout_seconds: float=Field(default=12.0,gt=0,le=12.0)
