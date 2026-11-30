@@ -6,6 +6,11 @@ fs.cpSync('frontend/public/financials', 'dist/financials', { recursive: true });
 // Generate a compact annual view from already-reviewed CVM snapshots.
 // The frontend reads one local JSON instead of requesting dozens of company files.
 const root = 'dist/financials';
+// The CVM distributions archives remain in the repository for audit and rollback,
+// but the public Ações experience no longer serves this retired tool's dataset.
+for (const directory of ['distributions', 'distributions-unit']) {
+  fs.rmSync(path.join(root, directory), { recursive: true, force: true });
+}
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.json'), 'utf8'));
 const companies = {};
 const issuerSummaries = {};
