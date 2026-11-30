@@ -8,7 +8,6 @@ import './company-sections';
 import './financial-comparison';
 import './financial-analysis';
 import './market-tools';
-import './distributions-host';
 import './panel-workspace';
 import type {PanelDefinition} from '../panel-preferences';
 import {manifest,formatFinancial} from '../financial-data';
@@ -27,10 +26,8 @@ export class MarketPage extends LightElement {
   @state() private directoryOpen = false;
   @state() private directoryStatus: 'idle'|'loading'|'ready'|'error' = 'idle';
   @state() private directoryMetrics: Record<string,{year:string;profit:number|null;roe:number|null;scope:string}> = {};
-  @state() private distributions = false;
   @state() private coverage:'pending'|'known'|'failed'='pending';
   @state() private hasFinancial=false;
-  @state() private hasDistributions=false;
   private coverageController?:AbortController;
   private scrollIdle?:number;
   // Keep an ongoing page gesture from being captured when it crosses an iframe.
@@ -47,8 +44,8 @@ export class MarketPage extends LightElement {
   private async inspectCoverage(){
     this.coverageController?.abort();const c=this.coverageController=new AbortController();this.coverage='pending';
     try{
-      const [m,...d]=await Promise.all([manifest(c.signal),...['distributions','distributions-unit'].map(async dir=>{const r=await fetch(`/financials/${dir}/manifest.json`,{signal:c.signal});if(!r.ok)throw Error();const data=await r.json();if(!Array.isArray(data.companies))throw Error();return data})]);
-      if(c.signal.aborted)return;this.hasFinancial=!!m.companies[this.symbol];this.hasDistributions=d.some(x=>x.companies.includes(this.symbol));this.coverage='known';
+      const m=await manifest(c.signal);
+      if(c.signal.aborted)return;this.hasFinancial=!!m.companies[this.symbol];this.coverage='known';
     }catch{if(!c.signal.aborted)this.coverage='failed'}
   }
   private async toggleDirectory() {
@@ -90,18 +87,13 @@ export class MarketPage extends LightElement {
     const links = [
       {id:'COMPARAR',href:'#/acoes/comparar',label:'Comparar ações',detail:'Fundamentos CVM'},
       {id:'RANKINGS',href:'#/acoes/rankings',label:'Rankings por setor',detail:''},
-      {id:'APORTES',href:'#/acoes/aportes',label:'Simulador de aportes',detail:''},
-      {id:'PROVENTOS',href:'#/acoes/proventos',label:'Proventos',detail:'Arquivo CVM'},
     ];
     return html`<nav class="ws-analysis-links" aria-label="Ferramentas de análise">
       ${links.map(link=>html`<a href=${link.href} aria-current=${active===link.id?'page':nothing} title=${link.detail?`${link.label} · ${link.detail}`:link.label}>${link.label}${home?html`<span class="market-tool-arrow" aria-hidden="true">↗</span>`:nothing}</a>`)}
     </nav>`;
   }
   render() {
-    if (this.symbol === 'SIMULADOR-DIVIDENDOS') return html`<distributions-host mode="simulator"></distributions-host>`;
-    if (this.symbol === 'PROVENTOS') return html`${this.renderAnalysisLinks('PROVENTOS')}<distributions-host mode="history"></distributions-host>`;
     if (this.symbol === 'RANKINGS') return html`${this.renderAnalysisLinks('RANKINGS')}<market-rankings></market-rankings>`;
-    if (this.symbol === 'APORTES') return html`${this.renderAnalysisLinks('APORTES')}<market-contributions></market-contributions>`;
     if (this.symbol === 'COMPARAR') return html`${this.renderAnalysisLinks('COMPARAR')}<financial-comparison></financial-comparison>`;
     const stock = findStock(this.symbol);
     if (this.symbol && !stock) return html`<div class="page-heading"><h1>Ação não encontrada</h1></div><p class="market-note" role="alert">Este código não está disponível no catálogo da 2T.</p><a class="market-back" href="#/acoes">← Voltar à lista de ações</a>`;
@@ -111,7 +103,6 @@ export class MarketPage extends LightElement {
       {id:'chart',title:'Gráfico principal',role:'chart',required:true,essential:true,size:'medium'},
       {id:'financial',title:'Indicadores e estatísticas CVM',size:'small',available:this.coverage==='known'?this.hasFinancial:this.coverage==='failed',hint:this.coverage==='pending'?'Verificando cobertura':'Sem cobertura CVM nesta versão'},
       {id:'company',title:'Informações da empresa',size:'small'},
-      {id:'distributions',title:'Dividendos e JCP',size:'large',available:this.coverage==='known'?this.hasDistributions:this.coverage==='failed',hint:this.coverage==='pending'?'Verificando cobertura':'Sem registros verificados nesta versão'},
     ]:[
       {id:'chart',title:'Gráfico do Ibovespa',required:true,essential:true,size:'medium',rowSpan:2},
       {id:'quotes',title:'Ações acompanhadas',size:'small'},
@@ -126,8 +117,7 @@ export class MarketPage extends LightElement {
         ${!stock||this.advanced?html`<market-embed kind="advanced-chart" .symbol=${stock?.symbol||'IBOV'}></market-embed>`:html`<tradingview-widget kind="overview" .symbol=${stock.symbol}></tradingview-widget>`}
        </section>
        ${stock?html`<section slot="financial" class="workspace-panel"><financial-analysis .symbol=${stock.symbol}></financial-analysis></section>
-        <section slot="company" class="workspace-panel"><company-sections .symbol=${stock.symbol}></company-sections></section>
-        <section slot="distributions" class="workspace-panel market-distributions"><button class="button secondary" aria-expanded=${this.distributions} @click=${()=>this.distributions=!this.distributions}>${this.distributions?'Fechar proventos':'Dividendos e JCP'}</button>${this.distributions?html`<distributions-host .symbol=${stock.symbol}></distributions-host>`:nothing}</section>`:html`
+        <section slot="company" class="workspace-panel"><company-sections .symbol=${stock.symbol}></company-sections></section>`:html`
         <section slot="quotes" class="workspace-panel market-home-watchlist"><h2>Ações acompanhadas</h2><iframe class="market-quotes-frame" title="TradingView — cotações acompanhadas" src="/ticker-isolated.html" loading="eager"></iframe></section>
         <section slot="panorama" class="workspace-panel market-home-panorama"><details class="market-panorama" @toggle=${(e:Event)=>{this.panorama=(e.target as HTMLDetailsElement).open}}><summary><span>Panorama do mercado</span><small>Ibovespa e ativos selecionados</small></summary>${this.panorama?html`<market-embed kind="market-overview"></market-embed><p class="market-note">Índice e ativos brasileiros selecionados. Não representa um ranking da B3.</p>`:nothing}</details></section>
         <section slot="directory" class="workspace-panel market-directory-panel">
