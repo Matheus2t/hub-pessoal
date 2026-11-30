@@ -1,10 +1,14 @@
 # 2T — Entrega operacional do Desencurtador de Links
 
-**Estado atual verificado em 29/11/2026:** modo público restrito publicado e habilitado. `main` está em `6d35371139bc3ceca474f545a556080bdb355179`; esse commit atualizou somente `docs/market.md`. O alias de produção aponta para `dpl_8Sat9FVnXh4qUXKffUz5bQCFCo8N` (`READY`, commit `806dff5`). A tentativa anterior em `33e232b` falhou, mas foi substituída por este deployment bem-sucedido. A página [Desencurtador](https://matheus2t.com.br/#/utilitarios/desencurtador) está visível e `GET /api/utilities/capabilities` retorna HTTP 200 com o resolvedor habilitado. O modo público aceita somente HTTPS/443 nos seis encurtadores da allowlist e nunca visita o destino final. O WAF ativo limita o POST a 5/60s por IP. O modo genérico para URLs arbitrárias segue fechado.
+**Estado verificado em 30/11/2026, antes da publicação da nova etapa:** a branch `main` está em `da38441de6777c881611d9e468e7d4ee5919f9ce`. O deployment de produção `dpl_DourCExWQJ6iBNnpeh9VtKK4VwdK` (`READY`, commit `5a10d35`) recebeu o alias `matheus2t.com.br`; capabilities respondeu HTTP 200 com o resolvedor habilitado e Removedor desabilitado. O modo anônimo atual aceita somente os seis encurtadores HTTPS da allowlist. A regra WAF limita o POST a 5/60s por IP, regional.
 
-**Validação desta etapa:** inspecionei a página pública, a resposta de capabilities, o deployment, os nomes das flags de produção, a configuração ativa do WAF e o código. Os checks `production-health` e `frontend` da PR #192 passaram; nesta etapa não rodei suítes nem enviei link para resolução real.
+**Etapa em andamento — `feature/shrink-admin-access`:** adicionei login usando `signInMind`/`signOutMind`, envio do bearer token para o backend e validação server-side via Supabase Auth + `mind_is_admin`. O acesso amplo depende de `LINK_RESOLVER_ADMIN_ENABLED`; a branch mantém a lista anônima e os bloqueios de DNS/IP, portas, timeout, body, concorrência e WAF. O `MIND_CLOUD_ENABLED` e as configurações públicas do Supabase existem em produção, mas a nova flag ainda não foi criada. Portanto, a alteração **não está publicada**.
 
-> O conteúdo abaixo registra a fotografia e o plano de 18/11. Leia como histórico: as afirmações de que a publicação pública estava bloqueada foram supersedidas pelo modo restrito da PR #192.
+**Validações executadas nesta etapa:** 124 testes Python focados passaram; `npm run typecheck` e `npm run build` passaram. O Playwright não iniciou porque o Edge do repositório não está instalado; o download de Chromium retornou 403. Nenhum link externo real foi enviado. O checkpoint pré-publicação é `checkpoint/shrink-admin-access-before-2026-11-30` no commit base `da38441`.
+
+**Próximos passos:** abrir PR e aguardar a CI; após integração, criar `LINK_RESOLVER_ADMIN_ENABLED=true` apenas em produção, verificar novo deployment READY e confirmar `admin_login_enabled=true` no endpoint de capabilities do alias. Não declarar publicação antes dessas verificações.
+
+> Os registros seguintes descrevem o plano de 18/11 e ficam como histórico. O estado acima substitui a fotografia de 29/11 e o plano antigo de abrir o modo genérico sem autenticação.
 
 
 **Situação registrada em 18/11/2026 (histórica):** código preparado; liberação pública ainda não autorizada naquele momento. A publicação restrita ocorreu depois pela PR #192. Este documento mantém abaixo os registros e o plano daquela data; o estado atual está no início. Não substitui `production-readiness.md`.
@@ -54,9 +58,9 @@ O registro do domínio **não comprova** permissão para operar o projeto, nem c
 4. **Regressões:** comparar a `main` com a branch final sob **mesmo sistema, navegador e comandos**, com o workflow `.github/workflows/link-browser-regression.yml`. Registrar as falhas novas, corrigir regressões do Desencurtador e não considerar a suíte aprovada enquanto falhas relevantes permanecerem.
 5. **Operação:** conferir projeto/branch/domínio, custo, CORS, CSP, privacidade, observabilidade e rollback antes de qualquer alteração de flags.
 
-## Flags de liberação
+## Flags de liberação — referência histórica e gate administrativo atual
 
-Os defaults no código são **falsos**. Isso não representa a configuração atual de produção descrita no topo. O modo restrito exige as flags base, `LINK_RESOLVER_RESTRICTED_PUBLIC_ENABLED`, `LINK_RESOLVER_PUBLIC_RATE_LIMIT_CONFIRMED` e a flag de UI no build. As flags `LINK_RESOLVER_PUBLIC_ENABLED` e `LINK_RESOLVER_PUBLIC_EGRESS_CONFIRMED` são necessárias apenas para o modo genérico e permanecem fora da liberação restrita:
+Os defaults no código são **falsos**. O modo anônimo restrito exige as flags base, `LINK_RESOLVER_RESTRICTED_PUBLIC_ENABLED`, `LINK_RESOLVER_PUBLIC_RATE_LIMIT_CONFIRMED` e a flag de UI no build. O modo amplo desta etapa exige também `LINK_RESOLVER_ADMIN_ENABLED`, URL/chave publicável válidas da Mente e uma sessão administrativa verificada no servidor. As flags antigas `LINK_RESOLVER_PUBLIC_ENABLED` e `LINK_RESOLVER_PUBLIC_EGRESS_CONFIRMED` não liberam resolução ampla anônima:
 
 ```text
 UTILITIES_ENABLED
@@ -65,11 +69,12 @@ LINK_RESOLVER_PUBLIC_ENABLED
 LINK_RESOLVER_PUBLIC_RATE_LIMIT_CONFIRMED
 LINK_RESOLVER_PUBLIC_EGRESS_CONFIRMED
 LINK_RESOLVER_PUBLIC_UI_ENABLED
+LINK_RESOLVER_ADMIN_ENABLED
 ```
 
 As flags `*_CONFIRMED` são declarações manuais, **não** testam se a infraestrutura está realmente protegida. Nunca ativá-las sem a evidência correspondente. O Removedor deve continuar desligado (`BACKGROUND_REMOVER_ENABLED=false`), sem endpoints de upload públicos.
 
-## Sequência para eventual expansão ao modo genérico
+## Plano anterior de expansão genérica — substituído pela etapa autenticada
 
 1. Confirmar equipe, projeto, domínio, plano, variáveis não sensíveis, WAF, egress, disponibilidade e custos reais.
 2. Revisar modelo de ameaças; implementar/validar rate limiting distribuído, egress e controles financeiros; homologar endpoints autorizados.
@@ -86,4 +91,4 @@ As flags `*_CONFIRMED` são declarações manuais, **não** testam se a infraest
 - Não contratar serviços, ativar produtos pagos ou alterar DNS sem autorização.
 - Não reproduzir os artefatos locais privados de Learn em commits.
 
-**Estado atual:** modo público restrito ativo e publicado, confirmado em 29/11/2026. A expansão para URLs arbitrárias continua bloqueada pelas pendências de egress, rate limiting global, revisão e homologação listadas neste handoff.
+**Fotografia histórica em 29/11:** modo público restrito publicado; expansão genérica anônima fechada. Em 30/11, o usuário orientou que a resolução ampla fique disponível somente à conta administradora da Mente. A implementação correspondente está em `feature/shrink-admin-access`; ver o estado e os próximos passos no início deste documento.

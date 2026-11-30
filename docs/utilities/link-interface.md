@@ -12,6 +12,9 @@ A tela só habilita a análise quando a flag apropriada do bundle e as capacidad
 - Enter e botão enviam JSON. Durante a consulta, a ação fica bloqueada contra duplicação; Cancelar e o prazo do cliente abortam o pedido.
 - Apenas `resolved` exibe ou copia o destino final. HTTP 4xx/5xx são mostrados como status realmente observado. Estados parciais nunca confirmam um endereço.
 - O percurso lista somente saltos observados e apresenta avisos, protocolo e status. URLs não são links, previews nem navegação; não há persistência ou histórico.
+- Sem login, a interface usa o modo restrito de seis encurtadores aprovados. Quando a capability `admin_login_enabled` está ativa, mostra o formulário de acesso com a mesma sessão da Mente; somente a conta administradora pode solicitar resolução ampla. O servidor verifica cada token e a função administrativa do Supabase.
+- A sessão permanece no `sessionStorage` da Mente. A interface só envia o token como bearer à API 2T quando uma sessão administrativa está ativa; o backend não o armazena nem o registra. **Sair da conta** encerra a mesma sessão usada pela Mente nesta aba.
+- A resolução ampla segue redirecionamentos somente para endereços públicos; portas fora de 80/443 e destinos privados, locais, reservados ou DNS misto continuam bloqueados. Não há login para contornar esses bloqueios.
 - O cliente omite credenciais, cache e referrer. Mensagens usam regiões acessíveis; o resultado recebe foco visível após conclusão, e o percurso nativo `details/summary` funciona por teclado. O indicador de carregamento respeita `prefers-reduced-motion`.
 
 ## Layout e testes

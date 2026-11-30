@@ -11,6 +11,7 @@ class StrictContract(BaseModel):
 class UtilityCapabilities(StrictContract):
     utilities_enabled: bool
     link_resolver_enabled: bool
+    admin_login_enabled: bool
     background_remover_enabled: bool
 
 

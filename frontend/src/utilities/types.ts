@@ -1,6 +1,8 @@
 export interface UtilityCapabilities {
   utilities_enabled: boolean;
   link_resolver_enabled: boolean;
+  /** True only when the deployed API can verify the Mente administrator for broad resolution. */
+  admin_login_enabled?: boolean;
   background_remover_enabled: boolean;
 }
 
