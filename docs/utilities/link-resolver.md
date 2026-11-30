@@ -38,14 +38,13 @@ O gate administrativo também requer `MIND_SUPABASE_URL` e `MIND_SUPABASE_PUBLIS
 
 Não há persistência, histórico, consulta de reputação, autenticação de salas ou integração com banco.
 
-## Produção antes da nova etapa — verificada em 30/11/2026
+## Produção atual — verificada em 30/11/2026
 
-O deployment de produção `dpl_DourCExWQJ6iBNnpeh9VtKK4VwdK` (`READY`, commit `5a10d35`) recebeu os aliases `matheus2t.com.br` e `matheus2t.vercel.app`. `GET /api/utilities/capabilities` respondeu HTTP 200 com `utilities_enabled=true`, `link_resolver_enabled=true` e `background_remover_enabled=false`. O `main` consultado está em `da38441`; desde o deployment, só `docs/market.md` mudou. A produção permanece no modo restrito: seis encurtadores HTTPS, sem visita ao host final. O WAF ativo limita o POST a 5 requisições por 60 segundos por IP.
+PR #266 foi integrada no commit `85a8f7e96dc39639f188f5dc381c67404060d1dd`. O deployment `dpl_G9ou6zddk9AERUsGKseU5ZxmmwcU` está `READY` e recebeu o alias `matheus2t.com.br`. `GET /api/utilities/capabilities` respondeu HTTP 200 com o resolvedor e o login administrativo habilitados e o Removedor desabilitado. `LINK_RESOLVER_ADMIN_ENABLED=true` está configurada somente em produção.
 
-As flags de produção confirmadas são `UTILITIES_ENABLED`, `LINK_RESOLVER_ENABLED`, `LINK_RESOLVER_RESTRICTED_PUBLIC_ENABLED`, `LINK_RESOLVER_PUBLIC_RATE_LIMIT_CONFIRMED`, `LINK_RESOLVER_PUBLIC_UI_ENABLED` e `MIND_CLOUD_ENABLED`. As variáveis de URL e chave publicável da Mente existem em produção; seus valores não foram lidos nem copiados. `LINK_RESOLVER_ADMIN_ENABLED` ainda não existia e a nova autenticação **não estava publicada** quando esta branch foi iniciada.
+Sem login, a consulta limita-se aos seis encurtadores HTTPS/443 aprovados e não visita o host final. A sessão da conta administradora da Mente permite seguir outros domínios públicos, com validação Supabase Auth + `mind_is_admin` em cada requisição. Redes privadas/locais/reservadas, DNS misto e portas fora de 80/443 continuam bloqueados. Nenhuma URL externa real foi resolvida nesta etapa.
 
-Na branch `feature/shrink-admin-access`, implementei autenticação administrativa no backend e na interface. Validações já executadas nesta branch: 124 testes Python focados, `npm run typecheck` e `npm run build`, todos aprovados. O Playwright não iniciou porque o Edge configurado não está instalado; o Chromium não pôde ser baixado (CDN respondeu 403). Nenhum destino externo real foi consultado. A publicação ainda não foi confirmada.
-
+CI build/typecheck e testes Python passaram em Ubuntu e Windows. O comparativo Playwright registrou 118 falhas em cada revisão (base e candidata), sem falhas novas; o gate passou, mas não declara verdes as falhas compartilhadas. Testes locais: 124 Python focados; typecheck, build e `git diff --check` aprovados. Login real em produção e resolução com destino externo autorizado permanecem pendentes.
 ## Evidência e limitações
 
 Os testes em `backend/tests/test_link_*.py` cobrem política de URL/IP/DNS, backend HTTPCore controlado, redirects, respostas HTTP, loops/limites, timeout/TLS, integração ASGI e bloqueios. Um servidor TLS efêmero em loopback percorre a rota FastAPI, o resolvedor e o transporte com IP fixado: certificado confiado explicitamente valida sucesso; hostname incompatível e cadeia não confiável retornam `tls_error`. O backend do teste redireciona o socket validado para loopback, sem tráfego externo.

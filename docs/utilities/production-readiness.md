@@ -1,16 +1,14 @@
 # Desencurtador — preparação para produção
 
-## Estado verificado em 30/11/2026 — antes da publicação da autenticação
+## Estado de produção verificado em 30/11/2026 — acesso administrativo publicado
 
-- **Branch e código publicado:** `main` está em `da38441de6777c881611d9e468e7d4ee5919f9ce`; desde o deployment de produção, só `docs/market.md` mudou. O deployment atual é `dpl_DourCExWQJ6iBNnpeh9VtKK4VwdK` (`READY`, commit `5a10d35`) e recebeu o alias `matheus2t.com.br`.
-- **Produção:** a página [Desencurtador](https://matheus2t.com.br/#/utilitarios/desencurtador) está acessível. `GET /api/utilities/capabilities` respondeu HTTP 200 com `utilities_enabled=true`, `link_resolver_enabled=true` e `background_remover_enabled=false`.
-- **Modo efetivo:** sem login, somente os seis encurtadores HTTPS/443 aprovados; a aplicação não acessa o host final. A interface não afirma reputação ou segurança do destino.
-- **Proteção operacional e limites:** WAF `deny` no POST com 5 requisições por 60 segundos por IP (regional, não global); body JSON até 4 KiB lido em até 3 s; até 4 consultas simultâneas por processo; modo restrito até 4 redirecionamentos e 8 s; connect/read até 3 s.
-- **Flags de produção:** `UTILITIES_ENABLED`, `LINK_RESOLVER_ENABLED`, `LINK_RESOLVER_RESTRICTED_PUBLIC_ENABLED`, `LINK_RESOLVER_PUBLIC_RATE_LIMIT_CONFIRMED`, `LINK_RESOLVER_PUBLIC_UI_ENABLED` e `MIND_CLOUD_ENABLED` estão configuradas. As variáveis de URL e chave publicável da Mente existem; valores não foram lidos nem copiados. `LINK_RESOLVER_ADMIN_ENABLED` ainda não estava configurada, então a autenticação ampla ainda não estava publicada.
-- **Implementação desta branch:** `feature/shrink-admin-access` adiciona validação server-side do token da Mente e do RPC `mind_is_admin`, login/saída na UI e capability `admin_login_enabled`. O modo anônimo continua restrito; o modo amplo só é executado por uma sessão administrativa validada. Os bloqueios de rede e limites existentes permanecem.
-- **Validações executadas:** 124 testes Python focados aprovados; `npm run typecheck` e `npm run build` aprovados. Playwright não executou: Edge não está instalado; o download de Chromium retornou HTTP 403. Nenhuma URL externa real foi resolvida. A publicação deste código ainda não foi confirmada.
-- **Próximos passos:** enviar a branch para PR, aguardar os checks da CI; depois integrar, configurar `LINK_RESOLVER_ADMIN_ENABLED=true` somente em produção e confirmar deployment/capabilities no alias. Não testar domínios externos reais sem alvo explicitamente autorizado.
-
+- **Código publicado:** PR #266 integrada à `main` no commit `85a8f7e96dc39639f188f5dc381c67404060d1dd`. Checkpoint prévio: `checkpoint/shrink-admin-access-before-2026-11-30`, base `da38441`.
+- **Deployment:** `dpl_G9ou6zddk9AERUsGKseU5ZxmmwcU`, estado `READY`, alias `matheus2t.com.br`.
+- **Capabilities reais:** HTTP 200; `utilities_enabled=true`, `link_resolver_enabled=true`, `admin_login_enabled=true`, `background_remover_enabled=false`.
+- **Acesso:** sem login, só seis encurtadores HTTPS/443 aprovados e sem acesso ao host final. A mesma conta administradora da Mente/Obsidian é verificada no Supabase Auth e no RPC `mind_is_admin` a cada consulta, permitindo seguir outros domínios públicos.
+- **Limites e bloqueios:** `LINK_RESOLVER_ADMIN_ENABLED=true` somente em produção; body JSON até 4 KiB, leitura em até 3 s, connect/read até 3 s; modo admin até 8 redirects/12 s, anônimo até 4/8 s; 4 chamadas simultâneas por processo; WAF 5 chamadas/60 s/IP, regional. IPs privados/locais/reservados, DNS misto e portas fora de 80/443 continuam bloqueados.
+- **Verificações:** 124 testes Python focados e `git diff --check` locais passaram. CI build/typecheck e suíte Python passaram em Ubuntu e Windows. Playwright comparativo: 118 falhas em cada revisão e 0 novas; as falhas compartilhadas persistem, portanto a suíte inteira não está declarada verde. Playwright local não iniciou por ausência do Edge e download Chromium 403. Nenhuma URL externa real foi resolvida.
+- **Próximos passos:** testar o login real da conta administrativa na produção sem compartilhar credenciais; só resolver URL externa explicitamente autorizada; acompanhar WAF, custos, efeito de NAT e egress. O toggle `LINK_RESOLVER_ADMIN_ENABLED` continua como desligamento rápido.
 > As fotos de 18/11 e 29/11 abaixo descrevem somente o estado daquelas datas. O modo restrito foi liberado pela PR #192; esta branch acrescenta um modo amplo limitado ao administrador, sem abrir acesso genérico anônimo.
 
 
@@ -77,13 +75,11 @@ O Vercel WAF oferece rate limiting por IP com fixed window nos planos documentad
 
 ## Pendências operacionais após habilitar o modo administrativo
 
-1. Manter a verificação do projeto/domínio correto antes de mudanças. Em 29/11, projeto, domínio, deployment e regra WAF ativa foram confirmados; plano, alertas e consumo atuais não foram reavaliados.
+1. A PR #266 foi integrada e o deployment READY/capability administrativa foram confirmados em produção; o toggle `LINK_RESOLVER_ADMIN_ENABLED` é o desligamento rápido.
 2. A política externa de egress continua não comprovada. O modo administrativo depende da validação de todos os A/AAAA, pinagem ao IP público, TLS e bloqueio de redes não públicas no código; isso não equivale a um filtro de egress da plataforma.
-3. A regra WAF ativa limita 5 solicitações por minuto por IP, mas é regional e não garante uma cota global. O semáforo de quatro chamadas também é por processo.
-4. Aprovar orçamento de função e rate limiting; a operação não é ilimitada nem se presume gratuita.
-5. Antes de qualquer teste público de resolução, usar apenas endpoints de teste autorizados. Nenhuma URL foi resolvida nesta etapa.
-6. Aguardar checks da PR e confirmar deployment/capabilities antes de declarar publicação. Verificar rollback e manter o toggle `LINK_RESOLVER_ADMIN_ENABLED` como desligamento rápido.
-
+3. O WAF limita 5 solicitações por minuto por IP, mas é regional e não garante cota global. O semáforo de quatro chamadas também é por processo.
+4. Acompanhar orçamento de função e comportamento do rate limit; a operação não é ilimitada nem se presume gratuita.
+5. Login administrativo real e resolução com destino público autorizado ainda não foram homologados nesta etapa. Nenhuma URL foi resolvida.
 ## Referências operacionais
 
 - Vercel WAF Rate Limiting: https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting

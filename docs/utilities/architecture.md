@@ -12,7 +12,7 @@
 
 ## Estado de produção verificado — 30/11/2026
 
-Em 30/11/2026, o deployment de produção `dpl_DourCExWQJ6iBNnpeh9VtKK4VwdK` (`READY`, commit `5a10d35`) recebeu o alias `matheus2t.com.br`; `GET /api/utilities/capabilities` respondeu HTTP 200 com o resolvedor habilitado e Removedor desabilitado. `main` está em `da38441` (mudança posterior só em `docs/market.md`). O modo anônimo restrito e o WAF de 5 requisições/60 segundos/IP permanecem ativos. A nova autenticação administrativa está implementada na branch `feature/shrink-admin-access`, ainda sem publicação confirmada.
+Em 30/11/2026, após a PR #266, o deployment `dpl_G9ou6zddk9AERUsGKseU5ZxmmwcU` ficou `READY` no commit `85a8f7e96dc39639f188f5dc381c67404060d1dd` e assumiu o alias `matheus2t.com.br`. `GET /api/utilities/capabilities` respondeu HTTP 200 com `utilities_enabled=true`, `link_resolver_enabled=true`, `admin_login_enabled=true` e `background_remover_enabled=false`. `LINK_RESOLVER_ADMIN_ENABLED=true` está configurada somente em produção. Sem login, continuam disponíveis apenas os seis encurtadores aprovados. A conta administradora da Mente pode resolver outros domínios públicos; redes privadas/locais/reservadas e portas fora de 80/443 continuam bloqueadas. WAF: 5 requisições/60 segundos por IP, regional.
 
 ## Rotas locais
 
@@ -36,7 +36,7 @@ O modo anônimo do backend usa `LINK_RESOLVER_RESTRICTED_PUBLIC_ENABLED` e `LINK
 
 Limites do motor (fixos no máximo: 8 redirecionamentos, 12 s total, 3 s para conexão/leitura, 16 KiB em cabeçalhos de resposta e body JSON de 4 KiB): `LINK_RESOLVER_MAX_REDIRECTS`, `LINK_RESOLVER_TOTAL_TIMEOUT_SECONDS`, `LINK_RESOLVER_CONNECT_TIMEOUT_SECONDS` e `LINK_RESOLVER_READ_TIMEOUT_SECONDS`. A leitura do body tem deadline de 3 s. O limite de concorrência é quatro por processo, com HTTP 429 e `Retry-After`; não substitui rate limiting distribuído.
 
-No build Vercel, os gates do backend continuam desabilitados por padrão. `LINK_RESOLVER_PUBLIC_UI_ENABLED=true` pode expor catálogo e interface; a API exige gates próprios. A produção verificada em 30/11/2026 ainda usa só o modo restrito. O Removedor permanece inacessível fora do loopback. O código administrativo na branch não altera flags de produção por si só.
+No build Vercel, o catálogo e a interface dependem das flags públicas de build; a API ainda valida gates independentes. Na produção verificada em 30/11/2026, `admin_login_enabled=true` libera a exibição do login da Mente e o backend confirma a sessão administrativa em cada pedido amplo. O Removedor permanece inacessível fora do loopback. Limites do motor e bloqueios anti-SSRF descritos acima permanecem ativos.
 
 Para pré-visualizar no PowerShell, configure as variáveis no processo local antes de iniciar `npm run dev`. Repita as flags no processo FastAPI e inicie-o em `127.0.0.1:8000`. Para habilitar somente o catálogo, defina apenas `UTILITIES_ENABLED=true`; as flags de ferramenta podem ser habilitadas separadamente. Os valores podem ser removidos ao encerrar o terminal.
 

@@ -1,11 +1,12 @@
 # Segurança dos Utilitários
 
-## Estado verificado em 30/11/2026
+## Estado verificado em 30/11/2026 — modo administrativo publicado
 
-A produção permanece no deployment `dpl_DourCExWQJ6iBNnpeh9VtKK4VwdK` (`READY`, commit `5a10d35`) com alias `matheus2t.com.br`. Capabilities responde HTTP 200 com o Desencurtador habilitado. Sem login, a aplicação consulta somente os seis encurtadores aprovados por HTTPS/443 e não acessa o host final. O WAF limita o POST a 5 requisições por 60 segundos por IP; a regra é regional. Limites: body de 4 KiB e deadline de leitura 3 s; connect/read até 3 s; no modo restrito, até 4 redirecionamentos e 8 s; 4 consultas simultâneas por processo.
+O deployment `dpl_G9ou6zddk9AERUsGKseU5ZxmmwcU` (`READY`, commit `85a8f7e`) recebeu o alias `matheus2t.com.br`. Capabilities respondeu HTTP 200 com resolvedor e `admin_login_enabled` habilitados; Removedor desabilitado. Sem login, somente os seis encurtadores HTTPS/443 aprovados são consultados e o host final não é acessado. A mesma conta administradora da Mente permite seguir outros domínios públicos depois da validação server-side Supabase Auth + `mind_is_admin`.
 
-A branch `feature/shrink-admin-access` implementa login pela sessão existente da Mente e validação administrativa server-side para o modo amplo. Esse modo não estava publicado nesta verificação. Nenhuma URL externa real foi resolvida. Testes Python focados (124), typecheck e build passaram; o Playwright não executou porque o Edge local não está instalado e o CDN de Chromium retornou 403. Veja `production-readiness.md` para os próximos passos e o estado de publicação.
+O acesso amplo não contorna bloqueios anti-SSRF: destinos privados, locais, reservados, respostas DNS mistas e portas fora de 80/443 continuam bloqueados. Permanecem body de 4 KiB, leitura em 3 s, connect/read até 3 s, 8 redirects/12 s no modo admin (4/8 s no anônimo) e 4 consultas simultâneas por processo. O WAF aplica 5 chamadas/60 s/IP por região, sem limite global rígido. Nenhuma URL externa real foi consultada.
 
+CI build/typecheck e testes Python passaram em Ubuntu e Windows. O comparativo Playwright reportou 118 falhas compartilhadas em base e candidata e zero novas; falhas preexistentes continuam sem declaração de aprovação. Login real em produção, homologação com destino público autorizado e comprovação de egress independente seguem pendentes.
 
 
 ## Desencurtador — controles implementados
