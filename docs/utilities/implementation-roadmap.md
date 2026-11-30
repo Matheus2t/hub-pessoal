@@ -42,11 +42,11 @@ Selecionar armazenamento privado temporário, autorização, URLs assinadas, lim
 
 Comparar modelos/candidatos, incluindo BiRefNet e alternativas, com conjunto de avaliação autorizado. Medir qualidade, bordas, cabelo/transparência, latência, GPU, memória e custo. Isolar processamento e validar limpeza/cancelamento.
 
-## Fase 6 — Lançamento e acesso administrativo (restrito publicado; admin em andamento)
+## Fase 6 — Lançamento e acesso administrativo (publicado em 30/11/2026)
 
-- Em 30/11/2026, a produção foi confirmada no deployment `dpl_DourCExWQJ6iBNnpeh9VtKK4VwdK` (`READY`, commit `5a10d35`), com alias `matheus2t.com.br` e capabilities habilitadas. `main` está em `da38441`; depois do deploy só `docs/market.md` mudou.
-- O modo anônimo restrito da PR #192 permanece ativo: seis hosts HTTPS/443, sem acesso ao domínio final. O WAF limita 5 requisições por 60 segundos por IP; é regional.
-- A branch `feature/shrink-admin-access` implementa login pela sessão da Mente e verificação server-side da conta e do RPC `mind_is_admin`. A sessão administrativa pode seguir outros domínios públicos; redes privadas/locais/reservadas e portas fora de 80/443 continuam bloqueadas.
-- Validação da branch: 124 testes Python focados, typecheck e build passaram. Playwright ficou bloqueado porque o Edge não está instalado e o CDN do Chromium respondeu HTTP 403. Não houve consulta a links reais.
-- Próximo passo: abrir PR e aguardar CI. Após merge, ativar a flag administrativa somente em produção e confirmar deployment READY e `admin_login_enabled=true` nas capabilities. Até então, o modo amplo não está publicado.
-- A resolução genérica anônima continua fechada. O modo administrativo mantém o WAF regional atual e os controles SSRF/IP implementados; egress independente e cota global não foram comprovados.
+- A PR #266 foi integrada à `main` no commit `85a8f7e96dc39639f188f5dc381c67404060d1dd`. O checkpoint anterior à mudança é `checkpoint/shrink-admin-access-before-2026-11-30`, baseado em `da38441`.
+- O deployment de produção `dpl_G9ou6zddk9AERUsGKseU5ZxmmwcU` ficou `READY` e recebeu o alias `matheus2t.com.br`. Capabilities confirmou HTTP 200 e `admin_login_enabled=true`; a flag administrativa está configurada somente em produção.
+- O modo anônimo continua restrito aos seis encurtadores HTTPS/443, sem acessar o domínio final. A sessão da Mente, validada pelo Supabase Auth e `mind_is_admin` a cada consulta, pode seguir outros domínios públicos; redes privadas/locais/reservadas, DNS misto e portas fora de 80/443 permanecem bloqueados.
+- CI: build/typecheck e suíte Python passaram em Ubuntu e Windows. No comparativo Playwright, base e candidata tiveram 118 falhas cada e nenhuma falha nova; as falhas preexistentes permanecem, portanto a suíte completa não está integralmente verde. Validação local: 124 testes Python focados e `git diff --check` passaram. Nenhuma URL externa real foi resolvida.
+- Próximos passos: testar o login real na interface de produção sem compartilhar credenciais; usar um destino externo somente com autorização explícita; acompanhar WAF, cota e egress.
+- A resolução ampla continua autenticada, nunca anônima. O WAF permanece regional; egress independente e cota global não foram comprovados.

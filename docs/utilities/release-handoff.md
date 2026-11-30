@@ -1,13 +1,14 @@
 # 2T — Entrega operacional do Desencurtador de Links
 
-**Estado verificado em 30/11/2026, antes da publicação da nova etapa:** a branch `main` está em `da38441de6777c881611d9e468e7d4ee5919f9ce`. O deployment de produção `dpl_DourCExWQJ6iBNnpeh9VtKK4VwdK` (`READY`, commit `5a10d35`) recebeu o alias `matheus2t.com.br`; capabilities respondeu HTTP 200 com o resolvedor habilitado e Removedor desabilitado. O modo anônimo atual aceita somente os seis encurtadores HTTPS da allowlist. A regra WAF limita o POST a 5/60s por IP, regional.
+**Estado verificado em 30/11/2026 — etapa publicada:** PR #266 integrada à `main` no commit `85a8f7e96dc39639f188f5dc381c67404060d1dd`. O checkpoint anterior é `checkpoint/shrink-admin-access-before-2026-11-30`, baseado em `da38441`. O deployment `dpl_G9ou6zddk9AERUsGKseU5ZxmmwcU` está `READY` e recebeu o alias `matheus2t.com.br`. Capabilities respondeu HTTP 200 com `admin_login_enabled=true`; a flag administrativa está configurada somente em produção.
 
-**Etapa em andamento — `feature/shrink-admin-access`:** adicionei login usando `signInMind`/`signOutMind`, envio do bearer token para o backend e validação server-side via Supabase Auth + `mind_is_admin`. O acesso amplo depende de `LINK_RESOLVER_ADMIN_ENABLED`; a branch mantém a lista anônima e os bloqueios de DNS/IP, portas, timeout, body, concorrência e WAF. O `MIND_CLOUD_ENABLED` e as configurações públicas do Supabase existem em produção, mas a nova flag ainda não foi criada. Portanto, a alteração **não está publicada**.
+**Comportamento publicado:** sem login, aceita seis encurtadores HTTPS/443 aprovados e não visita o domínio final. A mesma conta administradora da Mente permite analisar outros domínios públicos; token e permissão `mind_is_admin` são verificados no servidor em cada consulta. Endereços privados/locais/reservados, DNS misto e portas fora de 80/443 seguem bloqueados. WAF: 5/60 s por IP, regional; o motor mantém body de 4 KiB, leitura em 3 s, connect/read de 3 s, 8 redirects/12 s no modo admin e 4 chamadas concorrentes por processo.
 
-**Validações executadas nesta etapa:** 124 testes Python focados passaram; `npm run typecheck` e `npm run build` passaram. O Playwright não iniciou porque o Edge do repositório não está instalado; o download de Chromium retornou 403. Nenhum link externo real foi enviado. O checkpoint pré-publicação é `checkpoint/shrink-admin-access-before-2026-11-30` no commit base `da38441`.
+**Validações executadas:** 124 testes Python focados, typecheck, build com flags de teste e `git diff --check` locais passaram. CI build/typecheck e suíte Python passaram em Ubuntu e Windows. Playwright comparativo: 118 falhas na base e 118 na candidata; zero falhas novas. A suíte completa mantém falhas preexistentes e não é declarada inteiramente verde. Nenhuma URL externa real foi resolvida.
 
-**Próximos passos:** abrir PR e aguardar a CI; após integração, criar `LINK_RESOLVER_ADMIN_ENABLED=true` apenas em produção, verificar novo deployment READY e confirmar `admin_login_enabled=true` no endpoint de capabilities do alias. Não declarar publicação antes dessas verificações.
+**Pendências:** testar o login real da conta administrativa na UI de produção sem compartilhar credenciais; usar resolução externa apenas com URL explicitamente autorizada. Egress independente, rate limit global e custos/efeito de NAT continuam sem comprovação. Use `LINK_RESOLVER_ADMIN_ENABLED` como toggle de desligamento rápido.
 
+> Os registros seguintes
 > Os registros seguintes descrevem o plano de 18/11 e ficam como histórico. O estado acima substitui a fotografia de 29/11 e o plano antigo de abrir o modo genérico sem autenticação.
 
 
@@ -91,4 +92,4 @@ As flags `*_CONFIRMED` são declarações manuais, **não** testam se a infraest
 - Não contratar serviços, ativar produtos pagos ou alterar DNS sem autorização.
 - Não reproduzir os artefatos locais privados de Learn em commits.
 
-**Fotografia histórica em 29/11:** modo público restrito publicado; expansão genérica anônima fechada. Em 30/11, o usuário orientou que a resolução ampla fique disponível somente à conta administradora da Mente. A implementação correspondente está em `feature/shrink-admin-access`; ver o estado e os próximos passos no início deste documento.
+**Fotografia histórica em 29/11:** modo público restrito publicado; expansão genérica anônima fechada. Em 30/11, a expansão autenticada pela conta administradora da Mente foi publicada pela PR #266. O estado atual e as pendências de homologação estão no início deste documento.
