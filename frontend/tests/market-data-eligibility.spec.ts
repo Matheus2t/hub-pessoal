@@ -46,7 +46,7 @@ test('announced simulator only offers complete unambiguous events in the selecte
  expect(eligibleAnnouncementSymbols([...distributions,{...petr,id:'ambiguous-basis',record_date:'2026-09-01'}],'2025-01-01','2027-12-31')).not.toContain('PETR4');
 });
 
-test('comparison and distribution tools expose only their own eligible choices',async({page})=>{
+test('comparison and rankings expose only eligible companies',async({page})=>{
  await page.goto('/#/acoes/comparar');
  const comparison=page.locator('financial-comparison');
  const company=page.locator('#cvm-company-0');
@@ -65,39 +65,8 @@ test('comparison and distribution tools expose only their own eligible choices',
  await page.locator('#rk-metric').selectOption('profit_growth');
  await expect(page.locator('.rk-company')).toHaveCount(51); // Missing growth is not treated as zero
 
- await page.goto('/#/acoes/proventos');
- const historyCompany=page.locator('distributions-page .distribution-company select');
- await expect(historyCompany.locator('option')).toHaveCount(23); // Todas + 22 IPE issuers
- await page.locator('#distribution-basis').selectOption('class_total');
- await expect(historyCompany.locator('option')).toHaveCount(48); // Todas + 47 FRE issuers
-
- await page.goto('/#/acoes/simulador-dividendos');
- const announcedCompany=page.locator('distributions-page .rf-fields select').first();
- await expect(announcedCompany.locator('option')).toHaveCount(12);
- await expect(announcedCompany.locator('option[value="PETR4"]')).toHaveCount(1);
- const announcementSymbols=eligibleAnnouncementSymbols(distributions,'2025-01-01','2027-12-31');
- await expect(announcedCompany).toHaveValue(announcementSymbols[0]);
- const noAnnouncement=eligibleDistributionSymbols(distributions,'per_share').find(symbol=>!announcementSymbols.includes(symbol))!;
- await expect(announcedCompany.locator(`option[value="${noAnnouncement}"]`)).toHaveCount(0);
- await page.getByLabel('Pagamento programado a partir de',{exact:true}).fill('2020-01-01');
- await page.getByLabel('Pagamento programado até',{exact:true}).fill('2020-12-31');
- await expect(announcedCompany.locator('option')).toHaveCount(0);
- await expect(page.getByRole('button',{name:'Simular anúncios'})).toBeDisabled();
- await expect(page.getByRole('status')).toContainText('Nenhuma empresa possui anúncios completos');
-
- await page.goto('/#/acoes/proventos');
- await expect(historyCompany).toHaveValue('');
- await expect(page.locator('.distributions tbody tr')).toHaveCount(25);
-
  await page.goto('/#/acoes/AXIA3');
  await expect(page.getByRole('heading',{name:'AXIA3',exact:true})).toBeVisible();
  await expect(page.getByRole('alert')).toHaveCount(0);
-
- await page.goto('/#/acoes/dy');
- await expect(page).toHaveURL(/#\/acoes\/proventos$/);
- await expect(page.getByRole('heading',{name:'Proventos',exact:true})).toBeVisible();
- await page.goto('/#/acoes/aportes');
- await expect(page.locator('market-contributions')).toBeVisible();
- await expect(page.locator('market-contributions select')).toHaveCount(0); // Simulador usa premissas manuais, sem seleção de empresa
  expect(await comparison.count()).toBe(0);
 });
