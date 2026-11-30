@@ -15,6 +15,8 @@ from .link_security import LinkTarget, is_public_ip
 MAX_ADDRESS_ATTEMPTS = 4
 MAX_RESPONSE_HEADER_BYTES = 16 * 1024
 _USER_AGENT = "2T-Link-Resolver/1.0"
+_SHRTSLUG_HOSTS = frozenset({"shrtslug.biz", "www.shrtslug.biz"})
+_REDIRECT_STATUSES = {301, 302, 303, 307, 308}
 
 
 @dataclass(frozen=True)
@@ -177,7 +179,7 @@ async def fetch_headers(
     read_timeout: float = 3.0,
     backend_factory: Callable[[], httpcore.AsyncNetworkBackend] = AutoBackend,
 ) -> HTTPObservation:
-    """Send HEAD, with a tiny streaming GET fallback for 405/501 only."""
+    """Send HEAD, with a bounded GET fallback for unsupported and Shrtslug HEADs."""
     address_list = tuple(addresses)[:MAX_ADDRESS_ATTEMPTS]
     if not address_list:
         raise httpx.ConnectError("No validated destination.")
@@ -186,7 +188,16 @@ async def fetch_headers(
     for address in address_list:
         try:
             observation = await _request_one(target, address, "HEAD", backend_factory=backend_factory, timeout=timeout)
-            if observation.status_code in {405, 501}:
+            shrtslug_path = target.url.path not in {"", "/"} or bool(target.url.query)
+            shrtslug_head_may_differ = (
+                target.hostname in _SHRTSLUG_HOSTS
+                and target.scheme == "https"
+                and target.port == 443
+                and shrtslug_path
+                and 200 <= observation.status_code < 300
+                and observation.status_code not in _REDIRECT_STATUSES
+            )
+            if observation.status_code in {405, 501} or shrtslug_head_may_differ:
                 observation = await _request_one(target, address, "GET", backend_factory=backend_factory, timeout=timeout)
             return observation
         except httpx.HTTPError as error:

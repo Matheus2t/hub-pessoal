@@ -130,6 +130,57 @@ def test_head_fallback_is_bounded_get_and_never_consumes_response_body():
     assert get.stream.body_read_count == 0
 
 
+def test_shrtslug_path_retries_with_bounded_get_when_head_returns_page_status():
+    target = parse_target("https://shrtslug.biz/abc123")
+    head = _MockBackend(200)
+    get = _MockBackend(
+        302,
+        b"Location: https://example.org/final\r\nContent-Length: 0\r\nConnection: close",
+    )
+    backends = iter((head, get))
+
+    async def run():
+        return await fetch_headers(
+            target,
+            (ipaddress.ip_address("93.184.216.34"),),
+            backend_factory=lambda: next(backends),
+        )
+
+    observation = asyncio.run(run())
+    assert observation.status_code == 302
+    assert observation.locations == ("https://example.org/final",)
+    request = b"".join(get.stream.writes)
+    assert b"GET /abc123 HTTP/1.1" in request
+    assert b"range: bytes=0-0" in request
+    assert get.stream.body_read_count == 0
+
+
+@pytest.mark.parametrize("url", [
+    "https://shrtslug.biz/",
+    "https://example.org/abc123",
+])
+def test_non_shortener_page_status_does_not_trigger_extra_get(url):
+    target = parse_target(url)
+    head = _MockBackend(200)
+    backend_calls = 0
+
+    def backend_factory():
+        nonlocal backend_calls
+        backend_calls += 1
+        return head
+
+    async def run():
+        return await fetch_headers(
+            target,
+            (ipaddress.ip_address("93.184.216.34"),),
+            backend_factory=backend_factory,
+        )
+
+    observation = asyncio.run(run())
+    assert observation.status_code == 200
+    assert backend_calls == 1
+
+
 def test_redirect_is_returned_without_automatic_following_and_duplicate_locations_preserved():
     target = parse_target("https://example.com/resource")
     backend = _MockBackend(302, b"Location: /one\r\nLocation: /two\r\nContent-Length: 0\r\nConnection: close")

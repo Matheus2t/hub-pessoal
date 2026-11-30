@@ -8,6 +8,8 @@
 
 **Pendências:** testar o login real da conta administrativa na UI de produção sem compartilhar credenciais; usar resolução externa apenas com URL explicitamente autorizada. Egress independente, rate limit global e custos/efeito de NAT continuam sem comprovação. Use `LINK_RESOLVER_ADMIN_ENABLED` como toggle de desligamento rápido.
 
+**Nova etapa em andamento — compatibilidade Shrtslug (30/11/2026):** branch `codex/shrink-head-get-fallback-2026-11-30`, baseada no `main` `8b955eb`. Após relato de resultado sem redirecionamento HTTP, a candidata tenta GET com `Range: bytes=0-0` somente para um slug em `shrtslug.biz`/`www.shrtslug.biz`, HTTPS/443, se HEAD retornar 2xx sem `Location`. A resposta permanece sem leitura e redirects seguem validados um a um. O URL específico não está disponível; comportamento real do domínio não confirmado. `compileall`, smoke controlado do transporte e `git diff --check` passaram; pytest não está instalado neste ambiente e CI está pendente. A candidata não está publicada. O checkpoint foi criado localmente a partir de `8b955eb`; publicar o checkpoint antes de enviar a branch candidata e registrar o deployment depois da integração.
+
 > Os registros seguintes
 > Os registros seguintes descrevem o plano de 18/11 e ficam como histórico. O estado acima substitui a fotografia de 29/11 e o plano antigo de abrir o modo genérico sem autenticação.
 
