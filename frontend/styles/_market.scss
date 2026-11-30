@@ -505,9 +505,11 @@ market-rankings .rk-method p { max-width:980px; font-size:12px; color:var(--seco
 market-rankings .rk-results { display:grid; gap:12px; min-width:0; }
 market-rankings .rk-results-heading { margin:2px 0 4px; }
 market-rankings .rk-group { overflow:hidden; }
-market-rankings .rk-group-header { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px 20px; padding:17px 20px; background:var(--raised); border-bottom:1px solid var(--line-soft); cursor:pointer; list-style:none; }
+market-rankings .rk-group-header { display:grid; grid-template-columns:minmax(0,1fr) auto 28px; grid-template-areas:"title meta toggle"; align-items:center; gap:12px 18px; padding:17px 20px; background:var(--raised); border-bottom:1px solid var(--line-soft); cursor:pointer; list-style:none; }
 market-rankings .rk-group-header::-webkit-details-marker { display:none; }
-market-rankings .rk-group-header::after { content:"+"; display:grid; place-items:center; flex:0 0 28px; width:28px; height:28px; border:1px solid var(--line); border-radius:50%; color:var(--secondary); font-size:18px; line-height:1; }
+market-rankings .rk-group-title { grid-area:title; min-width:0; }
+market-rankings .rk-group-title h3 { overflow-wrap:anywhere; }
+market-rankings .rk-group-header::after { grid-area:toggle; display:grid; place-items:center; justify-self:end; width:28px; height:28px; border:1px solid var(--line); border-radius:50%; color:var(--secondary); font-size:18px; line-height:1; }
 market-rankings details[open] > .rk-group-header::after { content:"−"; }
 market-rankings .rk-group-content { padding:0 20px 12px; }
 market-rankings .rk-scope-section + .rk-scope-section { margin-top:10px; border-top:1px solid var(--line-soft); }
@@ -516,7 +518,7 @@ market-rankings .rk-scope-heading h4 { margin:0; color:var(--text); font-size:13
 market-rankings .rk-scope-heading span { font-size:11px; font-variant-numeric:tabular-nums; }
 market-rankings .rk-group-index { font-size:10px; color:var(--muted); font-weight:650; letter-spacing:.09em; }
 market-rankings .rk-group-header h3 { font-size:16px; font-weight:630; letter-spacing:-.015em; margin:5px 0 0; }
-market-rankings .rk-group-meta { display:flex; align-items:center; flex-wrap:wrap; gap:8px; color:var(--secondary); font-size:12px; }
+market-rankings .rk-group-meta { grid-area:meta; display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:8px; min-width:0; color:var(--secondary); font-size:12px; }
 market-rankings .rk-scope { border:1px solid var(--line); border-radius:5px; padding:6px 9px; color:var(--text); }
 market-rankings .rk-table-wrap { margin:0; width:100%; border:0; }
 market-rankings .rk-table { width:100%; border-collapse:collapse; min-width:600px; font-size:13px; }
@@ -565,10 +567,11 @@ market-rankings .rk-status { border:1px dashed var(--line); border-radius:8px; p
  market-rankings .rk-summary { grid-template-columns:1fr; }
  market-rankings .rk-summary > div { padding:12px 14px; }
  market-rankings .rk-summary > div + div { border-left:0; border-top:1px solid var(--line-soft); }
- market-rankings .rk-group-header { padding:16px; }
+ market-rankings .rk-group-header { grid-template-columns:minmax(0,1fr) 28px; grid-template-areas:"title toggle" "meta toggle"; gap:8px 12px; padding:16px; }
+ market-rankings .rk-group-title h3 { margin-top:4px; }
  market-rankings .rk-group-content { padding:0 15px 8px; }
- market-rankings .rk-group-header::after { margin-left:auto; }
- market-rankings .rk-group-meta { flex:1 1 calc(100% - 40px); }
+ market-rankings .rk-group-header::after { margin:0; }
+ market-rankings .rk-group-meta { justify-content:flex-start; gap:6px; }
  market-rankings .rk-group-content .rk-chart { padding:8px 0 10px; }
  market-rankings .rk-chart-axis { margin:0 76px 4px 34px; font-size:9px; }
  market-rankings .rk-chart-row { grid-template-columns:26px minmax(0,1fr) minmax(62px,76px); gap:8px; padding:12px 0; }
