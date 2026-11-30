@@ -126,7 +126,7 @@ export class MarketRankings extends LightElement {
  @state() private loading=true;
  @state() private error='';
  @state() private sector='';
- @state() private metric='roe';
+ @state() private metric='profit';
  @state() private date='';
  @state() private processed='';
  @state() private completeCoverage=0;
@@ -262,7 +262,7 @@ export class MarketRankings extends LightElement {
     </div>
     ${groups.map((group,index)=>html`<details class="rk-group">
      <summary class="rk-group-header">
-      <div><span class="rk-group-index">GRUPO ${String(index+1).padStart(2,'0')}</span><h3>${group.sector}</h3></div>
+      <div class="rk-group-title"><span class="rk-group-index">GRUPO ${String(index+1).padStart(2,'0')}</span><h3>${group.sector}</h3></div>
       <div class="rk-group-meta"><span>${group.items.length} ${group.items.length===1?'ação':'ações'}</span>${group.scopes.map(s=>html`<span class="rk-scope">${s.scope==='con'?'Consolidado':'Individual'} · ${s.items.length}</span>`)}</div>
      </summary>
      <div class="rk-group-content">
