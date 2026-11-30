@@ -15,7 +15,7 @@ A resposta contém `status`, URL original, última URL alcançada, status HTTP f
 - HTTP/HTTPS, portas 80/443, URL até 2048 caracteres; body JSON até 4 KiB.
 - Valida DNS A/AAAA completo e rejeita a consulta se qualquer resultado não for público. Cada redirect é validado novamente.
 - O transporte conecta a um IP validado, mas mantém o hostname original para Host, SNI e verificação TLS. Não usa proxy, não encaminha credenciais/cookies e não segue redirects automaticamente.
-- HEAD primeiro; GET com `Range: bytes=0-0` somente para HEAD 405/501. Resposta não é lida. No máximo 8 redirects, 12 s total, 3 s para connect e leitura, 4 chamadas concorrentes por processo.
+- HEAD primeiro; GET com `Range: bytes=0-0` para HEAD 405/501. Em URLs HTTPS/443 com caminho no host exato `shrtslug.biz` ou `www.shrtslug.biz`, também tenta GET se HEAD retornar 2xx sem redirecionamento, para lidar com respostas diferentes por método. A resposta não é lida, o GET não segue redirects automaticamente e a validação/pinagem DNS e IP continua igual. Essa compatibilidade não executa JavaScript nem resolve CAPTCHA, contagem regressiva ou redirects por script/meta refresh. No máximo 8 redirects, 12 s total, 3 s para connect e leitura, 4 chamadas concorrentes por processo.
 - URLs não são persistidas nem incluídas em logs. Falhas internas retornam `service_unavailable`; loga-se somente o tipo de exceção.
 
 ## Interface local (Fase 3)
@@ -45,6 +45,12 @@ PR #266 foi integrada no commit `85a8f7e96dc39639f188f5dc381c67404060d1dd`. O de
 Sem login, a consulta limita-se aos seis encurtadores HTTPS/443 aprovados e não visita o host final. A sessão da conta administradora da Mente permite seguir outros domínios públicos, com validação Supabase Auth + `mind_is_admin` em cada requisição. Redes privadas/locais/reservadas, DNS misto e portas fora de 80/443 continuam bloqueados. Nenhuma URL externa real foi resolvida nesta etapa.
 
 CI build/typecheck e testes Python passaram em Ubuntu e Windows. O comparativo Playwright registrou 118 falhas em cada revisão (base e candidata), sem falhas novas; o gate passou, mas não declara verdes as falhas compartilhadas. Testes locais: 124 Python focados; typecheck, build e `git diff --check` aprovados. Login real em produção e resolução com destino externo autorizado permanecem pendentes.
+
+## Compatibilidade Shrtslug — candidata em validação (30/11/2026)
+
+Foi relatado que uma análise do Shrtslug indicou ausência de redirecionamento HTTP; o URL específico não está disponível para reprodução. A branch `codex/shrink-head-get-fallback-2026-11-30` adiciona uma nova tentativa GET limitada ao host exato do Shrtslug, somente em HTTPS/443, somente para caminhos com slug e quando HEAD retorna 2xx sem `Location`. A resposta não é consumida; não há seguimento automático nem mudança nas regras de rede. O modo anônimo continua bloqueando Shrtslug fora da allowlist.
+
+Validação local executada: `python -m compileall -q app/utilities/link_transport.py` e smoke controlado da camada de transporte passaram; o cenário confirmou HEAD 200 seguido por GET 302 com `Range: bytes=0-0`, sem ler o corpo, e confirmou que a URL raiz continua sem GET extra. `git diff --check` passou. A suíte pytest focada não rodou porque `pytest` não está instalado no ambiente; CI ainda pendente. Nenhum domínio externo foi consultado pela aplicação. Esta candidata ainda não foi publicada. Se o serviço depender de JavaScript, meta refresh, CAPTCHA ou interação, esta compatibilidade não o contorna.
 ## Evidência e limitações
 
 Os testes em `backend/tests/test_link_*.py` cobrem política de URL/IP/DNS, backend HTTPCore controlado, redirects, respostas HTTP, loops/limites, timeout/TLS, integração ASGI e bloqueios. Um servidor TLS efêmero em loopback percorre a rota FastAPI, o resolvedor e o transporte com IP fixado: certificado confiado explicitamente valida sucesso; hostname incompatível e cadeia não confiável retornam `tls_error`. O backend do teste redireciona o socket validado para loopback, sem tráfego externo.
