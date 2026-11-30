@@ -7,7 +7,7 @@ financial-analysis .fa-heading { display:grid; gap:5px; min-width:0; }
 financial-analysis .fa-eyebrow { margin:0; color:var(--muted); font-size:10px; font-weight:650; letter-spacing:.11em; }
 financial-analysis .fa-heading .market-section-title { margin:0; color:var(--text); font-size:clamp(20px,2vw,25px); font-weight:620; letter-spacing:-.035em; line-height:1.2; }
 financial-analysis .fa-intro { margin:0; color:var(--secondary); font-size:12px; line-height:1.5; }
-financial-analysis .fa-toggle { display:inline-flex; align-items:center; justify-content:space-between; gap:14px; flex:0 0 auto; min-width:178px; min-height:42px; padding:8px 12px; border-color:var(--line); color:var(--text); font-size:12px; font-weight:600; }
+financial-analysis .fa-toggle { display:inline-flex; align-items:center; justify-content:space-between; gap:14px; flex:0 0 auto; min-width:194px; min-height:42px; padding:8px 12px; border-color:var(--line); color:var(--text); font-size:12px; font-weight:600; }
 financial-analysis .fa-toggle:hover { border-color:var(--text); background:var(--raised); }
 financial-analysis .fa-toggle-icon { display:grid; place-items:center; width:22px; height:22px; border:1px solid var(--line-soft); border-radius:50%; color:var(--secondary); font-size:15px; line-height:1; }
 financial-analysis .fa-content { display:grid; gap:16px; min-width:0; padding-top:17px; }
@@ -22,11 +22,11 @@ financial-analysis .fa-period-section { display:grid; gap:12px; padding:15px; bo
 financial-analysis .fa-section-heading { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:7px 16px; }
 financial-analysis .fa-section-heading h3 { margin:0; color:var(--text); font-size:13px; font-weight:610; }
 financial-analysis .fa-section-heading > span { color:var(--muted); font-size:10px; }
-financial-analysis .fa-controls { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:0; }
-financial-analysis .fa-controls .financial-control { display:grid; gap:6px; min-width:0; }
-financial-analysis .fa-controls label { color:var(--secondary); font-size:11px; font-weight:600; }
-financial-analysis .fa-controls select { width:100%; min-height:42px; padding:9px 11px; background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:6px; font-size:12px; }
-financial-analysis .fa-controls select:hover { border-color:var(--secondary); }
+workspace-v2 .workspace-panel financial-analysis .fa-controls { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:0; }
+workspace-v2 .workspace-panel financial-analysis .fa-controls .financial-control { display:grid; gap:6px; min-width:0; }
+workspace-v2 .workspace-panel financial-analysis .fa-controls label { color:var(--secondary); font-size:11px; font-weight:600; }
+workspace-v2 .workspace-panel financial-analysis .fa-controls select { width:100%; min-height:42px; padding:9px 11px; background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:6px; font-size:12px; }
+workspace-v2 .workspace-panel financial-analysis .fa-controls select:hover { border-color:var(--secondary); }
 financial-analysis .fa-tabs { display:flex; flex-wrap:wrap; gap:3px; margin:0; padding:3px; border:1px solid var(--line-soft); border-radius:8px; background:var(--panel); }
 financial-analysis .fa-tabs button { flex:1 1 auto; min-width:0; min-height:38px; padding:8px 11px; border:1px solid transparent; border-radius:5px; background:transparent; color:var(--secondary); font-size:11px; font-weight:560; white-space:nowrap; }
 financial-analysis .fa-tabs button:hover { border-color:var(--line-soft); background:var(--raised); color:var(--text); }
@@ -39,14 +39,14 @@ financial-analysis .fa-source-details { display:flex; align-items:center; flex-w
 .financial-analysis .fa-source-scope { padding:2px 7px; border:1px solid var(--line-soft); border-radius:999px; color:var(--secondary); }
 .financial-analysis .fa-source-link { display:inline-flex; align-items:center; gap:6px; min-height:30px; color:var(--text); font-size:11px; font-weight:600; text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:3px; white-space:nowrap; }
 .financial-analysis .fa-source-link:hover { text-decoration-color:var(--text); }
-.financial-analysis .fa-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; min-width:0; margin:0; }
-.financial-analysis .fa-metrics > div { display:flex; flex-direction:column; align-items:flex-start; min-width:0; min-height:128px; padding:15px 16px 13px; border:1px solid var(--line-soft); border-radius:8px; background:var(--panel); }
-.financial-analysis .fa-metrics dt { color:var(--secondary); font-size:11px; font-weight:560; line-height:1.4; }
-.financial-analysis .fa-metrics dd { margin:9px 0 12px; color:var(--text); font-size:clamp(20px,1.8vw,25px); font-weight:650; line-height:1.15; letter-spacing:-.035em; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
-.financial-analysis .fa-metrics details { width:100%; margin-top:auto; padding-top:8px; border-top:1px solid var(--line-soft); color:var(--secondary); font-size:10px; }
-.financial-analysis .fa-metrics details summary { width:max-content; max-width:100%; cursor:pointer; color:var(--muted); font-size:10px; }
-.financial-analysis .fa-metrics details summary:hover { color:var(--text); }
-.financial-analysis .fa-metrics details p { margin:8px 0 0; color:var(--secondary); font-size:11px; line-height:1.6; overflow-wrap:anywhere; }
+.workspace-v2 .workspace-panel financial-analysis .fa-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; min-width:0; margin:0; }
+.workspace-v2 .workspace-panel financial-analysis .fa-metrics > div { display:flex; flex-direction:column; align-items:flex-start; min-width:0; min-height:128px; padding:15px 16px 13px; border:1px solid var(--line-soft); border-radius:8px; background:var(--panel); }
+.workspace-v2 .workspace-panel financial-analysis .fa-metrics dt { color:var(--secondary); font-size:11px; font-weight:560; line-height:1.4; }
+.workspace-v2 .workspace-panel financial-analysis .fa-metrics dd { margin:9px 0 12px; color:var(--text); font-size:clamp(20px,1.8vw,25px); font-weight:650; line-height:1.15; letter-spacing:-.035em; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.workspace-v2 .workspace-panel financial-analysis .fa-metrics details { width:100%; margin-top:auto; padding-top:8px; border-top:1px solid var(--line-soft); color:var(--secondary); font-size:10px; }
+.workspace-v2 .workspace-panel financial-analysis .fa-metrics details summary { width:max-content; max-width:100%; cursor:pointer; color:var(--muted); font-size:10px; }
+.workspace-v2 .workspace-panel financial-analysis .fa-metrics details summary:hover { color:var(--text); }
+.workspace-v2 .workspace-panel financial-analysis .fa-metrics details p { margin:8px 0 0; color:var(--secondary); font-size:11px; line-height:1.6; overflow-wrap:anywhere; }
 .financial-analysis .fa-note { margin:0; padding:10px 12px; border-left:2px solid var(--line); background:var(--raised); color:var(--secondary); font-size:11px; }
 .financial-analysis .fa-details { padding:11px 2px 0; border-top:1px solid var(--line-soft); color:var(--secondary); font-size:12px; line-height:1.65; }
 .financial-analysis .fa-details summary { width:max-content; max-width:100%; cursor:pointer; color:var(--secondary); font-weight:560; }
@@ -82,7 +82,7 @@ financial-analysis .fa-source-details { display:flex; align-items:center; flex-w
 .financial-analysis .financial-ttm .market-note { margin:0; color:var(--secondary); font-size:11px; }
 .financial-analysis :is(button,select,input,summary,a):focus-visible { outline:2px solid var(--focus); outline-offset:3px; }
 @media(max-width:900px) {
- financial-analysis .fa-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ workspace-v2 .workspace-panel financial-analysis .fa-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 @media(max-width:640px) {
  financial-analysis .fa-header { align-items:flex-start; flex-direction:column; gap:12px; }
@@ -90,21 +90,21 @@ financial-analysis .fa-source-details { display:flex; align-items:center; flex-w
  financial-analysis .fa-company { align-items:flex-start; flex-wrap:wrap; gap:10px; }
  financial-analysis .fa-company-copy { flex:1 1 190px; padding-top:3px; }
  financial-analysis .fa-company > p { flex:1 1 100%; max-width:none; margin:0; text-align:left; }
- financial-analysis .fa-controls,.financial-analysis .cvm-analysis-controls { grid-template-columns:1fr; }
+ workspace-v2 .workspace-panel financial-analysis .fa-controls,.financial-analysis .cvm-analysis-controls { grid-template-columns:1fr; }
  financial-analysis .fa-tabs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
  financial-analysis .fa-tabs button { white-space:normal; }
  financial-analysis .fa-tabs button:last-child { grid-column:1/-1; }
  financial-analysis .fa-source-row { align-items:flex-start; flex-direction:column; gap:4px; }
  financial-analysis .fa-source-link { min-height:26px; }
- financial-analysis .fa-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
- financial-analysis .fa-metrics > div { min-height:116px; padding:12px; }
- financial-analysis .fa-metrics dd { font-size:20px; }
+ workspace-v2 .workspace-panel financial-analysis .fa-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+ workspace-v2 .workspace-panel financial-analysis .fa-metrics > div { min-height:116px; padding:12px; }
+ workspace-v2 .workspace-panel financial-analysis .fa-metrics dd { font-size:20px; }
  financial-analysis .cvm-analysis-chart { padding:11px 8px 7px; }
  financial-analysis .cvm-analysis-inspector { grid-template-columns:1fr; gap:5px; }
 }
 @media(max-width:400px) {
- financial-analysis .fa-metrics { grid-template-columns:1fr; }
- financial-analysis .fa-metrics > div { min-height:0; }
+ workspace-v2 .workspace-panel financial-analysis .fa-metrics { grid-template-columns:1fr; }
+ workspace-v2 .workspace-panel financial-analysis .fa-metrics > div { min-height:0; }
 }
 @media(prefers-reduced-motion:reduce) {
  financial-analysis *,financial-analysis *::before,financial-analysis *::after { scroll-behavior:auto; }
