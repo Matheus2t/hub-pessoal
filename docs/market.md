@@ -191,3 +191,10 @@ Os cabeçalhos dos setores agora mostram o nome e, logo abaixo, uma linha para o
 Arquivos: `frontend/src/components/market-tools.ts` e `frontend/styles/_market.scss`. PR #259 integrado à `main` no commit `1f70fdda12176667c3ae169bf5e15d893ebfd3c5`. A página foi conferida ao vivo em produção: os totais aparecem empilhados sob o setor e os novos rótulos estão visíveis. A inspeção visual foi feita em viewport desktop; não foi feita uma conferência específica em viewport estreito nesta etapa.
 
 Validação: `npm run build` (typecheck, build JS e CSS) e `git diff --check` passaram. Playwright e testes Python não foram executados. Checkpoint anterior: branch `checkpoint/rankings-summary-stack-before-2026-11-30`, commit-base `17885bbb9faffcb66a7df654c26d10369b5ec001`. Produção anterior: deploy Vercel `dpl_9MTLdg3tvxHCEKPuHPj27ihjEbTo`, commit `f9155050812845e5662fdeb00273dad39c72ba00`. Publicação confirmada pelo deploy Vercel `dpl_Cmb7hyGN4N5jrnPyMnhqfjniz3RX`, estado READY, com os aliases `matheus2t.com.br` e `matheus2t.vercel.app`.
+
+
+## Vocabulário dos escopos nos Rankings — 30/11/2026
+
+O rótulo “Empresa + controladas” foi simplificado para “Empresa e subsidiárias”; “Só a empresa” permanece para demonstrativos individuais. A descrição de metodologia usa a mesma linguagem. A lista vertical sob cada setor, valores, cobertura e critérios do ranking não mudaram.
+
+Arquivo: `frontend/src/components/market-tools.ts`. PR #261 integrado à `main` no commit `1a14a7f4267569d74bbc6003e26e9582820d9dd1`. `npm run build` (typecheck, build JS e CSS) e `git diff --check` passaram. Playwright e testes Python não foram executados. Checkpoint pré-alteração: branch `checkpoint/rankings-scope-labels-before-2026-11-30`, commit-base `5e859eac2896b7fd06082383fe0a3e0b7d194209`. Produção anterior: deploy Vercel `dpl_Cmb7hyGN4N5jrnPyMnhqfjniz3RX`, commit `1f70fdda12176667c3ae169bf5e15d893ebfd3c5`. Publicação confirmada pelo deploy `dpl_6jNaCb5AkRbw1DRJQx2RLRm6SBFK`, READY, com aliases de produção; a rota foi conferida diretamente com 146 ações e os novos rótulos. A inspeção visual foi feita em desktop, sem conferência específica em viewport estreito.
