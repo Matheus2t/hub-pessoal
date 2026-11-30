@@ -29,13 +29,6 @@ fixed-income-page.fixed-workspace { display:block; max-width:100%; overflow-x:cl
   text-align:right;
 }
 
-.fixed-workspace .rf-main-grid {
-  display:grid;
-  grid-template-columns:minmax(0,1.08fr) minmax(300px,.92fr);
-  align-items:start;
-  gap:16px;
-  min-width:0;
-}
 .fixed-workspace .rf-card {
   min-width:0;
   padding:22px 23px;
@@ -363,7 +356,6 @@ fixed-income-page.fixed-workspace { display:block; max-width:100%; overflow-x:cl
 .fixed-workspace .rf-page :is(summary,button,input,select):focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
 
 @media(max-width:900px) {
-  .fixed-workspace .rf-main-grid { grid-template-columns:minmax(0,1fr); }
   .fixed-workspace .rf-page-description { max-width:360px; }
 }
 @media(max-width:700px) {

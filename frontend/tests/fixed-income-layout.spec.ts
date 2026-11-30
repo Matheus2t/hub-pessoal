@@ -6,7 +6,7 @@ for(const width of [1366,768,390,320]) test('Renda Fixa mantém uma hierarquia c
  await page.goto('/#/renda-fixa');
  const root=page.locator('fixed-income-page .rf-layout-complete');
  const form=root.locator('.rf-simulation');
- const result=root.locator('.rf-result-panel');
+ const result=root.locator('.rf-result-panel:visible');
  await expect(root.getByRole('heading',{name:'Renda Fixa',exact:true})).toBeVisible();
  await expect(root.getByText('Projeções com as taxas e os prazos que você informar.')).toBeVisible();
  await expect(form.getByRole('heading',{name:'Dados do investimento'})).toBeVisible();
