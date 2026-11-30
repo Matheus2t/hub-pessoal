@@ -441,7 +441,8 @@ market-rankings .rk-hero h1 { font-size:clamp(26px,2.6vw,34px); font-weight:650;
 market-rankings .rk-lead { color:var(--secondary); font-size:14px; line-height:1.65; margin:0; max-width:700px; }
 market-rankings .rk-back { display:inline-flex; align-items:center; min-height:38px; padding:8px 12px; border:1px solid var(--line); border-radius:6px; background:var(--panel); color:var(--text); text-decoration:none; font-size:13px; white-space:nowrap; }
 market-rankings .rk-back:hover { background:var(--raised); border-color:var(--secondary); }
-market-rankings .rk-panel, market-rankings .rk-group { min-width:0; background:var(--panel); border:1px solid var(--line-soft); border-radius:10px; }
+market-rankings .rk-panel { min-width:0; background:var(--panel); border:1px solid var(--line-soft); border-radius:10px; }
+market-rankings .rk-group { min-width:0; background:var(--panel); border:1px solid var(--text); border-radius:10px; }
 market-rankings .rk-panel { padding:24px; }
 market-rankings .rk-section-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px 20px; margin-bottom:18px; }
 market-rankings .rk-section-heading h2 { font-size:19px; line-height:1.3; letter-spacing:-.02em; font-weight:620; margin:6px 0 0; }
@@ -613,7 +614,10 @@ market-page.market-terminal .market-home-panorama .market-panorama summary small
 market-page.market-terminal .market-home-panorama .market-embed-mount { height: 530px; }
 market-page.market-terminal .market-home-panorama .market-panorama > .market-embed { margin-top: 14px; }
 market-page.market-terminal .market-home-panorama .market-note { margin: 10px 0 0; font-size: 11px; }
-market-page.market-terminal .market-directory-panel { padding: 0; }
+market-page.market-terminal .market-directory-panel {
+  padding: 0; border: 1px solid var(--text); border-radius: 10px;
+  background: var(--panel); overflow: hidden;
+}
 market-page.market-terminal .market-directory-toggle {
   list-style: none; display: flex; align-items: center; justify-content: space-between;
   gap: 18px; padding: 20px 24px; cursor: pointer; min-height: 76px;
