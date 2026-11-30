@@ -226,3 +226,12 @@ Alteração em `frontend/styles/_market.scss`. Checkpoint criado antes da corre�
 A prévia Vercel `dpl_7ZGy7Xen6g5GCYtgqFPCgBQdPCcC` ficou READY. O build de produção `dpl_wiC4zZHqEgSvjs8oZpxoNpVEYinj` ficou READY e recebeu os aliases `matheus2t.com.br` e `matheus2t.vercel.app`. A página e o CSS do domínio retornaram HTTP 200; a folha de estilos confirma o contorno interno do Catálogo e a borda em cada `.rk-group`.
 
 Playwright e testes Python não foram executados.
+
+
+## Refinamento da Análise Financeira 2T — 30/11/2026
+
+A área foi reorganizada com cabeçalho e dados do emissor mais claros, frequência e referência agrupadas, abas compactas e fonte CVM separada. Os seis indicadores agora formam três colunas em telas largas, duas em telas menores e uma em celulares estreitos. No gráfico, rótulos dos eixos, anos, linhas de grade, guia e leitura do período usam contraste visível nos temas escuro e claro. Os dados, fórmulas, navegação, abas e controles existentes foram preservados.
+
+Arquivos: `frontend/src/components/financial-analysis.ts`, `frontend/styles/_financial-analysis-refinement.scss` e `frontend/styles/main.scss`. PR #271 integrado por squash na `main`, commit `00325311e3c91a0d96bce11d29d14f06192d76d3`. Checkpoint anterior: branch `checkpoint/financial-analysis-layout-before-2026-11-30`, baseado no commit `0fb50ffa8069e6153fb48813c83c4ee919ede266`.
+
+A prévia Vercel `dpl_oAQzQ5TDAVQq7Tb5niSo7yA9yT1B` ficou READY e foi inspecionada na análise de MGLU3. Build/typecheck e geração de JS/CSS passaram; inspeção visual manual feita em tema claro e escuro. Playwright e testes Python não foram executados. A publicação de produção `dpl_HdZ6zxR6trKbPnU512jdKu3jhgWP` ficou READY para o commit acima, com os aliases `matheus2t.com.br` e `matheus2t.vercel.app`. A página e `/styles.css` no domínio de produção retornaram HTTP 200; o CSS servido confirma os ajustes de contraste e a grade responsiva dos indicadores.
