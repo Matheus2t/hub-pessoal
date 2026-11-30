@@ -58,8 +58,8 @@ export class AppShell extends LightElement {
   private normalizeRoute() {
     if (["#/ferramentas"].includes(location.hash))
       history.replaceState(null, "", "#/calculadoras");
-    if (location.hash === "#/acoes/dy")
-      history.replaceState(null, "", "#/acoes/proventos");
+    if (["#/acoes/dy", "#/acoes/aportes", "#/acoes/proventos", "#/acoes/simulador-dividendos"].includes(location.hash))
+      history.replaceState(null, "", "#/acoes");
   }
   private navigate = () => {
     this.querySelectorAll<HTMLDetailsElement>(".areas-menu,.teams-menu").forEach(menu=>menu.open=false);
