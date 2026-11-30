@@ -251,7 +251,7 @@ export class MarketRankings extends LightElement {
     <summary>Sobre os dados e a metodologia</summary>
     <div>
      <p>O ranking considera os ativos do catálogo 2T com valor publicado para o indicador e exercício selecionados. O lucro líquido de 2025 tem cobertura para ${coverage.availableTickers} de ${coverage.catalogTickers} tickers; nos demais indicadores e exercícios, a cobertura depende das demonstrações completas de ${this.completeCoverage} emissores. Classes diferentes podem repetir o lucro da mesma companhia. Ausência não significa zero.</p>
-     <p>${this.metric==='profit'&&year==='2025'?'DFP 2025: prioriza os dados da empresa com suas controladas; quando indisponíveis, usa os dados apenas da própria empresa.':fields[this.metric][2]}</p>
+     <p>${this.metric==='profit'&&year==='2025'?'DFP 2025: prioriza os dados da empresa e de suas subsidiárias; quando indisponíveis, usa os dados apenas da própria empresa.':fields[this.metric][2]}</p>
      <p>Processamento: demonstrações ${this.processed}; lucro suplementar ${this.directory.profit_processed_at||this.processed}. Preço, P/L, P/VP, DY e proventos históricos próprios não têm cobertura validada nesta fonte.</p>
     </div>
    </details>
@@ -263,7 +263,7 @@ export class MarketRankings extends LightElement {
     ${groups.map((group,index)=>html`<details class="rk-group">
      <summary class="rk-group-header">
       <div class="rk-group-title"><span class="rk-group-index">GRUPO ${String(index+1).padStart(2,'0')}</span><h3>${group.sector}</h3>
-       <div class="rk-group-meta"><span class="rk-group-total">${group.items.length} ${group.items.length===1?'ação':'ações'}</span>${group.scopes.map(s=>html`<span class="rk-scope">${s.scope==='con'?'Empresa + controladas':'Só a empresa'}: ${s.items.length}</span>`)}</div>
+       <div class="rk-group-meta"><span class="rk-group-total">${group.items.length} ${group.items.length===1?'ação':'ações'}</span>${group.scopes.map(s=>html`<span class="rk-scope">${s.scope==='con'?'Empresa e subsidiárias':'Só a empresa'}: ${s.items.length}</span>`)}</div>
       </div>
      </summary>
      <div class="rk-group-content">
@@ -271,7 +271,7 @@ export class MarketRankings extends LightElement {
        const values=scopeGroup.items.map(r=>r.value);
        const minimum=Math.min(0,...values),maximum=Math.max(0,...values),range=maximum-minimum||1;
        const zero=((0-minimum)/range)*100;
-       const scopeLabel=scopeGroup.scope==='con'?'Empresa + controladas':'Só a empresa';
+       const scopeLabel=scopeGroup.scope==='con'?'Empresa e subsidiárias':'Só a empresa';
        return html`<section class="rk-scope-section" aria-label=${`${group.sector} — ${scopeLabel}`}>
         <header class="rk-scope-heading"><h4>${scopeLabel}</h4><span>${scopeGroup.items.length} ${scopeGroup.items.length===1?'ação':'ações'}</span></header>
         <div class="rk-chart" role="list" aria-label=${`Ranking visual de ${group.sector}, ${scopeLabel}`}>
