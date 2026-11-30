@@ -89,7 +89,7 @@ export class FixedIncomePage extends LightElement {
             <dl class="rf-metrics"><div><dt>Rendimento líquido</dt><dd>${money(p.netProfit)}</dd></div><div><dt>Rentabilidade líquida</dt><dd>${fixedPercent(p.netReturn)}</dd></div><div><dt>Líquida anualizada</dt><dd>${fixedPercent(p.annualized)}</dd></div></dl>
             <p class="rf-rescue" data-testid="rf-redemption">${p.status}${!p.redeemable&&r.input.product!=='ipca'?` · Primeira data possível: ${fixedDate(r.input.liquidity==='maturity'?r.input.maturity:firstRedemption(r.input))}`:''}</p>
             ${r.input.product==='ipca'?html`<dl class="rf-real-metrics"><div><dt>Poder de compra na data inicial</dt><dd>${money(p.purchasingPower)}</dd></div><div><dt>Rentabilidade real líquida</dt><dd>${fixedPercent(p.realReturn)}</dd></div></dl>`:nothing}
-          `:html`<div class="rf-empty-state"><div class="rf-balance-result"><span>Patrimônio líquido projetado</span><strong aria-hidden="true">—</strong></div>${error?html`<p class="rf-alert" role="status">${error}</p>`:html`<p class="rf-empty">Preencha valor, taxa e prazo para ver a estimativa.</p>`}</div>`}
+          `:nothing}
         </section>
 
         <section slot="chart" class="workspace-panel rf-card rf-chart-panel" aria-label="Evolução do investimento">

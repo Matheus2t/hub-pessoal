@@ -199,6 +199,10 @@ finance-calculator .investment-simulation .finance-fields { grid-template-column
    grid-column: 1 / -1 !important;
    grid-row: auto !important;
  }
+ .ws-grid[data-area="fixed-income-simulator"] .ws-cell {
+   grid-column: 1 / -1 !important;
+   grid-row: auto !important;
+ }
 }
 
 /* Calculator result rows share one height without leaving a void under the form. */
