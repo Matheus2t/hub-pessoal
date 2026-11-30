@@ -262,9 +262,8 @@ export class MarketRankings extends LightElement {
     </div>
     ${groups.map((group,index)=>html`<details class="rk-group">
      <summary class="rk-group-header">
-      <div class="rk-group-title"><span class="rk-group-index">GRUPO ${String(index+1).padStart(2,'0')}</span><h3>${group.sector}</h3>
-       <div class="rk-group-meta"><span class="rk-group-total">${group.items.length} ${group.items.length===1?'ação':'ações'}</span>${group.scopes.map(s=>html`<span class="rk-scope">${s.scope==='con'?'Empresa e subsidiárias':'Só a empresa'}: ${s.items.length}</span>`)}</div>
-      </div>
+      <div class="rk-group-title"><span class="rk-group-index">GRUPO ${String(index+1).padStart(2,'0')}</span><h3>${group.sector}</h3></div>
+      <div class="rk-group-meta"><span class="rk-group-total">${group.items.length} ${group.items.length===1?'ação':'ações'}</span>${group.scopes.map(s=>html`<span class="rk-scope"><span>${s.scope==='con'?'Empresa e subsidiárias':'Só a empresa'}</span><strong>${s.items.length}</strong></span>`)}</div>
      </summary>
      <div class="rk-group-content">
       ${group.scopes.map(scopeGroup=>{
