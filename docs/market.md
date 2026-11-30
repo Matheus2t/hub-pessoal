@@ -182,3 +182,12 @@ A página agora abre no indicador **Lucro líquido anual**, exercício 2025, usa
 Arquivos: `frontend/src/components/market-tools.ts` e `frontend/styles/_market.scss`. PR #257 integrado à `main` no commit `f9155050812845e5662fdeb00273dad39c72ba00`. A página publicada foi conferida diretamente: 146 ações no indicador padrão, 14 grupos recolhidos e título/contagens/controle alinhados na grade. A inspeção de geometria ao vivo foi feita em desktop; a composição para telas estreitas foi implementada no CSS responsivo, mas não foi verificada visualmente em um viewport móvel nesta etapa.
 
 Validação: `npm run build` (inclui typecheck e build JS/CSS) e `git diff --check` passaram. Playwright e testes Python não foram executados. Checkpoint antes da alteração: branch `checkpoint/rankings-coverage-layout-before-2026-11-30`, commit-base `3b12a36e8771af4bcf9c7facd72bc1a3356f1d35`. Produção anterior: deploy `dpl_8Sat9FVnXh4qUXKffUz5bQCFCo8N`, commit `806dff51f1198f8b99245b41488629ac5b7cfee5`. Publicação confirmada pelo deploy Vercel `dpl_9MTLdg3tvxHCEKPuHPj27ihjEbTo`, estado READY, com alias `matheus2t.com.br`.
+
+
+## Resumo vertical dos Rankings — 30/11/2026
+
+Os cabeçalhos dos setores agora mostram o nome e, logo abaixo, uma linha para o total de ações e uma linha por tipo de demonstração. “Consolidado” passou a “Empresa + controladas”, e “Individual” a “Só a empresa”; os mesmos termos aparecem nos gráficos abertos e na explicação do método. Cobertura, valores e elegibilidade dos indicadores não mudaram.
+
+Arquivos: `frontend/src/components/market-tools.ts` e `frontend/styles/_market.scss`. PR #259 integrado à `main` no commit `1f70fdda12176667c3ae169bf5e15d893ebfd3c5`. A página foi conferida ao vivo em produção: os totais aparecem empilhados sob o setor e os novos rótulos estão visíveis. A inspeção visual foi feita em viewport desktop; não foi feita uma conferência específica em viewport estreito nesta etapa.
+
+Validação: `npm run build` (typecheck, build JS e CSS) e `git diff --check` passaram. Playwright e testes Python não foram executados. Checkpoint anterior: branch `checkpoint/rankings-summary-stack-before-2026-11-30`, commit-base `17885bbb9faffcb66a7df654c26d10369b5ec001`. Produção anterior: deploy Vercel `dpl_9MTLdg3tvxHCEKPuHPj27ihjEbTo`, commit `f9155050812845e5662fdeb00273dad39c72ba00`. Publicação confirmada pelo deploy Vercel `dpl_Cmb7hyGN4N5jrnPyMnhqfjniz3RX`, estado READY, com os aliases `matheus2t.com.br` e `matheus2t.vercel.app`.
