@@ -206,3 +206,12 @@ Os nomes dos setores permanecem à esquerda. O total de ações e os indicadores
 Arquivos: `frontend/src/components/market-tools.ts` e `frontend/styles/_market.scss`. PR #263 integrado à `main` no commit `47d217b1b0945a87ec25c23bdd306158a2f6426a`. A página publicada foi conferida visualmente no tema escuro e claro em viewport desktop; a hierarquia esquerda/direita e o alinhamento das contagens estão visíveis. A regra responsiva para telas estreitas foi mantida, mas não houve inspeção visual em viewport móvel.
 
 Validação local: `npm run build` (typecheck, JS e CSS) e `git diff --check` passaram. Playwright e testes Python não foram executados. Checkpoint anterior: branch `checkpoint/rankings-meta-right-aligned-before-2026-11-30`, baseado em `3662976be1561a305589a8b61404231c31f0faf3`. Produção anterior: deploy Vercel `dpl_6jNaCb5AkRbw1DRJQx2RLRm6SBFK`, READY. Publicação confirmada pelo deploy `dpl_A66BzoFoXKcJaKyomw1h4AoVUtvY`, READY, com alias `matheus2t.com.br`.
+
+
+## Remoção do Simulador de aportes e Proventos — 30/11/2026
+
+O Simulador de aportes e Proventos foram retirados da navegação, das páginas individuais das ações e do build público. Os endereços antigos dessas telas redirecionam para #/acoes, onde permanecem Comparar ações e Rankings por setor. Os componentes, estilos e testes de interface exclusivos foram removidos. Os arquivos e scripts históricos da CVM seguem no repositório para auditoria, mas os datasets financials/distributions e financials/distributions-unit e o módulo distributions.js não são enviados no pacote público.
+
+PR #265 integrado à main no commit 5a10d35c7c30dff6520567cdc878d9661307747e. Checkpoint anterior: branch checkpoint/remove-action-tools-before-2026-11-30, criado antes da mudança sobre a main em 5fe510db47a18c29a5e5bd62bf28643eb76a51fc. Produção anterior: deploy dpl_A66BzoFoXKcJaKyomw1h4AoVUtvY, commit 47d217b1b0945a87ec25c23bdd306158a2f6426a. Publicação nova confirmada pelo Vercel: deploy dpl_DourCExWQJ6iBNnpeh9VtKK4VwdK, estado READY, commit 5a10d35c7c30dff6520567cdc878d9661307747e, com aliases matheus2t.com.br e matheus2t.vercel.app.
+
+Validação local e no build Vercel: npm run build (typecheck e build JS/CSS) aprovado; git diff --check aprovado; confirmado que os artefatos públicos não incluem os dois conjuntos de dados nem distributions.js. Playwright e testes Python não foram executados.
