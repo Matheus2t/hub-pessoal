@@ -215,3 +215,12 @@ O Simulador de aportes e Proventos foram retirados da navegação, das páginas 
 PR #265 integrado à main no commit 5a10d35c7c30dff6520567cdc878d9661307747e. Checkpoint anterior: branch checkpoint/remove-action-tools-before-2026-11-30, criado antes da mudança sobre a main em 5fe510db47a18c29a5e5bd62bf28643eb76a51fc. Produção anterior: deploy dpl_A66BzoFoXKcJaKyomw1h4AoVUtvY, commit 47d217b1b0945a87ec25c23bdd306158a2f6426a. Publicação nova confirmada pelo Vercel: deploy dpl_DourCExWQJ6iBNnpeh9VtKK4VwdK, estado READY, commit 5a10d35c7c30dff6520567cdc878d9661307747e, com aliases matheus2t.com.br e matheus2t.vercel.app.
 
 Validação local e no build Vercel: npm run build (typecheck e build JS/CSS) aprovado; git diff --check aprovado; confirmado que os artefatos públicos não incluem os dois conjuntos de dados nem distributions.js. Playwright e testes Python não foram executados.
+
+
+## Contorno do Catálogo e dos grupos dos Rankings — 30/11/2026
+
+O painel recolhível “Catálogo de empresas”, na entrada de Ações, agora usa o mesmo contorno de alto contraste da evolução mensal nas calculadoras. Cada grupo recolhível dos Rankings por setor recebeu a mesma borda. A cor acompanha o tema: clara no escuro e escura no claro. Conteúdo, agrupamentos e comportamento não mudaram.
+
+Alteração em frontend/styles/_market.scss. PR #268 integrado à main no commit 791e641bd9b5cb6b86fa93f03534b8111d26ae6d. Checkpoint antes da mudança: branch checkpoint/market-catalog-rankings-borders-before-2026-11-30. Produção anterior: deploy dpl_DourCExWQJ6iBNnpeh9VtKK4VwdK. Publicação confirmada pelo Vercel: deploy dpl_2k9WzFR6d2gRd79BWgeiSLm2Ha45, estado READY, com os aliases matheus2t.com.br e matheus2t.vercel.app.
+
+Validação: npm run build (typecheck e build JS/CSS) e git diff --check passaram. Playwright e testes Python não foram executados. A folha de estilos servida pelo domínio confirma os contornos novos.
