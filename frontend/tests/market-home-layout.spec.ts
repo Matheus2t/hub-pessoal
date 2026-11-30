@@ -46,7 +46,7 @@ for (const width of [1920, 1366, 1024, 768, 390, 320]) {
       const quotes = workspace.locator('[data-panel="quotes"]');
       const panorama = workspace.locator('[data-panel="panorama"]');
       await expect(page.locator('tv-advanced-chart')).toHaveAttribute('symbol', 'BMFBOVESPA:IBOV');
-      await expect(page.locator('.market-home-tools nav a')).toHaveCount(4);
+      await expect(page.locator('.market-home-tools nav a')).toHaveCount(2);
       await expect(page.locator('.market-home-tools nav')).toHaveAttribute('aria-label', 'Ferramentas de análise');
       // Every shortcut must look and behave like a link, even without hover or with keyboard navigation.
       expect(await page.locator('.market-home-tools nav a').evaluateAll(nodes => nodes.every(node => {
@@ -59,7 +59,7 @@ for (const width of [1920, 1366, 1024, 768, 390, 320]) {
           && arrow?.getAttribute('aria-hidden') === 'true';
       }))).toBe(true);
       expect(await page.locator('.market-home-tools nav a').evaluateAll(nodes => nodes.map(node => (node as HTMLAnchorElement).getAttribute('href')))).toEqual([
-        '#/acoes/comparar', '#/acoes/rankings', '#/acoes/aportes', '#/acoes/proventos',
+        '#/acoes/comparar', '#/acoes/rankings',
       ]);
       const toolsBox = await page.locator('.market-home-tools').boundingBox();
       const workspaceBox = await workspace.boundingBox();

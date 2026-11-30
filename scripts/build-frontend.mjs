@@ -16,5 +16,4 @@ const omitLocalPreviewContent=publicBuild?{
 await Promise.all([
   build({entryPoints:['frontend/src/main.ts'],bundle:true,minify:true,outfile:'dist/bundle.js',define:frontendBuildDefines({publicBuild})}),
  build({entryPoints:['frontend/src/learn/page.ts'],bundle:true,format:'esm',minify:true,outfile:'dist/learn.js',define:{__2T_PUBLIC_BUILD__:JSON.stringify(publicBuild)},plugins:omitLocalPreviewContent?[omitLocalPreviewContent]:[]}),
- build({entryPoints:['frontend/src/components/distributions-page.ts'],bundle:true,format:'esm',minify:true,outfile:'dist/distributions.js'}),
 ]);

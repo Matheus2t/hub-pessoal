@@ -14,9 +14,6 @@ const pages = [
   { id: 'company', route: '#/acoes/PETR4', heading: 'PETR4' },
   { id: 'comparison', route: '#/acoes/comparar', heading: 'Comparação financeira' },
   { id: 'rankings', route: '#/acoes/rankings', heading: 'Rankings por setor' },
-  { id: 'contributions', route: '#/acoes/aportes', heading: 'Simulador de aportes em ações' },
-  { id: 'distributions', route: '#/acoes/proventos', heading: 'Proventos' },
-  { id: 'simulator', route: '#/acoes/simulador-dividendos', heading: 'Simulador de proventos anunciados' },
 ] as const;
 
 async function useBuiltPreview(page: Page) {
@@ -82,20 +79,6 @@ for (const width of [1920, 1366, 1024, 768, 390, 320]) {
           expect(companyGrid.find(cell => cell.id === 'chart')?.end).toBe('-1');
           expect(companyGrid.find(cell => cell.id === 'financial')?.start).toBe('1');
           expect(companyGrid.find(cell => cell.id === 'financial')?.end).toBe('-1');
-        }
-        if (view.id === 'distributions') {
-          const columnCount = await page.locator('.dp-filter-fields').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
-          expect(columnCount).toBe(width > 1100 ? 4 : width <= 360 ? 1 : 2);
-          await page.locator('.dp-filter-fields > .rf-fields select').nth(0).selectOption('PETR4');
-          await expect(page.locator('.distributions tbody')).toContainText('PETR4');
-          if (width > 360 && width <= 580) {
-            const spans = await page.locator('.dp-filter-fields .distribution-basis, .dp-filter-fields .distribution-date-nature').evaluateAll(nodes => nodes.map(node => getComputedStyle(node).gridColumnEnd));
-            expect(spans).toEqual(['-1', '-1']);
-          }
-        }
-        if (view.id === 'simulator') {
-          const columnCount = await page.locator('.distributions form.rf-panel .rf-fields').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length);
-          expect(columnCount).toBe(width > 900 ? 4 : width <= 360 ? 1 : 2);
         }
         if (process.env.CAPTURE_MARKET_REVIEW === '1' && [1366, 390].includes(width)) {
           await page.screenshot({
