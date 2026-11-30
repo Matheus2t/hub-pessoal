@@ -219,8 +219,10 @@ Validação local e no build Vercel: npm run build (typecheck e build JS/CSS) ap
 
 ## Contorno do Catálogo e dos grupos dos Rankings — 30/11/2026
 
-O painel recolhível “Catálogo de empresas”, na entrada de Ações, agora usa o mesmo contorno de alto contraste da evolução mensal nas calculadoras. Cada grupo recolhível dos Rankings por setor recebeu a mesma borda. A cor acompanha o tema: clara no escuro e escura no claro. Conteúdo, agrupamentos e comportamento não mudaram.
+O contorno de alto contraste do Catálogo foi movido para dentro do cartão, ao redor do acordeão “Catálogo de empresas”, como na referência da evolução mês a mês. O cartão externo mantém a borda discreta. Nos Rankings, a borda clara continua contornando cada grupo recolhível. A cor usa `var(--text)`, acompanhando os temas escuro e claro.
 
-Alteração em frontend/styles/_market.scss. PR #268 integrado à main no commit 791e641bd9b5cb6b86fa93f03534b8111d26ae6d. Checkpoint antes da mudança: branch checkpoint/market-catalog-rankings-borders-before-2026-11-30. Produção anterior: deploy dpl_DourCExWQJ6iBNnpeh9VtKK4VwdK. Publicação confirmada pelo Vercel: deploy dpl_2k9WzFR6d2gRd79BWgeiSLm2Ha45, estado READY, com os aliases matheus2t.com.br e matheus2t.vercel.app.
+Alteração em `frontend/styles/_market.scss`. Checkpoint criado antes da correção: branch `checkpoint/market-inset-outline-before-2026-11-30`, baseada no commit `0a543f3be925d6b08bac996abcf7054d92c8a38a`. PR #269 integrado à `main` no commit `b11b65f63fd008405050ada287ae1d9589c2d1bd`.
 
-Validação: npm run build (typecheck e build JS/CSS) e git diff --check passaram. Playwright e testes Python não foram executados. A folha de estilos servida pelo domínio confirma os contornos novos.
+A prévia Vercel `dpl_7ZGy7Xen6g5GCYtgqFPCgBQdPCcC` ficou READY. O build de produção `dpl_wiC4zZHqEgSvjs8oZpxoNpVEYinj` ficou READY e recebeu os aliases `matheus2t.com.br` e `matheus2t.vercel.app`. A página e o CSS do domínio retornaram HTTP 200; a folha de estilos confirma o contorno interno do Catálogo e a borda em cada `.rk-group`.
+
+Playwright e testes Python não foram executados.
