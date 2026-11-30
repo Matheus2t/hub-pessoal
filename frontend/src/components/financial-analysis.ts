@@ -38,16 +38,53 @@ export class FinancialAnalysis extends LightElement {
  const periods=[...(this.data?.periods||[]),...(this.data?.ttm_periods||[])].filter(p=>p.kind===this.kind);
  const selected=periods.find(p=>p.end===this.end) || periods.at(-1);
  const groups:Record<string,string[]>={summary:['revenue','profit','equity','assets','roe','net_margin'],results:['revenue','costs','gross_profit','operating_profit','financial_result','profit'],balance:['assets','liabilities','equity','cash','loans','net_debt'],cash:['operating_cash','investing_cash','financing_cash'],ratios:['net_margin','operating_margin','roe','roa','loans_equity','revenue_growth','profit_growth','equity_growth']};
- return html`<section class="financial-analysis"><h2 class="market-section-title">Análise Financeira 2T</h2><button class="button secondary" aria-expanded=${this.opened} @click=${()=>{this.opened=!this.opened;if(this.opened&&!this.data)void this.load();}}> ${this.opened?'Fechar análise':'Consultar dados CVM'}</button>
- ${this.opened?html`${this.loading?html`<p role="status">Carregando demonstrações…</p>`:nothing}${this.error?html`<p role="alert">${this.error}</p><button class="button secondary" @click=${this.load}>Tentar novamente</button>`:nothing}
- ${!this.loading&&!this.error&&!this.data?html`<p>Não disponível para esta empresa na cobertura inicial.</p>`:nothing}
- ${this.data&&!this.loading&&!this.error?html`<p class="market-note">${this.data.issuer.name} · CNPJ ${this.data.issuer.cnpj} · CVM ${this.data.issuer.cvm}. Dados do emissor, não da classe da ação.</p>
- <div class="financial-controls"><div class="financial-control"><label for="cvm-frequency">Frequência</label><select id="cvm-frequency" .value=${this.kind} @change=${(e:Event)=>{this.kind=(e.target as HTMLSelectElement).value;this.end='';this.point=-1;if(this.kind==='ttm')this.series='profit';}}><option value="annual">Anual</option><option value="quarter">Trimestre isolado</option><option value="ytd">Acumulado no ano</option>${this.data.ttm_periods?.length?html`<option value="ttm">Últimos 12 meses (TTM)</option>`:nothing}</select></div><div class="financial-control"><label for="cvm-reference">Referência</label><select id="cvm-reference" .value=${selected?.end||''} @change=${(e:Event)=>{this.end=(e.target as HTMLSelectElement).value;}}>${periods.map(p=>html`<option value=${p.end} .selected=${p.end===selected?.end}>${p.start} a ${p.end}</option>`)}</select></div></div>
- <div class="financial-tabs" role="group" aria-label="Seções da análise">${[['summary','Visão financeira'],['results','Resultados'],['balance','Balanço patrimonial'],['cash','Fluxo de caixa'],['ratios','Indicadores']].map(([key,label])=>html`<button class="button secondary" aria-pressed=${this.tab===key} @click=${()=>{this.tab=key;}}>${label}</button>`)}</div>
- ${selected?html`<p class="market-note">Fonte: CVM · ${selected.document.scope==='con'?'Consolidado':'Individual'} · ${selected.start} a ${selected.end} · documento recebido em ${selected.document.received}, versão ${selected.document.version}. <a href=${selected.document.url} target="_blank" rel="noopener noreferrer">Documento oficial</a></p><dl class="financial-metrics">${(this.kind==='ttm'?['profit']:groups[this.tab]).map(key=>html`<div><dt>${key==='profit'&&selected.document.scope==='ind'?'Lucro líquido individual':fields[key][0]}</dt><dd>${formatFinancial(selected.values[key],fields[key][1])}</dd><details><summary>Metodologia e origem</summary><p>${fields[key][2]}</p>${selected.evidence[key]&&!selected.evidence[key].operation?html`<p>CVM ${selected.evidence[key].statement}, conta ${selected.evidence[key].account}, escala original ${selected.evidence[key].scale}, valor ${selected.evidence[key].raw}.</p>`:nothing}</details></div>`)}</dl>`:html`<p>Não disponível nesta frequência.</p>`}
- ${this.data.issuer.scope_review?html`<p class="market-note">${this.data.issuer.scope_review.reason}</p>`:nothing}${this.data.issuer.identity_review?html`<details><summary>Identificação do emissor</summary><p>${this.data.issuer.identity_review.finding}</p>${this.data.issuer.identity_review.sources.map(url=>html`<p><a href=${url} target="_blank" rel="noopener noreferrer">Fonte oficial de identificação</a></p>`)}</details>`:nothing}${this.renderTTM(selected)}${this.renderDerived()}${this.chart(periods)}<p class="market-note">Processamento: ${this.updatedAt}. Dados contábeis, sujeitos a reapresentação. Bancos não usam margens industriais. Não há P/L, P/VP ou dividend yield próprios.</p><details><summary>Limitações e licença</summary>${this.data.limitations.map(s=>html`<p>${s}</p>`)}<p>Fonte: <a href="https://dados.cvm.gov.br/dataset/cia_aberta-doc-dfp">CVM</a>. Base derivada sob <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. Arquivos JSON e metodologia disponíveis no repositório 2T.</p></details>`:nothing}`:nothing}</section>`;
+ const analysisId=`financial-analysis-${this.symbol.toLowerCase().replace(/[^a-z0-9_-]/g,'-')}`;
+ return html`<section class="financial-analysis">
+  <header class="fa-header">
+   <div class="fa-heading">
+    <p class="fa-eyebrow">DADOS OFICIAIS · CVM</p>
+    <h2 class="market-section-title">Análise Financeira 2T</h2>
+    <p class="fa-intro">Demonstrações e indicadores contábeis do emissor.</p>
+   </div>
+   <button class="button secondary fa-toggle" aria-expanded=${this.opened} aria-controls=${analysisId} @click=${()=>{this.opened=!this.opened;if(this.opened&&!this.data)void this.load();}}>
+    <span>${this.opened?'Fechar análise':'Consultar dados CVM'}</span><span class="fa-toggle-icon" aria-hidden="true">${this.opened?'−':'+'}</span>
+   </button>
+  </header>
+  <div id=${analysisId} class="fa-content" ?hidden=${!this.opened}>
+   ${this.opened?html`
+    ${this.loading?html`<p class="fa-state" role="status">Carregando demonstrações…</p>`:nothing}
+    ${this.error?html`<div class="fa-state fa-state--error" role="alert"><p>${this.error}</p><button class="button secondary" @click=${this.load}>Tentar novamente</button></div>`:nothing}
+    ${!this.loading&&!this.error&&!this.data?html`<p class="fa-state">Não disponível para esta empresa na cobertura inicial.</p>`:nothing}
+    ${this.data&&!this.loading&&!this.error?html`
+     <div class="fa-company">
+      <span class="fa-symbol">${this.symbol}</span>
+      <div class="fa-company-copy"><strong>${this.data.issuer.name}</strong><span>CNPJ ${this.data.issuer.cnpj} · CVM ${this.data.issuer.cvm}</span></div>
+      <p>Os dados pertencem ao emissor, não à classe da ação.</p>
+     </div>
+     <section class="fa-period-section" aria-label="Período e referência">
+      <div class="fa-section-heading"><h3>Período da análise</h3><span>Documentos oficiais CVM</span></div>
+      <div class="financial-controls fa-controls">
+       <div class="financial-control"><label for="cvm-frequency">Frequência</label><select id="cvm-frequency" .value=${this.kind} @change=${(e:Event)=>{this.kind=(e.target as HTMLSelectElement).value;this.end='';this.point=-1;if(this.kind==='ttm')this.series='profit';}}><option value="annual">Anual</option><option value="quarter">Trimestre isolado</option><option value="ytd">Acumulado no ano</option>${this.data.ttm_periods?.length?html`<option value="ttm">Últimos 12 meses (TTM)</option>`:nothing}</select></div>
+       <div class="financial-control"><label for="cvm-reference">Referência</label><select id="cvm-reference" .value=${selected?.end||''} @change=${(e:Event)=>{this.end=(e.target as HTMLSelectElement).value;}}>${periods.map(p=>html`<option value=${p.end} .selected=${p.end===selected?.end}>${p.start} a ${p.end}</option>`)}</select></div>
+      </div>
+     </section>
+     <div class="financial-tabs fa-tabs" role="group" aria-label="Seções da análise">${[['summary','Visão financeira'],['results','Resultados'],['balance','Balanço patrimonial'],['cash','Fluxo de caixa'],['ratios','Indicadores']].map(([key,label])=>html`<button class="button secondary" aria-pressed=${this.tab===key} @click=${()=>{this.tab=key;}}>${label}</button>`)}</div>
+     ${selected?html`
+      <div class="fa-source-row">
+       <div class="fa-source-details"><span class="fa-source-label">Fonte</span><strong>CVM</strong><span class="fa-source-scope">${selected.document.scope==='con'?'Consolidado':'Individual'}</span><time datetime=${selected.end}>${selected.start} a ${selected.end}</time><span>Recebido em ${selected.document.received} · v${selected.document.version}</span></div>
+       <a class="fa-source-link" href=${selected.document.url} target="_blank" rel="noopener noreferrer">Documento oficial <span aria-hidden="true">↗</span></a>
+      </div>
+      <dl class="financial-metrics fa-metrics">${(this.kind==='ttm'?['profit']:groups[this.tab]).map(key=>html`<div><dt>${key==='profit'&&selected.document.scope==='ind'?'Lucro líquido individual':fields[key][0]}</dt><dd>${formatFinancial(selected.values[key],fields[key][1])}</dd><details><summary>Metodologia e origem</summary><p>${fields[key][2]}</p>${selected.evidence[key]&&!selected.evidence[key].operation?html`<p>CVM ${selected.evidence[key].statement}, conta ${selected.evidence[key].account}, escala original ${selected.evidence[key].scale}, valor ${selected.evidence[key].raw}.</p>`:nothing}</details></div>`)}</dl>` : html`<p class="fa-state">Não disponível nesta frequência.</p>`}
+     ${this.data.issuer.scope_review?html`<p class="market-note fa-note">${this.data.issuer.scope_review.reason}</p>`:nothing}
+     ${this.data.issuer.identity_review?html`<details class="fa-details"><summary>Identificação do emissor</summary><p>${this.data.issuer.identity_review.finding}</p>${this.data.issuer.identity_review.sources.map(url=>html`<p><a href=${url} target="_blank" rel="noopener noreferrer">Fonte oficial de identificação ↗</a></p>`)}</details>`:nothing}
+     ${this.renderTTM(selected)}${this.renderDerived()}${this.chart(periods)}
+     <p class="market-note fa-footnote">Processamento: ${this.updatedAt}. Dados contábeis sujeitos a reapresentação. Bancos não usam margens industriais. Não há P/L, P/VP ou dividend yield próprios.</p>
+     <details class="fa-details"><summary>Limitações e licença</summary>${this.data.limitations.map(s=>html`<p>${s}</p>`)}<p>Fonte: <a href="https://dados.cvm.gov.br/dataset/cia_aberta-doc-dfp">CVM</a>. Base derivada sob <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. Arquivos JSON e metodologia disponíveis no repositório 2T.</p></details>
+    `:nothing}
+   `:nothing}
+  </div>
+ </section>`;
  }
-
 
  private renderTTM(selected?:Period){
   if(selected?.kind!=='ttm')return nothing;
