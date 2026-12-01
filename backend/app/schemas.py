@@ -13,3 +13,11 @@ class CalculationResult(BaseModel):
 class HistoryItem(BaseModel):
     model_config=ConfigDict(from_attributes=True)
     id:int;initial_capital:Decimal;monthly_contribution:Decimal;monthly_rate:Decimal;months:int;final_amount:Decimal;created_at:datetime
+
+class AuthCredentials(BaseModel):
+    username:str=Field(min_length=1,max_length=64)
+    password:str=Field(min_length=1,max_length=128)
+
+class AuthUser(BaseModel):
+    id:int
+    username:str

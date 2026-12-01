@@ -1,5 +1,24 @@
 # 2T Learn — Etapa E concluída e lançamento validado
 
+## Implementação iniciada — autenticação do Learn
+
+Em 01/12/2026 foi iniciada a primeira etapa de conta do Learn. O acesso ao
+Learn agora possui tela de login/cadastro por username e senha, sem Gmail ou
+login social. O backend usa username normalizado e único, hash PBKDF2-HMAC-SHA256
+com salt individual e sessão assinada em cookie HttpOnly/SameSite. A tabela
+`learn_users` é criada pela migração Alembic `002_create_learn_users.py`.
+
+Esta etapa ainda **não sincroniza o progresso**: o conteúdo continua usando o
+IndexedDB local existente e o Backup não foi removido. A sincronização de
+tentativas, cartões, planos e preferências será uma etapa posterior. Em
+produção, `AUTH_SESSION_SECRET` deve ser um segredo aleatório próprio e
+`AUTH_COOKIE_SECURE=true`.
+
+Validação desta etapa: `npm run typecheck` e `npm run build` aprovados. A
+validação Python não foi executada neste ambiente porque o `python.exe`
+disponível aponta para um alias inacessível. Ainda falta testar registro,
+unicidade, login, logout, expiração de sessão e migração contra um banco real.
+
 Publicado em **01/11/2026**, domínio oficial **https://matheus2t.com.br/#/learn**.
 Etapas A, B, C, D e E concluídas no escopo funcional homologado.
 

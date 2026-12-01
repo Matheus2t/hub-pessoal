@@ -12,6 +12,9 @@ import {loadCurriculum} from './catalog-loader';
 import type {Backup,Language} from './model';
 import './progress';
 import {studyAreas} from './area-card';
+import './auth';
+import type {LearnUser} from './auth';
+import {apiUrl} from '../config';
 const labels={en:{name:'Inglês',native:'English'},ru:{name:'Russo',native:'Русский'}};
 @customElement('learn-page')
 export class LearnPage extends LightElement {
@@ -21,8 +24,12 @@ export class LearnPage extends LightElement {
   @state() private loading=true;
   @state() private storageError=false;
   @state() private contentError=false;
+  @state() private user?:LearnUser;
+  @state() private authLoading=true;
+  @state() private authError='';
   private generation=0;
-  protected updated(changes:PropertyValues){if(changes.has('language')||changes.has('invalid'))void this.load()}
+  connectedCallback(){super.connectedCallback();void this.checkAuth()}
+  protected updated(changes:PropertyValues){if((changes.has('language')||changes.has('invalid'))&&this.user)void this.load()}
   disconnectedCallback(){this.generation++;super.disconnectedCallback()}
   private async load(){
     const generation=++this.generation;
@@ -34,8 +41,16 @@ export class LearnPage extends LightElement {
     if(progress.status==='fulfilled')this.data=progress.value;else this.storageError=true;
     this.catalog=content.status==='fulfilled'?(content.value||undefined):undefined;this.contentError=content.status==='rejected';this.loading=false;
   }
+  private async checkAuth(){
+    try{const response=await fetch(apiUrl('/api/auth/me'),{credentials:'include'});if(response.ok)this.user=await response.json() as LearnUser;}
+    catch{this.authError='Não foi possível verificar a sessão.'}
+    finally{this.authLoading=false;if(this.user)void this.load()}
+  }
+  private authenticated(user:LearnUser){this.user=user;this.authError='';void this.load()}
   private async refreshProgress(){const generation=this.generation;try{const data=await snapshot();if(generation===this.generation&&this.isConnected)this.data=data}catch{if(generation===this.generation&&this.isConnected)this.storageError=true}}
   render(){
+    if(this.authLoading)return html`<section class="learn-message" role="status"><h1>2T Learn</h1><p>Verificando seu acesso…</p></section>`;
+    if(!this.user)return html`<learn-auth .onSuccess=${(user:LearnUser)=>this.authenticated(user)}></learn-auth>`;
     if(this.invalid)return html`<section class="learn-message"><h1>Página do Learn não encontrada</h1><p>Escolha Inglês ou Russo para continuar.</p><a class="button" href="#/learn">Selecionar idioma</a></section>`;
     const language=this.language as Language,label=labels[language];
     return html`<article class="learn-page"><header class="learn-heading"><div><p class="learn-eyebrow">2T Learn</p><h1>${label?label.name:'Idiomas'}</h1><p>${label?html`<span lang=${language}>${label.native}</span> · Seu ambiente de estudo`:'Inglês e russo. Escolha seu idioma de estudo.'}</p></div>${label?html`<a class="button button-ghost" href="#/learn">Trocar idioma</a>`:nothing}</header>

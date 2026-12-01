@@ -11,7 +11,12 @@ class Settings(BaseSettings):
     sportsdb_api_key: SecretStr|None=None
     football_data_api_key: SecretStr|None=None
     balldontlie_api_key: SecretStr|None=None
+    auth_session_secret: str='change-this-in-production'
+    auth_session_days: int=30
+    auth_cookie_secure: bool=False
     def model_post_init(self, __context):
         if os.getenv('VERCEL') == '1' and 'PUBLIC_HISTORY_ENABLED' not in os.environ:
             self.public_history_enabled = False
+        if os.getenv('VERCEL') == '1' and self.auth_session_secret == 'change-this-in-production':
+            raise ValueError('AUTH_SESSION_SECRET must be configured in production.')
 settings=Settings()
