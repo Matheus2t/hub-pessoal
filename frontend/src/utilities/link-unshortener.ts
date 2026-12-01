@@ -320,6 +320,9 @@ export class UtilityLinkUnshortener extends LightElement {
   private resultMessage(result: LinkResolveResponse): string {
     if (result.status === "destination_identified")
       return "O encurtador informou este destino. A página final não foi acessada nem verificada.";
+    if (result.status === "unresolved" && result.security.warnings.some(warning =>
+      warning.toLocaleLowerCase("pt-BR").includes("etapa intermediária")))
+      return "O Shrtslug apresentou uma etapa intermediária. A 2T não executa nem ignora essa etapa para obter o destino.";
     if (result.status !== "resolved") return this.resultStatusMessage(result);
     if (result.final_status_code !== null && result.final_status_code >= 400) {
       return `Destino identificado, mas o servidor respondeu com HTTP ${result.final_status_code}.`;
