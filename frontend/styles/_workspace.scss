@@ -150,14 +150,15 @@ finance-calculator .investment-simulation .finance-fields { grid-template-column
  .rf-rescue { font-size: 13px; }
  .rf-chart { margin: 0; padding: 0; border: 0; }
  .rf-breakdown,.rf-evolution,.rf-comparison-section { margin-top: 0; border: 0; padding-top: 0; }
- fixed-income-tools { margin: 0; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
+ fixed-income-tools { margin: 0; grid-template-columns: minmax(0,1fr); gap: 0; }
  fixed-income-tools > .rf-panel { padding: 0; border: 0; background: transparent; }
  .rf-breakdown dl { grid-template-columns: repeat(2,minmax(0,1fr)); }
  .rf-assumptions { max-width: none; }
  .comparison-workspace .workspace-panel { padding: 18px; }
  .comparison-workspace .rf-common { padding-top: 0; margin-top: 0; }
- .comparison-workspace .rf-scenario { border: 1px solid var(--ws-border); padding: 18px; }
- .comparison-workspace .rf-scenarios { gap: 14px; }
+ .comparison-workspace .rf-scenario { border: 0; border-top: 1px solid var(--ws-border); border-radius: 0; padding: 16px 0; background: transparent; }
+  .comparison-workspace .rf-scenario .rf-section-header { margin-bottom: 14px; }
+ .comparison-workspace .rf-scenarios { gap: 18px 28px; }
 }
 @media(max-width:600px) { .fixed-workspace {
  .rf-simulation .rf-fields,.rf-breakdown dl { grid-template-columns: 1fr; }
