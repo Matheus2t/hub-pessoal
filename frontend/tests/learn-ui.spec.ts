@@ -1,11 +1,11 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from './learn-test';
 for(const width of [1920,1366,768,390,320])test(`Learn routes and themes ${width}`,async({page},info)=>{
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
  const loads:string[]=[];page.on('request',r=>{if(/\/learn(?:\.js|\/)/.test(r.url()))loads.push(r.url())});
  await page.setViewportSize({width,height:1000});await page.goto('/#/');expect(loads).toEqual([]);
  const card=page.locator('home-page a[href="#/learn"]');await expect(card).toBeVisible();await card.focus();await page.keyboard.press('Enter');
  await expect(page.getByRole('heading',{name:'Idiomas',exact:true})).toBeVisible();await expect(page.locator('.learn-languages a')).toHaveCount(2);
- await expect(page.locator('.learn-language-detail').first()).toHaveText('Sem histórico de estudo');expect(loads.filter(u=>/\/learn\//.test(u))).toHaveLength(0);
+ await expect(page.locator('.learn-language-detail').first()).toHaveText('Sem histórico de estudo');expect(loads.filter(u=>/\/learn\//.test(u)&&!u.includes('/api/learn/auth-config'))).toHaveLength(0);
  for(const route of ['','en','ru']){
   await page.goto('/#/learn'+(route?'/'+route:''));await expect(page.locator('.learn-heading')).toBeVisible();await expect(page.locator('.learn-page [role="status"]')).toHaveCount(0);
   if(route){await expect(page.locator('learn-area-card')).toHaveCount(0);await expect(page.locator('learn-area-card a, learn-area-card button')).toHaveCount(0);await expect(page.locator('.learn-area-link')).toHaveCount(8);await expect(page.locator('.learn-progress')).toContainText('Sem respostas');await expect(page).toHaveTitle(new RegExp(route==='en'?'Inglês':'Russo'));}

@@ -1,7 +1,7 @@
 from pathlib import Path
 import mimetypes
 from decimal import Decimal, InvalidOperation, localcontext
-from fastapi import Depends,FastAPI,HTTPException
+from fastapi import Depends,FastAPI,HTTPException,Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy.exc import SQLAlchemyError
@@ -14,17 +14,21 @@ from .schemas import CalculationInput,CalculationResult,HistoryItem
 from .finance import router as finance_router
 from .market import router as market_router
 from .sports import router as sports_router
-from .auth import router as auth_router
 # Serverless Linux images may omit WebP from their system MIME database.
 mimetypes.add_type('image/webp', '.webp')
 app=FastAPI(title='Hub Pessoal API',version='1.0.0')
 app.include_router(finance_router)
 app.include_router(market_router)
 app.include_router(sports_router)
-app.include_router(auth_router)
-app.add_middleware(CORSMiddleware,allow_origins=[x.strip() for x in settings.api_cors_origins.split(',')],allow_methods=['*'],allow_headers=['*'],allow_credentials=True)
+app.add_middleware(CORSMiddleware,allow_origins=[x.strip() for x in settings.api_cors_origins.split(',')],allow_methods=['*'],allow_headers=['*'])
 @app.get('/api/health')
 def health():return {'status':'ok'}
+@app.get('/api/learn/auth-config')
+def learn_auth_config(response:Response):
+    if not settings.mind_supabase_url or not settings.mind_supabase_publishable_key:
+        raise HTTPException(503,'Login do Learn indisponível: configuração pública do Supabase ausente.')
+    response.headers['Cache-Control']='no-store'
+    return {'url':settings.mind_supabase_url,'publishableKey':settings.mind_supabase_publishable_key}
 @app.post('/api/calculations',response_model=CalculationResult)
 def calculate(data:CalculationInput,db:Session|None=Depends(get_db)):
     months = data.months * (12 if data.period_unit == 'years' else 1)

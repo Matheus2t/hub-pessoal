@@ -1,4 +1,4 @@
-import {test,expect,type Page} from '@playwright/test';import {readFileSync} from 'node:fs';import {buildSync} from 'esbuild';
+import {test,expect} from './learn-test';import type {Page} from '@playwright/test';import {readFileSync} from 'node:fs';import {buildSync} from 'esbuild';
 import {parseBackup} from '../src/learn/backup';import {defaultSettings,makePlan,planKey,planDay} from '../src/learn/planning';import {newCard,DAY} from '../src/learn/engine';
 import type {Backup,Language} from '../src/learn/model';import type {Curriculum} from '../src/learn/content';
 const catalogs=Object.fromEntries(['en','ru'].map(l=>[l,JSON.parse(readFileSync(`frontend/public/learn/${l}.json`,'utf8')) as Curriculum]));

@@ -287,6 +287,7 @@ learn-daily, learn-dashboard, learn-backup, learn-path { display: block; min-wid
   form .button { margin-top: 4px; }
   .learn-auth-switch { margin-top: 18px; width: 100%; }
 }
+.learn-account { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; color: var(--secondary); font-size: 13px; }
 learn-host > .learn-message { max-width: var(--content-width); margin: 24px auto; padding: 24px; border: 1px solid var(--line); border-radius: 10px; }
 
 .learn-page learn-path .learn-areas { grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); }

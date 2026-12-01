@@ -1,23 +1,41 @@
 # 2T Learn — Etapa E concluída e lançamento validado
 
-## Implementação iniciada — autenticação do Learn
+## Estado atual — autenticação do Learn (01/12/2026)
 
-Em 01/12/2026 foi iniciada a primeira etapa de conta do Learn. O acesso ao
-Learn agora possui tela de login/cadastro por username e senha, sem Gmail ou
-login social. O backend usa username normalizado e único, hash PBKDF2-HMAC-SHA256
-com salt individual e sessão assinada em cookie HttpOnly/SameSite. A tabela
-`learn_users` é criada pela migração Alembic `002_create_learn_users.py`.
+Em 01/12/2026 foi iniciada a primeira etapa de conta do Learn. O acesso é por
+username e senha, sem Gmail ou login social. As credenciais são geridas pelo
+Supabase Auth; o navegador usa uma chave publicável e um espaço de sessão
+próprio (`2t-learn-auth-token`), isolado da sessão da Mente.
 
-Esta etapa ainda **não sincroniza o progresso**: o conteúdo continua usando o
-IndexedDB local existente e o Backup não foi removido. A sincronização de
-tentativas, cartões, planos e preferências será uma etapa posterior. Em
-produção, `AUTH_SESSION_SECRET` deve ser um segredo aleatório próprio e
-`AUTH_COOKIE_SECURE=true`.
+O username é normalizado e reservado numa tabela dedicada com RLS ativado e
+sem acesso de leitura/escrita para `anon` ou `authenticated`. A Edge Function
+de cadastro usa a chave administrativa apenas no servidor, impõe username
+único e limite de cinco tentativas por IP por hora. O alias de e-mail usado
+internamente pelo Supabase não é exibido nem precisa receber mensagens. Senhas
+ficam sob gestão do Supabase Auth, não no catálogo ou no IndexedDB do Learn.
 
-Validação desta etapa: `npm run typecheck` e `npm run build` aprovados. A
-validação Python não foi executada neste ambiente porque o `python.exe`
-disponível aponta para um alias inacessível. Ainda falta testar registro,
-unicidade, login, logout, expiração de sessão e migração contra um banco real.
+O checkpoint anterior à adoção do Supabase é `8e78766`, branch
+`checkpoint/learn-username-before-supabase-20261201`. A migração
+`learn_username_auth` já foi aplicada ao projeto `2T'Site`; as tabelas estão com
+RLS ativo, sem grants para `anon`/`authenticated`, e apenas `service_role` tem
+acesso. A Edge Function `learn-register` está ativa com `verify_jwt=false` e
+confere a chave publicável no handler. Smoke test sem chave respondeu 401 como
+esperado e não criou conta.
+
+O build/typecheck passaram. A suíte completa Learn teve 68 aprovações; os cinco
+casos restantes eram a mesma checagem responsiva considerando a nova chamada de
+configuração de autenticação como carga do catálogo. Após ajustar a checagem,
+`learn-ui.spec.ts` passou 9/9, incluindo cinco larguras. Os outros casos do run
+completo passaram. Nenhuma conta real foi criada durante a validação.
+
+Esta etapa ainda **não sincroniza o progresso**: tentativas, cartões e planos
+continuam locais, e o Backup permanece. O deploy no site e as verificações
+pós-publicação ainda estão pendentes. O linter de segurança Supabase reportou
+proteção contra senhas vazadas desativada no Auth do projeto; não alterei essa
+configuração compartilhada com a Mente para não mudar comportamento fora do
+escopo do Learn.
+
+## Lançamento anterior do currículo
 
 Publicado em **01/11/2026**, domínio oficial **https://matheus2t.com.br/#/learn**.
 Etapas A, B, C, D e E concluídas no escopo funcional homologado.

@@ -14,7 +14,8 @@ import './progress';
 import {studyAreas} from './area-card';
 import './auth';
 import type {LearnUser} from './auth';
-import {apiUrl} from '../config';
+import {learnSupabase} from './supabase-client';
+import type {Subscription} from '@supabase/supabase-js';
 const labels={en:{name:'Inglês',native:'English'},ru:{name:'Russo',native:'Русский'}};
 @customElement('learn-page')
 export class LearnPage extends LightElement {
@@ -27,10 +28,11 @@ export class LearnPage extends LightElement {
   @state() private user?:LearnUser;
   @state() private authLoading=true;
   @state() private authError='';
+  private authSubscription?:Subscription;
   private generation=0;
   connectedCallback(){super.connectedCallback();void this.checkAuth()}
   protected updated(changes:PropertyValues){if((changes.has('language')||changes.has('invalid'))&&this.user)void this.load()}
-  disconnectedCallback(){this.generation++;super.disconnectedCallback()}
+  disconnectedCallback(){this.generation++;this.authSubscription?.unsubscribe();this.authSubscription=undefined;super.disconnectedCallback()}
   private async load(){
     const generation=++this.generation;
     this.data=undefined;this.storageError=false;this.contentError=false;this.loading=true;
@@ -42,18 +44,30 @@ export class LearnPage extends LightElement {
     this.catalog=content.status==='fulfilled'?(content.value||undefined):undefined;this.contentError=content.status==='rejected';this.loading=false;
   }
   private async checkAuth(){
-    try{const response=await fetch(apiUrl('/api/auth/me'),{credentials:'include'});if(response.ok)this.user=await response.json() as LearnUser;}
-    catch{this.authError='Não foi possível verificar a sessão.'}
+    this.authLoading=true;this.authError='';
+    try{
+      const supabase=await learnSupabase();
+      const {data:{session},error:sessionError}=await supabase.auth.getSession();
+      if(sessionError)throw sessionError;
+      if(session){const {data:{user},error}=await supabase.auth.getUser();if(error)throw error;if(user)this.user={id:user.id,username:String(user.app_metadata.learn_display_username||user.app_metadata.learn_username||'')};}
+      const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,session)=>{
+        if(session?.user)this.user={id:session.user.id,username:String(session.user.app_metadata.learn_display_username||session.user.app_metadata.learn_username||'')};
+        else this.user=undefined;
+      });
+      this.authSubscription?.unsubscribe();this.authSubscription=subscription;
+    }
+    catch{this.user=undefined;this.authError='Não foi possível conectar ao serviço de contas do Learn. Tente novamente.'}
     finally{this.authLoading=false;if(this.user)void this.load()}
   }
   private authenticated(user:LearnUser){this.user=user;this.authError='';void this.load()}
+  private async signOut(){try{const supabase=await learnSupabase();await supabase.auth.signOut({scope:'local'})}catch{this.authError='Não foi possível encerrar a sessão. Tente novamente.'}finally{this.user=undefined;this.data=undefined}}
   private async refreshProgress(){const generation=this.generation;try{const data=await snapshot();if(generation===this.generation&&this.isConnected)this.data=data}catch{if(generation===this.generation&&this.isConnected)this.storageError=true}}
   render(){
     if(this.authLoading)return html`<section class="learn-message" role="status"><h1>2T Learn</h1><p>Verificando seu acesso…</p></section>`;
-    if(!this.user)return html`<learn-auth .onSuccess=${(user:LearnUser)=>this.authenticated(user)}></learn-auth>`;
+    if(!this.user)return html`<learn-auth .externalError=${this.authError} .onSuccess=${(user:LearnUser)=>this.authenticated(user)} .onRetry=${()=>this.checkAuth()}></learn-auth>`;
     if(this.invalid)return html`<section class="learn-message"><h1>Página do Learn não encontrada</h1><p>Escolha Inglês ou Russo para continuar.</p><a class="button" href="#/learn">Selecionar idioma</a></section>`;
     const language=this.language as Language,label=labels[language];
-    return html`<article class="learn-page"><header class="learn-heading"><div><p class="learn-eyebrow">2T Learn</p><h1>${label?label.name:'Idiomas'}</h1><p>${label?html`<span lang=${language}>${label.native}</span> · Seu ambiente de estudo`:'Inglês e russo. Escolha seu idioma de estudo.'}</p></div>${label?html`<a class="button button-ghost" href="#/learn">Trocar idioma</a>`:nothing}</header>
+    return html`<article class="learn-page"><header class="learn-heading"><div><p class="learn-eyebrow">2T Learn</p><h1>${label?label.name:'Idiomas'}</h1><p>${label?html`<span lang=${language}>${label.native}</span> · Seu ambiente de estudo`:'Inglês e russo. Escolha seu idioma de estudo.'}</p></div><div class="learn-account"><span>Conta: ${this.user?.username}</span>${label?html`<a class="button button-ghost" href="#/learn">Trocar idioma</a>`:nothing}<button class="button button-ghost" @click=${()=>this.signOut()}>Sair</button></div></header>
       ${this.loading?html`<p role="status" class="learn-message">Carregando progresso local…</p>`:nothing}
       ${this.storageError?html`<div class="learn-message" role="status"><h2>Progresso local indisponível</h2><p>O navegador não permitiu acessar os dados. Nenhum progresso foi apagado. Verifique as permissões ou feche outras abas do Learn.</p><button class="button" @click=${()=>this.load()}>Tentar novamente</button></div>`:nothing}
       ${!label?html`<section class="learn-languages" aria-label="Selecionar idioma">${(['en','ru'] as Language[]).map(l=>{const name=labels[l],p=this.data?summarize(l,this.data.attempts,this.data.cards):undefined;return html`<a class="learn-language" href=${`#/learn/${l}`}><span class="learn-language-code" aria-hidden="true">${l.toUpperCase()}</span><h2>${name.name}</h2><p lang=${l}>${name.native}</p><div class="learn-language-summary"><div class="learn-language-detail">${this.loading?'Carregando progresso…':!p?'Progresso indisponível':p.attempts||this.data?.cards.some(c=>c.language===l)?`${p.studied} palavras estudadas · ${p.due} revisões pendentes`:'Sem histórico de estudo'}</div>${p?html`<p>${p.attempts} atividades realizadas${p.history.length?` · Última: ${new Date(Math.max(...p.history.map(a=>a.at))).toLocaleDateString('pt-BR')}`:''}</p>${this.data&&currentPlan(this.data,l)?html`<p>Plano diário: ${planAttempts(this.data,currentPlan(this.data,l)!).length}/${currentPlan(this.data,l)!.goal} respostas</p>`:html`<p>Plano diário ainda não configurado</p>`}`:nothing}</div><span class="learn-language-access">Selecionar idioma <span aria-hidden="true">↗</span></span></a>`})}</section>`:html`

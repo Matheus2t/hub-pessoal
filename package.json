@@ -8,6 +8,7 @@
     "build:css": "sass frontend/styles/main.scss dist/styles.css --style=compressed && node scripts/copy-financials.cjs"
   },
   "dependencies": {
+    "@supabase/supabase-js": "2.115.0",
     "lit": "^3.2.1"
   },
   "devDependencies": {
