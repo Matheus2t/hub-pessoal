@@ -15,7 +15,8 @@ export class FixedIncomeFields extends LightElement {
     this.dispatchEvent(new CustomEvent('draft-change',{detail:next,bubbles:true}));
   }
   private number(key:NumericKey,label:string,unit:string,hint='') {
-    return html`<label class="rf-field"><span>${label} <small>${unit}</small></span><input inputmode="decimal" autocomplete="off" .value=${this.draft[key]} @input=${(e:Event)=>this.change(key,(e.target as HTMLInputElement).value)} aria-description=${hint||nothing} title=${hint||nothing} /><small>${hint||nothing}</small></label>`;
+    const examples:Partial<Record<NumericKey,string>>={amount:'10.000',cdi:'12',percentage:'100',fixed:'11',selic:'15',inflation:'4',real:'6'};
+    return html`<label class="rf-field"><span>${label} <small>${unit}</small></span><input inputmode="decimal" autocomplete="off" placeholder=${examples[key]?`Ex.: ${examples[key]}`:nothing} .value=${this.draft[key]} @input=${(e:Event)=>this.change(key,(e.target as HTMLInputElement).value)} aria-description=${hint||nothing} title=${hint||nothing} /><small>${hint||nothing}</small></label>`;
   }
   private liquiditySettings(letter:boolean) {
     return html`<label class="rf-field"><span>Liquidez contratada</span><select .value=${this.draft.liquidity} @change=${(e:Event)=>this.change('liquidity',(e.target as HTMLSelectElement).value)}><option value="daily">Diária após carência</option><option value="maturity">Somente no vencimento</option></select><small>Resgates dependem dos dias e condições do contrato.</small></label>${this.number('grace','Carência contratual','dias',letter?'Mínimo efetivo de seis meses, mesmo com carência menor.':'Zero se não houver carência.')}`;

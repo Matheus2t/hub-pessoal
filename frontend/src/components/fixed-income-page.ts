@@ -54,14 +54,12 @@ export class FixedIncomePage extends LightElement {
       </header>
 
       <panel-workspace fixed-layout class="rf-results" area="fixed-income-simulator" .panels=${[
-        {id:'form',title:'Dados do investimento',required:true,essential:true,size:'medium',resizable:false,role:'form'},
-        {id:'empty',title:'Resultado',required:true,available:!r,size:'medium',resizable:false},
-        {id:'summary',title:'Resultado líquido',essential:true,available:!!r,size:'medium'},
+        {id:'form',title:'Dados do investimento',required:true,essential:true,size:'large',resizable:false,role:'form'},
+        {id:'empty',title:'Resultado',required:true,available:!r,size:'large',resizable:false},
+        {id:'summary',title:'Resultado líquido',essential:true,available:!!r,size:'large'},
         {id:'chart',title:'Evolução do investimento',essential:true,available:!!r,size:'large',role:'chart'},
-        {id:'taxes',title:'Impostos e custos',available:!!r,size:'large'},
         {id:'table',title:'Evolução mensal',available:!!r,size:'large'},
-        {id:'tools',title:'Ferramentas',size:'large'},
-        {id:'comparison',title:'Comparar investimentos',size:'large'}
+        {id:'tools',title:'Mais opções',size:'large'}
       ]}>
         <section slot="form" class="workspace-panel rf-card rf-simulation" aria-labelledby="rf-simulation">
           <header class="rf-section-header"><div><span class="rf-eyebrow">SIMULAR</span><h2 id="rf-simulation">Dados do investimento</h2></div></header>
@@ -72,16 +70,25 @@ export class FixedIncomePage extends LightElement {
 
         <section slot="empty" class="workspace-panel rf-card rf-result-panel rf-result-empty" aria-labelledby="rf-results-title" aria-live="polite">
           <header class="rf-section-header"><div><span class="rf-eyebrow">RESULTADO</span><h2 id="rf-results-title">Resultado líquido</h2></div></header>
-          <div class="rf-empty-state"><div class="rf-balance-result"><span>Patrimônio líquido projetado</span><strong aria-hidden="true">—</strong></div>${error?html`<p class="rf-alert" role="status">${error}</p>`:html`<p class="rf-empty">Preencha valor, taxa e prazo para ver a estimativa.</p>`}</div>
+          <div class="rf-empty-state"><div class="rf-balance-result"><span>Patrimônio líquido projetado</span><strong aria-hidden="true">—</strong></div>${error?html`<p class="rf-alert" role="status">${error}</p>`:html`<p class="rf-empty">Preencha valor, taxa e prazo para ver sua projeção.</p>`}</div>
         </section>
 
         <section slot="summary" class="workspace-panel rf-card rf-result-panel" aria-labelledby="rf-results-title" aria-live="polite">
           <header class="rf-section-header"><div><span class="rf-eyebrow">RESULTADO</span><h2 id="rf-results-title">Resultado líquido</h2></div></header>
           ${r&&p?html`<p class="rf-result-meta">${productNames[r.input.product]} · ${p.days} dias · ${fixedDate(p.date)}${r.maturedBefore?' · Vence antes da data consultada; sem reinvestimento.':''}</p>
-            <div class="rf-balance-result"><span>Patrimônio líquido projetado</span><strong data-testid="rf-net">${money(p.net)}</strong></div>
-            <dl class="rf-metrics"><div><dt>Rendimento líquido</dt><dd>${money(p.netProfit)}</dd></div><div><dt>Rentabilidade líquida</dt><dd>${fixedPercent(p.netReturn)}</dd></div><div><dt>Líquida anualizada</dt><dd>${fixedPercent(p.annualized)}</dd></div></dl>
-            <p class="rf-rescue" data-testid="rf-redemption">${p.status}${!p.redeemable&&r.input.product!=='ipca'?` · Primeira data possível: ${fixedDate(r.input.liquidity==='maturity'?r.input.maturity:firstRedemption(r.input))}`:''}</p>
-            ${r.input.product==='ipca'?html`<dl class="rf-real-metrics"><div><dt>Poder de compra na data inicial</dt><dd>${money(p.purchasingPower)}</dd></div><div><dt>Rentabilidade real líquida</dt><dd>${fixedPercent(p.realReturn)}</dd></div></dl>`:nothing}
+            <div class="rf-result-overview">
+              <div class="rf-balance-result"><span>Patrimônio líquido projetado</span><strong data-testid="rf-net">${money(p.net)}</strong></div>
+              <div class="rf-performance">
+                <dl class="rf-metrics"><div><dt>Rendimento líquido</dt><dd>${money(p.netProfit)}</dd></div><div><dt>Rentabilidade líquida</dt><dd>${fixedPercent(p.netReturn)}</dd></div><div><dt>Líquida anualizada</dt><dd>${fixedPercent(p.annualized)}</dd></div></dl>
+                ${r.input.product==='ipca'?html`<dl class="rf-real-metrics"><div><dt>Poder de compra na data inicial</dt><dd>${money(p.purchasingPower)}</dd></div><div><dt>Rentabilidade real líquida</dt><dd>${fixedPercent(p.realReturn)}</dd></div></dl>`:nothing}
+              </div>
+            </div>
+            <p class="rf-rescue" data-testid="rf-redemption">${p.status}${!p.redeemable&&r.input.product!=='ipca'? ` · Primeira data possível: ${fixedDate(r.input.liquidity==='maturity'?r.input.maturity:firstRedemption(r.input))}`:''}</p>
+            <section class="rf-tax-summary" aria-label="Impostos e custos estimados">
+              <h3>Impostos e custos</h3>
+              <dl><div><dt>IOF estimado</dt><dd>${money(p.iof)}</dd></div><div><dt>IR estimado</dt><dd>${money(p.ir)}</dd></div><div><dt>Custos totais</dt><dd>${money(p.costs)}</dd></div></dl>
+            </section>
+            <details class="rf-breakdown"><summary>Ver memória do cálculo</summary><dl><div><dt>Valor aplicado</dt><dd>${money(r.input.amount)}</dd></div><div><dt>Valor bruto projetado</dt><dd>${money(p.gross)}</dd></div><div><dt>Rendimento bruto</dt><dd>${money(p.profit)}</dd></div><div><dt>IOF estimado</dt><dd>${money(p.iof)}</dd></div><div><dt>IR estimado (${fixedPercent(p.irRate)})</dt><dd>${money(p.ir)}</dd></div><div><dt>Custódia B3 acumulada</dt><dd>${money(p.custody)}</dd></div><div><dt>Taxa da instituição acumulada</dt><dd>${money(p.fee)}</dd></div><div><dt>Custos totais</dt><dd>${money(p.costs)}</dd></div></dl></details>
           `:nothing}
         </section>
 
@@ -92,21 +99,16 @@ export class FixedIncomePage extends LightElement {
       `:nothing}
         </section>
 
-        <section slot="taxes" class="workspace-panel rf-card rf-projection-details" aria-labelledby="rf-details-title">
-          ${r&&p?html`<header class="rf-subsection-header"><div><span class="rf-eyebrow">DETALHES</span><h2 id="rf-details-title">Impostos e custos</h2></div></header><div class="rf-disclosure-list"><details class="rf-breakdown"><summary>Impostos e custos</summary><dl><div><dt>Valor aplicado</dt><dd>${money(r.input.amount)}</dd></div><div><dt>Valor bruto projetado</dt><dd>${money(p.gross)}</dd></div><div><dt>Rendimento bruto</dt><dd>${money(p.profit)}</dd></div><div><dt>IOF estimado</dt><dd>${money(p.iof)}</dd></div><div><dt>IR estimado (${fixedPercent(p.irRate)})</dt><dd>${money(p.ir)}</dd></div><div><dt>Custódia B3 acumulada</dt><dd>${money(p.custody)}</dd></div><div><dt>Taxa da instituição acumulada</dt><dd>${money(p.fee)}</dd></div><div><dt>Custos totais</dt><dd>${money(p.costs)}</dd></div></dl></details></div>`:nothing}
-        </section>
-
         <section slot="table" class="workspace-panel rf-card rf-evolution-panel" aria-label="Evolução mensal">
           ${r?html`<fixed-income-evolution .projection=${r}></fixed-income-evolution>`:nothing}
         </section>
 
         <section slot="tools" class="workspace-panel rf-card rf-extra-tools" aria-labelledby="rf-tools-title">
           <header class="rf-subsection-header"><div><span class="rf-eyebrow">MAIS OPÇÕES</span><h2 id="rf-tools-title">Ferramentas</h2></div></header>
-          <div class="rf-disclosure-list rf-utility-list"><div class="rf-refined rf-utility-tools"><details class="rf-tool-drawer"><summary><span><strong>Taxa equivalente</strong><small>Compare CDB, LCI e LCA com o mesmo capital e prazo.</small></span><span aria-hidden="true" class="rf-chevron">⌄</span></summary><fixed-income-tools .draft=${this.draft}></fixed-income-tools></details></div></div>
-        </section>
-
-        <section slot="comparison" class="workspace-panel rf-card rf-utility-comparison">
-          <div class="rf-disclosure-list rf-utility-list"><div class="rf-refined rf-utility-comparison"><details class="rf-comparison-section" @toggle=${(event:Event)=>this.comparisonOpen=(event.currentTarget as HTMLDetailsElement).open}><summary><span><strong>Comparar investimentos</strong><small>Compare de dois a quatro investimentos com o mesmo capital e horizonte.</small></span><span aria-hidden="true" class="rf-chevron">⌄</span></summary>${this.comparisonOpen?html`<fixed-income-comparison></fixed-income-comparison>`:nothing}</details></div></div>
+          <div class="rf-disclosure-list rf-utility-list">
+            <div class="rf-refined rf-utility-tools"><details class="rf-tool-drawer"><summary><span><strong>Taxa equivalente</strong><small>Compare CDB, LCI e LCA com o mesmo capital e prazo.</small></span><span aria-hidden="true" class="rf-chevron">⌄</span></summary><fixed-income-tools .draft=${this.draft}></fixed-income-tools></details></div>
+            <div class="rf-refined rf-utility-comparison"><details class="rf-comparison-section" @toggle=${(event:Event)=>this.comparisonOpen=(event.currentTarget as HTMLDetailsElement).open}><summary><span><strong>Comparar investimentos</strong><small>Compare de dois a quatro investimentos com o mesmo capital e horizonte.</small></span><span aria-hidden="true" class="rf-chevron">⌄</span></summary>${this.comparisonOpen?html`<fixed-income-comparison></fixed-income-comparison>`:nothing}</details></div>
+          </div>
         </section>
       </panel-workspace>
 
