@@ -512,9 +512,10 @@ fixed-income-page.fixed-workspace { display:block; max-width:100%; overflow-x:cl
 
 /* Renda Fixa: tabela anual com o acordeão visual das calculadoras. */
 .fixed-workspace .rf-evolution-panel {
-  padding:0;
-  border:0;
-  background:transparent;
+  padding:22px 23px;
+  border:1px solid var(--line-soft);
+  border-radius:var(--radius-lg);
+  background:var(--panel);
 }
 .fixed-workspace .rf-evolution-panel .rf-evolution.results-details {
   width:100%;
@@ -596,6 +597,7 @@ fixed-income-page.fixed-workspace { display:block; max-width:100%; overflow-x:cl
 }
 .fixed-workspace .rf-evolution-content .rf-table tbody tr:hover { background:var(--raised); }
 @media(max-width:700px) {
+  .fixed-workspace .rf-evolution-panel { padding:18px 16px; }
   .fixed-workspace .rf-evolution-panel .rf-evolution > summary { min-height:58px; padding:15px 14px; }
   .fixed-workspace .rf-evolution-panel .rf-evolution[open] > .rf-evolution-content { gap:12px; padding:15px 14px 16px; }
   .fixed-workspace .rf-evolution-content .rf-table th,
