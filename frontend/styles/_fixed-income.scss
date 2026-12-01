@@ -415,3 +415,12 @@ fixed-income-tools .rf-panel .rf-panel { margin-block:16px; }
   .rf-chart-terminal .rf-chart-growth { font-size: 11px; gap: 2px 4px; }
   .rf-chart-terminal .rf-chart-legend li { grid-template-columns: 19px minmax(0,1fr) auto; }
 }
+
+
+/* Renda Fixa: tabela compacta com composição fiscal sob demanda. */
+.rf-evolution .rf-table-toggle { margin-top: 10px; }
+.rf-evolution .rf-table td.rf-table-net { font-weight: 600; }
+.rf-evolution .rf-table td:last-child { min-width: 150px; white-space: normal; }
+@media(max-width:600px) {
+  .rf-evolution .rf-table td:last-child { min-width: 125px; }
+}
