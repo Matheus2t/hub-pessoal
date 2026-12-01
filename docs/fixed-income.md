@@ -1,91 +1,91 @@
 # Renda Fixa V1
 
-Rota: `#/renda-fixa`. Lit/TypeScript/SCSS/esbuild existentes. CÃ¡lculos puros em
+Rota: `#/renda-fixa`. Lit/TypeScript/SCSS/esbuild existentes. Cálculos puros em
 `frontend/src/fixed-income.ts`, executados exclusivamente no navegador. Sem API,
-login, histÃ³rico remoto, banco adicional ou dependÃªncia nova. Todas as taxas sÃ£o
-hipÃ³teses manuais constantes. Nenhum valor Ã© apresentado como taxa de mercado.
+login, histórico remoto, banco adicional ou dependência nova. Todas as taxas são
+hipóteses manuais constantes. Nenhum valor é apresentado como taxa de mercado.
 
-## Escopo e referÃªncia normativa
+## Escopo e referência normativa
 
-VerificaÃ§Ã£o: **31/10/2026**. Pessoa fÃ­sica residente no Brasil, aplicaÃ§Ã£o Ãºnica,
-sem aportes, sem cupons. Regras congeladas na data de referÃªncia, inclusive em
-projeÃ§Ãµes futuras; nÃ£o reproduz mudanÃ§as legislativas nem apura o IRPF global.
+Verificação: **31/10/2026**. Pessoa física residente no Brasil, aplicação única,
+sem aportes, sem cupons. Regras congeladas na data de referência, inclusive em
+projeções futuras; não reproduz mudanças legislativas nem apura o IRPF global.
 
 Fontes oficiais consultadas:
 
 - [Receita: rendimentos do capital](https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/preenchimento/manual-mir/rendimentos/rendimentos-do-capital).
-- [IN RFB 1.585/2015](https://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=67494), tributaÃ§Ã£o regressiva e isenÃ§Ãµes de LCI/LCA para PF.
+- [IN RFB 1.585/2015](https://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=67494), tributação regressiva e isenções de LCI/LCA para PF.
 - [Decreto 6.306/2007](https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/decreto/d6306.htm), art. 32 e anexo do IOF.
 - [CMN 5.215/2025](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?numero=5215&tipo=Resolu%C3%A7%C3%A3o+CMN).
-- [B3: prazo mÃ­nimo LCI/LCA](https://www.b3.com.br/data/files/63/43/8C/0B/43FF69106B8BCB69AC094EA8/CE%20016-2025-VPC%20PLATAFORMA%20NOME%20BALCAO%20B3_LCA_LCI.pdf).
-- [Tesouro: regras e regulamento](https://www.tesourodireto.com.br/sobre-o-tesouro/regras-e-regulamento), impostos, custÃ³dia, isenÃ§Ã£o Selic e marcaÃ§Ã£o a mercado.
+- [B3: prazo mínimo LCI/LCA](https://www.b3.com.br/data/files/63/43/8C/0B/43FF69106B8BCB69AC094EA8/CE%20016-2025-VPC%20PLATAFORMA%20NOME%20BALCAO%20B3_LCA_LCI.pdf).
+- [Tesouro: regras e regulamento](https://www.tesourodireto.com.br/sobre-o-tesouro/regras-e-regulamento), impostos, custódia, isenção Selic e marcação a mercado.
 - [FGC: material oficial](https://www.fgc.org.br/documents/d/guest/fgc_material-de-apoio-ao-atendimento), limites de cobertura.
 
-## Taxas, capitalizaÃ§Ã£o e datas
+## Taxas, capitalização e datas
 
-Datas ISO em UTC, sem efeitos de fuso ou horÃ¡rio de verÃ£o. Prazo fiscal em dias
-corridos exatos, excluÃ­da a data inicial. Meses de calendÃ¡rio preservam o dia
-inicial quando possÃ­vel, limitando ao Ãºltimo dia do mÃªs. Limite de 600 meses.
+Datas ISO em UTC, sem efeitos de fuso ou horário de verão. Prazo fiscal em dias
+corridos exatos, excluída a data inicial. Meses de calendário preservam o dia
+inicial quando possível, limitando ao último dia do mês. Limite de 600 meses.
 
 - CDB e LCI/LCA CDI: `d = expm1(log1p(CDI/100)/252)`,
   `G(t) = P * (1 + d * percentualCDI/100)^(t*252/365)`.
-  Dias Ãºteis aproximados proporcionalmente: **DU = DC Ã— 252/365**; nÃ£o conta
-  fins de semana ou feriados individualmente. NÃ£o multiplica a taxa anual pelo
-  percentual do CDI. HipÃ³tese de CDI constante.
+  Dias úteis aproximados proporcionalmente: **DU = DC × 252/365**; não conta
+  fins de semana ou feriados individualmente. Não multiplica a taxa anual pelo
+  percentual do CDI. Hipótese de CDI constante.
 - LCI/LCA prefixadas: `G(t) = P * (1 + taxa/100)^(t/365)`.
 - Selic: `G(t) = P * [(1+Selic/100)*(1+adicional/100)]^(t/365)`.
-  ComposiÃ§Ã£o aproximada dos fatores anuais; nÃ£o soma taxas. NÃ£o precifica Ã¡gio,
-  desÃ¡gio, VNA, spreads de negociaÃ§Ã£o ou preÃ§o de uma LFT.
-- IPCA+ sem cupons: fator anual `(1+IPCA/100)*(1+real/100)`; acumulaÃ§Ã£o em `t/365`.
-  InflaÃ§Ã£o constante, sem modelar defasagens do Ã­ndice ou preÃ§o unitÃ¡rio oficial.
-- Retorno acumulado lÃ­quido: `L/P - 1`. AnualizaÃ§Ã£o: `(L/P)^(365/DC)-1`.
-  Se `L <= 0`, anualizaÃ§Ã£o nÃ£o Ã© definida e assim aparece na interface.
+  Composição aproximada dos fatores anuais; não soma taxas. Não precifica ágio,
+  deságio, VNA, spreads de negociação ou preço de uma LFT.
+- IPCA+ sem cupons: fator anual `(1+IPCA/100)*(1+real/100)`; acumulação em `t/365`.
+  Inflação constante, sem modelar defasagens do índice ou preço unitário oficial.
+- Retorno acumulado líquido: `L/P - 1`. Anualização: `(L/P)^(365/DC)-1`.
+  Se `L <= 0`, anualização não é definida e assim aparece na interface.
 - Poder de compra IPCA+: `L/(1+IPCA/100)^(DC/365)`, em reais da data inicial.
-  Retorno real lÃ­quido: `poderDeCompra/P - 1` (depois de custos e impostos).
+  Retorno real líquido: `poderDeCompra/P - 1` (depois de custos e impostos).
 
-Usa log1p/expm1 e IEEE-754 sem arredondar saldos diÃ¡rios. Moeda arredondada apenas
-na apresentaÃ§Ã£o, em centavos. ProjeÃ§Ãµes acima de `MAX_SAFE_INTEGER/100` sÃ£o
-recusadas para preservar precisÃ£o monetÃ¡ria. NÃ£o Ã© extrato fiscal de uma corretora.
+Usa log1p/expm1 e IEEE-754 sem arredondar saldos diários. Moeda arredondada apenas
+na apresentação, em centavos. Projeções acima de `MAX_SAFE_INTEGER/100` são
+recusadas para preservar precisão monetária. Não é extrato fiscal de uma corretora.
 
 ## Impostos e custos
 
-IR sobre `max(rendimento positivo âˆ’ IOF, 0)`, nunca sobre o principal. Faixas em
-dias: atÃ© 180: 22,5%; 181â€“360: 20%; 361â€“720: 17,5%; a partir de 721: 15%.
-LCI/LCA: isentas para a PF contemplada na V1; nÃ£o extrapola a isenÃ§Ã£o para PJ.
+IR sobre `max(rendimento positivo − IOF, 0)`, nunca sobre o principal. Faixas em
+dias: até 180: 22,5%; 181–360: 20%; 361–720: 17,5%; a partir de 721: 15%.
+LCI/LCA: isentas para a PF contemplada na V1; não extrapola a isenção para PJ.
 
-IOF dos dias 1â€“30, em % do rendimento: 96, 93, 90, 86, 83, 80, 76, 73, 70, 66,
+IOF dos dias 1–30, em % do rendimento: 96, 93, 90, 86, 83, 80, 76, 73, 70, 66,
 63, 60, 56, 53, 50, 46, 43, 40, 36, 33, 30, 26, 23, 20, 16, 13, 10, 6, 3, 0.
-Somente CDB e Tesouro, se o resgate estiver permitido; nÃ£o aplica em LCI/LCA.
-Perdas e rendimento nulo nÃ£o geram IR/IOF. Custos nÃ£o abatem a base do IR.
+Somente CDB e Tesouro, se o resgate estiver permitido; não aplica em LCI/LCA.
+Perdas e rendimento nulo não geram IR/IOF. Custos não abatem a base do IR.
 
-CustÃ³dia padrÃ£o: 0,20% a.a., editÃ¡vel. Taxa da instituiÃ§Ã£o: hipÃ³tese inicial zero,
-editÃ¡vel. ProvisÃ£o diÃ¡ria estimada: `baseDoDia * taxaAnual/100/365`, somada atÃ© a
+Custódia padrão: 0,20% a.a., editável. Taxa da instituição: hipótese inicial zero,
+editável. Provisão diária estimada: `baseDoDia * taxaAnual/100/365`, somada até a
 data consultada e descontada no resgate projetado. Base: saldo bruto ao fim do
-dia; nÃ£o desconta custos diariamente da capitalizaÃ§Ã£o. Estimativa ACT/365, sem
-calendÃ¡rio de liquidaÃ§Ã£o D+1 ou preÃ§os de mercado: pode diferir da cobranÃ§a real.
+dia; não desconta custos diariamente da capitalização. Estimativa ACT/365, sem
+calendário de liquidação D+1 ou preços de mercado: pode diferir da cobrança real.
 
-Selic: base incremental = `max(0, saldo âˆ’ max(0, 10000 âˆ’ outrosSelic))`. O estoque
-de outros tÃ­tulos informado permanece constante e nÃ£o Ã© somado ao resultado da
-aplicaÃ§Ã£o simulada. Zero/em branco: **cenÃ¡rio isolado**, nÃ£o uma declaraÃ§Ã£o de
-isenÃ§Ã£o de todo o patrimÃ´nio do CPF. A instituiÃ§Ã£o cobra sobre todo o saldo;
-a isenÃ§Ã£o aplica-se somente Ã  custÃ³dia B3. IPCA+: custÃ³dia sobre todo o saldo.
+Selic: base incremental = `max(0, saldo − max(0, 10000 − outrosSelic))`. O estoque
+de outros títulos informado permanece constante e não é somado ao resultado da
+aplicação simulada. Zero/em branco: **cenário isolado**, não uma declaração de
+isenção de todo o patrimônio do CPF. A instituição cobra sobre todo o saldo;
+a isenção aplica-se somente à custódia B3. IPCA+: custódia sobre todo o saldo.
 
 ## Liquidez, limites e garantias
 
-LCI/LCA suportam somente CDI ou prefixadas, sem indexaÃ§Ã£o a preÃ§os. Vencimento
-e primeira data possÃ­vel de resgate respeitam seis meses de calendÃ¡rio. CarÃªncia
-contratual pode ser maior; nÃ£o pode ultrapassar o vencimento. Esta regra Ã© usada
-para aplicaÃ§Ãµes a partir de 23/05/2025; datas anteriores sÃ£o recusadas.
+LCI/LCA suportam somente CDI ou prefixadas, sem indexação a preços. Vencimento
+e primeira data possível de resgate respeitam seis meses de calendário. Carência
+contratual pode ser maior; não pode ultrapassar o vencimento. Esta regra é usada
+para aplicações a partir de 23/05/2025; datas anteriores são recusadas.
 
-ProjeÃ§Ã£o pode ser consultada durante a carÃªncia, mas Ã© marcada indisponÃ­vel para
-resgate. Liquidez diÃ¡ria significa possibilidade contratual apÃ³s carÃªncia, sujeita
-a dias de operaÃ§Ã£o, liquidaÃ§Ã£o e regras do emissor; nÃ£o Ã© promessa de caixa imediato.
-Tesouro IPCA+ antes do vencimento: **curva, sem estimativa de venda**. A V1 nÃ£o
-precifica venda antecipada. Selic tambÃ©m Ã© projeÃ§Ã£o de curva, nÃ£o preÃ§o garantido.
+Projeção pode ser consultada durante a carência, mas é marcada indisponível para
+resgate. Liquidez diária significa possibilidade contratual após carência, sujeita
+a dias de operação, liquidação e regras do emissor; não é promessa de caixa imediato.
+Tesouro IPCA+ antes do vencimento: **curva, sem estimativa de venda**. A V1 não
+precifica venda antecipada. Selic também é projeção de curva, não preço garantido.
 
-CDB/LCI/LCA podem ter FGC conforme emissor/regras: atÃ© R$ 250 mil por CPF/CNPJ por
-instituiÃ§Ã£o/conglomerado e teto global de R$ 1 milhÃ£o em quatro anos. NÃ£o analisa
-risco ou elegibilidade de emissores. Tesouro Direto nÃ£o possui cobertura FGC.
+CDB/LCI/LCA podem ter FGC conforme emissor/regras: até R$ 250 mil por CPF/CNPJ por
+instituição/conglomerado e teto global de R$ 1 milhão em quatro anos. Não analisa
+risco ou elegibilidade de emissores. Tesouro Direto não possui cobertura FGC.
 
 
 ## Comparação e evolução
@@ -145,7 +145,7 @@ Exemplos usados **somente em testes**, não taxas correntes:
 
 ## Refinamento de layout — 30/11/2026
 
-- **Realizado:** a tela agora prioriza os dados da simulação e o resultado líquido em painéis alinhados no desktop e empilhados em telas menores. Gráfico e evolução mensal aparecem após o resultado; ferramentas, comparação e premissas ficam recolhidas até serem abertas.
+- **Realizado:** a tela prioriza os dados da simulação e o resultado líquido em painéis alinhados no desktop e empilhados em telas menores. Gráfico e evolução mensal aparecem após o resultado; ferramentas, comparação e premissas ficam recolhidas até serem abertas.
 - **Arquivos:** `frontend/src/components/fixed-income-page.ts`, `frontend/styles/_fixed-income-minimal.scss`, `frontend/styles/_workspace.scss` e `frontend/tests/fixed-income-layout.spec.ts`.
 - **Comportamento preservado:** fórmulas e componentes de cálculo existentes.
 - **Validação:** build de produção passou. A comparação Playwright registrou 119 falhas na main e 118 no candidato, **zero falhas novas** e uma resolvida; o check comparativo passou. Um job financeiro separado marcou três falhas de interface fora da Renda Fixa (amortização, Custo CLT e gráfico de Juros Compostos), além de 36 testes aprovados.
