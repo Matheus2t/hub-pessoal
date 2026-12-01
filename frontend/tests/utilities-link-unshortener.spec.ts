@@ -163,7 +163,7 @@ test("does not present a Shrtslug interstitial as its own destination", async ({
       status: "unresolved",
       original_url: "https://shrtslug.biz/sample",
       final_url: null,
-      final_status_code: 200,
+      final_status_code: null,
       redirect_count: 0,
       redirects: [],
       security: {

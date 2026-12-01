@@ -158,7 +158,7 @@ async def resolve_link(
                 # A page response from this ad-supported shortener is an interstitial,
                 # not evidence that the short URL itself is the destination.
                 return _result(
-                    "unresolved", original_url, None, observation.status_code, redirects, requested,
+                    "unresolved", original_url, None, None, redirects, requested,
                     "O Shrtslug apresentou uma etapa intermediária e não informou o destino por redirecionamento HTTP.",
                 )
             if restricted_public:

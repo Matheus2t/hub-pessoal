@@ -292,7 +292,7 @@ def test_shrtslug_interstitial_is_not_reported_as_its_own_destination(host):
 
     assert result.status == "unresolved"
     assert result.final_url is None
-    assert result.final_status_code == 200
+    assert result.final_status_code is None
     assert result.redirect_count == 0
     assert any("etapa intermediária" in warning for warning in result.security.warnings)
     assert len(seen) == 1
