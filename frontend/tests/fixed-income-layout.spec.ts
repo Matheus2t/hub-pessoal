@@ -54,8 +54,8 @@ for(const width of [1366,768,390,320]) test('Renda Fixa mantém uma hierarquia c
  await expect(root.locator('.rf-evolution .rf-table')).toBeVisible();
 
  await root.locator('.rf-tool-drawer > summary').click();
- await expect(root.getByRole('heading',{name:'Cenários salvos'})).toBeVisible();
- await expect(root.locator('.rf-tool-scenarios')).toBeVisible();
+ await expect(root.getByRole('heading',{name:'Cenários salvos'})).toHaveCount(0);
+ await expect(root.locator('.rf-tool-scenarios')).toHaveCount(0);
  await expect(root.locator('.rf-tool-equivalent')).toBeVisible();
  await root.locator('.rf-comparison-section > summary').click();
  await expect(root.locator('fixed-income-comparison')).toBeVisible();
