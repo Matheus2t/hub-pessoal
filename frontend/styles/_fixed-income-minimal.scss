@@ -502,3 +502,10 @@ fixed-income-page.fixed-workspace { display:block; max-width:100%; overflow-x:cl
   width:100%;
   box-sizing:border-box;
 }
+
+/* Give the one-field equivalence tool a balanced width inside the full panel. */
+.fixed-workspace .rf-extra-tools .rf-tool-equivalent > label {
+  width:100%;
+  max-width:min(100%,48rem);
+  box-sizing:border-box;
+}
