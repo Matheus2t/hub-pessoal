@@ -482,3 +482,23 @@ fixed-income-page.fixed-workspace { display:block; max-width:100%; overflow-x:cl
   .fixed-workspace .comparison-workspace .workspace-panel { padding:14px 0; }
   .fixed-workspace .comparison-workspace .rf-scenario { padding:14px 0; }
 }
+
+
+/* Keep the equivalent-rate tool aligned with the full options panel. */
+.fixed-workspace .rf-extra-tools .rf-tool-drawer > fixed-income-tools {
+  width:100%;
+  max-width:none;
+  min-width:0;
+  margin:0;
+  box-sizing:border-box;
+}
+.fixed-workspace .rf-extra-tools .rf-tool-drawer > fixed-income-tools > .rf-tool-equivalent {
+  width:100%;
+  max-width:none;
+  min-width:0;
+  box-sizing:border-box;
+}
+.fixed-workspace .rf-extra-tools .rf-tool-drawer > fixed-income-tools .rf-tool-equivalent label select {
+  width:100%;
+  box-sizing:border-box;
+}
