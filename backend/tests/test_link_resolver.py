@@ -283,3 +283,17 @@ def test_default_local_resolver_still_accepts_nonshorteners():
     assert result.status == "resolved"
     assert len(seen) == 1
 
+
+@pytest.mark.parametrize("host", ["shrtslug.biz", "www.shrtslug.biz"])
+def test_shrtslug_interstitial_is_not_reported_as_its_own_destination(host):
+    lookup, request, seen = _runner([HTTPObservation(200, ())])
+    result = asyncio.run(resolve_link(f"https://{host}/sample", dns_lookup=lookup,
+                                      request_headers=request))
+
+    assert result.status == "unresolved"
+    assert result.final_url is None
+    assert result.final_status_code == 200
+    assert result.redirect_count == 0
+    assert any("etapa intermediária" in warning for warning in result.security.warnings)
+    assert len(seen) == 1
+

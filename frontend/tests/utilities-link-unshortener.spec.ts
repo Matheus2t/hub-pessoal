@@ -155,6 +155,33 @@ test("public restricted outcome reports an unvisited final URL without fabricati
   await expect(page.getByRole("button", { name: /Copiar endereço/ })).toBeVisible();
 });
 
+test("does not present a Shrtslug interstitial as its own destination", async ({ page }) => {
+  await openLocalPreview(page);
+  await page.route("**/api/utilities/links/resolve", route => route.fulfill({
+    status: 200,
+    json: resolved({
+      status: "unresolved",
+      original_url: "https://shrtslug.biz/sample",
+      final_url: null,
+      final_status_code: 200,
+      redirect_count: 0,
+      redirects: [],
+      security: {
+        https: false,
+        warnings: ["O Shrtslug apresentou uma etapa intermediária e não informou o destino por redirecionamento HTTP."],
+        reputation_checked: false,
+      },
+    }),
+  }));
+  await page.getByRole("textbox", { name: "Endereço" }).fill("https://shrtslug.biz/sample");
+  await page.getByRole("button", { name: "Analisar endereço" }).click();
+
+  await expect(page.getByRole("heading", { name: "Destino final não confirmado", exact: true })).toBeVisible();
+  await expect(page.locator(".link-result-message")).toContainText("A 2T não executa nem ignora essa etapa");
+  await expect(page.locator(".link-result-url")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /Copiar endereço/ })).toHaveCount(0);
+});
+
 test("validates empty, malformed, unsupported, credentialed, and oversized input before POST", async ({ page }) => {
   await openLocalPreview(page);
   let requests = 0;

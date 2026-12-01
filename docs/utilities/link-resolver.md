@@ -38,9 +38,9 @@ O gate administrativo também requer `MIND_SUPABASE_URL` e `MIND_SUPABASE_PUBLIS
 
 Não há persistência, histórico, consulta de reputação, autenticação de salas ou integração com banco.
 
-## Produção atual — verificada em 30/11/2026
+## Produção atual — verificada em 01/12/2026
 
-PR #266 habilitou a sessão administrativa da Mente. PR #270 (0fb50ffa8069e6153fb48813c83c4ee919ede266) adicionou compatibilidade HTTP para o Shrtslug. O deployment de produção atual é dpl_HdZ6zxR6trKbPnU512jdKu3jhgWP (READY), com alias matheus2t.com.br. Ele foi construído a partir de 00325311e3c91a0d96bce11d29d14f06192d76d3, commit descendente de #270. GET /api/utilities/capabilities respondeu HTTP 200 com resolvedor e login administrativo habilitados e Removedor desabilitado. A flag administrativa está configurada somente em produção.
+PR #266 habilitou a sessão administrativa da Mente e PR #270 (0fb50ffa8069e6153fb48813c83c4ee919ede266) adicionou o GET limitado para Shrtslug. A branch `main` consultada está em `8c286134a00f3d9eb4372b56a3a53fb3521f6339`. O deployment de produção é `dpl_78izzKSRbQxd5W17ukqdRA2rUV2z` (READY), construído desse commit, com alias `matheus2t.com.br`. `GET /api/utilities/capabilities` respondeu HTTP 200 com resolvedor e login administrativo habilitados e Removedor desabilitado. A flag administrativa está configurada somente em produção.
 
 Sem login, seguem aceitos apenas os seis encurtadores HTTPS/443 aprovados; Shrtslug não foi adicionado à allowlist anônima. A conta administradora da Mente pode analisar outros domínios públicos, sempre com validação Supabase Auth + mind_is_admin. Redes privadas, locais ou reservadas, DNS misto e portas fora de 80/443 continuam bloqueados.
 
@@ -51,6 +51,14 @@ Para URL HTTPS/443 com caminho ou query nos hosts exatos shrtslug.biz e www.shrt
 Validações: CI Python passou em Ubuntu e Windows; typecheck/build e validações de frontend passaram. A comparação Playwright registrou 118 falhas na base e 118 na candidata, sem falhas novas; as falhas preexistentes não são declaradas aprovadas. O ambiente local não tinha pytest; um smoke controlado confirmou HEAD 200 → GET 302 com Range limitado, sem ler o corpo, além de compileall e git diff --check aprovados.
 
 Limite ainda não confirmado: o endereço Shrtslug relatado não foi reproduzido pela aplicação. Se o serviço usar JavaScript, meta refresh, CAPTCHA ou interação, essa mudança não executa nem contorna esses mecanismos. Próximo passo: testar o link diretamente na conta administradora, sem compartilhar URL ou credenciais; se continuar sem redirecionamento, registrar apenas o status/mensagem.
+
+## Página intermediária do Shrtslug — em implementação em 01/12/2026
+
+Na branch `codex/shrink-interstitial-status-2026-12-01`, uma resposta sem redirect HTTP dos hosts exatos `shrtslug.biz` e `www.shrtslug.biz` passa a retornar `unresolved` sem `final_url`. A interface não mostra nem copia o próprio link como destino e informa que encontrou uma etapa intermediária. A requisição HTTP continua limitada a cabeçalhos; JavaScript, conteúdo da página, CAPTCHA e etapas de anúncio não são executados ou ignorados. A lista anônima não foi ampliada e os bloqueios de DNS/IP/porta, body de 4 KiB, timeouts e concorrência permanecem iguais.
+
+A documentação oficial do ShrtFly descreve uma etapa de anúncio monetizada e etapas verificadas no servidor, e documenta sua Developer API para criar links, sem documentar uma API pública de expansão ([etapas de links](https://help.shrtfly.com/hc/articles/23/how-to-bypass-shrtfly-links), [API](https://help.shrtfly.com/hc/articles/46/shrtfly-tools-api-full-page-script-telegram-bot-chrome-extension-and-wordpress-plugin)). A 2T continua seguindo redirects HTTP normais quando fornecidos pelo encurtador.
+
+**Estado desta branch:** implementação preparada; pytest local e build frontend não executaram porque `pytest` e `tsc`/dependências npm não estão instalados neste ambiente. A publicação está pendente; produção continua no deployment `dpl_78izzKSRbQxd5W17ukqdRA2rUV2z`. **Próximos passos:** obter os checks da CI, integrar a branch, confirmar o novo deployment e atualizar este registro com evidência de produção. O link completo não foi fornecido, então o caso específico permanece sem reprodução.
 
 ## Evidência e limitações
 

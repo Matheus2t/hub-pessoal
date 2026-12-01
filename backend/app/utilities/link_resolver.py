@@ -26,6 +26,7 @@ _REDIRECT_STATUSES = {301, 302, 303, 307, 308}
 PUBLIC_SHORTENER_HOSTS = frozenset({
     "bit.ly", "tinyurl.com", "is.gd", "v.gd", "t.co", "rb.gy",
 })
+_INTERSTITIAL_SHORTENER_HOSTS = frozenset({"shrtslug.biz", "www.shrtslug.biz"})
 
 
 def _approved_shortener(target: LinkTarget) -> bool:
@@ -153,6 +154,13 @@ async def resolve_link(
 
         last_target, last_status_code = current, observation.status_code
         if observation.status_code not in _REDIRECT_STATUSES:
+            if current.hostname in _INTERSTITIAL_SHORTENER_HOSTS:
+                # A page response from this ad-supported shortener is an interstitial,
+                # not evidence that the short URL itself is the destination.
+                return _result(
+                    "unresolved", original_url, None, observation.status_code, redirects, requested,
+                    "O Shrtslug apresentou uma etapa intermediária e não informou o destino por redirecionamento HTTP.",
+                )
             if restricted_public:
                 # Never misrepresent the shortener's HTTP response as the destination's status.
                 return _result("unresolved", original_url, None, None, redirects, requested,
