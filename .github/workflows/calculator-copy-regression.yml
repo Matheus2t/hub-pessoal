@@ -39,4 +39,4 @@ jobs:
           BASE_URL: http://127.0.0.1:8123
         run: |
           npx playwright test frontend/tests/fixed-income-layout.spec.ts frontend/tests/fixed-income.spec.ts frontend/tests/layout-v2-fixed.spec.ts
-          npx playwright test frontend/tests/platform-v2-tools.spec.ts --grep 'fixed scenarios can be saved'
+          npx playwright test frontend/tests/platform-v2-tools.spec.ts --grep 'fixed income tools remove saved scenarios'

@@ -8,7 +8,6 @@ import './fixed-income-chart';
 import './fixed-income-evolution';
 import './fixed-income-comparison';
 import './fixed-income-tools';
-import type {Investment} from '../fixed-income';
 
 export const fixedPercent=(n:number|null)=>n===null?'Não definida':`${decimal(n*100)}%`;
 export const fixedDate=(s:string)=>s.split('-').reverse().join('/');
@@ -45,12 +44,6 @@ export class FixedIncomePage extends LightElement {
     this.updateComplete.then(()=>this.querySelector<HTMLElement>(this.result().projection?'[slot="summary"]':'[slot="empty"]')?.scrollIntoView({behavior:'smooth',block:'nearest'}));
   }
 
-  private openScenario(event:CustomEvent<Investment>) {
-    const input=event.detail;
-    this.draft=Object.fromEntries(Object.entries(input).map(([key,value])=>[key,typeof value==='number'?String(value).replace('.',','):value])) as unknown as InvestmentDraft;
-    this.redemption='';
-    this.touched=true;
-  }
 
   render() {
     const {projection:r,error}=this.result(),p=r?.final;
@@ -109,7 +102,7 @@ export class FixedIncomePage extends LightElement {
 
         <section slot="tools" class="workspace-panel rf-card rf-extra-tools" aria-labelledby="rf-tools-title">
           <header class="rf-subsection-header"><div><span class="rf-eyebrow">MAIS OPÇÕES</span><h2 id="rf-tools-title">Ferramentas</h2></div></header>
-          <div class="rf-disclosure-list rf-utility-list"><div class="rf-refined rf-utility-tools"><details class="rf-tool-drawer"><summary><span><strong>Cenários salvos e taxa equivalente</strong><small>Reutilize simulações ou descubra uma taxa CDI equivalente.</small></span><span aria-hidden="true" class="rf-chevron">⌄</span></summary><fixed-income-tools .draft=${this.draft} @open-scenario=${(event:CustomEvent<Investment>)=>this.openScenario(event)}></fixed-income-tools></details></div></div>
+          <div class="rf-disclosure-list rf-utility-list"><div class="rf-refined rf-utility-tools"><details class="rf-tool-drawer"><summary><span><strong>Taxa equivalente</strong><small>Compare CDB, LCI e LCA com o mesmo capital e prazo.</small></span><span aria-hidden="true" class="rf-chevron">⌄</span></summary><fixed-income-tools .draft=${this.draft}></fixed-income-tools></details></div></div>
         </section>
 
         <section slot="comparison" class="workspace-panel rf-card rf-utility-comparison">

@@ -11,13 +11,3 @@ export function equivalentCDI(source:Investment,target:Investment){
  const percentage=(low+high)/2,result=project({...target,percentage});
  return {percentage,original,result,difference:result.final.net-goal};
 }
-export interface SavedInvestment {id:string;name:string;at:number;input:Investment}
-const key='2t-fixed-income-scenarios-v1';
-export function readScenarios(storage:Pick<Storage,'getItem'>=localStorage):SavedInvestment[]{
- const raw=storage.getItem(key);if(!raw)return [];const data=JSON.parse(raw);
- if(data.version!==1||!Array.isArray(data.items)||data.items.length>50)throw Error('Cenários locais incompatíveis. Os dados não foram substituídos.');
- const ids=new Set<string>();for(const row of data.items){if(typeof row.id!=='string'||ids.has(row.id)||typeof row.name!=='string'||!row.name.trim()||row.name.length>100||!Number.isFinite(row.at))throw Error('Cenário local inválido.');validateInvestment(row.input);ids.add(row.id)}return data.items;
-}
-export function writeScenarios(items:SavedInvestment[],storage:Pick<Storage,'setItem'>=localStorage){
- const raw=JSON.stringify({version:1,items});readScenarios({getItem:()=>raw});storage.setItem(key,raw);
-}
