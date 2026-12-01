@@ -15,7 +15,7 @@ test('fixed income tools remove saved scenarios and keep equivalent rate',async(
  await fields.getByLabel('CDI anual',{exact:false}).fill('10');
  await fields.getByLabel('Percentual do CDI',{exact:false}).fill('100');
  const drawer=page.locator('fixed-income-page .rf-tool-drawer');
- await drawer.locator('summary').click();
+ await drawer.locator(':scope > summary').click();
  await expect(page.getByRole('heading',{name:'Cenários salvos',exact:true})).toHaveCount(0);
  await expect(drawer.getByRole('heading',{name:'Taxa equivalente',exact:true})).toBeVisible();
  await drawer.getByLabel('Comparar com').selectOption('lci');
