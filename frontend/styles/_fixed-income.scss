@@ -97,7 +97,6 @@ fixed-income-tools label { display:grid; gap:8px; font-size:14px; }
 fixed-income-tools input:not([type=checkbox]),fixed-income-tools select { max-width:100%; min-height:44px; padding:10px; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--text); font:inherit; }
 fixed-income-tools .rf-panel { margin:0; min-width:0; }
 fixed-income-tools .rf-panel .rf-panel { margin-block:16px; }
-.rf-saved-result { white-space:pre-wrap; font:14px/1.8 var(--font-body); margin-top:16px; }
 
 
 /* Renda Fixa: tratamento visual exclusivo dos gráficos individual e comparativo. */

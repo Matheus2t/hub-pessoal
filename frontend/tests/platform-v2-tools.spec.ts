@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-import {equivalentCDI,readScenarios,writeScenarios} from '../src/fixed-income-tools';
+import {equivalentCDI} from '../src/fixed-income-tools';
 import {project,irRate,iofRate,type Investment} from '../src/fixed-income';
 const input:Investment={product:'lci',amount:10000,start:'2026-11-02',maturity:'2028-11-02',indexation:'cdi',cdi:10,percentage:90,fixed:0,selic:0,spread:0,inflation:0,real:0,custody:0,fee:0,otherSelic:0,liquidity:'maturity',grace:0};
 test('equivalence solves the same net engine; taxes, inverse, bounds and rounding',()=>{
@@ -8,14 +8,20 @@ test('equivalence solves the same net engine; taxes, inverse, bounds and roundin
  for(const days of [1,15,29,30,180,181,360,361,720,721]){const maturity=new Date(Date.parse(input.start)+days*86400000).toISOString().slice(0,10),source={...input,product:'cdb' as const,maturity,percentage:100};const r=equivalentCDI(source,source);expect(Math.abs(r.difference)).toBeLessThanOrEqual(.01);expect(r.result.final.irRate).toBe(irRate(days));expect(project(source).final.iof).toBeCloseTo(project(source).final.profit*iofRate(days),1)}
  expect(()=>equivalentCDI({...input,cdi:1000,percentage:1000,maturity:'2076-11-02'},{...input,cdi:1000,maturity:'2076-11-02'})).toThrow('limite numérico');expect(()=>equivalentCDI(input,{...input,cdi:9})).toThrow();expect(()=>equivalentCDI({...input,cdi:0},{...input,cdi:0})).toThrow();expect(()=>equivalentCDI(input,{...input,product:'ipca'})).toThrow();
 });
-test('scenario storage preserves inputs, rejects invalid or duplicate data and propagates quota errors',()=>{
- let raw:string|null=null;const storage={getItem:()=>raw,setItem:(_:string,v:string)=>{raw=v}},row={id:'one',name:'Meu cenário',at:1,input};writeScenarios([row],storage);expect(readScenarios(storage)).toEqual([row]);expect(()=>writeScenarios([row,row],storage)).toThrow();expect(readScenarios(storage)).toEqual([row]);expect(()=>writeScenarios([row],{setItem:()=>{throw Error('quota')}})).toThrow('quota');
-});
-test('fixed scenarios can be saved, reopened, duplicated, compared and deleted with confirmation',async({page})=>{
- await page.goto('/#/renda-fixa');await page.getByLabel('Valor aplicado', {exact:false}).first().fill('10000');
- await page.locator('fixed-income-fields').first().getByLabel('CDI anual', {exact:false}).fill('10');await page.locator('fixed-income-fields').first().getByLabel('Percentual do CDI', {exact:false}).fill('100');
- await page.locator('fixed-income-page .rf-tool-drawer > summary').click();
-await page.getByLabel('Nome do cenário').fill('CDB pessoal');await page.getByRole('button',{name:'Salvar simulação atual'}).click();await expect(page.getByRole('status').filter({hasText:'Cenário salvo'})).toBeVisible();await page.getByRole('button',{name:'Duplicar',exact:true}).click();await expect(page.getByText('CDB pessoal (cópia)',{exact:true})).toBeVisible();await page.reload();await page.locator('fixed-income-page .rf-tool-drawer > summary').click();await expect(page.getByText('CDB pessoal (cópia)',{exact:true})).toBeVisible();await page.getByRole('button',{name:'Reabrir',exact:true}).first().click();await expect(page.getByTestId('rf-net')).toBeVisible();for(const box of await page.locator('fixed-income-tools input[type=checkbox]').all())await box.check();await page.getByRole('button',{name:'Comparar selecionados'}).click();await expect(page.locator('.rf-saved-result')).toContainText('CDB pessoal');await page.getByRole('button',{name:'Excluir',exact:true}).first().click();await page.getByRole('button',{name:'Cancelar',exact:true}).click();await expect(page.getByText('CDB pessoal (cópia)',{exact:true})).toBeVisible();await page.getByRole('button',{name:'Excluir',exact:true}).first().click();await page.getByRole('button',{name:'Confirmar exclusão'}).click();await expect(page.getByRole('button',{name:'Reabrir',exact:true})).toHaveCount(1);
+test('fixed income tools remove saved scenarios and keep equivalent rate',async({page})=>{
+ await page.goto('/#/renda-fixa');
+ const fields=page.locator('fixed-income-page [slot=form] fixed-income-fields');
+ await fields.getByLabel('Valor aplicado',{exact:false}).fill('10000');
+ await fields.getByLabel('CDI anual',{exact:false}).fill('10');
+ await fields.getByLabel('Percentual do CDI',{exact:false}).fill('100');
+ const drawer=page.locator('fixed-income-page .rf-tool-drawer');
+ await drawer.locator('summary').click();
+ await expect(page.getByRole('heading',{name:'Cenários salvos',exact:true})).toHaveCount(0);
+ await expect(drawer.getByRole('heading',{name:'Taxa equivalente',exact:true})).toBeVisible();
+ await drawer.getByLabel('Comparar com').selectOption('lci');
+ await drawer.getByRole('button',{name:'Calcular taxa equivalente'}).click();
+ await expect(drawer.locator('.rf-equivalence-result')).toBeVisible();
+ await expect(drawer.locator('.rf-equivalence-result strong')).not.toBeEmpty();
 });
 for(const width of [1920,1366,768,390,320])test(`new tools visual ${width}`,async({page},info)=>{
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
