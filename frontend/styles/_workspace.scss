@@ -182,7 +182,7 @@ finance-calculator .investment-simulation .finance-fields { grid-template-column
 
 /* Renda Fixa: layout fixo em duas colunas. Aplicado apenas ao workspace do simulador.
    Usa :host porque a grade é interna ao Shadow DOM de panel-workspace. */
-:host([area="fixed-income-simulator"]) .ws-grid { gap: 14px; align-items: start; }
+:host([area="fixed-income-simulator"]) .ws-grid { gap: 14px; align-items: stretch; }
 :host([area="fixed-income-simulator"]) .ws-cell[data-panel="form"],
 :host([area="fixed-income-simulator"]) .ws-cell[data-panel="empty"],
 :host([area="fixed-income-simulator"]) .ws-cell[data-panel="summary"] {
@@ -195,11 +195,8 @@ finance-calculator .investment-simulation .finance-fields { grid-template-column
   grid-row: auto !important;
 }
 @media (max-width:900px) {
- :host([area="fixed-income-simulator"]) .ws-cell {
-   grid-column: 1 / -1 !important;
-   grid-row: auto !important;
- }
- .ws-grid[data-area="fixed-income-simulator"] .ws-cell {
+ :host([area="fixed-income-simulator"]) .ws-grid { grid-template-columns: 1fr; }
+ :host([area="fixed-income-simulator"]) .ws-cell[data-panel] {
    grid-column: 1 / -1 !important;
    grid-row: auto !important;
  }

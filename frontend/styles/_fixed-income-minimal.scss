@@ -154,7 +154,7 @@ fixed-income-page.fixed-workspace { display:block; max-width:100%; overflow-x:cl
 .fixed-workspace .rf-simulation-actions .rf-primary-action span { margin-left:8px; font-size:16px; font-weight:400; }
 
 /* A compact result card replaces the large empty placeholder. */
-.fixed-workspace .rf-result-panel { align-self:start; min-width:0; }
+.fixed-workspace .rf-result-panel { align-self:stretch; min-width:0; height:100%; }
 .fixed-workspace .rf-result-panel .rf-section-header { margin-bottom:14px; }
 .fixed-workspace .rf-result-meta {
   margin:0 0 17px;
@@ -362,6 +362,7 @@ fixed-income-page.fixed-workspace { display:block; max-width:100%; overflow-x:cl
   .fixed-workspace .rf-page-heading { align-items:start; flex-direction:column; gap:7px; }
   .fixed-workspace .rf-page-description { max-width:none; text-align:left; }
   .fixed-workspace .rf-card { padding:18px 16px; }
+  .fixed-workspace .rf-metrics { grid-template-columns:minmax(0,1fr); gap:0; }
   .fixed-workspace .rf-chart-panel { padding:17px 13px; }
   .fixed-workspace .rf-utility-list .rf-utility-tools .rf-tool-drawer > fixed-income-tools { grid-template-columns:minmax(0,1fr); padding:0 12px 14px; }
   .fixed-workspace .rf-utility-list .rf-utility-tools .rf-tool-drawer > fixed-income-tools > .rf-panel { padding:14px; }
@@ -379,8 +380,7 @@ fixed-income-page.fixed-workspace { display:block; max-width:100%; overflow-x:cl
   .fixed-workspace .rf-simulation-actions { align-items:stretch; }
   .fixed-workspace .rf-simulation-actions .rf-reset { padding:0 12px; }
   .fixed-workspace .rf-balance-result > strong { font-size:36px; }
-  .fixed-workspace .rf-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 12px; }
-  .fixed-workspace .rf-metrics > div:last-child { grid-column:1/-1; }
+  .fixed-workspace .rf-metrics { grid-template-columns:minmax(0,1fr); gap:0; }
   .fixed-workspace .rf-real-metrics { grid-template-columns:minmax(0,1fr); gap:12px; }
   .fixed-workspace .rf-breakdown[open] dl { grid-template-columns:minmax(0,1fr); padding:0 14px 14px; }
   .fixed-workspace .rf-breakdown dl div { padding:8px 0; }
