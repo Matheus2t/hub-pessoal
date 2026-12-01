@@ -40,7 +40,7 @@ Não há persistência, histórico, consulta de reputação, autenticação de s
 
 ## Produção atual — verificada em 01/12/2026
 
-PR #266 habilitou a sessão administrativa da Mente e PR #270 (0fb50ffa8069e6153fb48813c83c4ee919ede266) adicionou o GET limitado para Shrtslug. A branch `main` consultada está em `8c286134a00f3d9eb4372b56a3a53fb3521f6339`. O deployment de produção é `dpl_78izzKSRbQxd5W17ukqdRA2rUV2z` (READY), construído desse commit, com alias `matheus2t.com.br`. `GET /api/utilities/capabilities` respondeu HTTP 200 com resolvedor e login administrativo habilitados e Removedor desabilitado. A flag administrativa está configurada somente em produção.
+PR #266 habilitou a sessão administrativa da Mente, PR #270 (0fb50ffa8069e6153fb48813c83c4ee919ede266) adicionou o GET limitado para Shrtslug e PR #279 corrigiu a classificação das páginas intermediárias. O merge da correção é `7a94fb8bc4422b63e18fd6c27c3dd4205b8ae0ca`. O deployment funcional `dpl_DPpWr2NZkHcoFgmVSde8iUrUaQwT` está READY e tem o alias `matheus2t.com.br`. `GET /api/utilities/capabilities` respondeu HTTP 200 com resolvedor e login administrativo habilitados e Removedor desabilitado. A flag administrativa está configurada somente em produção.
 
 Sem login, seguem aceitos apenas os seis encurtadores HTTPS/443 aprovados; Shrtslug não foi adicionado à allowlist anônima. A conta administradora da Mente pode analisar outros domínios públicos, sempre com validação Supabase Auth + mind_is_admin. Redes privadas, locais ou reservadas, DNS misto e portas fora de 80/443 continuam bloqueados.
 
@@ -50,15 +50,15 @@ Para URL HTTPS/443 com caminho ou query nos hosts exatos shrtslug.biz e www.shrt
 
 Validações: CI Python passou em Ubuntu e Windows; typecheck/build e validações de frontend passaram. A comparação Playwright registrou 118 falhas na base e 118 na candidata, sem falhas novas; as falhas preexistentes não são declaradas aprovadas. O ambiente local não tinha pytest; um smoke controlado confirmou HEAD 200 → GET 302 com Range limitado, sem ler o corpo, além de compileall e git diff --check aprovados.
 
-Limite ainda não confirmado: o endereço Shrtslug relatado não foi reproduzido pela aplicação. Se o serviço usar JavaScript, meta refresh, CAPTCHA ou interação, essa mudança não executa nem contorna esses mecanismos. Próximo passo: testar o link diretamente na conta administradora, sem compartilhar URL ou credenciais; se continuar sem redirecionamento, registrar apenas o status/mensagem.
+Registro histórico de 30/11: o endereço Shrtslug relatado não foi reproduzido. A correção publicada abaixo trata respostas sem redirect HTTP como etapa intermediária, sem tentar obter o destino pelo fluxo de anúncios.
 
-## Página intermediária do Shrtslug — em implementação em 01/12/2026
+## Página intermediária do Shrtslug — publicada em 01/12/2026
 
-Na branch `codex/shrink-interstitial-status-2026-12-01`, uma resposta sem redirect HTTP dos hosts exatos `shrtslug.biz` e `www.shrtslug.biz` passa a retornar `unresolved` sem `final_url`. A interface não mostra nem copia o próprio link como destino e informa que encontrou uma etapa intermediária. A requisição HTTP continua limitada a cabeçalhos; JavaScript, conteúdo da página, CAPTCHA e etapas de anúncio não são executados ou ignorados. A lista anônima não foi ampliada e os bloqueios de DNS/IP/porta, body de 4 KiB, timeouts e concorrência permanecem iguais.
+PR #279 classifica como `unresolved` qualquer resposta sem redirect HTTP dos hosts exatos `shrtslug.biz` e `www.shrtslug.biz`, sem `final_url` ou status final inventado. A interface não mostra nem copia o próprio link como destino e informa que encontrou uma etapa intermediária. A requisição HTTP continua limitada a cabeçalhos; JavaScript, conteúdo da página, CAPTCHA e etapas de anúncio não são executados ou ignorados. A lista anônima não foi ampliada e os bloqueios de DNS/IP/porta, body de 4 KiB, timeouts e concorrência permanecem iguais.
 
 A documentação oficial do ShrtFly descreve uma etapa de anúncio monetizada e etapas verificadas no servidor, e documenta sua Developer API para criar links, sem documentar uma API pública de expansão ([etapas de links](https://help.shrtfly.com/hc/articles/23/how-to-bypass-shrtfly-links), [API](https://help.shrtfly.com/hc/articles/46/shrtfly-tools-api-full-page-script-telegram-bot-chrome-extension-and-wordpress-plugin)). A 2T continua seguindo redirects HTTP normais quando fornecidos pelo encurtador.
 
-**Estado desta branch:** implementação preparada; pytest local e build frontend não executaram porque `pytest` e `tsc`/dependências npm não estão instalados neste ambiente. A publicação está pendente; produção continua no deployment `dpl_78izzKSRbQxd5W17ukqdRA2rUV2z`. **Próximos passos:** obter os checks da CI, integrar a branch, confirmar o novo deployment e atualizar este registro com evidência de produção. O link completo não foi fornecido, então o caso específico permanece sem reprodução.
+**Validações:** suíte Python CI #51 passou em Ubuntu e Windows; build/typecheck e smoke de navegador CI #637 passaram. A comparação Playwright CI #145 terminou com 119 falhas na base, 119 na candidata e nenhuma falha nova; as falhas compartilhadas não são declaradas aprovadas. `compileall` e `git diff --check` locais passaram. Pytest e build/typecheck não executaram localmente por falta de `pytest` e dependências npm/`tsc`. **Limite:** o endereço completo não foi enviado, então o slug específico não foi testado na produção. O deployment READY e as capabilities confirmam publicação da versão, não a resolução daquele slug.
 
 ## Evidência e limitações
 

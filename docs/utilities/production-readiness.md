@@ -1,16 +1,15 @@
 # Desencurtador — preparação para produção
 
-## Estado de produção verificado em 01/12/2026 — acesso administrativo publicado
+## Estado de produção verificado em 01/12/2026 — correção Shrtslug publicada
 
-- **Código publicado:** PR #270 foi integrada; a `main` atual está no commit `8c286134a00f3d9eb4372b56a3a53fb3521f6339`.
-- **Deployment:** `dpl_78izzKSRbQxd5W17ukqdRA2rUV2z`, estado `READY`, alias `matheus2t.com.br`, construído do commit `8c286134a00f3d9eb4372b56a3a53fb3521f6339`.
+- **Código publicado:** PR #279 integrada no commit `7a94fb8bc4422b63e18fd6c27c3dd4205b8ae0ca`.
+- **Deployment:** `dpl_DPpWr2NZkHcoFgmVSde8iUrUaQwT`, estado `READY`, alias `matheus2t.com.br`, construído do commit `7a94fb8bc4422b63e18fd6c27c3dd4205b8ae0ca`.
 - **Capabilities reais:** consultadas em 01/12; HTTP 200; `utilities_enabled=true`, `link_resolver_enabled=true`, `admin_login_enabled=true`, `background_remover_enabled=false`.
 - **Acesso:** sem login, só seis encurtadores HTTPS/443 aprovados e sem acesso ao host final. A mesma conta administradora da Mente/Obsidian é verificada no Supabase Auth e no RPC `mind_is_admin` a cada consulta, permitindo seguir outros domínios públicos.
 - **Limites e bloqueios:** `LINK_RESOLVER_ADMIN_ENABLED=true` somente em produção; body JSON até 4 KiB, leitura em até 3 s, connect/read até 3 s; modo admin até 8 redirects/12 s, anônimo até 4/8 s; 4 chamadas simultâneas por processo; WAF 5 chamadas/60 s/IP, regional. IPs privados/locais/reservados, DNS misto e portas fora de 80/443 continuam bloqueados.
-- **Verificações:** 124 testes Python focados e `git diff --check` locais passaram. CI build/typecheck e suíte Python passaram em Ubuntu e Windows. Playwright comparativo: 118 falhas em cada revisão e 0 novas; as falhas compartilhadas persistem, portanto a suíte inteira não está declarada verde. Playwright local não iniciou por ausência do Edge e download Chromium 403. Nenhuma URL externa real foi resolvida.
-- **Próximos passos:** testar o login real da conta administrativa na produção sem compartilhar credenciais; só resolver URL externa explicitamente autorizada; acompanhar WAF, custos, efeito de NAT e egress. O toggle `LINK_RESOLVER_ADMIN_ENABLED` continua como desligamento rápido.
-- **Correção em andamento:** branch `codex/shrink-interstitial-status-2026-12-01` classifica páginas intermediárias do Shrtslug sem redirect HTTP como `unresolved`, evitando apresentar o próprio link como destino. A branch ainda não foi publicada. Checkpoint: `checkpoint/shrink-before-interstitial-status-2026-12-01`.
-> As fotos de 18/11 e 29/11 abaixo descrevem somente o estado daquelas datas. O modo restrito foi liberado pela PR #192; esta branch acrescenta um modo amplo limitado ao administrador, sem abrir acesso genérico anônimo.
+- **Verificações desta correção:** testes Python CI #51 passaram em Ubuntu e Windows; build/typecheck e smoke de navegador CI #637 passaram. Comparação Playwright CI #145: 119 falhas na base, 119 na candidata, 0 novas; as falhas compartilhadas persistem. `compileall` e `git diff --check` locais passaram. Pytest e build/typecheck não rodaram localmente por falta das dependências.
+- **Próximos passos:** o link completo do relato não foi enviado e não foi testado em produção. O usuário pode testar com login de administrador e compartilhar somente o status/mensagem, sem o endereço. Acompanhar WAF, custos, efeito de NAT e egress. O toggle `LINK_RESOLVER_ADMIN_ENABLED` continua como desligamento rápido.
+> As fotos de 18/11 e 29/11 abaixo descrevem somente o estado daquelas datas. O modo restrito foi liberado pela PR #192; o acesso amplo limitado ao administrador foi publicado depois, sem abrir acesso genérico anônimo.
 
 
 ## Classificação
