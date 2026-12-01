@@ -154,7 +154,7 @@ fixed-income-page.fixed-workspace { display:block; max-width:100%; overflow-x:cl
 .fixed-workspace .rf-simulation-actions .rf-primary-action span { margin-left:8px; font-size:16px; font-weight:400; }
 
 /* A compact result card replaces the large empty placeholder. */
-.fixed-workspace .rf-result-panel { align-self:stretch; min-width:0; height:100%; }
+.fixed-workspace .rf-result-panel { align-self:stretch; min-width:0; height:auto; }
 .fixed-workspace .rf-result-panel .rf-section-header { margin-bottom:14px; }
 .fixed-workspace .rf-result-meta {
   margin:0 0 17px;
@@ -312,9 +312,9 @@ fixed-income-page.fixed-workspace { display:block; max-width:100%; overflow-x:cl
 .fixed-workspace .rf-utility-list .rf-utility-comparison .rf-comparison-section[open] > summary { background:var(--raised); }
 .fixed-workspace .rf-utility-list .rf-utility-tools .rf-tool-drawer > fixed-income-tools,
 .fixed-workspace .rf-utility-list .rf-utility-comparison .rf-comparison-section > fixed-income-comparison { display:block; min-width:0; max-width:100%; padding:0 18px 18px; }
-.fixed-workspace .rf-utility-list .rf-utility-tools .rf-tool-drawer > fixed-income-tools { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
-.fixed-workspace .rf-utility-list .rf-utility-tools .rf-tool-drawer > fixed-income-tools > .rf-panel { min-width:0; min-height:0; padding:14px; border:1px solid var(--line-soft); border-radius:8px; background:transparent; }
-.fixed-workspace .rf-utility-list .rf-utility-tools .rf-tool-drawer > fixed-income-tools > .rf-tool-equivalent { border-left:1px solid var(--line-soft); }
+.fixed-workspace .rf-utility-list .rf-utility-tools .rf-tool-drawer > fixed-income-tools { display:block; grid-template-columns:1fr; padding:0 18px 16px; }
+.fixed-workspace .rf-utility-list .rf-utility-tools .rf-tool-drawer > fixed-income-tools > .rf-panel { min-width:0; min-height:0; padding:12px 0 0; border:0; border-top:1px solid var(--line-soft); border-radius:0; background:transparent; }
+.fixed-workspace .rf-utility-list .rf-utility-tools .rf-tool-drawer > fixed-income-tools > .rf-tool-equivalent { border-left:0; }
 .fixed-workspace .rf-tool-inner-title h2 { margin-top:5px; font-size:17px; }
 .fixed-workspace .rf-utility-list .rf-utility-comparison .rf-comparison-section > fixed-income-comparison { overflow-x:clip; }
 .fixed-workspace .rf-utility-list .rf-utility-comparison .rf-comparison-section > fixed-income-comparison .workspace-panel { padding:16px; }
@@ -364,7 +364,7 @@ fixed-income-page.fixed-workspace { display:block; max-width:100%; overflow-x:cl
   .fixed-workspace .rf-card { padding:18px 16px; }
   .fixed-workspace .rf-metrics { grid-template-columns:minmax(0,1fr); gap:0; }
   .fixed-workspace .rf-chart-panel { padding:17px 13px; }
-  .fixed-workspace .rf-utility-list .rf-utility-tools .rf-tool-drawer > fixed-income-tools { grid-template-columns:minmax(0,1fr); padding:0 12px 14px; }
+  .fixed-workspace .rf-utility-list .rf-utility-tools .rf-tool-drawer > fixed-income-tools { display:block; padding:0 14px 14px; }
   .fixed-workspace .rf-utility-list .rf-utility-tools .rf-tool-drawer > fixed-income-tools > .rf-panel { padding:14px; }
   .fixed-workspace .rf-utility-list .rf-utility-tools .rf-tool-drawer > fixed-income-tools > .rf-tool-equivalent { border-left:0; }
   .fixed-workspace .rf-utility-list .rf-utility-comparison .rf-comparison-section > fixed-income-comparison { padding:0 10px 12px; }
@@ -398,4 +398,87 @@ fixed-income-page.fixed-workspace { display:block; max-width:100%; overflow-x:cl
   .fixed-workspace .rf-breakdown > summary::after,
   .fixed-workspace .rf-evolution > summary::after,
   .fixed-workspace .rf-chevron { transition:none; }
+}
+
+/* Full-page Renda Fixa refresh: match the calculator surfaces and keep values visible. */
+@media(max-width:900px) {
+  .fixed-workspace .rf-simulation .rf-fields { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+.fixed-workspace .rf-simulation .rf-field input::placeholder { color:var(--muted); opacity:1; }
+.fixed-workspace .rf-simulation-actions .rf-primary-action { background:var(--text); color:var(--bg); }
+.fixed-workspace .rf-simulation-actions .rf-primary-action:hover:not(:disabled) { background:var(--hover); color:var(--text); }
+.fixed-workspace .rf-empty-state {
+  min-height:84px;
+  align-content:center;
+  justify-items:center;
+  text-align:center;
+}
+.fixed-workspace .rf-result-overview {
+  display:grid;
+  grid-template-columns:minmax(245px,1fr) minmax(0,2fr);
+  gap:24px;
+  align-items:center;
+}
+.fixed-workspace .rf-result-overview > .rf-balance-result {
+  min-width:0;
+  padding:2px 20px 2px 0;
+  border-right:1px solid var(--line-soft);
+}
+.fixed-workspace .rf-result-overview .rf-metrics {
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:0 12px;
+  margin:0;
+  border:0;
+}
+.fixed-workspace .rf-result-overview .rf-metrics > div {
+  padding:4px 0 4px 12px;
+  border-left:1px solid var(--line-soft);
+}
+.fixed-workspace .rf-result-overview .rf-metrics > div:first-child { padding-left:0; border-left:0; }
+.fixed-workspace .rf-tax-summary { margin-top:16px; padding-top:13px; border-top:1px solid var(--line-soft); }
+.fixed-workspace .rf-tax-summary h3 { margin:0 0 10px; color:var(--secondary); font-size:11px; font-weight:600; }
+.fixed-workspace .rf-tax-summary dl { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; margin:0; }
+.fixed-workspace .rf-tax-summary dl > div {
+  display:grid; gap:4px; min-width:0; padding:0 14px; border-left:1px solid var(--line-soft);
+}
+.fixed-workspace .rf-tax-summary dl > div:first-child { padding-left:0; border-left:0; }
+.fixed-workspace .rf-tax-summary dt { color:var(--secondary); font-size:11px; line-height:1.4; }
+.fixed-workspace .rf-tax-summary dd { margin:0; color:var(--text); font-size:15px; font-weight:600; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.fixed-workspace .rf-result-panel .rf-breakdown { margin:13px 0 0; padding-top:3px; border-top:1px solid var(--line-soft); }
+.fixed-workspace .rf-result-panel .rf-breakdown > summary {
+  padding:10px 0; color:var(--secondary); font-size:12px; font-weight:560; list-style:none; cursor:pointer;
+}
+.fixed-workspace .rf-result-panel .rf-breakdown > summary::-webkit-details-marker { display:none; }
+.fixed-workspace .rf-result-panel .rf-breakdown[open] dl {
+  grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 24px; margin:0; padding:0 0 12px;
+}
+.fixed-workspace .rf-extra-tools .rf-disclosure-list { border:0; border-radius:0; background:transparent; overflow:visible; }
+.fixed-workspace .rf-extra-tools .rf-tool-drawer > summary,
+.fixed-workspace .rf-extra-tools .rf-comparison-section > summary { min-height:58px; padding:12px 0; }
+.fixed-workspace .rf-extra-tools .rf-tool-drawer[open] > summary,
+.fixed-workspace .rf-extra-tools .rf-comparison-section[open] > summary { background:transparent; }
+.fixed-workspace .rf-extra-tools .rf-tool-drawer > fixed-income-tools { padding:4px 0 16px; }
+.fixed-workspace .comparison-workspace .workspace-panel {
+  height:auto; padding:16px 0; border:0; border-top:1px solid var(--line-soft); border-radius:0; background:transparent;
+}
+.fixed-workspace .comparison-workspace .rf-scenario {
+  padding:16px 0; border:0; border-top:1px solid var(--line-soft); border-radius:0; background:transparent;
+}
+.fixed-workspace .comparison-workspace .rf-scenario .rf-section-header { margin-bottom:14px; }
+@media(max-width:700px) {
+  .fixed-workspace .rf-result-overview { grid-template-columns:minmax(0,1fr); gap:14px; }
+  .fixed-workspace .rf-result-overview > .rf-balance-result { padding:0 0 14px; border-right:0; border-bottom:1px solid var(--line-soft); }
+  .fixed-workspace .rf-result-overview .rf-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .fixed-workspace .rf-result-overview .rf-metrics > div:nth-child(odd) { padding-left:0; border-left:0; }
+  .fixed-workspace .rf-tax-summary dl { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 0; }
+  .fixed-workspace .rf-tax-summary dl > div:nth-child(odd) { padding-left:0; border-left:0; }
+  .fixed-workspace .rf-extra-tools .rf-tool-drawer > summary,
+  .fixed-workspace .rf-extra-tools .rf-comparison-section > summary { padding:12px 0; }
+}
+@media(max-width:560px) {
+  .fixed-workspace .rf-result-overview .rf-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .fixed-workspace .rf-tax-summary dl { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .fixed-workspace .rf-result-panel .rf-breakdown[open] dl { grid-template-columns:minmax(0,1fr); }
+  .fixed-workspace .comparison-workspace .workspace-panel { padding:14px 0; }
+  .fixed-workspace .comparison-workspace .rf-scenario { padding:14px 0; }
 }
