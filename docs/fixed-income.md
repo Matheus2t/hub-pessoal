@@ -88,66 +88,56 @@ institui√ß√£o/conglomerado e teto global de R$ 1 milh√£o em quatro anos. N√£o an
 risco ou elegibilidade de emissores. Tesouro Direto n√£o possui cobertura FGC.
 
 
-## Compara√ß√£o e evolu√ß√£o
+## ComparaÁ„o e evoluÁ„o
 
-Dois a quatro cen√°rios usam exatamente `project`, como a simula√ß√£o individual.
-Valor, data inicial e horizonte s√£o comuns; √≠ndices tamb√©m s√£o comuns quando usados.
-O vencimento acompanha o horizonte por padr√£o e pode ser editado individualmente.
-N√£o h√° ranking ou recomenda√ß√£o autom√°tica. Cada linha identifica a comparabilidade.
+Dois a quatro cen·rios usam exatamente `project`, como a simulaÁ„o individual.
+Valor, data inicial e horizonte s„o comuns; Ìndices tambÈm s„o comuns quando usados.
+O vencimento acompanha o horizonte por padr„o e pode ser editado individualmente.
+N„o h· ranking ou recomendaÁ„o autom·tica. Cada linha identifica a comparabilidade.
 
-Se o vencimento ocorrer antes do horizonte, a s√©rie termina no vencimento, mostra
-a data efetiva e n√£o presume reinvestimento ou continuidade de remunera√ß√£o. Se o
-resgate estiver bloqueado na data comum, o cen√°rio n√£o √© considerado compar√°vel
-como caixa. IPCA+ anterior ao vencimento √© curva, nunca valor de venda estimado.
+Se o vencimento ocorrer antes do horizonte, a sÈrie termina no vencimento, mostra
+a data efetiva e n„o presume reinvestimento ou continuidade de remuneraÁ„o. Se o
+resgate estiver bloqueado na data comum, o cen·rio n„o È considerado compar·vel
+como caixa. IPCA+ anterior ao vencimento È curva, nunca valor de venda estimado.
 
-S√©ries incluem a aplica√ß√£o, anivers√°rios mensais e a data final exata; m√°ximo de
-600 meses, com at√© 601 pontos incluindo o inicial. Custos s√£o provisionados dia
-a dia, e IR/IOF s√£o recalculados para o prazo de cada ponto; n√£o se repete o imposto
-final na s√©rie inteira. Resgates n√£o permitidos s√£o identificados. Tabela expans√≠vel
-com pagina√ß√£o de 24 linhas; gr√°ficos pr√≥prios, sem depend√™ncias, com sele√ß√£o por
-ponteiro, toque ou controle de data acess√≠vel por teclado. As s√©ries do comparador
-terminam no vencimento de cada produto. N√£o se interpolam retornos ausentes.
+SÈries incluem a aplicaÁ„o, anivers·rios mensais e a data final exata; m·ximo de
+600 meses, com atÈ 601 pontos incluindo o inicial. Custos s„o provisionados dia
+a dia, e IR/IOF s„o recalculados para o prazo de cada ponto; n„o se repete o imposto
+final na sÈrie inteira. Resgates n„o permitidos s„o identificados. Tabela expansÌvel
+com paginaÁ„o de 24 linhas; gr·ficos prÛprios, sem dependÍncias, com seleÁ„o por
+ponteiro, toque ou controle de data acessÌvel por teclado. As sÈries do comparador
+terminam no vencimento de cada produto. N„o se interpolam retornos ausentes.
 
 
-## Valida√ß√£o da V1
+## ValidaÁ„o da V1
 
 - `npm run typecheck` e `npm run build`: aprovados.
 - `python -m pytest -q backend/tests`: 101 testes aprovados.
 - `npm run test:e2e`: 89 aprovados, 1 teste live optativo TradingView desativado.
-- Renda Fixa: 27 testes matem√°ticos + 8 de interface, tamb√©m reexecutados isoladamente.
-- Or√°culos independentes: Python Decimal com precis√£o 60 para CDI e multiplicador
-  di√°rio; f√≥rmulas fechadas independentes para somas de cust√≥dia; identidades de
-  composi√ß√£o e defla√ß√£o para IPCA+. N√£o usa screenshots para provar matem√°tica.
+- Renda Fixa: 27 testes matem·ticos + 8 de interface, tambÈm reexecutados isoladamente.
+- Or·culos independentes: Python Decimal com precis„o 60 para CDI e multiplicador
+  di·rio; fÛrmulas fechadas independentes para somas de custÛdia; identidades de
+  composiÁ„o e deflaÁ„o para IPCA+. N„o usa screenshots para provar matem·tica.
 - Cobertura: R$ 1.000/10.000/100.000, taxas zero e negativas, 100%/110%/90% CDI,
   LCA prefixada, IOF de 15/30 dias e tabela completa, todas as fronteiras de IR,
-  cust√≥dia Selic com estoque adicional e cruzamento da isen√ß√£o, IPCA+, car√™ncia,
-  compara√ß√£o de 2‚Äì4 cen√°rios e vencimentos distintos, datas inv√°lidas, anos
-  bissextos, fins de m√™s, limite de 600 meses, pagina√ß√£o e controles por teclado.
-- Layouts 1920, 1366, 768, 390 e 320 px; temas claro/escuro; inspe√ß√£o visual;
-  nenhuma rolagem horizontal da p√°gina (tabelas possuem rolagem pr√≥pria).
-- Regress√£o: quatro calculadoras, navega√ß√£o, cat√°logo das 52 a√ß√µes, CVM, widgets,
-  prote√ß√µes da brapi e Times inclu√≠dos na su√≠te existente.
-- A interface de Renda Fixa n√£o faz POST nem consulta APIs externas de taxas.
+  custÛdia Selic com estoque adicional e cruzamento da isenÁ„o, IPCA+, carÍncia,
+  comparaÁ„o de 2ñ4 cen·rios e vencimentos distintos, datas inv·lidas, anos
+  bissextos, fins de mÍs, limite de 600 meses, paginaÁ„o e controles por teclado.
+- Layouts 1920, 1366, 768, 390 e 320 px; temas claro/escuro; inspeÁ„o visual;
+  nenhuma rolagem horizontal da p·gina (tabelas possuem rolagem prÛpria).
+- Regress„o: quatro calculadoras, navegaÁ„o, cat·logo das 52 aÁıes, CVM, widgets,
+  proteÁıes da brapi e Times incluÌdos na suÌte existente.
+- A interface de Renda Fixa n„o faz POST nem consulta APIs externas de taxas.
 
-N√£o requer novas chaves, depend√™ncias, banco ou servi√ßo pago. Hist√≥rico opcional
-n√£o foi inclu√≠do: os dados s√£o mantidos em mem√≥ria durante a navega√ß√£o na √°rea.
-Limpar/recarregar/sair descarta os cen√°rios. O tema usa a prefer√™ncia j√° existente.
+N„o requer novas chaves, dependÍncias, banco ou serviÁo pago. HistÛrico opcional
+n„o foi incluÌdo: os dados s„o mantidos em memÛria durante a navegaÁ„o na ·rea.
+Limpar/recarregar/sair descarta os cen·rios. O tema usa a preferÍncia j· existente.
 
-Exemplos usados **somente em testes**, n√£o taxas correntes:
+Exemplos usados **somente em testes**, n„o taxas correntes:
 
-| Hip√≥tese | Resultado l√≠quido independente |
+| HipÛtese | Resultado lÌquido independente |
 | --- | ---: |
 | R$ 1.000, CDI 12%, CDB 100%, 365 dias | R$ 1.099,00 |
 | R$ 10.000, CDI 12%, CDB 110%, 730 dias | R$ 12.406,77 |
 | R$ 10.000, CDI 12%, CDB 100%, 15 dias | R$ 10.018,09 |
 | R$ 10.000, IPCA 4% e real 6%, 365 dias, custos zero | R$ 10.844,80 |
-
-
-## Refinamento de layout ‚Äî 30/11/2026
-
-- **Realizado:** a tela prioriza os dados da simula√ß√£o e o resultado l√≠quido em pain√©is alinhados no desktop e empilhados em telas menores. Gr√°fico e evolu√ß√£o mensal aparecem ap√≥s o resultado; ferramentas, compara√ß√£o e premissas ficam recolhidas at√© serem abertas.
-- **Arquivos:** `frontend/src/components/fixed-income-page.ts`, `frontend/styles/_fixed-income-minimal.scss`, `frontend/styles/_workspace.scss` e `frontend/tests/fixed-income-layout.spec.ts`.
-- **Comportamento preservado:** f√≥rmulas e componentes de c√°lculo existentes.
-- **Valida√ß√£o:** build de produ√ß√£o passou. A compara√ß√£o Playwright registrou 119 falhas na main e 118 no candidato, **zero falhas novas** e uma resolvida; o check comparativo passou. Um job financeiro separado marcou tr√™s falhas de interface fora da Renda Fixa (amortiza√ß√£o, Custo CLT e gr√°fico de Juros Compostos), al√©m de 36 testes aprovados.
-- **Publicado:** Vercel `dpl_5d9Ae8LK1D5PmTzfnaTKTJvYbA9M`, commit `f338d605fa60d16c5743056867dc6a12816861c5`, estado `READY`; rota `https://matheus2t.com.br/#/renda-fixa`.
-- **Retorno:** `checkpoint/fixed-income-layout-prepublish-2026-11-30` preserva a produ√ß√£o anterior (`00325311e3c91a0d96bce11d29d14f06192d76d3`); `checkpoint/fixed-income-layout-postpublish-2026-11-30` aponta para a vers√£o publicada.
