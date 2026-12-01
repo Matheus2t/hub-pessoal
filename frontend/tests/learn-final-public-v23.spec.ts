@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from './learn-test';
 import {existsSync,readFileSync} from 'node:fs';
 import {extname,relative,resolve,sep} from 'node:path';
 
@@ -8,6 +8,7 @@ test('published Learn offers both legacy languages and V11 but never unlocks V12
  const types:Record<string,string>={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.webp':'image/webp'};
  await page.route('https://matheus2t.com.br/**',async route=>{
   const pathname=decodeURIComponent(new URL(route.request().url()).pathname);
+  if(pathname==='/api/learn/auth-config')return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({url:'https://kadkcuumcahnqrvalloz.supabase.co',publishableKey:'sb_publishable_learn_test'})});
   const file=resolve(root,pathname==='/'?'index.html':pathname.slice(1));
   const inside=relative(root,file);
   if(inside==='..'||inside.startsWith('..'+sep)||!existsSync(file))return route.fulfill({status:404,body:'Not found'});

@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from './learn-test';
 import {readFileSync} from 'node:fs';
 import type {Attempt} from '../src/learn/model';
 import {v17Scenarios,v17ScenariosFor,v17Checkpoints,v17CheckpointsFor,v17Competencies} from '../src/learn/progression-v17-content';

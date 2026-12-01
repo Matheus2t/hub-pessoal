@@ -1,4 +1,4 @@
-import {test,expect,type Page} from '@playwright/test';
+import {test,expect,type Page} from './learn-test';
 import {readFileSync} from 'node:fs';
 import {parseBackup} from '../src/learn/backup';
 import {buildDiagnosticResults,makeDiagnosticEvent,parseDiagnostic,type DiagnosticBundle} from '../src/learn/diagnostic-content';

@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from './learn-test';
 import {selectPractice} from '../src/learn/selection';
 import {learningPath} from '../src/learn/path';
 import {newCard,DAY} from '../src/learn/engine';

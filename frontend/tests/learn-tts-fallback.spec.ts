@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from './learn-test';
 import {serveBuiltSite} from './helpers/serve-built-site';
 
 for(const lang of ['en','ru'] as const){

@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './learn-test';
 import { existsSync, readFileSync } from 'node:fs';
 import { normalize, resolve, sep } from 'node:path';
 import type { Attempt, Backup } from '../src/learn/model';
@@ -19,6 +19,7 @@ test.beforeEach(async ({ page }) => {
   const origin = process.env.BASE_URL || 'http://127.0.0.1:8123';
   await page.route(`${origin}/**`, async route => {
     const pathname = new URL(route.request().url()).pathname;
+    if (pathname === '/api/learn/auth-config') return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ url: 'https://kadkcuumcahnqrvalloz.supabase.co', publishableKey: 'sb_publishable_learn_test' }) });
     const file = normalize(resolve(dist, `.${pathname === '/' ? '/index.html' : pathname}`));
     if (!file.startsWith(`${dist}${sep}`) || !existsSync(file)) return route.fulfill({ status: 404, body: 'not found' });
     const ext = file.slice(file.lastIndexOf('.')).toLowerCase();

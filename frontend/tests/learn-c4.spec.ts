@@ -1,4 +1,4 @@
-import {test,expect,type Page} from '@playwright/test';
+import {test,expect,type Page} from './learn-test';
 import {buildSync} from 'esbuild';
 import {readFileSync} from 'node:fs';
 import {parseBackup} from '../src/learn/backup';
@@ -31,7 +31,7 @@ async function installHarness(page:Page){
   '/learn/pedagogy-v1/readiness-manifest.json':{body:readFileSync('frontend/public/learn/pedagogy-v1/readiness-manifest.json'),contentType:'application/json'},
   '/learn/pedagogy-v1/pilot-task-rubrics.json':{body:readFileSync('frontend/public/learn/pedagogy-v1/pilot-task-rubrics.json'),contentType:'application/json'}
  };
- await page.route('**/*',async route=>{const url=new URL(route.request().url()),asset=assets[url.pathname];if(url.hostname==='localhost'&&url.port==='3000'&&asset)await route.fulfill({status:200,contentType:asset.contentType,body:asset.body});else await route.fulfill({status:404,body:'not found'});});
+ await page.route('**/*',async route=>{const url=new URL(route.request().url());if(url.pathname==='/api/learn/auth-config')return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({url:'https://kadkcuumcahnqrvalloz.supabase.co',publishableKey:'sb_publishable_learn_test'})});const asset=assets[url.pathname];if(url.hostname==='localhost'&&url.port==='3000'&&asset)await route.fulfill({status:200,contentType:asset.contentType,body:asset.body});else await route.fulfill({status:404,body:'not found'});});
 }
 async function attachStorage(page:Page){
  const code=buildSync({entryPoints:['frontend/src/learn/storage.ts'],bundle:true,format:'iife',globalName:'LearnC4Storage',write:false,platform:'browser'}).outputFiles[0].text;

@@ -25,6 +25,10 @@ import './progression-v17-page';
 import './dictation-v14-page';
 import {isLearnDelayedReviewPreviewEnabled,isLearnDiagnosticPreviewEnabled,isLearnIntegrationPreviewEnabled,isLearnListeningV13PreviewEnabled,isLearnPilotPreviewEnabled,isLearnProgressionPreviewEnabled,isLearnV19AudioPreviewEnabled,isLearnReadingV16PreviewEnabled,isLearnAssessmentV17PreviewEnabled,isLearnDictationV14PreviewEnabled} from './pilot-preview';
 import {renderLearnFlowNav} from './flow-nav';
+import './auth';
+import type {LearnUser} from './auth';
+import {learnSupabase} from './supabase-client';
+import type {Subscription} from '@supabase/supabase-js';
 declare const __2T_PUBLIC_BUILD__: boolean;
 const labels={en:{name:'Inglês',native:'English'},ru:{name:'Russo',native:'Русский'}};
 @customElement('learn-page')
@@ -35,10 +39,33 @@ export class LearnPage extends LightElement {
   @state() private loading=true;
   @state() private storageError=false;
   @state() private contentError=false;
+  @state() private user?:LearnUser;
+  @state() private authLoading=true;
+  @state() private authError='';
+  private authSubscription?:Subscription;
   private generation=0;
   private previousActivity='';
-  protected updated(changes:PropertyValues){const activityChanged=changes.has('activity'),c5Activities=['integration','daily','dashboard'];const entersC5=this.isIntegrationPreviewEnabled()&&c5Activities.includes(this.activity),leavesC5=this.isIntegrationPreviewEnabled()&&c5Activities.includes(this.previousActivity);if(changes.has('language')||changes.has('invalid')||activityChanged&&(this.activity.startsWith('pilot-')||this.previousActivity.startsWith('pilot-')||this.activity==='diagnostic'||this.previousActivity==='diagnostic'||this.activity==='reviews'||this.previousActivity==='reviews'||this.activity==='listening-v13'||this.previousActivity==='listening-v13'||this.activity==='dictation-v14'||this.previousActivity==='dictation-v14'||this.activity==='progression'||this.previousActivity==='progression'||entersC5||leavesC5))void this.load();if(activityChanged)this.previousActivity=this.activity}
-  disconnectedCallback(){this.generation++;super.disconnectedCallback()}
+  connectedCallback(){super.connectedCallback();void this.checkAuth()}
+  protected updated(changes:PropertyValues){const activityChanged=changes.has('activity'),c5Activities=['integration','daily','dashboard'];const entersC5=this.isIntegrationPreviewEnabled()&&c5Activities.includes(this.activity),leavesC5=this.isIntegrationPreviewEnabled()&&c5Activities.includes(this.previousActivity);if((changes.has('language')||changes.has('invalid')||activityChanged&&(this.activity.startsWith('pilot-')||this.previousActivity.startsWith('pilot-')||this.activity==='diagnostic'||this.previousActivity==='diagnostic'||this.activity==='reviews'||this.previousActivity==='reviews'||this.activity==='listening-v13'||this.previousActivity==='listening-v13'||this.activity==='dictation-v14'||this.previousActivity==='dictation-v14'||this.activity==='progression'||this.previousActivity==='progression'||entersC5||leavesC5))&&this.user)void this.load();if(activityChanged)this.previousActivity=this.activity}
+  disconnectedCallback(){this.generation++;this.authSubscription?.unsubscribe();this.authSubscription=undefined;super.disconnectedCallback()}
+  private async checkAuth(){
+    this.authLoading=true;this.authError='';
+    try{
+      const supabase=await learnSupabase();
+      const {data:{session},error:sessionError}=await supabase.auth.getSession();
+      if(sessionError)throw sessionError;
+      if(session){const {data:{user},error}=await supabase.auth.getUser();if(error)throw error;if(user)this.user={id:user.id,username:String(user.app_metadata.learn_display_username||user.app_metadata.learn_username||'')};}
+      const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,session)=>{
+        if(session?.user)this.user={id:session.user.id,username:String(session.user.app_metadata.learn_display_username||session.user.app_metadata.learn_username||'')};
+        else this.user=undefined;
+      });
+      this.authSubscription?.unsubscribe();this.authSubscription=subscription;
+    }
+    catch{this.user=undefined;this.authError='Não foi possível conectar ao serviço de contas do Learn. Tente novamente.'}
+    finally{this.authLoading=false;if(this.user)void this.load()}
+  }
+  private authenticated(user:LearnUser){this.user=user;this.authError='';void this.load()}
+  private async signOut(){try{const supabase=await learnSupabase();await supabase.auth.signOut({scope:'local'})}catch{this.authError='Não foi possível encerrar a sessão. Tente novamente.'}finally{this.user=undefined;this.data=undefined}}
   private async load(){
     const generation=++this.generation;
     this.data=undefined;this.storageError=false;this.contentError=false;this.loading=true;
@@ -61,6 +88,8 @@ export class LearnPage extends LightElement {
   private pilotId(){return this.language==='ru'?'ru-pilot-directions-01':'en-pilot-introductions-01';}
   private async refreshProgress(){const generation=this.generation;try{const data=await snapshot();if(generation===this.generation&&this.isConnected)this.data=data}catch{if(generation===this.generation&&this.isConnected)this.storageError=true}}
   render(){
+    if(this.authLoading)return html`<section class="learn-message" role="status"><h1>2T Learn</h1><p>Verificando seu acesso…</p></section>`;
+    if(!this.user)return html`<learn-auth .externalError=${this.authError} .onSuccess=${(user:LearnUser)=>this.authenticated(user)} .onRetry=${()=>this.checkAuth()}></learn-auth>`;
     if(this.invalid)return html`<section class="learn-message"><h1>Página do Learn não encontrada</h1><p>Escolha Inglês ou Russo para continuar.</p><a class="button" href="#/learn">Selecionar idioma</a></section>`;
     if(this.activity==='pilot-c1'||this.activity==='pilot-c2')return this.isPilotPreviewEnabled()?html`<article class="learn-page learn-page--activity learn-page--pilot"><learn-pilot-player .language=${this.language as Language} .pilotId=${this.pilotId()}></learn-pilot-player></article>`:html`<section class="learn-message" role="status"><h1>Prévia indisponível</h1><p>Esta aula só abre em uma prévia controlada do Learn.</p><a class="button" href=${`#/learn/${this.language==='ru'?'ru':'en'}`}>Voltar ao ${this.language==='ru'?'Russo':'Inglês'}</a></section>`;
     if(this.activity==='diagnostic')return this.isDiagnosticPreviewEnabled()?html`<article class="learn-page learn-page--activity learn-page--diagnostic"><learn-diagnostic-player .language=${this.language as Language}></learn-diagnostic-player></article>`:html`<section class="learn-message" role="status"><h1>Prévia indisponível</h1><p>O diagnóstico só abre em localhost com a flag de prévia específica.</p><a class="button" href=${`#/learn/${this.language==='ru'?'ru':'en'}`}>Voltar ao ${this.language==='ru'?'Russo':'Inglês'}</a></section>`;
@@ -86,6 +115,7 @@ export class LearnPage extends LightElement {
     if(this.activity==='dashboard'&&this.isIntegrationPreviewEnabled())return !this.data||!this.catalog?html`<article class="learn-page learn-page--activity"><p role="status" class="learn-message">${this.loading?'Carregando acompanhamento local…':'O catálogo não está disponível. Seu histórico foi preservado.'}</p></article>`:html`<article class="learn-page learn-page--activity"><nav class="learn-internal"><a href=${`#/learn/${this.language}`}>Voltar às áreas de ${this.language==='ru'?'Russo':'Inglês'}</a><a href=${`#/learn/${this.language}/integration`}>Percurso integrado</a></nav>${renderLearnFlowNav(this.language as Language,'dashboard')}<learn-integration-evidence .language=${this.language as Language} .progress=${this.data}></learn-integration-evidence><learn-advanced mode="dashboard" .language=${this.language as Language} .catalog=${this.catalog} .progress=${this.data}></learn-advanced></article>`;
     const language=this.language as Language,label=labels[language];
     return html`<article class=${`learn-page ${label?"learn-page--language":"learn-page--index"} ${this.activity?"learn-page--activity":"learn-page--hub"}`}>
+      <div class="learn-account" role="group" aria-label="Conta do Learn"><span>Conectado como <strong>${this.user.username}</strong></span><button class="button button-ghost" type="button" @click=${()=>this.signOut()}>Sair</button></div>
       ${label?html`<header class="learn-hero learn-hero--minimal">
         <div class="learn-hero__copy">
           <span class="learn-hero__topline">LEARN / ${language.toUpperCase()}</span>

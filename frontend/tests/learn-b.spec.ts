@@ -1,4 +1,4 @@
-import {test,expect,type Page} from '@playwright/test';
+import {test,expect,type Page} from './learn-test';
 import {readFileSync} from 'node:fs';
 import {validateCurriculum,type Curriculum} from '../src/learn/content';
 const catalogs=Object.fromEntries(['en','ru'].map(l=>[l,JSON.parse(readFileSync(`frontend/public/learn/${l}.json`,'utf8')) as Curriculum]));

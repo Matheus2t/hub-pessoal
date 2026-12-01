@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from './learn-test';
 import {readFileSync} from 'node:fs';
 import type {Exercise} from '../src/learn/content';
 import {serveBuiltSite} from './helpers/serve-built-site';

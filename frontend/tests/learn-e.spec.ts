@@ -1,4 +1,4 @@
-import {test,expect,type Page} from '@playwright/test';import {answerLanguage,type Exercise} from '../src/learn/content';import {buildSync} from 'esbuild';
+import {test,expect,type Page} from './learn-test';import {answerLanguage,type Exercise} from '../src/learn/content';import {buildSync} from 'esbuild';
 async function store(page:Page){const code=buildSync({entryPoints:['frontend/src/learn/storage.ts'],bundle:true,format:'iife',globalName:'LearnE',write:false}).outputFiles[0].text;await page.route('**/learn-e-store.js',r=>r.fulfill({contentType:'application/javascript',body:code}));await page.addScriptTag({url:'/learn-e-store.js'});}
 async function openDailySettings(page:Page){const details=page.locator('learn-daily details.learn-prose');if(!(await details.evaluate(element=>(element as HTMLDetailsElement).open)))await details.locator('summary').click();}
 test('two tabs submitting one daily attempt keep the persisted grade and truthful feedback',async({page,context})=>{

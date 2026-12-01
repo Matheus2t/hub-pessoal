@@ -3,6 +3,15 @@
 
 **Escopo:** preparar as etapas 3–5 do cronograma. O motor pode começar como **protótipo desativado** com os pilotos revisados internamente; **não habilitar publicamente antes da validação linguística e com aprendizes reais**. O trabalho está dividido para economizar a cota semanal do Codex.
 
+## Atualização de acesso (01/12/2026)
+
+Foi implementado o gate de username/senha usando o Supabase existente. O rollout
+do site ainda depende de concluir PR e deployment. O login nesta etapa não sincroniza
+plano, idioma escolhido nem progresso: esses dados seguem no IndexedDB. As flags e
+restrições pedagógicas de C1–C5 não mudaram. Consulte
+[`learn-username-auth-2026-12-01.md`](learn-username-auth-2026-12-01.md) para
+checkpoint, modelo de segurança, validações e estado de publicação.
+
 ## A. O que já foi decidido e não deve ser rediscutido em código
 
 1. O currículo será organizado por tarefas comunicativas e evidências, não apenas por sequência de questões.

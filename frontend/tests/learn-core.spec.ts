@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from './learn-test';
 import {buildSync} from 'esbuild';
 import {attemptOutcome,evaluateExerciseAnswer,newCard,schedule,evaluateAnswer,summarize,DAY} from '../src/learn/engine';
 import {validateCurriculum} from '../src/learn/content';

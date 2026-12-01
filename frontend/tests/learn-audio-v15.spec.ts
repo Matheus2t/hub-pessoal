@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from './learn-test';
 import {readFileSync} from 'node:fs';
 import {serveBuiltSite} from './helpers/serve-built-site';
 import {parseLearnAudioManifest,audioAvailabilityFor,canAssessLearnAudio,canPlayLearnAudio,safeLearnAudioUrl,type LearnAudioAsset,type LearnAudioPolicy} from '../src/learn/audio-assets';

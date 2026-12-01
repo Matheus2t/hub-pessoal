@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from './learn-test';
 import {serveBuiltSite} from './helpers/serve-built-site';
 import {canPlayLearnAudio,canAssessLearnAudio,type LearnAudioAsset,type LearnAudioPolicy} from '../src/learn/audio-assets';
 import {isLearnV19AudioPreviewEnabled} from '../src/learn/pilot-preview';

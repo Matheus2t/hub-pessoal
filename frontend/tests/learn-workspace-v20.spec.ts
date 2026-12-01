@@ -1,4 +1,4 @@
-import {expect,test} from '@playwright/test';
+import {expect,test} from './learn-test';
 
 const viewportWidths=[320,390,768,1366] as const;
 

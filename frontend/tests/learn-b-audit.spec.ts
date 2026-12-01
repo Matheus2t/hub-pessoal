@@ -1,4 +1,4 @@
-import {test,expect,type Page} from '@playwright/test';
+import {test,expect,type Page} from './learn-test';
 import {buildSync} from 'esbuild';
 import {readFileSync} from 'node:fs';
 import {newCard,schedule,DAY,evaluateAnswer} from '../src/learn/engine';
