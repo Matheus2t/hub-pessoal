@@ -58,7 +58,7 @@ export class FixedIncomePage extends LightElement {
         {id:'empty',title:'Resultado',required:true,available:!r,size:'large',resizable:false},
         {id:'summary',title:'Resultado líquido',essential:true,available:!!r,size:'large'},
         {id:'chart',title:'Evolução do investimento',essential:true,available:!!r,size:'large',role:'chart'},
-        {id:'table',title:'Evolução mensal',available:!!r,size:'large'},
+        {id:'table',title:'Evolução por ano',available:!!r,size:'large'},
         {id:'tools',title:'Mais opções',size:'large'}
       ]}>
         <section slot="form" class="workspace-panel rf-card rf-simulation" aria-labelledby="rf-simulation">
@@ -99,7 +99,7 @@ export class FixedIncomePage extends LightElement {
       `:nothing}
         </section>
 
-        <section slot="table" class="workspace-panel rf-card rf-evolution-panel" aria-label="Evolução mensal">
+        <section slot="table" class="workspace-panel rf-card rf-evolution-panel" aria-label="Evolução por ano">
           ${r?html`<fixed-income-evolution .projection=${r}></fixed-income-evolution>`:nothing}
         </section>
 
