@@ -66,7 +66,7 @@ test('amortization saves interest and allows payment versus term', async ({ page
   await tool.getByLabel('Mês da amortização única').fill('1');
   await tool.getByRole('button',{name:'Simular amortização'}).click();
   await expect(tool.locator('.metric-card').nth(1)).toContainText('6 meses');
-  await tool.getByLabel('Aplicar extra para').selectOption('payment');
+  await tool.getByLabel('Usar antecipação para').selectOption('payment');
   await tool.getByRole('button',{name:'Simular amortização'}).click();
   await expect(tool.locator('.metric-card').nth(1)).toContainText('0 meses');
 });
