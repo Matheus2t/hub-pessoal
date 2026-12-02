@@ -1,4 +1,4 @@
-# 2T Mente — estado operacional da nuvem
+# 2T Obsidian — estado operacional da nuvem
 
 Atualizado em 2026-11-19. Este documento descreve o comportamento implantado; não é um
 plano para criar outro projeto nem para reconfigurar recursos existentes.
@@ -27,8 +27,8 @@ dos documentos. As linhas e os arquivos atuais são públicos por decisão do pr
 O projeto correto é `matheus2t`, associado a `matheus2t.com.br`. As variáveis de produção
 necessárias são `MIND_CLOUD_ENABLED`, `MIND_SUPABASE_URL` e
 `MIND_SUPABASE_PUBLISHABLE_KEY`. A publishable key é pública e pode estar no bundle; a
-`service_role` e senhas nunca podem estar presentes no frontend. A build habilita a Mente
-Cloud somente com flag, origem Supabase HTTPS exata e prefixo de publishable key válidos.
+`service_role` e senhas nunca podem estar presentes no frontend. A build habilita a 2T
+Obsidian Cloud somente com flag, origem Supabase HTTPS exata e prefixo de publishable key válidos.
 
 O HTML gerado permite essa origem exata em `connect-src` e `frame-src`; a build pública também
 omite o modo IndexedDB. Se a configuração cloud faltar, a biblioteca pública falha fechada e

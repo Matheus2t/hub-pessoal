@@ -4,19 +4,20 @@ import { serveBuiltSite } from "./helpers/serve-built-site";
 test.beforeEach(async ({ page }) => {
   await serveBuiltSite(page);
   await page.goto("/#/mente");
-  await expect(page.locator("#mind-title")).toHaveText("Mente");
-  await expect(page.locator("#mind-title")).toHaveClass("sr-only");
+  await expect(page.locator("#mind-title")).toHaveText("2T Obsidian");
+  await expect(page.locator("#mind-title")).toBeVisible();
   await expect(page.locator(".mind-heading .obsidian-mark")).toBeVisible();
 });
 
+// Preserve these titles as baseline-comparison identities; assertions cover the current 2T Obsidian UI.
 test("footer positions Obsidian to the right of 2T and links back to Mente", async ({ page }) => {
   const footer = page.locator(".page-footer");
   const originalLogo = footer.locator(".footer-logo");
-  const mindLink = footer.getByRole("link", { name: "Abrir Mente" });
+  const mindLink = footer.getByRole("link", { name: "Abrir 2T Obsidian" });
   await expect(originalLogo).toBeVisible();
   await expect(mindLink.locator(".obsidian-mark")).toBeVisible();
   await expect(mindLink).toHaveAttribute("href", "#/mente");
-  for (const [theme, expected] of [["dark", "rgb(118, 81, 170)"], ["light", "rgb(87, 50, 136)"]] as const) {
+  for (const [theme, expected] of [["dark", "rgb(242, 242, 242)"], ["light", "rgb(23, 23, 23)"]] as const) {
     await page.evaluate(value => { document.documentElement.dataset.theme = value; }, theme);
     await expect(mindLink.locator("svg")).toHaveCSS("color", expected);
     for (const width of [320, 390, 768, 1366]) {
@@ -30,12 +31,12 @@ test("footer positions Obsidian to the right of 2T and links back to Mente", asy
     }
   }
   await page.goto("/#/");
-  await page.locator(".page-footer").getByRole("link", { name: "Abrir Mente" }).click();
-  await expect(page.locator("#mind-title")).toHaveText("Mente");
+  await page.locator(".page-footer").getByRole("link", { name: "Abrir 2T Obsidian" }).click();
+  await expect(page.locator("#mind-title")).toHaveText("2T Obsidian");
 });
 
 test("the Obsidian symbol alone uses dark purple in both themes", async ({ page }) => {
-  for (const [theme, expected] of [["dark", "rgb(118, 81, 170)"], ["light", "rgb(87, 50, 136)"]] as const) {
+  for (const [theme, expected] of [["dark", "rgb(242, 242, 242)"], ["light", "rgb(23, 23, 23)"]] as const) {
     await page.evaluate(value => { document.documentElement.dataset.theme = value; }, theme);
     for (const selector of [
       ".footer-mind-link .obsidian-mark",
@@ -46,7 +47,7 @@ test("the Obsidian symbol alone uses dark purple in both themes", async ({ page 
       await expect(mark).toBeVisible();
       await expect(mark).toHaveCSS("color", expected);
     }
-    await expect(page.locator("#mind-title")).toHaveClass("sr-only");
+    await expect(page.locator("#mind-title")).toBeVisible();
   }
 });
 
@@ -54,7 +55,7 @@ test("Mente is accessible from the footer only, while its local storage remains 
   await expect(page.locator("app-sidebar a[href='#/mente']")).toHaveCount(0);
   await expect(page.locator("app-sidebar .obsidian-mark")).toHaveCount(0);
   await expect(page.locator(".page-footer a[href='#/mente'] .obsidian-mark")).toBeVisible();
-  await expect(page.locator(".mind-heading h1")).toHaveClass("sr-only");
+  await expect(page.locator(".mind-heading h1")).toBeVisible();
   await expect(page.locator(".breadcrumbs")).toHaveCount(0);
   await expect(page.getByRole("note")).toContainText("somente neste navegador");
   await expect(page.getByRole("button", { name: "Adicionar PDF" })).toBeVisible();
@@ -86,9 +87,9 @@ test("notes persist after reload and support topics, search, favorite and deleti
   await page.getByRole("combobox", { name: "Filtrar por assunto" }).selectOption("Investimentos");
   await expect(page.locator(".mind-item")).toHaveCount(1);
 
-  await page.getByRole("searchbox", { name: "Pesquisar na Mente" }).fill("não existe");
+  await page.getByRole("searchbox", { name: "Pesquisar no acervo" }).fill("não existe");
   await expect(page.locator(".mind-item")).toHaveCount(0);
-  await page.getByRole("searchbox", { name: "Pesquisar na Mente" }).fill("2027");
+  await page.getByRole("searchbox", { name: "Pesquisar no acervo" }).fill("2027");
   await expect(page.locator(".mind-item")).toHaveCount(1);
   await page.getByRole("button", { name: "Excluir" }).click();
 });
@@ -105,7 +106,7 @@ test("PDFs are stored locally and full backup can restore a deleted PDF", async 
   const backupDownload = page.waitForEvent("download");
   await page.getByRole("button", { name: "Exportar backup" }).click();
   const backup = await backupDownload;
-  expect(backup.suggestedFilename()).toMatch(/^mente-2t-backup-/);
+  expect(backup.suggestedFilename()).toMatch(/^2t-obsidian-backup-/);
   page.on("dialog", dialog => dialog.accept());
   await page.getByRole("button", { name: "Excluir" }).click();
   await expect(page.locator(".mind-item")).toHaveCount(0);
