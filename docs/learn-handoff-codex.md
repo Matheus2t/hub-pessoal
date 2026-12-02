@@ -28,16 +28,21 @@ no build publicado. A migration
 restringe preferências à conta autenticada. Planos montados, tentativas e histórico
 continuam no IndexedDB local.
 
-Na última consulta, CI de build, conteúdo/readiness, integração local,
-mobile/acessibilidade e teclado fonético estava verde. O comparativo Playwright
-amplo `46916890632` seguia `in_progress`; sem resultado final confirmado. Os testes
-locais direcionados passaram: `learn-d` 17/17, mobile + E 14/14 e C5 4/4, além de
-build, auditoria e readiness. A checagem de assets em produção não substitui teste
-visual ou jornada autenticada. A automação de navegador falhou com `GetCursorPos:
-access denied`; nenhum login real foi criado ou usado. O histórico da validação
-anterior de auth/regressão está registrado em
-[`learn-development.md`](learn-development.md); não confundir seus resultados com
-o comparativo amplo ainda pendente do PR #301.
+CI de build, conteúdo/readiness, integração local, mobile/acessibilidade e
+teclado fonético passou. O comparativo amplo `46916890632` terminou `failure`:
+154 falhas na base, 152 no candidato, 3 novas e 5 resolvidas. O candidato estava no
+branch antigo `55d332b`; seu `extended-finance.spec.ts` divergia da revisão base
+`8c63377` e do merge `41de464`. O PR #301 não alterou arquivos de Finanças. Os três
+cenários com a versão atual dos testes, executados no domínio de produção, passaram
+3/3. Registre o gate como falho por incompatibilidade de revisão do candidato, sem
+classificá-lo como regressão confirmada no código publicado. Os testes locais
+direcionados do Learn passaram: `learn-d` 17/17, mobile + E 14/14 e C5 4/4, além de
+build, auditoria e readiness.
+
+A checagem de assets em produção não substitui teste visual ou jornada autenticada.
+A automação de navegador falhou com `GetCursorPos: access denied`; nenhum login
+real foi criado ou usado. O histórico da validação anterior de auth/regressão está
+registrado em [`learn-development.md`](learn-development.md).
 
 Limites de atualidade e progressão seguem em
 [`learn-daily-plan-2026-12-02.md`](learn-daily-plan-2026-12-02.md).
