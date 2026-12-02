@@ -892,3 +892,65 @@ fixed-income-page.fixed-workspace { display:block; max-width:100%; overflow-x:cl
     transition:none;
   }
 }
+
+
+/* Finish the tool controls with a balanced desktop row and quiet actions. */
+.fixed-workspace .rf-extra-tools .rf-tool-drawer > fixed-income-tools > .rf-tool-equivalent {
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:end;
+  column-gap:16px;
+}
+.fixed-workspace .rf-extra-tools .rf-tool-equivalent > .rf-tool-inner-title,
+.fixed-workspace .rf-extra-tools .rf-tool-equivalent > .rf-note,
+.fixed-workspace .rf-extra-tools .rf-tool-equivalent > .rf-equivalence-result,
+.fixed-workspace .rf-extra-tools .rf-tool-equivalent > .rf-tool-method {
+  grid-column:1 / -1;
+}
+.fixed-workspace .rf-extra-tools .rf-tool-equivalent > label {
+  grid-column:1;
+  width:100%;
+  max-width:none;
+  margin:0;
+}
+.fixed-workspace .rf-extra-tools .rf-tool-equivalent > button {
+  grid-column:2;
+  align-self:end;
+  margin:0 0 1px;
+  white-space:nowrap;
+}
+.fixed-workspace .rf-extra-tools .comparison-workspace .rf-comparison-actions > .button,
+.fixed-workspace .rf-extra-tools .comparison-workspace .rf-scenario .rf-section-header > .button {
+  min-height:40px;
+  padding:9px 14px;
+  border:1px solid var(--line);
+  border-radius:7px;
+  background:transparent;
+  color:var(--text);
+  font-size:12px;
+  font-weight:600;
+  transition:background-color .15s ease,border-color .15s ease,color .15s ease;
+}
+.fixed-workspace .rf-extra-tools .comparison-workspace .rf-comparison-actions > .button:hover:not(:disabled),
+.fixed-workspace .rf-extra-tools .comparison-workspace .rf-scenario .rf-section-header > .button:hover:not(:disabled) {
+  border-color:var(--text);
+  background:var(--raised);
+}
+.fixed-workspace .rf-extra-tools .comparison-workspace .rf-scenario .rf-section-header > .button:disabled {
+  border-color:var(--line-soft);
+  background:transparent;
+  color:var(--muted);
+  opacity:.8;
+  cursor:not-allowed;
+}
+@media(max-width:700px) {
+  .fixed-workspace .rf-extra-tools .rf-tool-drawer > fixed-income-tools > .rf-tool-equivalent {
+    grid-template-columns:minmax(0,1fr);
+  }
+  .fixed-workspace .rf-extra-tools .rf-tool-equivalent > label,
+  .fixed-workspace .rf-extra-tools .rf-tool-equivalent > button {
+    grid-column:1;
+  }
+  .fixed-workspace .rf-extra-tools .rf-tool-equivalent > button {
+    justify-self:start;
+  }
+}
