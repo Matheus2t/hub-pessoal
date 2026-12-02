@@ -1,4 +1,11 @@
-# 2T Mente — arquitetura em produção
+# 2T Obsidian — arquitetura em produção
+
+## Nome e apresentação
+
+O nome visível da área é **2T Obsidian**. A rota interna `/#/mente`, o banco
+`public.mind_items`, o bucket `mind-pdfs` e o identificador local do IndexedDB são mantidos
+para preservar links e dados existentes. A remoção do recurso de vídeos permanece vigente;
+esta mudança não adiciona player, serviço ou integração de vídeo.
 
 ## Modelo de acesso
 
@@ -60,3 +67,34 @@ indica a pendência, evitando exclusão de um objeto ainda usado.
 - O advisory atual do Supabase também recomenda habilitar a proteção contra senhas vazadas
   no Auth. Essa configuração não foi alterada nesta revisão; verificar no painel antes de
   futuras mudanças de credencial administrativa.
+
+## Redesign 2T Obsidian — 2026-12-01
+
+A página agora usa o mesmo estilo minimalista dos redesigns recentes: título visível, marca
+neutra nos temas claro e escuro, espaçamento maior para leitura e painéis discretos para a
+biblioteca e o leitor. Acima de 1000 px, lista e leitura ficam lado a lado; em telas menores,
+empilham-se. Pesquisa, filtros, edição, favoritos e ações de PDF mantêm seus fluxos.
+
+Arquivos alterados nesta etapa:
+
+- `frontend/src/mind/page.ts`, `frontend/styles/_mind.scss` e
+  `frontend/src/catalog.ts`: identidade e apresentação da página.
+- `frontend/src/components/app-shell.ts`: nome acessível do atalho no rodapé.
+- `frontend/src/mind/cloud-auth.ts` e `frontend/src/mind/store.ts`: mensagens/comentários
+  atualizados; IDs internos e armazenamento preservados.
+- `frontend/tests/mind.spec.ts` e `frontend/tests/mind-cloud.spec.ts`: expectativas de nome,
+  aparência, responsividade e fluxos.
+
+Validações locais, todas sobre o `main` atualizado em `ba7f60f6`:
+
+- build local com TypeScript e SCSS: passou;
+- Playwright local: 8/8 passaram;
+- build cloud com Supabase simulado e Playwright: 14/14 passaram;
+- build público sem cloud: 1/1 teste passou, confirmando que rascunhos locais não aparecem
+  como conteúdo publicado.
+
+**Publicação:** ainda pendente para este redesign. A produção continua no deployment
+`dpl_5TRAvWrJTEhrF5TKvHgbYotP7vHg`, READY e associado ao commit `ba7f60f6`. O próximo passo é
+criar o checkpoint, integrar o branch e fazer deploy explícito; depois, executar o smoke
+anônimo de leitura e PDF em produção. Os testes Playwright locais usam serviços simulados e
+não substituem essa verificação real.

@@ -1,8 +1,14 @@
-# Backup protegido do PostgreSQL de produção da Mente
+# Backup protegido do PostgreSQL de produção do 2T Obsidian
 
 Este procedimento é manual, somente leitura na produção e limitado à branch `main`. O workflow **não executa migrations nem deploy**. Ele cria um dump lógico dos schemas de aplicação, valida uma restauração no Supabase descartável do runner e publica apenas o arquivo criptografado e seu checksum.
 
 Para impedir deploy acidental, `vercel.json` desativa temporariamente o deploy automático da branch `main`. Essa trava deve permanecer até o backup e as validações de restauração serem concluídos; reative-a somente quando houver autorização para publicar.
+
+## Execução de backup/restore confirmada
+
+Em 26/11/2026, o workflow protegido [45879936851](https://github.com/Matheus2t/hub-pessoal/actions/runs/45879936851), no commit `422a51c650a86e2173eff72af105c26dbd7ff8b9`, concluiu com sucesso. Os jobs `backup-restore` e `archive-encrypted-backup` passaram; o primeiro confirmou restauração no Supabase descartável e correspondência dos fingerprints dos dados. O segundo verificou o checksum e criou o [release em rascunho](https://github.com/Matheus2t/hub-pessoal/releases/tag/mind-backup-45879936851), contendo somente o backup cifrado e seu `.sha256`.
+
+Esse resultado comprova a etapa de backup/restauração exigida antes de publicar código. O workflow não executou migrations nem deploy. O relatório agregado da restauração não faz parte do artefato ou da listagem do run; por isso, nenhuma contagem foi copiada para esta documentação. A configuração de deploy continua desligada até o deploy autorizado desta mudança.
 
 ## Escopo e limites
 

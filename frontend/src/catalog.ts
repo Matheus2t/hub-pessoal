@@ -32,7 +32,7 @@ export const tools: Tool[] = [
   { id: 'privateLoan', name: 'Empréstimo privado', category: 'Calculadoras', description: 'Simule o saldo com taxas mensais definidas no contrato.', icon: 'calculator', href: '#/emprestimo-privado' },
 ];
 export const pages: Record<Page, { title: string; section: string }> = {
-  mind: {title:'Mente',section:'Conhecimento'},
+  mind: {title:'2T Obsidian',section:'Conhecimento'},
   games: {title:'Games',section:'Games'},
   call: {title:'Call',section:'Call'},
   sports: {title:'Times',section:'Times'},

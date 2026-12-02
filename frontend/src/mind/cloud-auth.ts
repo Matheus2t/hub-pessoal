@@ -1,4 +1,4 @@
-/** 2T Mente: Supabase GoTrue session. No service-role key or password is stored. */
+/** 2T Obsidian: Supabase GoTrue session. No service-role key or password is stored. */
 declare global {
   var __2T_MIND_SUPABASE_URL__: string | undefined;
   var __2T_MIND_SUPABASE_KEY__: string | undefined;
@@ -27,7 +27,7 @@ function config() {
   const url = new URL(rawUrl);
   if (url.protocol !== "https:" || !/^[a-z0-9-]+\.supabase\.co$/.test(url.hostname) ||
       !key.startsWith("sb_publishable_")) {
-    throw new Error("A configuração administrativa da Mente não está disponível.");
+    throw new Error("A configuração administrativa do 2T Obsidian não está disponível.");
   }
   return { url: url.origin, key };
 }

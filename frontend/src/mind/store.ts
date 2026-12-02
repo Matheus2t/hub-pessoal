@@ -1,5 +1,5 @@
 /**
- * 2T Mente V1: local-first document store.
+ * 2T Obsidian V1: local-first document store.
  * Intentionally no network calls. This is NOT an authenticated or encrypted vault.
  * All items and PDF blobs live in the current browser profile's IndexedDB.
  */
@@ -119,7 +119,7 @@ export async function parseMindBackup(file: File): Promise<MindItem[]> {
   if (!archive || typeof archive !== "object") throw new Error("Arquivo de backup inválido.");
   const data = archive as { format?: unknown; version?: unknown; records?: unknown };
   if (data.format !== "2t-mind" || data.version !== 1 || !Array.isArray(data.records) || data.records.length > 300) {
-    throw new Error("O arquivo não é um backup compatível da Mente 2T.");
+    throw new Error("O arquivo não é um backup compatível do 2T Obsidian.");
   }
   const imported: MindItem[] = [];
   for (const entry of data.records) {

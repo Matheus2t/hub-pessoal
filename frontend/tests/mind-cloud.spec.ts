@@ -157,7 +157,7 @@ test("visitante abre um PDF real de duas páginas com link e mantém a opção e
   await expect(iframe).toBeVisible();
   await page.getByRole("button", { name: "Expandir leitura" }).click();
   await expect(page.locator(".mind-workspace")).toHaveClass(/mind-workspace--pdf-expanded/);
-  await expect(page.getByRole("complementary", { name: "Navegação da Mente" })).toBeHidden();
+  await expect(page.getByRole("complementary", { name: "Navegação do 2T Obsidian" })).toBeHidden();
   for (const theme of ["dark", "light"] as const) {
     await page.evaluate(value => { document.documentElement.dataset.theme = value; }, theme);
     for (const width of [320, 390, 768, 1366, 1920]) {
@@ -173,7 +173,7 @@ test("visitante abre um PDF real de duas páginas com link e mantém a opção e
   if (process.env.MIND_VISUAL_SCREENSHOT_PATH) await page.screenshot({ path: process.env.MIND_VISUAL_SCREENSHOT_PATH, fullPage: true });
   await page.getByRole("button", { name: "Voltar à biblioteca" }).click();
   await expect(page.locator(".mind-workspace")).not.toHaveClass(/mind-workspace--pdf-expanded/);
-  await expect(page.getByRole("complementary", { name: "Navegação da Mente" })).toBeVisible();
+  await expect(page.getByRole("complementary", { name: "Navegação do 2T Obsidian" })).toBeVisible();
   await expect(iframe).toHaveAttribute("src", supabase + "/storage/v1/object/public/mind-pdfs/" + pdf.storage_path);
   await expect(page.getByRole("link", { name: /Abrir no navegador/ })).toHaveAttribute("target", "_blank");
   await expect(page.getByRole("link", { name: /Abrir no navegador/ })).toHaveAttribute("href", supabase + "/storage/v1/object/public/mind-pdfs/" + pdf.storage_path);

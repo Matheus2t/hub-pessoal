@@ -114,7 +114,7 @@ export class AppShell extends LightElement {
           <footer class="page-footer">
             <div class="footer-brand-group">
               <span class="footer-logo"><img src="/2t-logo.webp" width="64" height="26" alt="2T" /></span>
-              <a class="footer-mind-link" href="#/mente" aria-label="Abrir Mente" title="Mente">${obsidianMark}</a>
+              <a class="footer-mind-link" href="#/mente" aria-label="Abrir 2T Obsidian" title="2T Obsidian">${obsidianMark}</a>
             </div>
             <div class="footer-meta">
               <button type="button" class="footer-calendar-trigger" aria-label="Abrir calendário de feriados" title="Calendário de feriados" aria-haspopup="dialog" @click=${this.openCalendar}>${icon("calendar")}</button>
