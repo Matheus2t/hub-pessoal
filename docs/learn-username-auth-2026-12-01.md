@@ -15,6 +15,17 @@ números, hífen e sublinhado. A senha aceita de 8 a 128 caracteres. O endereço
 e-mail técnico usado internamente pelo Supabase é derivado do username e não é
 exibido nem solicitado à pessoa.
 
+## Refinamento visual (01/12/2026)
+
+Após revisar a tela publicada, removi o fundo, a borda e a sombra do cartão,
+reduzi a largura máxima do formulário para 360 px, tirei a apresentação e o
+rodapé repetidos e transformei a troca para cadastro em uma ação textual. As
+instruções de username e senha aparecem junto aos campos somente no cadastro.
+Labels, foco visível, feedback de erro e fluxo de autenticação foram preservados.
+
+Arquivos: `frontend/src/learn/auth.ts`, `frontend/styles/_learn.scss` e
+`frontend/tests/learn-auth.spec.ts`.
+
 ## Proteções e limites
 
 - O frontend nunca recebe a chave administrativa. `/api/learn/auth-config` só
@@ -79,10 +90,17 @@ exibido nem solicitado à pessoa.
   interceptado por mocks; nenhum usuário real foi criado. `/api/learn/auth-config`
   respondeu 200 com `Cache-Control: no-store`, a página respondeu 200 e um POST
   de cadastro com username inválido foi rejeitado com 422 antes de gravar conta.
+- Depois do refinamento, Playwright passou 5/5 localmente e 5/5 no domínio de
+  produção com a autenticação simulada. A verificação em 320 px cobre login e
+  cadastro; capturas desktop/mobile foram inspecionadas visualmente.
 - Workflows Learn no GitHub passaram: homologação integrada, segurança pública,
   mobile/acessibilidade, teclado fonético, auditoria dos 474 exercícios,
   avaliação V17 e conciliação documental V18. O workflow geral de build também
-  passou na repetição. A auditoria de calculadoras estendidas continuou falhando
+  passou na repetição. No PR visual, homologação integrada, teclado fonético e
+  auditoria mobile passaram; o build geral passou depois de repetir um teste
+  flakey de diálogo da Mente. O comparativo completo de navegador
+  baseline/candidate ainda estava em execução quando este handoff foi preparado.
+  A auditoria de calculadoras estendidas continuou falhando
   em três casos financeiros (timeout, seletor ambíguo e gráfico não visível), em
   arquivos fora do escopo desta mudança.
 - `npm audit` durante a instalação da dependência do Supabase: 0 vulnerabilidades.
@@ -98,6 +116,11 @@ validação de recuperação de conta.
 - PR #287 foi integrado por squash no commit `b81cef0d7c817de388ad7e6df7634845374f3ac6`.
 - Deployment Vercel `dpl_EyBzRKPvGuGhXMwiiccCbe2vtwWK`: `READY`, domínio
   `https://matheus2t.com.br/#/learn`, fonte no commit integrado acima.
+- Checkpoint anterior ao refinamento: `checkpoint/learn-login-before-minimal-20261201`,
+  commit `600437dfbb8a28781fc4ecd5085764260d232166`.
+- PR #289 foi integrado por squash no commit `4238db5503bc0ce3557573203a583d0328200d3d`.
+  Deployment Vercel `dpl_AFYrG8qXFXMzhWsC2fyau74AgERs`: `READY`, com alias
+  `matheus2t.com.br` e fonte no commit integrado.
 - O deployment público anterior ao login era `dpl_EBas3ChKSZbHmgeiEq6a1N4VM3B5`,
   commit `b817ed986f6880def05d5af71a92638dabafd150`. A branch checkpoint continua
   preservada para referência; rollback deve ser feito pelo deployment anterior

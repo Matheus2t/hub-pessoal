@@ -5,10 +5,11 @@
 
 ## Atualização de acesso (01/12/2026)
 
-O gate de username/senha usando o Supabase existente foi publicado e verificado
-em `https://matheus2t.com.br/#/learn` pelo PR #287 (`b81cef0`). O login nesta etapa
-não sincroniza plano, idioma escolhido nem progresso: esses dados seguem no
-IndexedDB. As flags e restrições pedagógicas de C1–C5 não mudaram. Consulte
+O gate de username/senha usando o Supabase existente e seu refinamento visual
+minimalista foram publicados e verificados em `https://matheus2t.com.br/#/learn`
+pelos PRs #287 e #289 (`4238db5`). O login nesta etapa não sincroniza plano,
+idioma escolhido nem progresso: esses dados seguem no IndexedDB. As flags e
+restrições pedagógicas de C1–C5 não mudaram. Consulte
 [`learn-username-auth-2026-12-01.md`](learn-username-auth-2026-12-01.md) para
 checkpoint, modelo de segurança, validações de produção, limitações e próximos passos.
 

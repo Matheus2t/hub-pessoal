@@ -2,10 +2,11 @@
 
 ## Estado mais recente — conta por username (01/12/2026)
 
-Login/cadastro do Learn por username e senha publicado e verificado no domínio
-oficial via PR #287, commit `b81cef0`. Pré-visualizações Vercel continuam
-desativadas para o Supabase de produção; o progresso segue local. Detalhes de
-segurança, migração, testes e deployment:
+Login/cadastro por username e senha, com formulário minimalista, publicado e
+verificado no domínio oficial pelos PRs #287 e #289; código visual no commit
+`4238db5`. Pré-visualizações Vercel continuam desativadas para o Supabase de
+produção; o progresso segue local. Detalhes de segurança, checkpoint, testes e
+deployment:
 [`learn-username-auth-2026-12-01.md`](learn-username-auth-2026-12-01.md).
 
 Publicado em **01/11/2026**, domínio oficial **https://matheus2t.com.br/#/learn**.
