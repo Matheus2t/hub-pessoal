@@ -59,7 +59,7 @@ test('amortization saves interest and allows payment versus term', async ({ page
   await tool.getByRole('group',{name:'Prazo informado em'}).getByRole('button',{name:'Meses',exact:true}).click();
   await tool.getByLabel('Prazo restante').fill('12');
   const optionalSummary = tool.locator('details.extended-advanced summary');
-  await expect(optionalSummary).toContainText('sem valor único');
+  await expect(optionalSummary).toContainText('nenhum pagamento único');
   await optionalSummary.click();
   await expect(tool.getByLabel('Valor de amortização única', {exact:true})).toHaveValue('0');
   await tool.getByLabel('Valor de amortização única', {exact:true}).fill('600');
@@ -114,7 +114,7 @@ for (const width of [390,1366]) {
 }
 
 
-test('finance chart polish keeps keyboard, period filters and negative-value axis',async({page})=>{
+test('interest chart remains interactive and retirement results stay minimal',async({page})=>{
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
  await page.setViewportSize({width:390,height:860});
  // O servidor estático do CI não executa o FastAPI de juros simples.
@@ -139,12 +139,8 @@ test('finance chart polish keeps keyboard, period filters and negative-value axi
  await page.goto('/#/aposentadoria');
  const calculator=page.locator('extended-finance-calculator');
  await calculator.getByRole('button',{name:'Projetar aposentadoria'}).click();
- const graph=calculator.locator('.extended-chart-terminal');
- await expect(graph.locator('.extended-chart-top')).toBeVisible();
- await expect(graph.locator('.extended-chart-point')).toHaveCount(2);
- await graph.getByRole('slider',{name:'Período exibido no gráfico'}).focus();
- await page.keyboard.press('Home');
- await expect(graph.locator('.extended-chart-current')).toContainText('R$');
+ await expect(calculator.locator('.metric-card').first()).toBeVisible();
+ await expect(calculator.locator('.extended-chart-terminal')).toHaveCount(0);
  for (const theme of ['dark','light']) {
    await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);
    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
