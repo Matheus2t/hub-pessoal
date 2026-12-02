@@ -61,8 +61,8 @@ test('amortization saves interest and allows payment versus term', async ({ page
   const optionalSummary = tool.locator('details.extended-advanced summary');
   await expect(optionalSummary).toContainText('nenhum pagamento único');
   await optionalSummary.click();
-  await expect(tool.getByLabel('Valor de amortização única', {exact:true})).toHaveValue('0');
-  await tool.getByLabel('Valor de amortização única', {exact:true}).fill('600');
+  await expect(tool.getByLabel('Pagamento único para antecipar', {exact:true})).toHaveValue('0');
+  await tool.getByLabel('Pagamento único para antecipar', {exact:true}).fill('600');
   await tool.getByLabel('Mês da amortização única').fill('1');
   await tool.getByRole('button',{name:'Simular amortização'}).click();
   await expect(tool.locator('.metric-card').nth(1)).toContainText('6 meses');
