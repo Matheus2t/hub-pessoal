@@ -56,7 +56,8 @@ export class ArcadeWords extends LightElement {
   @state() private difficulty=0;
   @state() private answer:TermoEntry=WORD_BANK[0][0];
   @state() private guesses:string[]=[];
-  @state() private input="";
+  @state() private input="     ";
+  @state() private cursor=0;
   @state() private states:CellState[][]=[];
   @state() private status:"playing"|"won"|"lost"="playing";
   @state() private hintOpen=false;
@@ -72,16 +73,27 @@ export class ArcadeWords extends LightElement {
     if(!available.length)this.used.clear();
     this.answer=pick(available.length?available:WORD_BANK[this.difficulty]);
     this.used.add(this.answer.word);
-    this.guesses=[];this.states=[];this.input="";this.status="playing";this.message="";
+    this.guesses=[];this.states=[];this.input="     ";this.cursor=0;this.status="playing";this.message="";
     this.hintOpen=false;
   }
   private switchLevel(value:number){this.difficulty=value;this.used.clear();this.restart();}
   private notify(message:string){this.message=message;clearTimeout(this.noteTimer);this.noteTimer=setTimeout(()=>{this.message="";},2200);}
   private key(char:string){
     if(this.status!=="playing")return;
-    if(char==="BACKSPACE"){this.input=this.input.slice(0,-1);return;}
+    if(char==="BACKSPACE"){
+      const letters=this.input.padEnd(5," ").slice(0,5).split("");
+      let index=this.cursor;
+      if(letters[index]===" "&&index>0)index--;
+      letters[index]=" ";this.cursor=index;this.input=letters.join("");return;
+    }
     if(char==="ENTER"){this.submit();return;}
-    if(/^[A-Z]$/.test(char)&&this.input.length<5)this.input+=char;
+    if(/^[A-Z]$/.test(char)){
+      const letters=this.input.padEnd(5," ").slice(0,5).split("");
+      if(!letters.includes(" ")){this.notify("Confirme a palavra ou apague uma letra.");return;}
+      letters[this.cursor]=char;this.input=letters.join("");
+      let next=-1;for(let offset=1;offset<=5;offset++){const candidate=(this.cursor+offset)%5;if(letters[candidate]===" "){next=candidate;break;}}
+      this.cursor=next<0?this.cursor:next;
+    }
   }
   private onKey=(e:KeyboardEvent)=>{
     if(e.ctrlKey||e.altKey||e.metaKey||(e.target as HTMLElement|null)?.closest("input,textarea,select,[contenteditable=true]"))return;
@@ -91,7 +103,7 @@ export class ArcadeWords extends LightElement {
     }
   };
   private submit(){
-    if(this.input.length!==5){this.notify("Digite uma palavra de cinco letras.");return;}
+    if(this.input.length!==5||!/^[A-Z]{5}$/.test(this.input)){this.notify("Preencha as cinco posições da palavra.");return;}
     const current=this.input, feedback=evaluateTermo(this.answer.word,current);
     this.guesses=[...this.guesses,current];this.states=[...this.states,feedback];this.input="";
     if(current===this.answer.word){this.status="won";this.saveResult(true);}
@@ -125,15 +137,18 @@ export class ArcadeWords extends LightElement {
         <div class="termo-score"><span>Vitórias <strong>${this.record.wins}</strong></span><span>Sequência <strong>${this.record.streak}</strong></span></div>
       </div>
       <div class="termo-play">
+        <p class="termo-position-help">Clique em qualquer casa da linha para escolher onde digitar.</p>
         <div class="termo-board" role="grid" aria-label="Seis tentativas de cinco letras">
           ${Array.from({length:6},(_,row)=>html`<div class="termo-row" role="row">
             ${Array.from({length:5},(_,col)=>{
-              const letter=this.guesses[row]?.[col]||(row===this.guesses.length&&this.status==="playing"?this.input[col]:"")||"";
+              const current=this.input[col];
+              const letter=this.guesses[row]?.[col]||(row===this.guesses.length&&this.status==="playing"&&current!==" "?current:"")||"";
               const feedback=this.states[row]?.[col];
               const stateClass=feedback?"is-"+feedback:letter?"is-filled":"";
               const description=feedback?", "+(feedback==="correct"?"posição correta":feedback==="present"?"posição diferente":"não está na palavra"):"";
-              return html`<div role="gridcell" class=${"termo-cell "+stateClass+(row===this.guesses.length&&this.status==="playing"?" is-current":"")}
-                aria-label=${"Linha "+(row+1)+", letra "+(col+1)+": "+(letter||"vazio")+description}>${letter}</div>`;
+              return html`<button type="button" role="gridcell" class=${"termo-cell "+stateClass+(row===this.guesses.length&&this.status==="playing"?" is-current":"")}
+                aria-label=${"Linha "+(row+1)+", posição "+(col+1)+": "+(letter||"vazio")+description} aria-pressed=${row===this.guesses.length&&col===this.cursor&&this.status==="playing"}
+                ?disabled=${row!==this.guesses.length||this.status!=="playing"} @click=${()=>this.cursor=col}>${letter}</button>`;
             })}
           </div>`)}
         </div>

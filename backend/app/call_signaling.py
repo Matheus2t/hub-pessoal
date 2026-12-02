@@ -27,6 +27,7 @@ from .call_channel_store import ChannelDefinition, ChannelStore, ChannelUnavaila
 from .call_channel_auth import PROOF_SECONDS, REFRESH_SECONDS, hash_password, issue_proof, valid_password, valid_proof
 from .call_boundary import CallBoundary, https_origin
 from .call_turn import CloudflareTurn, TurnUnavailable
+from .call_pong import install_pong_route
 
 
 class CallSettings(BaseSettings):
@@ -742,6 +743,7 @@ def create_app(settings: CallSettings | None = None, clock=time.time, *, fronten
                        allow_credentials=False, allow_methods=["GET"], allow_headers=[])
     app.add_middleware(CallBoundary, public_origin=config.public_origin, proxy_mode=config.proxy_mode)
     app.state.rooms = rooms
+    install_pong_route(app, config.allowed_origins)
     boot, started = secrets.token_hex(8), time.monotonic()
 
     @app.get("/call/health")

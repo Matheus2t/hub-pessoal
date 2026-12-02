@@ -3,6 +3,7 @@ import { test, expect } from "@playwright/test";
 test("Catálogo lista os dez jogos", async ({ page }) => {
   await page.goto("/#/games");
   await expect(page.locator(".arcade-tile")).toHaveCount(10);
+  await expect(page.locator(".arcade-hub-heading p")).toHaveCount(0);
   await page.getByRole("link", { name: "Jogar Sudoku" }).click();
   await expect(page.locator("arcade-sudoku .arcade-sudoku .sudoku-cell")).toHaveCount(81);
 });
@@ -28,6 +29,10 @@ for(const width of [320,390,768,1024,1366,1920])for(const theme of ['dark','ligh
   for(const tab of await page.locator('.arcade-category-tabs button').all()){
     const box=await tab.boundingBox();expect(box).not.toBeNull();expect(box!.x+box!.width).toBeLessThanOrEqual(width+1);
   }
+  for(const name of await page.locator('.arcade-category-name').all()){
+    const clipped=await name.evaluate(element=>element.scrollWidth>element.clientWidth);
+    expect(clipped,`nome de categoria cortado em ${width}px`).toBe(false);
+  }
  });
 }
 
@@ -48,8 +53,13 @@ test("Tabuleiros, campos e botões principais aparecem", async ({ page }) => {
   await expect(page.locator(".termo-keyboard .termo-key")).toHaveCount(26);
   await page.goto("/#/games/jogo-da-velha");
   await expect(page.locator(".arcade-tic-board button")).toHaveCount(9);
+  const ticCellBeforeMove=await page.locator(".arcade-tic-board button").first().boundingBox();
   await page.locator(".arcade-tic-board button").first().click();
   await expect(page.locator(".arcade-tic-board button").first()).toHaveText("X");
+  const ticCellAfterMove=await page.locator(".arcade-tic-board button").first().boundingBox();
+  expect(ticCellAfterMove).not.toBeNull();expect(ticCellBeforeMove).not.toBeNull();
+  expect(ticCellAfterMove!.width).toBeCloseTo(ticCellBeforeMove!.width,1);
+  expect(ticCellAfterMove!.height).toBeCloseTo(ticCellBeforeMove!.height,1);
   await page.goto("/#/games/memoria");
   await expect(page.locator(".arcade-memory-board button")).toHaveCount(16);
   await page.goto("/#/games/digitacao");
@@ -66,7 +76,7 @@ test("Tabuleiros, campos e botões principais aparecem", async ({ page }) => {
 test("Snake continua jogável", async ({ page }) => {
   await page.goto("/#/games/snake");
   await expect(page.locator(".snake-board .snake-cell")).toHaveCount(400);
-  await page.getByRole("button", { name: "Começar", exact: true }).click();
+  await page.locator(".snake-overlay .snake-primary").click();
   await expect(page.locator(".snake-overlay")).toHaveCount(0);
 });
 
@@ -108,31 +118,86 @@ test("TERMO tem 6 linhas, teclado e feedback por posição", async ({page}) => {
   await expect(page.locator(".termo-result")).toHaveCount(0);
 });
 
-test("2048 combina valores e pode desfazer", async ({page}) => {
+test("2048 solta peças na coluna, combina e permite desfazer", async ({page}) => {
   await page.addInitScript(() => {
-    localStorage.removeItem("2t.games.2048.session.v2");
+    localStorage.removeItem("2t.games.2048-drop.session.v1");
     Math.random = () => 0;
   });
   await page.goto("/#/games/2048");
   await expect(page.locator(".g2048-grid .tile")).toHaveCount(16);
-  await expect(page.locator(".g2048-grid .tile").first()).toHaveText("2");
-  await page.keyboard.press("ArrowLeft");
-  await expect(page.locator(".g2048-grid .tile").first()).toHaveText("4");
+  await page.getByRole("button",{name:"Soltar 2 na coluna 2"}).click();
+  await expect(page.locator(".g2048-grid .tile").nth(13)).toHaveText("2");
+  await page.getByRole("button",{name:"Soltar 2 na coluna 2"}).click();
+  await expect(page.locator(".g2048-grid .tile").nth(13)).toHaveText("4");
   await expect(page.locator(".g2048-scorebar").first()).toContainText("4");
-  await page.getByRole("button",{name:"Desfazer movimento"}).click();
-  await expect(page.locator(".g2048-grid .tile").first()).toHaveText("2");
+  await page.getByRole("button",{name:"Desfazer jogada"}).click();
+  await expect(page.locator(".g2048-grid .tile").nth(13)).toHaveText("2");
 });
 
 test("Memória tem prévia e inicia com cartas fechadas", async ({page}) => {
   await page.goto("/#/games/memoria");
+  await expect(page.locator(".memory-grid .memory-card")).toHaveCount(16);
+  await expect(page.locator(".memory-stats")).toContainText("0 / 8");
+  await page.getByRole("button",{name:"Fácil"}).click();
+  await expect(page.locator(".memory-grid .memory-card")).toHaveCount(8);
+  await page.getByRole("button",{name:"Médio"}).click();
   await expect(page.locator(".memory-grid .memory-card")).toHaveCount(16);
   await page.getByRole("button",{name:"Começar partida"}).click();
   await expect(page.locator(".memory-grid .is-face-up")).toHaveCount(16);
   await expect(page.locator(".memory-board-message")).toHaveCount(0,{timeout:5000});
   await page.locator(".memory-grid .memory-card").first().click();
   await expect(page.locator(".memory-grid .is-face-up")).toHaveCount(1);
-  await page.getByRole("button",{name:"Reiniciar"}).click();
+  await page.getByRole("button",{name:"Nova rodada"}).click();
   await expect(page.getByRole("button",{name:"Começar partida"})).toBeVisible();
+});
+
+test("Digitação oferece frases em inglês",async({page})=>{
+  await page.goto("/#/games/digitacao");
+  await page.getByLabel("Idioma").selectOption("en");
+  await expect(page.locator(".arcade-typing-text")).toHaveText(/^(Learning|Technology|Good decisions|A strong study routine)/);
+});
+
+test("TERMO permite escolher uma posição no meio da palavra",async({page})=>{
+  await page.addInitScript(() => { Math.random = () => 0; });
+  await page.goto("/#/games/palavra-secreta");
+  const cell=page.locator(".termo-row").first().locator(".termo-cell").nth(2);
+  await cell.click();await page.keyboard.press("V");
+  await expect(cell).toHaveText("V");
+  await expect(page.locator(".termo-row").first().locator(".termo-cell").nth(3)).toHaveAttribute("aria-pressed","true");
+});
+
+test("Pong cria convite, conecta um convidado e libera os dois lados",async({page})=>{
+  const room="pongroom1234";
+  const rooms=new Map<string,{host?:any;guest?:any}>();
+  const guestInputs:number[]=[];
+  await page.context().route("**/call/health",route=>route.fulfill({json:{status:"ok",mode:"single-process",media:false}}));
+  await page.context().routeWebSocket(/\/games\/pong\/ws$/,socket=>{
+    socket.onMessage(raw=>{
+      const message=JSON.parse(String(raw));
+      if(message.type==="create"){
+        rooms.set(room,{host:socket});socket.send(JSON.stringify({type:"created",room}));
+      }else if(message.type==="join"){
+        const session=rooms.get(message.room)!;session.guest=socket;
+        socket.send(JSON.stringify({type:"joined"}));session.host?.send(JSON.stringify({type:"opponent_joined"}));
+      }else if(message.type==="start")rooms.get(room)?.guest?.send(JSON.stringify({type:"start"}));
+      else if(message.type==="state")rooms.get(room)?.guest?.send(JSON.stringify(message));
+      else if(message.type==="paddle")guestInputs.push(message.y);
+      else if(message.type==="ping")socket.send('{"type":"pong"}');
+    });
+  });
+  await page.goto("/#/games/pong");
+  await page.getByRole("button",{name:"Jogar com amigo"}).click();
+  await expect(page.locator(".pong-invite-actions code")).toHaveText(room);
+  const guest=await page.context().newPage();
+  await guest.goto(`/#/games/pong/${room}`);
+  await expect(page.locator(".pong-lobby")).toContainText("Os dois jogadores estão prontos");
+  await expect(guest.locator(".pong-lobby")).toContainText("Conectado");
+  await page.getByRole("button",{name:"Jogar",exact:true}).click();
+  await expect.poll(()=>guest.locator("arcade-pong").evaluate(element=>(element as HTMLElement&{status:string}).status)).toBe("playing");
+  await expect(guest.locator(".arcade-status")).toContainText("Você controla a plataforma da direita");
+  await guest.keyboard.press("ArrowDown");
+  await expect.poll(()=>guestInputs.length).toBeGreaterThan(0);
+  await guest.close();
 });
 
 test("Sudoku destaca contexto e mostra progresso",async ({page})=>{
@@ -141,6 +206,24 @@ test("Sudoku destaca contexto e mostra progresso",async ({page})=>{
   await page.locator(".arcade-sudoku .sudoku-cell").nth(12).click();
   await expect(page.locator(".arcade-sudoku .sudoku-cell").nth(12)).toHaveClass(/selected/);
   expect(await page.locator(".arcade-sudoku .sudoku-cell.related").count()).toBeGreaterThan(10);
+});
+
+test("Sudoku Extremo começa com menos pistas",async({page})=>{
+  await page.goto("/#/games/sudoku");
+  await page.getByLabel("Dificuldade").selectOption("3");
+  const clues=await page.locator(".arcade-sudoku .sudoku-cell.given").count();
+  expect(clues).toBeGreaterThanOrEqual(17);expect(clues).toBeLessThanOrEqual(28);
+});
+
+test("Jogo da Velha mantém o tamanho das casas ao marcar",async({page})=>{
+  await page.goto("/#/games/jogo-da-velha");
+  for(const width of [320,390,768]){
+    await page.setViewportSize({width,height:900});await page.getByRole("button",{name:"Nova partida"}).click();
+    const cell=page.locator(".arcade-tic-board button").first(),before=await cell.boundingBox();
+    await cell.click();const after=await cell.boundingBox();
+    expect(before).not.toBeNull();expect(after).not.toBeNull();
+    expect(after!.width).toBeCloseTo(before!.width,1);expect(after!.height).toBeCloseTo(before!.height,1);
+  }
 });
 
 test("TERMO cabe em celulares estreitos nos dois temas",async({page})=>{
