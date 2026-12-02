@@ -2,13 +2,26 @@
 
 Este procedimento é manual, somente leitura na produção e limitado à branch `main`. O workflow **não executa migrations nem deploy**. Ele cria um dump lógico dos schemas de aplicação, valida uma restauração no Supabase descartável do runner e publica apenas o arquivo criptografado e seu checksum.
 
-Para impedir deploy acidental, `vercel.json` desativa temporariamente o deploy automático da branch `main`. Essa trava deve permanecer até o backup e as validações de restauração serem concluídos; reative-a somente quando houver autorização para publicar.
+A configuração em `vercel.json` mantém desativado o deploy automático da branch `main`. O workflow de backup não altera essa configuração. A publicação autorizada do 2T Obsidian foi feita por deployment explícito; o deploy automático permanece desligado.
 
 ## Execução de backup/restore confirmada
 
 Em 26/11/2026, o workflow protegido [45879936851](https://github.com/Matheus2t/hub-pessoal/actions/runs/45879936851), no commit `422a51c650a86e2173eff72af105c26dbd7ff8b9`, concluiu com sucesso. Os jobs `backup-restore` e `archive-encrypted-backup` passaram; o primeiro confirmou restauração no Supabase descartável e correspondência dos fingerprints dos dados. O segundo verificou o checksum e criou o [release em rascunho](https://github.com/Matheus2t/hub-pessoal/releases/tag/mind-backup-45879936851), contendo somente o backup cifrado e seu `.sha256`.
 
-Esse resultado comprova a etapa de backup/restauração exigida antes de publicar código. O workflow não executou migrations nem deploy. O relatório agregado da restauração não faz parte do artefato ou da listagem do run; por isso, nenhuma contagem foi copiada para esta documentação. A configuração de deploy continua desligada até o deploy autorizado desta mudança.
+Esse resultado comprovou a etapa de backup/restauração anterior à publicação. O workflow não executou migrations nem deploy. O relatório agregado da restauração não faz parte do artefato ou da listagem do run; por isso, nenhuma contagem foi copiada para esta documentação. O deploy automático continua desativado após a publicação explícita.
+
+## Publicação 2T Obsidian — 2026-12-02
+
+O PR [#294](https://github.com/Matheus2t/hub-pessoal/pull/294) foi integrado no commit
+`aef6949d5b11de95c9f118b7723a218ae71a7c8c`. O deployment de produção
+`dpl_AMAF81mve7P3zfboykWdEZbJoM3t` ficou **READY**, associado ao mesmo SHA e ao domínio
+`matheus2t.com.br`. O deploy foi explícito; a configuração de auto-deploy continua
+desativada.
+
+O smoke anônimo em produção confirmou o título e a leitura pública do acervo, prévia de PDF
+aberta, link para abrir em nova aba com `noopener noreferrer`, zero erros no console e
+bloqueio da ação de adicionar conteúdo pelo login administrativo. O formulário foi cancelado
+sem envio e nenhum dado foi alterado.
 
 ## Escopo e limites
 
