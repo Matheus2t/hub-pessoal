@@ -56,7 +56,8 @@ test('amortization saves interest and allows payment versus term', async ({ page
   const tool = page.locator('extended-finance-calculator');
   await tool.getByLabel('Saldo devedor inicial').fill('1.200');
   await tool.getByLabel('Taxa efetiva anual').fill('0');
-  await tool.getByLabel('Parcelas restantes').fill('12');
+  await tool.getByRole('group',{name:'Prazo informado em'}).getByRole('button',{name:'Meses',exact:true}).click();
+  await tool.getByLabel('Prazo restante').fill('12');
   const optionalSummary = tool.locator('details.extended-advanced summary');
   await expect(optionalSummary).toContainText('sem valor único');
   await optionalSummary.click();
@@ -73,7 +74,7 @@ test('amortization saves interest and allows payment versus term', async ({ page
 test('CLT shows annual provisions once and switches tax regime', async ({ page }) => {
   await page.goto('/#/custo-clt');
   const tool = page.locator('extended-finance-calculator');
-  await tool.locator('summary').click();
+  await tool.locator('details.extended-advanced summary').click();
   await tool.getByLabel('FGTS', {exact:true}).fill('7,5');
   await expect(tool.locator('details.extended-advanced')).toHaveAttribute('open','');
   await tool.getByLabel('Salário bruto mensal').fill('3.000');
@@ -128,6 +129,7 @@ test('finance chart polish keeps keyboard, period filters and negative-value axi
  await page.goto('/#/juros-simples');
  const finance=page.locator('finance-calculator');
  await finance.getByRole('button',{name:'Calcular'}).click();
+ await finance.getByRole('button',{name:'Mostrar gráfico'}).click();
  const evolution=finance.locator('evolution-chart');
  await expect(evolution.locator('.chart-plot')).toBeVisible();
  await expect(evolution.locator('.chart-window-buttons')).toBeVisible();
