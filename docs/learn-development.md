@@ -833,3 +833,21 @@ restrita a loopback e a publicação não habilita novas rotas para o público. 
 pedagógica humana e validação com aprendizes continuam necessárias antes de qualquer
 ativação. O status de produção deve ser confirmado no PR/deployment, sem tratar o build
 local como validação do domínio oficial.
+
+## Tela de acesso do Learn: rodapé no fim da janela (02/12/2026)
+
+- PR #292 (`e34e3eb`) ajusta o layout apenas quando `<learn-auth>` está presente:
+  `.app-layout` ocupa a janela e a margem automática mantém o rodapé junto à borda
+  inferior. Nenhum dado ou progresso do aluno foi alterado.
+- Checkpoint prévio: `checkpoint/learn-auth-footer-before-fix-20261201`
+  (`618cf9a`). Produção: deployment `dpl_5fG34gPjrKgPeooMEnPmjFE8Lyp3`, `READY`,
+  alias `matheus2t.com.br`; deployment anterior para rollback:
+  `dpl_5TRAvWrJTEhrF5TKvHgbYotP7vHg`.
+- `npm run build:css` passou; `learn-auth.spec.ts` local passou 5/5. As verificações
+  específicas de Learn, mobile, conteúdo/dados, publicação e Russo passaram no CI.
+- Limitações verificadas: a comparação Playwright baseline/candidate contou 152
+  falhas na baseline e 153 no candidate, incluindo uma falha nova no teste de rollover
+  diário. O teste isolado passou 1/1 em Chromium, então a diferença permanece sem causa
+  determinada. O teste completo de auth contra produção teve uma asserção de conflito
+  intermitente (4/5); repetido isoladamente, o caso passou 1/1. As verificações usaram
+  fixtures e não criaram contas reais.

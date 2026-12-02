@@ -111,6 +111,31 @@ validação de recuperação de conta.
 
 ## Checkpoint e publicação
 
+### Correção do espaço abaixo do rodapé (02/12/2026)
+
+- PR #292 foi integrado por squash no commit `e34e3eb563dcc09a1d0370afc0c1abd4cac40094`.
+- Checkpoint remoto imediatamente anterior: `checkpoint/learn-auth-footer-before-fix-20261201`,
+  commit `618cf9a72582c92ee74eeedddc6a80e678b3597a`.
+- O CSS torna flexível apenas o layout que contém `<learn-auth>` e empurra o rodapé
+  para o fim da janela. Não altera sessão, cadastro, conteúdo nem progresso.
+- Deployment de produção `dpl_5fG34gPjrKgPeooMEnPmjFE8Lyp3`: `READY`, alias
+  `https://matheus2t.com.br`, fonte no commit `e34e3eb`. O deployment anterior,
+  `dpl_5TRAvWrJTEhrF5TKvHgbYotP7vHg` (commit `ba7f60f`), permanece como rollback.
+- `npm run build:css` passou; `frontend/tests/learn-auth.spec.ts` passou 5/5
+  contra o build local. A asserção mede até 32 px abaixo do rodapé em 1440×995 e
+  320×740. As capturas local e de produção em 1911×995 mediram 24 px.
+- Os checks Learn, mobile, frontend e Russo passaram no GitHub. O comparativo da
+  suíte completa registrou 152 falhas na baseline e 153 no candidate, com uma
+  diferença nova em `learn-d.spec.ts` (“daily rollover preserves the previous date
+  and does not fabricate attempts”; esperava 2 planos, recebeu 1). O mesmo teste
+  passou isoladamente em Chromium 1/1; a causa da diferença na suíte completa não
+  foi determinada. Não registrar o comparativo como aprovado.
+- No domínio público, desktop e mobile passaram. A suíte com fixtures de autenticação
+  ficou 4/5: o caso de username duplicado mostrou erro genérico em duas execuções da
+  suíte; executado isoladamente, passou 1/1 e a fixture direta no bundle público
+  mostrou a mensagem específica. Nenhuma conta real foi criada. É uma limitação de
+  verificação a acompanhar, não uma homologação do cadastro real.
+
 - Checkpoint remoto anterior à mudança: `checkpoint/learn-username-before-supabase-main-20261201`,
   commit `07e62b6fa48ddeef80ee19ab0fce60ee980c7143`.
 - PR #287 foi integrado por squash no commit `b81cef0d7c817de388ad7e6df7634845374f3ac6`.
@@ -125,9 +150,8 @@ validação de recuperação de conta.
   commit `b817ed986f6880def05d5af71a92638dabafd150`. A branch checkpoint continua
   preservada para referência; rollback deve ser feito pelo deployment anterior
   ou por um PR de reversão, sem mover/forçar a `main`.
-- O workflow comparativo completo do navegador (baseline/candidate) ainda estava
-  em execução quando esta atualização documental foi preparada; registrar seu
-  resultado final quando terminar.
+- A comparação completa terminou com uma falha nova documentada acima; não há
+  homologação com alunos nem alegação de avaliação pedagógica nesta mudança.
 
 ## Próximos passos confirmados
 

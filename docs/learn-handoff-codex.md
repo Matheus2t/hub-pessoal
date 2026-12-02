@@ -3,15 +3,23 @@
 
 **Escopo:** preparar as etapas 3–5 do cronograma. O motor pode começar como **protótipo desativado** com os pilotos revisados internamente; **não habilitar publicamente antes da validação linguística e com aprendizes reais**. O trabalho está dividido para economizar a cota semanal do Codex.
 
-## Atualização de acesso (01/12/2026)
+## Atualização de acesso (01–02/12/2026)
 
 O gate de username/senha usando o Supabase existente e seu refinamento visual
 minimalista foram publicados e verificados em `https://matheus2t.com.br/#/learn`
-pelos PRs #287 e #289 (`4238db5`). O login nesta etapa não sincroniza plano,
+pelos PRs #287 e #289 (`4238db5`). O rodapé da tela sem sessão foi ajustado no
+PR #292 (`e34e3eb`): o deployment `dpl_5fG34gPjrKgPeooMEnPmjFE8Lyp3` está
+`READY` no domínio de produção. O checkpoint anterior ao ajuste é
+`checkpoint/learn-auth-footer-before-fix-20261201` (`618cf9a`). O login nesta etapa não sincroniza plano,
 idioma escolhido nem progresso: esses dados seguem no IndexedDB. As flags e
 restrições pedagógicas de C1–C5 não mudaram. Consulte
 [`learn-username-auth-2026-12-01.md`](learn-username-auth-2026-12-01.md) para
 checkpoint, modelo de segurança, validações de produção, limitações e próximos passos.
+
+**Validação pendente de acompanhamento:** o comparativo amplo registrou uma nova
+falha não reproduzida no teste isolado de rollover diário; a suíte pública de auth
+com fixtures também teve uma asserção intermitente de conflito de username, embora
+o caso isolado tenha passado. Não criar contas reais para testar esse fluxo.
 
 ## A. O que já foi decidido e não deve ser rediscutido em código
 
