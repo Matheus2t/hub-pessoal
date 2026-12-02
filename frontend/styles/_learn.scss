@@ -1508,6 +1508,10 @@ learn-open-response-review { display:block; min-width:0; }
   .learn-page .learn-dashboard-insight:first-child { padding-top:0; border-top:0; }
 }
 
+.app-layout:has(learn-auth) { display:flex; flex-direction:column; }
+.app-layout:has(learn-auth) > .main-content { display:flex; flex:1 0 auto; flex-direction:column; }
+.app-layout:has(learn-auth) > .main-content > .page-footer { margin-top:auto; }
+
 .learn-auth {
   display:grid; gap:18px; width:min(calc(100% - 40px),360px); margin:clamp(52px,10vh,96px) auto;
   padding:0; border:0; border-radius:0; background:transparent; box-shadow:none;
