@@ -1,7 +1,7 @@
 # 2T Learn — acesso por username e senha
 
 **Data:** 01/12/2026
-**Estado:** implementação e infraestrutura Supabase prontas; publicação do site pendente.
+**Estado:** publicado e verificado em produção em 01/12/2026.
 
 ## Escopo confirmado
 
@@ -65,15 +65,26 @@ exibido nem solicitado à pessoa.
 
 ## Validações executadas
 
-- `npm run typecheck`: aprovado.
-- `npm run build` e build com `LEARN_PUBLIC_BUILD=1`: aprovados.
-- `uv run --python 3.12 --with-requirements ../requirements.txt --with pytest
-  --no-project python -m pytest -q tests/test_api.py` (em `backend/`): 7/7.
+- `npm run typecheck` e `npm run build` na branch rebaseada: aprovados. O build
+  com `LEARN_PUBLIC_BUILD=1` também havia passado antes do rebase.
+- Pytest local: 7/7 antes do rebase. A repetição local depois do rebase não
+  iniciou porque o ambiente não conseguiu baixar Python 3.12 por falta de rede.
+  O workflow GitHub `Backend Python tests` passou em Ubuntu e Windows.
 - Playwright: os quatro fluxos de acesso passaram. A suíte local ampla teve 219
   aprovações no primeiro ciclo; 14 falhas eram fixtures que não serviam a nova
   configuração de autenticação. Depois da correção, os grupos afetados passaram
   (31 testes aprovados, 1 ignorado por fixture privada de áudio ausente). Os três
   testes de build público/segurança passaram separadamente.
+- No domínio de produção, os quatro fluxos da tela passaram com Supabase
+  interceptado por mocks; nenhum usuário real foi criado. `/api/learn/auth-config`
+  respondeu 200 com `Cache-Control: no-store`, a página respondeu 200 e um POST
+  de cadastro com username inválido foi rejeitado com 422 antes de gravar conta.
+- Workflows Learn no GitHub passaram: homologação integrada, segurança pública,
+  mobile/acessibilidade, teclado fonético, auditoria dos 474 exercícios,
+  avaliação V17 e conciliação documental V18. O workflow geral de build também
+  passou na repetição. A auditoria de calculadoras estendidas continuou falhando
+  em três casos financeiros (timeout, seletor ambíguo e gráfico não visível), em
+  arquivos fora do escopo desta mudança.
 - `npm audit` durante a instalação da dependência do Supabase: 0 vulnerabilidades.
 - O smoke test da Edge Function não criou conta nem gravou tentativa de cadastro.
 
@@ -84,7 +95,21 @@ validação de recuperação de conta.
 
 - Checkpoint remoto anterior à mudança: `checkpoint/learn-username-before-supabase-main-20261201`,
   commit `07e62b6fa48ddeef80ee19ab0fce60ee980c7143`.
-- Implementação em `codex/learn-username-mainline`, baseada nesse mesmo `main`.
-- PR/deploy de produção: pendentes. Depois do merge, confirmar o build Vercel,
-  verificar `/api/learn/auth-config` sem exibir a chave, abrir a tela pública e
-  conferir que Inglês/Russo seguem atrás do login. Não criar conta de teste real.
+- PR #287 foi integrado por squash no commit `b81cef0d7c817de388ad7e6df7634845374f3ac6`.
+- Deployment Vercel `dpl_EyBzRKPvGuGhXMwiiccCbe2vtwWK`: `READY`, domínio
+  `https://matheus2t.com.br/#/learn`, fonte no commit integrado acima.
+- O deployment público anterior ao login era `dpl_EBas3ChKSZbHmgeiEq6a1N4VM3B5`,
+  commit `b817ed986f6880def05d5af71a92638dabafd150`. A branch checkpoint continua
+  preservada para referência; rollback deve ser feito pelo deployment anterior
+  ou por um PR de reversão, sem mover/forçar a `main`.
+- O workflow comparativo completo do navegador (baseline/candidate) ainda estava
+  em execução quando esta atualização documental foi preparada; registrar seu
+  resultado final quando terminar.
+
+## Próximos passos confirmados
+
+- Planejar recuperação e troca de senha compatíveis com conta sem e-mail.
+- Definir armazenamento sincronizado para idioma escolhido, plano diário e
+  progresso; hoje esses dados continuam somente no IndexedDB deste dispositivo.
+- Revisar separadamente a proteção global contra senhas vazadas com impacto na
+  Mente antes de alterar a configuração compartilhada do Supabase.
