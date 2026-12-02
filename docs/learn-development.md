@@ -18,11 +18,16 @@ hash de Learn respondeu `200 text/html`; `bundle.js` e `learn.js` responderam
 Build, auditoria/readiness e testes direcionados passaram: `learn-d` 17/17,
 mobile + E 14/14 e C5 4/4. Os workflows de CI de build, conteúdo/readiness,
 integração local, mobile/acessibilidade e teclado fonético ficaram verdes. O
-comparativo Playwright amplo do PR #301 (`46916890632`) ainda estava
-`in_progress` na última consulta; não há conclusão confirmada. A checagem HTTP
-dos assets não comprova interação visual ou fluxo autenticado. A automação do
-browser falhou com `GetCursorPos: access denied`; nenhuma conta real foi criada
-ou usada. Detalhes, limitações e próximos passos:
+comparativo amplo do PR #301 (`46916890632`) terminou `failure`: 154 falhas na
+base, 152 no candidato, 3 novas e 5 resolvidas. O candidato (`55d332b`) trazia
+uma versão antiga de `extended-finance.spec.ts`, diferente da base `8c63377` e
+do merge publicado `41de464`; o PR não altera arquivos financeiros. Os três
+cenários atuais correspondentes foram executados contra produção e passaram 3/3.
+Assim, o gate comparativo segue registrado como falho, mas não confirma regressão
+financeira no código publicado. A checagem HTTP dos assets não comprova interação
+visual ou fluxo autenticado. A automação do browser falhou com `GetCursorPos:
+access denied`; nenhuma conta real foi criada ou usada. Detalhes, limitações e
+próximos passos:
 [`learn-daily-plan-2026-12-02.md`](learn-daily-plan-2026-12-02.md).
 
 As seções posteriores preservam registros históricos de outras etapas e podem
