@@ -29,7 +29,7 @@ function sudokuCount(board:number[],limit=2):number {
 }
 function sudokuPuzzle(difficulty:number):{solution:number[];initial:number[]} {
   const solution=sudokuSolution(),initial=[...solution];
-  const target=[35,43,49][difficulty];
+  const target=[35,43,49,57][difficulty];
   let removed=0;
   for(const i of shuffle(Array.from({length:81},(_,i)=>i))){
     const old=initial[i];initial[i]=0;
@@ -75,7 +75,7 @@ export class ArcadeSudoku extends LightElement {
   };
   private hint(){if(this.finished)return;const free=this.board.map((v,i)=>v!==this.solution[i]&&this.initial[i]===0?i:-1).filter(i=>i>=0);if(!free.length)return;this.selected=pick(free);this.input(this.solution[this.selected]);}
   render(){return html`<section class="arcade-game">${gameHeader("sudoku","Preencha cada linha, coluna e quadrante com os números de 1 a 9.")}
-    <div class="arcade-toolbar"><label>Dificuldade <select .value=${String(this.difficulty)} @change=${(e:Event)=>{this.difficulty=Number((e.target as HTMLSelectElement).value);this.newPuzzle();}}><option value="0">Fácil</option><option value="1">Médio</option><option value="2">Difícil</option></select></label><span>Tempo: ${Math.floor(this.seconds/60)}:${String(this.seconds%60).padStart(2,"0")}</span><span>Erros: ${this.mistakes}</span><button @click=${()=>this.newPuzzle()}>Novo jogo</button><button @click=${()=>this.hint()} ?disabled=${this.finished}>Dica</button></div>
+    <div class="arcade-toolbar"><label>Dificuldade <select .value=${String(this.difficulty)} @change=${(e:Event)=>{this.difficulty=Number((e.target as HTMLSelectElement).value);this.newPuzzle();}}><option value="0">Fácil</option><option value="1">Médio</option><option value="2">Difícil</option><option value="3">Extremo</option></select></label><span>Tempo: ${Math.floor(this.seconds/60)}:${String(this.seconds%60).padStart(2,"0")}</span><span>Erros: <strong>${this.mistakes}</strong></span><button @click=${()=>this.newPuzzle()}>Novo jogo</button><button @click=${()=>this.hint()} ?disabled=${this.finished}>Dica</button></div>
     <div class="arcade-sudoku-wrap"><div class="sudoku-progress-top"><span>PROGRESSO DO TABULEIRO</span><strong>${this.board.filter(v=>v!==0).length} / 81</strong></div><div class="sudoku-progress-track"><span style=${"width:"+Math.round(this.board.filter(Boolean).length/81*100)+"%"}></span></div><div class="arcade-sudoku" role="group" aria-label="Tabuleiro Sudoku">${this.board.map((v,i)=>{const sr=Math.floor(this.selected/9),sc=this.selected%9,r=Math.floor(i/9),col=i%9;const related=this.selected>=0&&(r===sr||col===sc||(Math.floor(r/3)===Math.floor(sr/3)&&Math.floor(col/3)===Math.floor(sc/3)));const sameDigit=this.selected>=0&&!!this.board[this.selected]&&v===this.board[this.selected];const classes=["sudoku-cell",i===this.selected?"selected":"",this.initial[i]?"given":"",v&&v!==this.solution[i]?"wrong":"",i%3===2?"end-col":"",r%3===2?"end-row":"",related?"related":"",sameDigit?"same-digit":""];return html`<button type="button" class=${classes.filter(Boolean).join(" ")} @click=${()=>this.selected=i} aria-label=${`Linha ${r+1}, coluna ${col+1}, ${v||"vazio"}`} aria-pressed=${i===this.selected}>${v||""}</button>`;})}</div>
     <div class="sudoku-numbers">${[1,2,3,4,5,6,7,8,9,0].map(n=>html`<button @click=${()=>this.input(n)}> ${n||"⌫"} </button>`)}</div></div>
     <p class="arcade-status" role="status">${this.finished?"Sudoku completo! Tempo registrado no seu navegador.":"Selecione uma casa e digite um número. As casas incorretas ficam marcadas."}</p>

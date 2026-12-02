@@ -72,11 +72,12 @@ class CallBoundary:
                 if scope.get("query_string"):
                     target += "?" + scope["query_string"].decode("ascii", errors="replace")
                 return await RedirectResponse(target, status_code=307)(scope, receive, send)
-            # Public test service exposes just Call's shell/assets, not financial data,
+            # Public service exposes the Call shell/assets and Pong invite socket, not financial data,
             # source maps, unrelated lazy modules, filesystem contents or API endpoints.
             if scope.get("path") not in {
                 "/", "/bundle.js", "/styles.css", "/2t-logo.webp", "/2t-mark.svg",
                 "/call/ws", "/call/health", "/call/lobby", "/call-config.js",
+                "/games/pong/ws",
             }:
                 return await reject(404)
 

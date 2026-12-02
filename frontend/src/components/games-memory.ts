@@ -1,7 +1,7 @@
 import { html } from "lit";
 import { customElement, state } from "lit/decorators.js";
 import { LightElement } from "../ui";
-import { gameHeader, shuffle, saveGame } from "./arcade-core";
+import { gameHeader, shuffle, saveGame, statsFor } from "./arcade-core";
 
 const SHAPES=["◆","✦","●","▲","◈","✳","☾","▣","♠","✿","☼","⌘"];
 type Phase="ready"|"preview"|"playing"|"complete";
@@ -13,6 +13,9 @@ export class ArcadeMemory extends LightElement {
   @state() private matched:number[]=[];
   @state() private moves=0;
   @state() private seconds=0;
+  @state() private score=0;
+  @state() private best=0;
+  @state() private combo=0;
   @state() private phase:Phase="ready";
   @state() private lastResult=0;
   private clock:ReturnType<typeof setInterval>|undefined;
@@ -20,7 +23,7 @@ export class ArcadeMemory extends LightElement {
   private previewTimer:ReturnType<typeof setTimeout>|undefined;
   private locked=false;
   private started=0;
-  connectedCallback(){super.connectedCallback();this.reset();}
+  connectedCallback(){super.connectedCallback();this.best=statsFor("memoria").best;this.reset();}
   disconnectedCallback(){this.clearTimers();super.disconnectedCallback();}
   private clearTimers(){clearInterval(this.clock);clearTimeout(this.hideTimer);clearTimeout(this.previewTimer);}
   private get pairs(){return [4,8,12][this.level];}
@@ -28,7 +31,7 @@ export class ArcadeMemory extends LightElement {
     this.clearTimers();this.locked=false;
     const selected=shuffle(SHAPES).slice(0,this.pairs);
     this.deck=shuffle([...selected,...selected]);
-    this.open=[];this.matched=[];this.moves=0;this.seconds=0;this.phase="ready";this.lastResult=0;
+    this.open=[];this.matched=[];this.moves=0;this.seconds=0;this.score=0;this.combo=0;this.phase="ready";this.lastResult=0;
   }
   private setLevel(next:number){this.level=next;this.reset();}
   private start(){
@@ -47,17 +50,21 @@ export class ArcadeMemory extends LightElement {
     this.moves++;
     this.locked=true;
     if(this.deck[revealed[0]]===this.deck[revealed[1]]){
+      this.combo++;
+      this.score+=100+Math.max(0,this.combo-1)*40;
       this.hideTimer=setTimeout(()=>{
         this.matched=[...this.matched,...revealed];
         this.open=[];this.locked=false;
         if(this.matched.length===this.deck.length){
           this.phase="complete";clearInterval(this.clock);
           this.seconds=Math.floor((performance.now()-this.started)/1000);
-          this.lastResult=Math.max(1,1500-this.moves*28-this.seconds*3);
+          this.lastResult=Math.max(1,this.score+Math.max(0,1500-this.moves*28-this.seconds*3));
+          this.best=Math.max(this.best,this.lastResult);
           saveGame("memoria",this.lastResult);
         }
       },420);
     }else{
+      this.combo=0;
       this.hideTimer=setTimeout(()=>{this.open=[];this.locked=false;},930);
     }
   }
@@ -72,8 +79,10 @@ export class ArcadeMemory extends LightElement {
             <div class="memory-levels">${["Fácil","Médio","Difícil"].map((v,i)=>html`<button type="button" aria-pressed=${this.level===i} @click=${()=>this.setLevel(i)}>${v}</button>`)}</div>
           </div>
           <div class="memory-stats"><div><small>PARES</small><strong>${this.matched.length/2}<span> / ${this.pairs}</span></strong></div>
+            <div><small>PONTOS</small><strong>${this.score.toLocaleString("pt-BR")}</strong></div>
             <div><small>MOVIMENTOS</small><strong>${this.moves}</strong></div>
-            <div><small>TEMPO</small><strong>${String(Math.floor(this.seconds/60)).padStart(2,"0")}:${String(this.seconds%60).padStart(2,"0")}</strong></div></div>
+            <div><small>RECORDE</small><strong>${this.best.toLocaleString("pt-BR")}</strong></div></div>
+          ${this.combo>1&&this.phase==="playing"?html`<p class="memory-combo" role="status">${this.combo} pares seguidos · bônus de combinação ativo</p>`:""}
           <div class="memory-board-shell">
             <div class=${"arcade-memory-board memory-grid level-"+this.level} role="group" aria-label="Cartas do jogo da memória">
               ${this.deck.map((symbol,index)=>{
@@ -86,15 +95,15 @@ export class ArcadeMemory extends LightElement {
                 </button>`;
               })}
             </div>
-            ${this.phase==="ready"?html`<div class="memory-board-message"><span class="games-kicker">MEMORIZE OS SÍMBOLOS</span><strong>Pronto para jogar?</strong><p>Você terá 1,7 segundo para observar as cartas antes de começar.</p><button type="button" @click=${()=>this.start()}>Começar partida ↗</button></div>`:""}
+            ${this.phase==="ready"?html`<div class="memory-board-message"><span class="games-kicker">MEMORIZE OS SÍMBOLOS</span><strong>Pronto para jogar?</strong><p>Você terá 1,7 segundo para observar as cartas antes de começar.</p><button type="button" @click=${()=>this.start()}>Começar partida</button></div>`:""}
             ${this.phase==="preview"?html`<div class="memory-preview-label">Memorize as posições...</div>`:""}
             ${this.phase==="complete"?html`<div class="memory-board-message memory-finished" role="status"><span class="games-kicker">TODOS OS PARES ENCONTRADOS</span><strong>Concluído!</strong>
               <div class="memory-stars" aria-label=${this.rating+" de 3 estrelas"}>${[1,2,3].map(n=>html`<span class=${n<=this.rating?"earned":""}>★</span>`)}</div>
               <p>${this.moves} movimentos · ${this.seconds} segundos</p>
               <span class="memory-final-score">${this.lastResult} pontos</span>
-              <button @click=${()=>this.reset()}>Jogar novamente ↗</button></div>`:""}
+              <button @click=${()=>this.reset()}>Jogar novamente</button></div>`:""}
           </div>
-          <div class="memory-footer"><span>${this.phase==="ready"?"Escolha a dificuldade e comece.":this.phase==="preview"?"Observe e memorize as cartas.":this.phase==="playing"?"Encontre dois símbolos iguais.":"Você completou o desafio."}</span><button @click=${()=>this.reset()}>↶ Reiniciar</button></div>
+          <div class="memory-footer"><span>${this.phase==="ready"?"Escolha a dificuldade e comece.":this.phase==="preview"?"Observe e memorize as cartas.":this.phase==="playing"?"Encontre dois símbolos iguais.":"Você completou o desafio."}</span><button @click=${()=>this.reset()}>Nova rodada</button></div>
         </div>
         <aside class="memory-aside">
           <div class="memory-aside-section"><span class="games-kicker">COMO JOGAR</span><h2>Observe.<br>Memorize.<br>Combine.</h2><p>Encontre duas cartas com o mesmo símbolo. Cada par encontrado permanece revelado até o final da rodada.</p></div>
