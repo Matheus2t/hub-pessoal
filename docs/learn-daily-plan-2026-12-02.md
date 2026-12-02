@@ -1,7 +1,7 @@
 # 2T Learn — plano diário por metas
 
 **Data:** 02/12/2026
-**Estado neste registro:** implementação validada localmente; publicação web ainda pendente.
+**Estado neste registro:** PR #301 mesclado e plano publicado em produção; a conferência técnica do domínio passou. O fluxo autenticado completo e a inspeção visual no navegador não foram confirmados nesta etapa.
 
 ## Decisão de produto
 
@@ -74,13 +74,34 @@ que o aluno chegará a um nível específico.
 ## Publicação e próximos passos
 
 O checkpoint pré-mudança é `checkpoint/learn-daily-plan-before-20261202`, baseado em
-`fde72b4`. A branch `codex/learn-daily-plan-20261202` ainda precisa ser revisada,
-integrada e observada em um deployment de produção antes de declarar a interface
-publicada.
+`fde72b4`. O PR [#301](https://github.com/Matheus2t/hub-pessoal/pull/301) foi
+mesclado em `main` pelo commit `41de464cbcfaf9ee740f2daea8d0c0796b6468a5`.
 
-1. Concluir PR/CI e confirmar deployment e fluxo autenticado no domínio oficial.
-2. Planejar a sincronização do progresso, somente em etapa separada com migração,
-   consentimento e compatibilidade cuidadosamente definidos.
-3. Curar vocabulário e frases atuais por idioma, com fontes e datas verificáveis.
+- Deployment Vercel `dpl_FdUc16aVFqfTCZ3YjGc6WdujtUUp`: `READY`, target
+  `production`, source `41de464`; domínio `https://matheus2t.com.br/#/learn`.
+- Na checagem de 02/12/2026, a raiz com hash de Learn respondeu `200 text/html`;
+  `/bundle.js` e `/learn.js` responderam `200`, e o bundle `learn.js` contém
+  os rótulos dos alvos do plano diário.
+- Isso comprova o deployment e a entrega dos assets, não a interação visual nem
+  a jornada autenticada. O browser desktop não pôde ser inspecionado: a automação
+  falhou com `GetCursorPos: access denied`. Nenhuma conta real foi criada ou usada.
+- Build, auditoria/readiness e os testes direcionados de Learn passaram; os checks
+  CI de build, gates/currículo, mobile/acessibilidade e teclado fonético ficaram
+  verdes. O workflow de comparação ampla `46916890632` terminou `failure`: 154
+  falhas na base, 152 no candidato, 3 identificadas como novas e 5 resolvidas. O
+  candidato usou o branch antigo `55d332b`; o baseline `8c63377` e o merge
+  publicado `41de464` têm a mesma versão de `extended-finance.spec.ts`, diferente
+  da cópia antiga no candidato. O PR #301 não altera arquivos financeiros. Os três
+  cenários correspondentes, executados com os testes da revisão publicada contra
+  produção, passaram 3/3. Portanto o gate comparativo falhou, mas não confirma
+  regressão de Finanças no código publicado.
+
+Próximos passos:
+
+1. Confirmar a jornada autenticada com conta de teste controlada, sem usar nem
+   alterar dados reais de alunos.
+2. Planejar sincronização do progresso em etapa separada, com migração, consentimento
+   e compatibilidade cuidadosamente definidos.
+3. Curar vocabulário e frases atuais por idioma, com fontes, região e datas verificáveis.
 4. Projetar expansão curricular B2–C2 e revisar o plano com especialistas e
    aprendizes antes de qualquer alegação de resultado.
