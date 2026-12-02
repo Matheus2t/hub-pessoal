@@ -215,3 +215,21 @@ O controle de “Taxa informada”/“Período em” deixou de usar o `<select>`
 **Checkpoints:** `checkpoint/private-loan-fields-before-2026-11-29` retorna à produção imediatamente anterior ao ajuste final (commit `bf8950162fa55db9add594829e1a824dd0f76def`, deploy `dpl_G3pftqCRm3zPyeG5muCSpFU8oZ72`). `checkpoint/private-loan-layout-before-2026-11-29` retorna ao estado antes da primeira correção visual (commit `17f9d6391a1f88847d097ffe8a861a381b229734`, deploy `dpl_BXExzcai9RuiL21B8U3eUbGAVj74`). O checkpoint anterior à criação da calculadora permanece em `checkpoint/private-loan-calculator-before-2026-11-29`.
 
 **Próximos passos:** nenhum ajuste pendente dentro do escopo confirmado.
+
+## Meta de investimento — 02/12/2026
+
+**Decisão confirmada:** adicionar uma calculadora chamada **Meta de investimento**, logo após Juros Simples no catálogo. A experiência deve ser direta e minimalista.
+
+**Implementação:** a tela pede valor da meta, valor já investido, prazo em anos e rendimento anual estimado. O rendimento começa em 0%, para não pressupor retorno. O único resultado em destaque é o aporte mensal necessário; o resultado aparece somente depois do cálculo, sem gráfico, tabela ou painel vazio. Se o saldo atual já alcançar a meta no prazo informado, o aporte calculado é R$ 0,00 e a explicação informa isso.
+
+**Regra de cálculo:** o rendimento anual é convertido em uma taxa mensal efetiva equivalente. Os juros são arredondados a centavos em cada mês e o aporte é considerado no fim do mês. A calculadora procura o menor aporte em centavos que atinge a meta no prazo. Não estima impostos ou tarifas. O prazo aceito é de 1 a 50 anos; o rendimento de 0% a 100% ao ano.
+
+**Arquivos:** `backend/app/finance.py`, `backend/tests/test_finance.py`, `frontend/src/catalog.ts`, novo `frontend/src/components/investment-goal-calculator.ts`, `frontend/src/components/app-shell.ts`, `frontend/src/components/sidebar.ts`, `frontend/styles/_workspace.scss`, `frontend/tests/extended-finance.spec.ts`, expectativas atualizadas do catálogo em `frontend/tests/navigation.spec.ts`, `frontend/tests/monochrome.spec.ts`, `frontend/tests/cdi-dollar.spec.ts` e `frontend/tests/ipca.spec.ts`, além do workflow `.github/workflows/extended-finance-validation.yml`.
+
+**Validações locais até esta atualização:** `npm run build` passou. Uma verificação direta da função financeira confirmou aporte de R$ 1.666,67 para acumular R$ 100.000 em cinco anos sem rendimento; também confirmou redução do aporte com rendimento e aporte zero quando o saldo projetado já alcança a meta. `git diff --check` passou. Pytest não está instalado neste runtime; o teste da API via `TestClient` também não pôde iniciar porque falta SQLAlchemy. O Playwright local não pôde abrir o navegador configurado (Microsoft Edge ausente). A suíte do workflow do GitHub ainda está pendente.
+
+**Checkpoint para desfazer:** branch `checkpoint/investment-goal-main-before-2026-12-02`, no commit `bebb8f786228ab6af58b08aef84b1eb4ae06ad88`; preserva a `main` mais recente antes da calculadora e os dois commits que entraram enquanto a implementação era preparada. O checkpoint inicial, `checkpoint/investment-goal-before-2026-12-02` em `fde72b497872470cd77f615e9a02593bd341ebf8`, também permanece intacto. O site publicado antes da mudança estava no deploy Vercel `dpl_AMAF81mve7P3zfboykWdEZbJoM3t`.
+
+**Estado:** implementação em revisão; falta confirmar o CI e concluir a publicação.
+
+**Próximos passos:** concluir a validação automatizada no GitHub, integrar a alteração e confirmar o deploy de produção.

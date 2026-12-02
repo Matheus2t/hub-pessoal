@@ -45,9 +45,9 @@ test('deflation is allowed, reversed ranges and official-data gaps fail clearly'
 test.beforeEach(async({page})=>{
  await page.route('**/api/ipca/series',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(fixture)}));
 });
-test('catalog has eleven calculators and IPCA form shows verified source period',async({page})=>{
+test('catalog has twelve calculators and IPCA form shows verified source period',async({page})=>{
  await page.goto('/#/calculadoras');
- await expect(page.locator('tool-card')).toHaveCount(11);
+ await expect(page.locator('tool-card')).toHaveCount(12);
  await page.getByRole('link',{name:'Abrir IPCA e Inflação'}).click();
  const tool=page.locator('ipca-inflation-calculator');
  await expect(tool.getByRole('heading',{name:'IPCA e Inflação'})).toBeVisible();

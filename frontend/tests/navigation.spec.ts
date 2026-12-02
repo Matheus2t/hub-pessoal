@@ -38,9 +38,11 @@ for(const width of [1920,1366,768,390,320]) test(`platform areas at ${width}`,as
  await page.keyboard.press('Enter');
  await expect(page.getByRole('heading',{name:'Calculadoras',exact:true})).toBeVisible();
  const catalog=page.locator('calculator-catalog');
- await expect(catalog.locator('tool-card')).toHaveCount(11);await expect(catalog.locator('.category-filters')).toHaveCount(0);
+ await expect(catalog.locator('tool-card')).toHaveCount(12);await expect(catalog.locator('.category-filters')).toHaveCount(0);
  const calculatorCards=catalog.locator('.tool-collection .tool-card');
- await expect(calculatorCards.locator('.tool-card-top')).toHaveCount(11);
+ await expect(calculatorCards.locator('.tool-card-top')).toHaveCount(12);
+ const cardNames=await calculatorCards.allTextContents();
+ expect(cardNames.findIndex(name=>name.includes('Meta de investimento'))).toBe(cardNames.findIndex(name=>name.includes('Juros simples'))+1);
  const calculatorBoxes=await calculatorCards.evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return{x:r.x,y:r.y,w:r.width,h:r.height}}));
  const cols=width>=1200?4:width<=700?1:2;
  expect(Math.abs(calculatorBoxes[0].y-calculatorBoxes[cols-1].y)).toBeLessThan(2);
@@ -54,7 +56,7 @@ for(const width of [1920,1366,768,390,320]) test(`platform areas at ${width}`,as
  await page.getByRole('link',{name:'Abrir Financiamento SAC'}).focus();await page.keyboard.press('Enter');
  await expect(page).toHaveURL(/#\/sac$/);
  await page.getByRole('navigation',{name:'Caminho da página'}).getByRole('link',{name:'Calculadoras',exact:true}).click();
- await expect(page.locator('calculator-catalog tool-card')).toHaveCount(11);
+ await expect(page.locator('calculator-catalog tool-card')).toHaveCount(12);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  await navigation.getByRole('link',{name:'Início',exact:true}).click();
  await page.locator('home-page').getByRole('link',{name:/Mercado de Ações/}).click();
@@ -66,6 +68,6 @@ test('legacy routes and calculator breadcrumbs',async({page})=>{
  for(const route of ['calculadora','juros-simples','price','sac']){
  await page.goto('/#/'+route);const crumbs=page.getByRole('navigation',{name:'Caminho da página'});
  await expect(crumbs.getByRole('link')).toHaveCount(2);
- await crumbs.getByRole('link',{name:'Calculadoras',exact:true}).click();await expect(page.locator('calculator-catalog tool-card')).toHaveCount(11);
+ await crumbs.getByRole('link',{name:'Calculadoras',exact:true}).click();await expect(page.locator('calculator-catalog tool-card')).toHaveCount(12);
  }
 });

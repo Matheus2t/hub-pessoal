@@ -1,8 +1,10 @@
 import { test, expect } from '@playwright/test';
 
-test('catalog lists all eleven calculators and routes stay reachable', async ({ page }) => {
+test('catalog lists all twelve calculators and routes stay reachable', async ({ page }) => {
   await page.goto('/#/calculadoras');
-  await expect(page.locator('tool-card')).toHaveCount(11);
+  await expect(page.locator('tool-card')).toHaveCount(12);
+  const cards = await page.locator('tool-card').allTextContents();
+  expect(cards.findIndex(text => text.includes('Meta de investimento'))).toBe(cards.findIndex(text => text.includes('Juros simples')) + 1);
   for (const [route, title] of [
     ['aposentadoria','Aposentadoria'],['aluguel-vs-financiamento','Aluguel x Financiamento'],
     ['amortizacao','Calculadora de amortização'],['custo-clt','Custo de funcionário CLT']
@@ -11,6 +13,26 @@ test('catalog lists all eleven calculators and routes stay reachable', async ({ 
     await expect(page.locator('extended-finance-calculator h1')).toHaveText(title);
     await expect(page.locator('extended-finance-calculator panel-workspace')).toHaveAttribute('fixed-layout','');
   }
+});
+
+test('investment goal keeps the form short and shows one monthly result', async ({ page }) => {
+  let submitted: Record<string, number> | undefined;
+  await page.route('**/api/finance/investment-goal', async route => {
+    submitted = route.request().postDataJSON();
+    await route.fulfill({status:200,json:{years:10,monthly_contribution:'321.50',projected_amount:'50010.00',already_reached:false,reached_without_contributions:false}});
+  });
+  await page.goto('/#/meta-investimento');
+  const tool = page.locator('investment-goal-calculator');
+  await expect(tool.getByRole('heading',{name:'Meta de investimento'})).toBeVisible();
+  await expect(tool.locator('.investment-goal-result')).toHaveCount(0);
+  await tool.getByLabel('Valor da meta').fill('50.000,00');
+  await tool.getByLabel('Já investido').fill('5.000,00');
+  await tool.getByLabel('Prazo').fill('10');
+  await tool.getByLabel('Rendimento anual').fill('8,5');
+  await tool.getByRole('button',{name:'Calcular aporte mensal'}).click();
+  await expect(tool.locator('.investment-goal-amount')).toContainText('R$ 321,50');
+  await expect(tool.locator('.investment-goal-result')).toContainText('Aporte mensal necessário');
+  expect(submitted).toEqual({target_amount:50000,current_amount:5000,years:10,annual_rate:8.5});
 });
 
 test('retirement requires a future age and keeps monthly detail', async ({ page }) => {
