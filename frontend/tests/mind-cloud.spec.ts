@@ -302,6 +302,34 @@ test("login iniciado por Adicionar PDF retoma a seleção do arquivo", async ({ 
   expect(api.requests.some(request => request.method === "POST" && request.path.startsWith("/storage/v1/object/mind-pdfs/"))).toBe(true);
 });
 
+test("Livros marca PDFs como livros e continua incluído em Documentos no acervo público", async ({ page }) => {
+  await serveBuiltSite(page);
+  const api = mockApi(page); await api.install();
+  await page.goto("/#/mente");
+  await loginAsMockAdmin(page);
+  await page.getByRole("button", { name: "Livros" }).click();
+  await expect(page.locator(".mind-list-empty")).toContainText("Nenhum livro ainda");
+
+  const chooserPromise = page.waitForEvent("filechooser");
+  await page.getByRole("button", { name: "Adicionar livro em PDF" }).click();
+  await (await chooserPromise).setFiles({ name: "Leitura pública.pdf", mimeType: "application/pdf", buffer: pdfBytes });
+  await expect(page.locator(".mind-item")).toHaveCount(1);
+  await expect(page.locator(".mind-detail small")).toContainText("LIVRO · PDF");
+
+  const uploaded = api.items.find(item => item.title === "Leitura pública")!;
+  expect(uploaded.kind).toBe("pdf");
+  expect(uploaded.tags).toContain("Livro");
+  await page.getByRole("button", { name: "Editar" }).click();
+  await page.getByRole("textbox", { name: /Etiquetas/ }).fill("leitura, catálogo");
+  await page.getByRole("button", { name: "Salvar" }).click();
+  expect(api.items.find(item => item.id === uploaded.id)?.tags).toEqual(["leitura", "catálogo", "Livro"]);
+
+  await page.getByRole("button", { name: "Documentos" }).click();
+  await expect(page.locator(".mind-item")).toHaveCount(2);
+  await page.getByRole("button", { name: "Livros" }).click();
+  await expect(page.locator(".mind-item")).toHaveCount(1);
+});
+
 test("upload público usa caminho versionado e exclusão da linha remove apenas seu objeto vinculado", async ({ page }) => {
   await serveBuiltSite(page);
   const api = mockApi(page); await api.install();

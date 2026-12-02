@@ -57,6 +57,27 @@ antigos ou não vinculados só ocorre após consulta confirmando que nenhum regi
 para eles. Se não for possível confirmar o vínculo, o arquivo é preservado e a interface
 indica a pendência, evitando exclusão de um objeto ainda usado.
 
+## Coleção Livros
+
+A aba **Livros** reutiliza os registros e o fluxo de PDF já existentes. Um PDF enviado com
+essa aba selecionada recebe automaticamente a etiqueta reservada `Livro`; a coleção mostra
+esses PDFs, que também continuam visíveis em **Documentos**. Ao editar outras etiquetas, o
+marcador `Livro` é preservado. A inclusão, edição e exclusão continuam restritas ao
+administrador autenticado no modo de nuvem.
+
+Não há tipo novo no banco, migration ou formato de arquivo novo: a coleção aceita o mesmo PDF
+validado pelo sistema (até 25 MiB), com a mesma prévia, download, backup e regras de acesso.
+Como toda a biblioteca publicada, livros e respectivos PDFs são públicos para leitura e
+podem ser abertos por links diretos. Ainda não existe suporte a upload de DOC/DOCX nesta
+coleção.
+
+Implementação local nesta etapa:
+
+- Aba e filtro **Livros**, marcador automático, preservação do marcador na edição e inclusão
+  simultânea em **Documentos**.
+- Cobertura Playwright local e de API de nuvem simulada adicionada; execução e publicação
+  serão registradas após as validações e o deploy.
+
 ## Manutenção e limites
 
 - Projeto, banco, bucket e permissões não devem ser copiados de outro projeto Supabase.
