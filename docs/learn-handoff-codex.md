@@ -5,12 +5,12 @@
 
 ## Atualização de acesso (01/12/2026)
 
-Foi implementado o gate de username/senha usando o Supabase existente. O rollout
-do site ainda depende de concluir PR e deployment. O login nesta etapa não sincroniza
-plano, idioma escolhido nem progresso: esses dados seguem no IndexedDB. As flags e
-restrições pedagógicas de C1–C5 não mudaram. Consulte
+O gate de username/senha usando o Supabase existente foi publicado e verificado
+em `https://matheus2t.com.br/#/learn` pelo PR #287 (`b81cef0`). O login nesta etapa
+não sincroniza plano, idioma escolhido nem progresso: esses dados seguem no
+IndexedDB. As flags e restrições pedagógicas de C1–C5 não mudaram. Consulte
 [`learn-username-auth-2026-12-01.md`](learn-username-auth-2026-12-01.md) para
-checkpoint, modelo de segurança, validações e estado de publicação.
+checkpoint, modelo de segurança, validações de produção, limitações e próximos passos.
 
 ## A. O que já foi decidido e não deve ser rediscutido em código
 
