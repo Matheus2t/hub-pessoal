@@ -5,8 +5,8 @@ test('new categories are derived automatically and Todas remains last', () => {
   const future = [...tools, { ...tools[0], id: 'files', name: 'Arquivo', category: 'Arquivos' }, { ...tools[0], id: 'utilities', name: 'Utilidade', category: 'Utilitários' }];
   expect(getCategories()).toEqual(['Calculadoras', 'Todas']);
   expect(getCategories(future)).toEqual(['Arquivos', 'Calculadoras', 'Utilitários', 'Todas']);
-  expect(filterTools('Calculadoras', '', future)).toHaveLength(8);
-  expect(filterTools('Todas', '', future)).toHaveLength(10);
+  expect(filterTools('Calculadoras', '', future)).toHaveLength(13);
+  expect(filterTools('Todas', '', future)).toHaveLength(14);
   expect(filterTools('Todas', 'utilidade', future)).toHaveLength(1);
   expect(filterTools('Calculadoras', 'patrimônio').some(tool=>tool.name==='Aposentadoria')).toBe(true);
 });
@@ -41,7 +41,7 @@ for (const theme of ['dark', 'light']) {
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
       if (route === 'calculadoras') {
         await expect(page.locator('.category-filters')).toHaveCount(0);
-        await expect(page.locator('calculator-catalog tool-card')).toHaveCount(11);
+        await expect(page.locator('calculator-catalog tool-card')).toHaveCount(12);
         await check();
         await page.screenshot({ path: `test-results/catalog-${theme}.png` });
       } else if (route === 'acoes/comparar') {

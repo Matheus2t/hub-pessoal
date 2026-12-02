@@ -285,6 +285,54 @@ finance-calculator .investment-simulation .finance-fields { grid-template-column
   }
 }
 
+/* A focused, one-result investment goal calculator. */
+.investment-goal-calculator { display:block; min-width:0; }
+investment-goal-calculator.calculator-workspace .investment-goal-fields {
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:16px;
+}
+investment-goal-calculator.calculator-workspace .investment-goal-actions {
+  margin-top:16px;
+}
+investment-goal-calculator.calculator-workspace .investment-goal-actions .button {
+  width:auto;
+  min-width:220px;
+  min-height:46px;
+  justify-content:center;
+}
+.investment-goal-result {
+  height:auto !important;
+  margin-top:16px;
+  padding:22px 24px !important;
+}
+.investment-goal-result-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.investment-goal-result-label { color:var(--secondary); font-size:13px; font-weight:600; }
+.investment-goal-amount {
+  margin:8px 0 4px;
+  font-size:clamp(30px,4vw,46px);
+  line-height:1.15;
+  font-weight:700;
+  letter-spacing:-.045em;
+  font-variant-numeric:tabular-nums;
+}
+.investment-goal-amount span { margin-left:8px; color:var(--secondary); font-size:16px; font-weight:500; letter-spacing:0; }
+.investment-goal-explanation { margin:8px 0 0; font-size:14px; }
+.investment-goal-assumption { margin:8px 0 0; color:var(--muted); font-size:12px; }
+@media(max-width:900px) {
+  investment-goal-calculator.calculator-workspace .investment-goal-fields { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:600px) {
+  investment-goal-calculator.calculator-workspace .investment-goal-fields { grid-template-columns:minmax(0,1fr); gap:12px; }
+  investment-goal-calculator.calculator-workspace .investment-goal-actions .button { width:100%; min-width:0; }
+  .investment-goal-result { padding:18px 16px !important; }
+}
+
 @media (min-width:901px) {
   panel-workspace:is([data-calculator-state="empty"],[data-calculator-state="results-summary"]) .private-loan-simulation .private-loan-fields {
     grid-template-columns:repeat(3,minmax(0,1fr));

@@ -1,5 +1,5 @@
 """Database-independent financial calculations; see docs/finance.md."""
-from decimal import Decimal, localcontext
+from decimal import Decimal, ROUND_CEILING, localcontext
 from typing import Annotated, Literal
 from fastapi import APIRouter
 from pydantic import BaseModel, Field
@@ -21,6 +21,12 @@ class PrivateLoanInput(BaseModel):
     capital: Decimal = Field(gt=0, le=1_000_000_000, max_digits=12, decimal_places=2)
     periods: int = Field(ge=1, le=600)
     rates: list[PrivateLoanRate] = Field(min_length=1, max_length=600)
+
+class InvestmentGoalInput(BaseModel):
+    target_amount: Decimal = Field(gt=0, le=1_000_000_000, max_digits=12, decimal_places=2)
+    current_amount: Decimal = Field(default=Decimal('0'), ge=0, le=1_000_000_000, max_digits=12, decimal_places=2)
+    years: int = Field(ge=1, le=50)
+    annual_rate: Decimal = Field(default=Decimal('0'), ge=0, le=100)
 
 def normalized(data: FinanceInput, simple=False):
     n = data.periods * (12 if data.period_unit == 'years' else 1)
@@ -97,6 +103,54 @@ def compute_private_loan(data: PrivateLoanInput):
 @router.post('/private-loan')
 def private_loan(data: PrivateLoanInput):
     return compute_private_loan(data)
+
+def compute_investment_goal(data: InvestmentGoalInput):
+    with localcontext() as ctx:
+        ctx.prec = 80
+        months = data.years * 12
+        target = money(data.target_amount)
+        current = money(data.current_amount)
+        monthly_rate = (Decimal(1) + data.annual_rate / Decimal(100)) ** (Decimal(1) / Decimal(12)) - Decimal(1)
+
+        def projected_balance(monthly_contribution: Decimal):
+            balance = current
+            for _ in range(months):
+                interest = money(balance * monthly_rate)
+                balance = money(balance + interest + monthly_contribution)
+            return balance
+
+        current_future_amount = projected_balance(Decimal('0.00'))
+        already_reached = current >= target
+        reached_without_contributions = current_future_amount >= target
+        if reached_without_contributions:
+            contribution = Decimal('0.00')
+        else:
+            # With non-negative returns, target/months is a sufficient upper bound.
+            low_cents = 0
+            high_cents = int((target * 100 / Decimal(months)).to_integral_value(rounding=ROUND_CEILING))
+            while low_cents < high_cents:
+                middle_cents = (low_cents + high_cents) // 2
+                monthly = Decimal(middle_cents) / Decimal(100)
+                if projected_balance(monthly) >= target:
+                    high_cents = middle_cents
+                else:
+                    low_cents = middle_cents + 1
+            contribution = Decimal(low_cents) / Decimal(100)
+
+        return dict(
+            target_amount=target,
+            current_amount=current,
+            years=data.years,
+            annual_rate=data.annual_rate,
+            monthly_contribution=contribution,
+            projected_amount=projected_balance(contribution),
+            already_reached=already_reached,
+            reached_without_contributions=reached_without_contributions,
+        )
+
+@router.post('/investment-goal')
+def investment_goal(data: InvestmentGoalInput):
+    return compute_investment_goal(data)
 
 @router.post('/{kind}')
 def finance(kind: Literal['simple', 'price', 'sac'], data: FinanceInput):

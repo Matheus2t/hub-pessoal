@@ -1,8 +1,10 @@
 import { test, expect } from '@playwright/test';
 
-test('catalog lists all eleven calculators and routes stay reachable', async ({ page }) => {
+test('catalog lists all twelve calculators and routes stay reachable', async ({ page }) => {
   await page.goto('/#/calculadoras');
-  await expect(page.locator('tool-card')).toHaveCount(11);
+  await expect(page.locator('tool-card')).toHaveCount(12);
+  const cards = await page.locator('tool-card').allTextContents();
+  expect(cards.findIndex(text => text.includes('Meta de investimento'))).toBe(cards.findIndex(text => text.includes('Juros simples')) + 1);
   for (const [route, title] of [
     ['aposentadoria','Aposentadoria'],['aluguel-vs-financiamento','Aluguel x Financiamento'],
     ['amortizacao','Calculadora de amortização'],['custo-clt','Custo de funcionário CLT']
@@ -11,6 +13,26 @@ test('catalog lists all eleven calculators and routes stay reachable', async ({ 
     await expect(page.locator('extended-finance-calculator h1')).toHaveText(title);
     await expect(page.locator('extended-finance-calculator panel-workspace')).toHaveAttribute('fixed-layout','');
   }
+});
+
+test('investment goal keeps the form short and shows one monthly result', async ({ page }) => {
+  let submitted: Record<string, number> | undefined;
+  await page.route('**/api/finance/investment-goal', async route => {
+    submitted = route.request().postDataJSON();
+    await route.fulfill({status:200,json:{years:10,monthly_contribution:'321.50',projected_amount:'50010.00',already_reached:false,reached_without_contributions:false}});
+  });
+  await page.goto('/#/meta-investimento');
+  const tool = page.locator('investment-goal-calculator');
+  await expect(tool.getByRole('heading',{name:'Meta de investimento'})).toBeVisible();
+  await expect(tool.locator('.investment-goal-result')).toHaveCount(0);
+  await tool.getByLabel('Valor da meta').fill('50.000,00');
+  await tool.getByLabel('Já investido').fill('5.000,00');
+  await tool.getByLabel('Prazo').fill('10');
+  await tool.getByLabel('Rendimento anual').fill('8,5');
+  await tool.getByRole('button',{name:'Calcular aporte mensal'}).click();
+  await expect(tool.locator('.investment-goal-amount')).toContainText('R$ 321,50');
+  await expect(tool.locator('.investment-goal-result')).toContainText('Aporte mensal necessário');
+  expect(submitted).toEqual({target_amount:50000,current_amount:5000,years:10,annual_rate:8.5});
 });
 
 test('retirement requires a future age and keeps monthly detail', async ({ page }) => {
@@ -34,16 +56,17 @@ test('amortization saves interest and allows payment versus term', async ({ page
   const tool = page.locator('extended-finance-calculator');
   await tool.getByLabel('Saldo devedor inicial').fill('1.200');
   await tool.getByLabel('Taxa efetiva anual').fill('0');
-  await tool.getByLabel('Parcelas restantes').fill('12');
+  await tool.getByRole('group',{name:'Prazo informado em'}).getByRole('button',{name:'Meses',exact:true}).click();
+  await tool.getByLabel('Prazo restante').fill('12');
   const optionalSummary = tool.locator('details.extended-advanced summary');
-  await expect(optionalSummary).toContainText('sem valor único');
+  await expect(optionalSummary).toContainText('nenhum pagamento único');
   await optionalSummary.click();
-  await expect(tool.getByLabel('Valor de amortização única', {exact:true})).toHaveValue('0');
-  await tool.getByLabel('Valor de amortização única', {exact:true}).fill('600');
+  await expect(tool.getByLabel('Pagamento único para antecipar', {exact:true})).toHaveValue('0');
+  await tool.getByLabel('Pagamento único para antecipar', {exact:true}).fill('600');
   await tool.getByLabel('Mês da amortização única').fill('1');
   await tool.getByRole('button',{name:'Simular amortização'}).click();
   await expect(tool.locator('.metric-card').nth(1)).toContainText('6 meses');
-  await tool.getByLabel('Aplicar extra para').selectOption('payment');
+  await tool.getByLabel('Usar antecipação para').selectOption('payment');
   await tool.getByRole('button',{name:'Simular amortização'}).click();
   await expect(tool.locator('.metric-card').nth(1)).toContainText('0 meses');
 });
@@ -51,7 +74,7 @@ test('amortization saves interest and allows payment versus term', async ({ page
 test('CLT shows annual provisions once and switches tax regime', async ({ page }) => {
   await page.goto('/#/custo-clt');
   const tool = page.locator('extended-finance-calculator');
-  await tool.locator('summary').click();
+  await tool.locator('details.extended-advanced summary').click();
   await tool.getByLabel('FGTS', {exact:true}).fill('7,5');
   await expect(tool.locator('details.extended-advanced')).toHaveAttribute('open','');
   await tool.getByLabel('Salário bruto mensal').fill('3.000');
@@ -91,7 +114,7 @@ for (const width of [390,1366]) {
 }
 
 
-test('finance chart polish keeps keyboard, period filters and negative-value axis',async({page})=>{
+test('interest chart remains interactive and retirement results stay minimal',async({page})=>{
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
  await page.setViewportSize({width:390,height:860});
  // O servidor estático do CI não executa o FastAPI de juros simples.
@@ -106,6 +129,7 @@ test('finance chart polish keeps keyboard, period filters and negative-value axi
  await page.goto('/#/juros-simples');
  const finance=page.locator('finance-calculator');
  await finance.getByRole('button',{name:'Calcular'}).click();
+ await finance.getByRole('button',{name:'Mostrar gráfico'}).click();
  const evolution=finance.locator('evolution-chart');
  await expect(evolution.locator('.chart-plot')).toBeVisible();
  await expect(evolution.locator('.chart-window-buttons')).toBeVisible();
@@ -115,12 +139,8 @@ test('finance chart polish keeps keyboard, period filters and negative-value axi
  await page.goto('/#/aposentadoria');
  const calculator=page.locator('extended-finance-calculator');
  await calculator.getByRole('button',{name:'Projetar aposentadoria'}).click();
- const graph=calculator.locator('.extended-chart-terminal');
- await expect(graph.locator('.extended-chart-top')).toBeVisible();
- await expect(graph.locator('.extended-chart-point')).toHaveCount(2);
- await graph.getByRole('slider',{name:'Período exibido no gráfico'}).focus();
- await page.keyboard.press('Home');
- await expect(graph.locator('.extended-chart-current')).toContainText('R$');
+ await expect(calculator.locator('.metric-card').first()).toBeVisible();
+ await expect(calculator.locator('.extended-chart-terminal')).toHaveCount(0);
  for (const theme of ['dark','light']) {
    await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);
    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);

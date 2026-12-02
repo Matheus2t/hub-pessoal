@@ -20,6 +20,7 @@ on:
       - 'frontend/src/components/results-table.ts'
       - 'frontend/src/components/finance-calculator.ts'
       - 'frontend/src/components/private-loan-calculator.ts'
+      - 'frontend/src/components/investment-goal-calculator.ts'
       - 'frontend/styles/_finance.scss'
       - 'frontend/styles/_workspace.scss'
       - 'frontend/tests/finance.spec.ts'

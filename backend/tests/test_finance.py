@@ -1,7 +1,7 @@
 from decimal import Decimal
 import pytest
 from fastapi.testclient import TestClient
-from app.finance import FinanceInput, PrivateLoanInput, compute, compute_private_loan
+from app.finance import FinanceInput, InvestmentGoalInput, PrivateLoanInput, compute, compute_investment_goal, compute_private_loan
 from app.main import app, calculate
 from app.schemas import CalculationInput
 
@@ -77,3 +77,42 @@ def test_private_loan_public_api_and_schedule_validation():
 def test_private_loan_rejects_invalid_rates(rates):
     response = client.post('/api/finance/private-loan', json=dict(capital=1000, periods=1, rates=rates))
     assert response.status_code == 422
+
+def test_investment_goal_zero_return_rounds_up_to_reach_target():
+    result = compute_investment_goal(InvestmentGoalInput(target_amount='100000', years=5))
+    assert result['monthly_contribution'] == Decimal('1666.67')
+    assert result['projected_amount'] >= result['target_amount']
+
+def test_investment_goal_accounts_for_current_investment():
+    result = compute_investment_goal(InvestmentGoalInput(target_amount='12000', current_amount='10000', years=1))
+    assert result['monthly_contribution'] == Decimal('166.67')
+    assert result['projected_amount'] >= Decimal('12000')
+
+def test_investment_goal_return_reduces_required_monthly_contribution():
+    without_return = compute_investment_goal(InvestmentGoalInput(target_amount='100000', years=10, annual_rate=0))
+    with_return = compute_investment_goal(InvestmentGoalInput(target_amount='100000', years=10, annual_rate=10))
+    assert with_return['monthly_contribution'] < without_return['monthly_contribution']
+    assert with_return['projected_amount'] >= with_return['target_amount']
+
+def test_investment_goal_reports_when_current_balance_is_enough():
+    result = compute_investment_goal(InvestmentGoalInput(target_amount='12000', current_amount='10000', years=1, annual_rate=25))
+    assert result['monthly_contribution'] == Decimal('0.00')
+    assert result['reached_without_contributions'] is True
+
+def test_investment_goal_reports_when_target_is_already_reached():
+    result = compute_investment_goal(InvestmentGoalInput(target_amount='10000', current_amount='12000', years=1))
+    assert result['monthly_contribution'] == Decimal('0.00')
+    assert result['already_reached'] is True
+
+def test_investment_goal_public_api_and_validation():
+    response = client.post('/api/finance/investment-goal', json=dict(target_amount=100000, current_amount=0, years=5, annual_rate=0))
+    assert response.status_code == 200
+    assert response.json()['monthly_contribution'] == 1666.67
+    for invalid in [
+        dict(target_amount=0, years=5),
+        dict(target_amount=1000, current_amount=-1, years=5),
+        dict(target_amount=1000, years=0),
+        dict(target_amount=1000, years=51),
+        dict(target_amount=1000, years=5, annual_rate=101),
+    ]:
+        assert client.post('/api/finance/investment-goal', json=invalid).status_code == 422

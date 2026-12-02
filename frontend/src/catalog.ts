@@ -1,7 +1,7 @@
 import type { IconName } from "./ui";
 import { backgroundRemoverPreviewEnabled, linkResolverPreviewEnabled, utilitiesCatalogEnabled } from "./utilities/flags";
 import { isLearnDelayedReviewPreviewEnabled,isLearnDiagnosticPreviewEnabled,isLearnIntegrationPreviewEnabled,isLearnListeningV13PreviewEnabled,isLearnPilotPreviewEnabled } from "./learn/pilot-preview";
-export type Page = "mind" | "games" | "call" | "sports" | "learn" | "learnEn" | "learnRu" | "learnInvalid" | "overview" | "calculator" | "simple" | "price" | "sac" | "retirement" | "housing" | "amortization" | "clt" | "cdiDollar" | "ipca" | "privateLoan" | "catalog" | "market" | "fixedIncome" | "utilities" | "utilityLink" | "utilityBackground" | "76ers" | "spfc" | "barcelona";
+export type Page = "mind" | "games" | "call" | "sports" | "learn" | "learnEn" | "learnRu" | "learnInvalid" | "overview" | "calculator" | "simple" | "investmentGoal" | "price" | "sac" | "retirement" | "housing" | "amortization" | "clt" | "cdiDollar" | "ipca" | "privateLoan" | "catalog" | "market" | "fixedIncome" | "utilities" | "utilityLink" | "utilityBackground" | "76ers" | "spfc" | "barcelona";
 export interface Tool {
   id: string;
   name: string;
@@ -21,6 +21,7 @@ export const tools: Tool[] = [
     href: "#/calculadora",
   },
   { id: 'simple', name: 'Juros simples', category: 'Calculadoras', description: 'Capital e juros sem capitalização.', icon: 'calculator', href: '#/juros-simples' },
+  { id: 'investmentGoal', name: 'Meta de investimento', category: 'Calculadoras', description: 'Descubra quanto investir por mês para alcançar sua meta.', icon: 'calculator', href: '#/meta-investimento' },
   { id: 'price', name: 'Financiamento PRICE', category: 'Calculadoras', description: 'Parcelas fixas e custo total do crédito.', icon: 'calculator', href: '#/price' },
   { id: 'sac', name: 'Financiamento SAC', category: 'Calculadoras', description: 'Amortização constante e parcelas decrescentes.', icon: 'calculator', href: '#/sac' },
   { id: 'retirement', name: 'Aposentadoria', category: 'Calculadoras', description: 'Planeje patrimônio, aportes e renda futura.', icon: 'calculator', href: '#/aposentadoria' },
@@ -54,6 +55,7 @@ export const pages: Record<Page, { title: string; section: string }> = {
   cdiDollar: { title: 'CDI x Dólar', section: 'Calculadoras' },
   ipca: { title: 'IPCA e Inflação', section: 'Calculadoras' },
   privateLoan: { title: 'Empréstimo privado', section: 'Calculadoras' },
+  investmentGoal: { title: 'Meta de investimento', section: 'Calculadoras' },
   catalog: { title: 'Calculadoras', section: 'Calculadoras' },
   market: { title: 'Mercado de Ações', section: 'Ações' },
   simple: { title: 'Juros simples', section: 'Calculadoras' },
@@ -81,6 +83,7 @@ export const currentPage = (): Page =>
   location.hash === '#/cdi-vs-dolar' ? 'cdiDollar' :
   location.hash === '#/ipca' ? 'ipca' : /^#\/acoes(?:\/.*)?$/.test(location.hash) ? 'market' :
   location.hash === '#/emprestimo-privado' ? 'privateLoan' :
+  location.hash === '#/meta-investimento' ? 'investmentGoal' :
   location.hash === '#/juros-simples' ? 'simple' : location.hash === '#/price' ? 'price' : location.hash === '#/sac' ? 'sac' : location.hash === "#/calculadora"
     ? "calculator"
     : "overview";
