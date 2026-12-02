@@ -603,3 +603,292 @@ fixed-income-page.fixed-workspace { display:block; max-width:100%; overflow-x:cl
   .fixed-workspace .rf-evolution-content .rf-table th,
   .fixed-workspace .rf-evolution-content .rf-table td { padding-top:13px; padding-bottom:13px; }
 }
+
+
+/* Renda Fixa: destaque anual e ferramentas com acordeões contornados. */
+.fixed-workspace .rf-evolution-year {
+  color:var(--text);
+  font-size:14px;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+}
+.fixed-workspace .rf-evolution-content .rf-table-toggle {
+  min-height:40px;
+  padding:9px 14px;
+  border:1px solid var(--line);
+  border-radius:7px;
+  background:transparent;
+  color:var(--text);
+  font-size:12px;
+  font-weight:560;
+  transition:background-color .15s ease,border-color .15s ease;
+}
+.fixed-workspace .rf-evolution-content .rf-table-toggle:hover:not(:disabled) {
+  border-color:var(--text);
+  background:var(--raised);
+}
+
+/* Tools now sit in their own inset panels inside the options card. */
+.fixed-workspace .rf-extra-tools .rf-subsection-header {
+  margin-bottom:15px;
+  padding-bottom:14px;
+  border-bottom:1px solid var(--line-soft);
+}
+.fixed-workspace .rf-extra-tools .rf-disclosure-list {
+  display:grid;
+  gap:12px;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  overflow:visible;
+}
+.fixed-workspace .rf-extra-tools .rf-utility-list > .rf-utility-tools,
+.fixed-workspace .rf-extra-tools .rf-utility-list > .rf-utility-comparison {
+  min-width:0;
+  margin:0;
+  border:0;
+  background:transparent;
+}
+.fixed-workspace .rf-extra-tools :is(.rf-tool-drawer,.rf-comparison-section) {
+  min-width:0;
+  overflow:hidden;
+  border:1px solid var(--text);
+  border-radius:10px;
+  background:linear-gradient(145deg,var(--raised),var(--panel) 82%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035);
+  transition:border-color .15s ease,background-color .15s ease;
+}
+.fixed-workspace .rf-extra-tools :is(.rf-tool-drawer,.rf-comparison-section) > summary {
+  min-height:66px;
+  padding:14px 18px;
+  background:transparent;
+}
+.fixed-workspace .rf-extra-tools :is(.rf-tool-drawer,.rf-comparison-section)[open] > summary {
+  border-bottom:1px solid var(--line-soft);
+  background:linear-gradient(145deg,var(--raised),var(--panel) 82%);
+}
+.fixed-workspace .rf-extra-tools :is(.rf-tool-drawer,.rf-comparison-section) > summary strong {
+  font-size:14px;
+  font-weight:620;
+  letter-spacing:-.01em;
+}
+.fixed-workspace .rf-extra-tools :is(.rf-tool-drawer,.rf-comparison-section) > summary small {
+  font-size:12px;
+  line-height:1.45;
+}
+.fixed-workspace .rf-extra-tools :is(.rf-tool-drawer,.rf-comparison-section) > fixed-income-tools,
+.fixed-workspace .rf-extra-tools :is(.rf-tool-drawer,.rf-comparison-section) > fixed-income-comparison {
+  display:block;
+  min-width:0;
+  max-width:100%;
+  margin:0;
+  padding:0 18px 18px;
+  border-top:0;
+  box-sizing:border-box;
+}
+.fixed-workspace .rf-extra-tools .rf-tool-drawer > fixed-income-tools > .rf-tool-equivalent {
+  display:grid;
+  gap:13px;
+  margin:0;
+  padding:17px 0 0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+}
+.fixed-workspace .rf-extra-tools .rf-tool-inner-title span {
+  color:var(--secondary);
+  font-size:10px;
+  font-weight:650;
+  letter-spacing:.11em;
+}
+.fixed-workspace .rf-extra-tools .rf-tool-inner-title h2 {
+  margin:5px 0 0;
+  font-size:18px;
+  font-weight:640;
+  letter-spacing:-.03em;
+}
+.fixed-workspace .rf-extra-tools .rf-tool-equivalent > .rf-note {
+  max-width:58ch;
+  margin:0;
+  font-size:13px;
+  line-height:1.55;
+}
+.fixed-workspace .rf-extra-tools .rf-tool-equivalent > label {
+  max-width:min(100%,42rem);
+  gap:7px;
+  margin-top:1px;
+  font-size:12px;
+  font-weight:560;
+}
+.fixed-workspace .rf-extra-tools .rf-tool-equivalent select {
+  width:100%;
+  min-height:46px;
+  padding:10px 12px;
+  border:1px solid var(--line);
+  border-radius:7px;
+  background:var(--raised);
+  color:var(--text);
+  font:550 14px/1.3 var(--font-body);
+}
+.fixed-workspace .rf-extra-tools .rf-tool-equivalent > button {
+  justify-self:start;
+  min-height:42px;
+  padding:9px 14px;
+  border:1px solid var(--line);
+  border-radius:7px;
+  background:transparent;
+  color:var(--text);
+  font-size:12px;
+  font-weight:600;
+}
+.fixed-workspace .rf-extra-tools .rf-tool-equivalent > button:hover:not(:disabled) {
+  border-color:var(--text);
+  background:var(--raised);
+}
+.fixed-workspace .rf-extra-tools .rf-equivalence-result {
+  display:grid;
+  gap:5px;
+  max-width:58rem;
+  margin:2px 0 0;
+  padding:15px 0 0;
+  border:0;
+  border-top:1px solid var(--line-soft);
+  border-radius:0;
+  background:transparent;
+}
+.fixed-workspace .rf-extra-tools .rf-equivalence-result > span {
+  color:var(--secondary);
+  font-size:12px;
+}
+.fixed-workspace .rf-extra-tools .rf-equivalence-result > strong {
+  color:var(--text);
+  font-size:clamp(20px,2vw,26px);
+  font-weight:680;
+  letter-spacing:-.04em;
+  font-variant-numeric:tabular-nums;
+}
+.fixed-workspace .rf-extra-tools .rf-equivalence-result > p {
+  margin:0;
+  color:var(--secondary);
+  font-size:12px;
+  line-height:1.5;
+}
+.fixed-workspace .rf-extra-tools .rf-tool-method {
+  margin:0;
+  padding-top:12px;
+  border-top:1px solid var(--line-soft);
+}
+.fixed-workspace .rf-extra-tools .rf-tool-method > summary {
+  color:var(--secondary);
+  font-size:12px;
+  cursor:pointer;
+}
+.fixed-workspace .rf-extra-tools .rf-tool-method > p {
+  max-width:62ch;
+  margin:9px 0 0;
+  color:var(--secondary);
+  font-size:12px;
+  line-height:1.55;
+}
+
+/* The comparison form uses quiet cards and a predictable field rhythm. */
+.fixed-workspace .rf-extra-tools .comparison-workspace .rf-common {
+  margin:0;
+  padding:17px;
+  border:1px solid var(--line-soft);
+  border-radius:9px;
+  background:var(--panel);
+}
+.fixed-workspace .rf-extra-tools .comparison-workspace .rf-common h3 {
+  margin:0 0 14px;
+  font-size:15px;
+  font-weight:620;
+}
+.fixed-workspace .rf-extra-tools .comparison-workspace .rf-common .rf-fields {
+  gap:14px;
+}
+.fixed-workspace .rf-extra-tools .comparison-workspace .rf-common > .rf-note {
+  margin:12px 0 0;
+  font-size:12px;
+}
+.fixed-workspace .rf-extra-tools .comparison-workspace .rf-scenarios {
+  gap:12px;
+  margin:13px 0 0;
+}
+.fixed-workspace .rf-extra-tools .comparison-workspace .rf-scenario {
+  min-width:0;
+  padding:16px;
+  border:1px solid var(--line-soft);
+  border-radius:9px;
+  background:var(--panel);
+}
+.fixed-workspace .rf-extra-tools .comparison-workspace .rf-scenario .rf-section-header {
+  align-items:center;
+  margin-bottom:13px;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--line-soft);
+}
+.fixed-workspace .rf-extra-tools .comparison-workspace .rf-scenario h3 {
+  margin:0;
+  font-size:15px;
+  font-weight:620;
+}
+.fixed-workspace .rf-extra-tools .comparison-workspace .rf-scenario .rf-follow {
+  align-items:center;
+  gap:9px;
+  margin:0 0 14px;
+  color:var(--secondary);
+  font-size:12px;
+  line-height:1.45;
+}
+.fixed-workspace .rf-extra-tools .comparison-workspace .rf-scenario .rf-follow input {
+  flex:0 0 auto;
+  accent-color:var(--text);
+}
+.fixed-workspace .rf-extra-tools .comparison-workspace .rf-comparison-actions {
+  gap:9px;
+  margin-top:14px;
+}
+.fixed-workspace .rf-extra-tools .comparison-workspace .rf-empty,
+.fixed-workspace .rf-extra-tools .comparison-workspace .rf-alert {
+  margin:13px 0 0;
+  padding:11px 13px;
+  border:1px solid var(--line-soft);
+  border-radius:7px;
+  background:var(--panel);
+  font-size:12px;
+}
+.fixed-workspace .rf-extra-tools .comparison-workspace .rf-comparison .workspace-panel {
+  min-width:0;
+  margin:0;
+  padding:16px 0;
+  border:0;
+  border-top:1px solid var(--line-soft);
+  border-radius:0;
+  background:transparent;
+}
+.fixed-workspace .rf-extra-tools .comparison-workspace .rf-table-wrap {
+  margin:0;
+}
+@media(max-width:700px) {
+  .fixed-workspace .rf-extra-tools :is(.rf-tool-drawer,.rf-comparison-section) > summary {
+    min-height:60px;
+    padding:12px 14px;
+  }
+  .fixed-workspace .rf-extra-tools :is(.rf-tool-drawer,.rf-comparison-section) > fixed-income-tools,
+  .fixed-workspace .rf-extra-tools :is(.rf-tool-drawer,.rf-comparison-section) > fixed-income-comparison {
+    padding:0 13px 14px;
+  }
+  .fixed-workspace .rf-extra-tools .comparison-workspace .rf-common,
+  .fixed-workspace .rf-extra-tools .comparison-workspace .rf-scenario {
+    padding:13px;
+  }
+  .fixed-workspace .rf-extra-tools .comparison-workspace .rf-scenario .rf-follow {
+    align-items:flex-start;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .fixed-workspace .rf-extra-tools :is(.rf-tool-drawer,.rf-comparison-section) {
+    transition:none;
+  }
+}

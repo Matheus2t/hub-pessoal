@@ -33,8 +33,8 @@ export class FixedIncomeEvolution extends LightElement {
     return html`<details class="rf-evolution results-details">
       <summary><span class="summary-title">Ver evolução ano a ano</span><span class="summary-count">${monthCount} ${monthCount===1?'mês':'meses'}</span></summary>
       <div class="rf-evolution-content">
-        <header class="rf-evolution-heading"><h2>Evolução do investimento</h2><span>Ano-calendário ${year}</span></header>
-        <p class="rf-note">Até 12 meses por ano-calendário; anos parciais mostram apenas os meses disponíveis.</p>
+        <header class="rf-evolution-heading"><h2>Evolução do investimento</h2><strong class="rf-evolution-year">${year}</strong></header>
+        
         <button type="button" class="button button-ghost rf-table-toggle" aria-expanded=${this.showDetails} @click=${()=>this.showDetails=!this.showDetails}>${this.showDetails?'Ocultar composição':'Exibir impostos, custos e saldo bruto'}</button>
         <p class="rf-table-scroll-hint">Deslize horizontalmente para consultar todas as colunas.</p>
         <div class="rf-table-wrap" role="region" aria-label=${`Evolução mensal no ano ${year}`} tabindex="0">
