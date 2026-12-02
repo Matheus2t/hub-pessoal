@@ -121,6 +121,9 @@ test("PDFs are stored locally and full backup can restore a deleted PDF", async 
 });
 
 test("Livros identifica PDFs adicionados na coleção e mantém a marca ao editar etiquetas", async ({ page }) => {
+  if (await page.locator(".mind-unavailable").isVisible()) {
+    test.skip(true, "A suíte ampla usa build público sem configuração da biblioteca; o fluxo é coberto nos builds de prévia e nuvem simulada.");
+  }
   const pdf = Buffer.from("%PDF-1.4\n1 0 obj\n<< /Type /Catalog >>\nendobj\n%%EOF\n");
   await page.getByRole("button", { name: "Livros" }).click();
   await expect(page.locator(".mind-list-empty")).toContainText("Nenhum livro ainda");

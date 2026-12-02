@@ -75,8 +75,43 @@ Implementação local nesta etapa:
 
 - Aba e filtro **Livros**, marcador automático, preservação do marcador na edição e inclusão
   simultânea em **Documentos**.
-- Cobertura Playwright local e de API de nuvem simulada adicionada; execução e publicação
-  serão registradas após as validações e o deploy.
+- Arquivos alterados: `frontend/src/mind/page.ts`, `frontend/styles/_mind.scss`,
+  `frontend/tests/mind.spec.ts`, `frontend/tests/mind-cloud.spec.ts` e esta documentação.
+
+Validações desta etapa:
+
+- `npm ci`: passou; 35 pacotes instalados e nenhuma vulnerabilidade reportada.
+- `npm run build`: passou (typecheck, esbuild e SCSS).
+- `git diff --check`: passou.
+- CI [46912133016](https://github.com/Matheus2t/hub-pessoal/actions/runs/46912133016):
+  passou. Os testes de classificação automática, preservação de `Livro` ao editar etiquetas
+  e presença do PDF em **Documentos** passaram nos cenários local e de nuvem simulada.
+- Playwright local não foi executado: o Chromium não estava instalado e o download do
+  navegador falhou por indisponibilidade de DNS no ambiente.
+- Comparação completa [46912133268](https://github.com/Matheus2t/hub-pessoal/actions/runs/46912133268):
+  inconclusiva. Antes do ajuste abaixo, o Playwright do candidate terminou com código `1`
+  (158 testes inesperados); o job baseline foi cancelado ao exceder 35 minutos e o comparador
+  falhou. O candidate usou `VERCEL=1` sem configuração da biblioteca Mente. Nesse build,
+  `scripts/frontend-build-defines.mjs` desliga o modo local e a interface mostra
+  `.mind-unavailable`, portanto o teste de Livros expirou esperando um controle que deve estar
+  indisponível nesse cenário. A comparação das identidades de falha com o candidate do PR #297
+  [46910291911](https://github.com/Matheus2t/hub-pessoal/actions/runs/46910291911) encontrou
+  uma falha adicional: somente o novo teste de Livros. O PR #297 já registrava 157 falhas na
+  mesma suíte pública sem configuração da Mente.
+- O teste de Livros agora pula esse cenário público sem biblioteca configurada; ele continua
+  executando nos testes focados de prévia local e de nuvem simulada. Esse ajuste ainda precisa
+  ser validado pelo CI após o próximo push. A comparação ampla segue sem baseline completo.
+
+Checkpoint, branch e publicação:
+
+- Checkpoint anterior: `checkpoint/2t-obsidian-before-books-20261202` (`fde72b4`).
+- Branch `codex/2t-obsidian-books`, revisão remota validada `b5ffa1bdc5040be4d58e60b230ec8095ead8ff7b`;
+  PR [#298](https://github.com/Matheus2t/hub-pessoal/pull/298) aberto. Há ajustes locais de
+  teste e documentação posteriores a essa revisão, ainda sem novo commit ou push.
+- A implementação foi validada pelo build e pelos testes focados na revisão remota indicada.
+  O ajuste local de teste ainda não está validado. **Não publicado**: o PR não foi mesclado.
+- Próximos passos: validar e enviar os ajustes locais, concluir a revisão dos checks e então
+  mesclar, confirmar o deployment e verificar o funcionamento em produção.
 
 ## Manutenção e limites
 
