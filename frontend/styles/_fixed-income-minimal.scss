@@ -954,3 +954,58 @@ fixed-income-page.fixed-workspace { display:block; max-width:100%; overflow-x:cl
     justify-self:start;
   }
 }
+
+/* Renda Fixa: textos técnicos e comparação mais enxutos. */
+.fixed-workspace .rf-assumptions-content {
+  display:grid;
+  gap:8px;
+  padding:12px 16px 14px;
+}
+.fixed-workspace .rf-assumptions-content > h2 { display:none; }
+.fixed-workspace .rf-assumptions-content > p {
+  max-width:88ch;
+  margin:0;
+  font-size:12px;
+  line-height:1.5;
+}
+.fixed-workspace .rf-assumptions-content .rf-sources { margin-top:3px; }
+.fixed-workspace .rf-assumptions > summary { min-height:54px; }
+.fixed-workspace .rf-extra-tools .comparison-workspace .rf-common { padding:14px; }
+.fixed-workspace .rf-extra-tools .comparison-workspace .rf-common h3 { margin-bottom:10px; }
+.fixed-workspace .rf-extra-tools .comparison-workspace .rf-common > .rf-fields,
+.fixed-workspace .rf-extra-tools .comparison-workspace .rf-comparison-rates > .rf-fields {
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:11px;
+}
+.fixed-workspace .rf-extra-tools .comparison-workspace .rf-comparison-rates {
+  margin-top:11px;
+  padding-top:9px;
+  border-top:1px solid var(--line-soft);
+}
+.fixed-workspace .rf-extra-tools .comparison-workspace .rf-comparison-rates > summary {
+  color:var(--secondary);
+  font-size:12px;
+  font-weight:560;
+  cursor:pointer;
+}
+.fixed-workspace .rf-extra-tools .comparison-workspace .rf-comparison-rates > .rf-fields { margin-top:10px; }
+.fixed-workspace .rf-extra-tools .comparison-workspace .rf-scenario .rf-fields > .rf-field > small { display:none; }
+.fixed-workspace .rf-extra-tools .comparison-workspace .rf-scenario .rf-advanced-fields {
+  margin-top:10px;
+  padding-top:8px;
+  border-top:1px solid var(--line-soft);
+}
+.fixed-workspace .rf-extra-tools .comparison-workspace .rf-scenario .rf-advanced-fields > summary {
+  min-height:34px;
+  color:var(--secondary);
+  font-size:12px;
+  cursor:pointer;
+}
+.fixed-workspace .rf-extra-tools .comparison-workspace .rf-scenario .rf-advanced-fields > .rf-fields { margin-top:9px; }
+.fixed-workspace .rf-extra-tools .comparison-workspace .rf-scenario .rf-follow { margin-bottom:10px; }
+@media(max-width:700px) {
+  .fixed-workspace .rf-extra-tools .comparison-workspace .rf-common > .rf-fields,
+  .fixed-workspace .rf-extra-tools .comparison-workspace .rf-comparison-rates > .rf-fields {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
