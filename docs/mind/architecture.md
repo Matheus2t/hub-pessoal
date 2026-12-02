@@ -106,20 +106,25 @@ Validações desta etapa:
   executando nos testes focados de prévia local e de nuvem simulada. O guard passou localmente
   nos dois modos; a comparação ampla segue sem baseline completo após o rebase.
 
-Checkpoint, branch e publicação:
+## Implementação e publicação da coleção Livros — 2026-12-02
 
-- Checkpoint anterior: `checkpoint/2t-obsidian-before-books-20261202` (`fde72b4`).
-- Branch `codex/2t-obsidian-books`, rebased em `main`; revisão de código validada
-  `4c1838cb849ea4e55f5d737a779363e93b108fb1`. PR [#298](https://github.com/Matheus2t/hub-pessoal/pull/298)
-  aberto.
-- Antes da publicação desta coleção, o domínio `matheus2t.com.br` estava **READY** no deployment
-  `dpl_FdUc16aVFqfTCZ3YjGc6WdujtUUp`, commit `41de464`. O domínio está verificado; Livros ainda
-  não está publicado.
-- Implementação, build e testes locais validados; o CI na base rebased ainda não iniciou.
-  **Não publicado**: o PR não foi mesclado.
-- Próximos passos: concluir os checks remotos, mesclar, confirmar o novo deployment e verificar
-  a aba Livros e o acesso em produção.
+- O PR [#298](https://github.com/Matheus2t/hub-pessoal/pull/298) foi mesclado em `main` no commit `a0c88db72d659378f395287911eb5b86120bb268`. O checkpoint anterior permanece em `checkpoint/2t-obsidian-before-books-20261202` (`fde72b4`).
+- A aba usa o marcador reservado `Livro` nos metadados existentes. PDFs enviados pela aba entram em Livros e continuam aparecendo em Documentos; não houve mudança de schema, migração, política, bucket ou formato de arquivo.
+- Arquivos de implementação: `frontend/src/mind/page.ts`, `frontend/styles/_mind.scss`, `frontend/tests/mind.spec.ts` e `frontend/tests/mind-cloud.spec.ts`.
 
+Validações:
+
+- `npm ci`, build TypeScript/SCSS e `git diff --check`: passaram.
+- Playwright focado da Mente no workspace: 9/9 passaram após o rebase.
+- O fluxo com backend simulado passou no CI antes do rebase. O teste do build público sem backend foi ajustado para pular somente quando a interface está indisponível; esse caso foi reproduzido localmente.
+- A comparação ampla de regressão permanece **inconclusiva**: a execução de baseline expirou e não houve execução completa após o ajuste final. A branch rebaseada também não tinha checks remotos registrados no último estado consultado; portanto, esses resultados não são apresentados como aprovação do commit final.
+
+Publicação e confirmação:
+
+- Deployment Vercel `dpl_BmVCDwWnwk3Gwpbobxn4HwsAaSZE`: **READY**, ambiente `production`, commit `a0c88db72d659378f395287911eb5b86120bb268`; aliases incluem `matheus2t.com.br`. O domínio consta como verificado.
+- A leitura HTTP da página pública e de `/bundle.js` respondeu 200; o bundle servido contém os rótulos de Livros e Livro. A verificação interativa da interface em produção **não foi concluída**: o navegador do desktop foi bloqueado pelo Windows e o navegador local não resolveu o domínio. Nenhum upload ou alteração de conteúdo foi feito durante o smoke check.
+
+A publicação foi manual porque o deploy automático continua desativado. Não houve reintrodução de vídeos, serviços ou integrações removidos. Pendências: concluir uma verificação interativa em navegador acessível e obter uma comparação ampla de regressão com baseline completo; melhorias de apresentação da coleção ficam para uma etapa posterior.
 ## Manutenção e limites
 
 - Projeto, banco, bucket e permissões não devem ser copiados de outro projeto Supabase.
