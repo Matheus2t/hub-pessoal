@@ -30,6 +30,7 @@ async function mockSupabase(page:Page,registrationStatus=201){
 }
 
 test('entering Learn requires a username and password before showing language selection',async({page})=>{
+ await page.setViewportSize({width:1440,height:995});
  await config(page);await page.goto('/#/learn');
  await expect(page.getByRole('heading',{name:'Entrar'})).toBeVisible();
  await expect(page.getByLabel('Username')).toBeVisible();await expect(page.getByLabel('Senha')).toBeVisible();
@@ -37,6 +38,9 @@ test('entering Learn requires a username and password before showing language se
  await expect(page.locator('input[type="email"]')).toHaveCount(0);
  await expect(page.locator('.learn-auth-intro,.learn-privacy')).toHaveCount(0);
  await expect(page.getByRole('button',{name:'Criar conta'})).toBeVisible();
+ const footer=await page.locator('.page-footer').boundingBox();
+ expect(footer).not.toBeNull();
+ expect(995-(footer!.y+footer!.height)).toBeLessThanOrEqual(32);
 });
 
 test('minimal access form fits a narrow mobile viewport',async({page})=>{
@@ -48,6 +52,9 @@ test('minimal access form fits a narrow mobile viewport',async({page})=>{
  expect(bounds).not.toBeNull();
  expect(bounds!.x).toBeGreaterThanOrEqual(0);
  expect(bounds!.x+bounds!.width).toBeLessThanOrEqual(320);
+ const footer=await page.locator('.page-footer').boundingBox();
+ expect(footer).not.toBeNull();
+ expect(740-(footer!.y+footer!.height)).toBeLessThanOrEqual(32);
  await expect(page.getByRole('button',{name:'Entrar'})).toBeVisible();
  await expect(page.getByRole('button',{name:'Criar conta'})).toBeVisible();
  await page.getByRole('button',{name:'Criar conta'}).click();
