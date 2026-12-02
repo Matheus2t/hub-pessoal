@@ -15,7 +15,7 @@ export class FixedIncomeComparison extends LightElement {
   @state() private touched=false;
   private nextId=3;
   private commonInitialized=false;
-  protected willUpdate(){if(this.draft&&!this.commonInitialized){this.common=this.commonFromDraft();this.commonInitialized=true}}
+  protected willUpdate(){if(this.draft&&!this.commonInitialized){this.common=this.commonFromDraft();this.touched=Boolean(this.common.amount.trim()&&this.common.start&&this.common.maturity);this.commonInitialized=true}}
   private commonFromDraft(){const d=this.draft??newInvestment();return {...newInvestment(),amount:d.amount,start:d.start,maturity:d.maturity,cdi:d.cdi,selic:d.selic,inflation:d.inflation}}
   connectedCallback(){super.connectedCallback();this.classList.add('workspace-v2','comparison-workspace')}
   private commonField(key:'amount'|'start'|'maturity'|'cdi'|'selic'|'inflation',label:string,type='text',unit='') {
