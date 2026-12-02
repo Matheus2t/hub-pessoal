@@ -1,13 +1,14 @@
 # 2T Learn — Etapa E concluída e lançamento validado
 
-## Estado mais recente — conta por username (01/12/2026)
+## Estado mais recente — metas do plano diário (02/12/2026)
 
-Login/cadastro por username e senha, com formulário minimalista, publicado e
-verificado no domínio oficial pelos PRs #287 e #289; código visual no commit
-`4238db5`. Pré-visualizações Vercel continuam desativadas para o Supabase de
-produção; o progresso segue local. Detalhes de segurança, checkpoint, testes e
-deployment:
-[`learn-username-auth-2026-12-01.md`](learn-username-auth-2026-12-01.md).
+Login/cadastro por username e senha segue publicado no domínio oficial. O plano
+diário passou a aceitar metas escolhidas de palavras, frases, atividades,
+modalidades e prioridade, com preferências por conta/idioma no Supabase. A migration
+foi aplicada e as verificações locais passaram; a publicação do código ainda está
+pendente. Progresso, planos montados e histórico continuam locais. Detalhes,
+limitações e próximos passos:
+[`learn-daily-plan-2026-12-02.md`](learn-daily-plan-2026-12-02.md).
 
 Publicado em **01/11/2026**, domínio oficial **https://matheus2t.com.br/#/learn**.
 Etapas A, B, C, D e E concluídas no escopo funcional homologado.

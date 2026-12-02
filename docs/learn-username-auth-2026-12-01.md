@@ -44,9 +44,12 @@ Arquivos: `frontend/src/learn/auth.ts`, `frontend/styles/_learn.scss` e
   senha ainda não está disponível. A proteção global contra senhas vazadas no
   projeto Supabase está desativada e é compartilhada com a Mente; deve ser
   avaliada separadamente para não alterar autenticações fora do Learn.
-- A conta autentica a pessoa, mas **não sincroniza ainda** idioma, plano diário,
-  progresso ou backups. Esses dados continuam no IndexedDB local. Esta etapa não
-  marca progresso histórico como dominado nem altera avaliações ou currículos.
+- A conta agora sincroniza somente as metas do plano diário (quantidades,
+  modalidades e prioridade por idioma), conforme a etapa de 02/12/2026 documentada
+  em [`learn-daily-plan-2026-12-02.md`](learn-daily-plan-2026-12-02.md). Idioma
+  escolhido, planos montados, progresso, revisões, tentativas, histórico e backups
+  continuam locais. Esta integração não marca progresso histórico como dominado
+  nem altera avaliações ou currículos.
 
 ## Infraestrutura Supabase
 
@@ -156,7 +159,8 @@ validação de recuperação de conta.
 ## Próximos passos confirmados
 
 - Planejar recuperação e troca de senha compatíveis com conta sem e-mail.
-- Definir armazenamento sincronizado para idioma escolhido, plano diário e
-  progresso; hoje esses dados continuam somente no IndexedDB deste dispositivo.
+- Avaliar separadamente a sincronização do idioma escolhido e do progresso; metas
+  do plano já são associadas à conta, mas planos montados, tentativas, revisões,
+  histórico e backups continuam somente no IndexedDB deste dispositivo.
 - Revisar separadamente a proteção global contra senhas vazadas com impacto na
   Mente antes de alterar a configuração compartilhada do Supabase.
