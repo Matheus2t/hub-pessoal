@@ -81,13 +81,20 @@ Implementação local nesta etapa:
 Validações desta etapa:
 
 - `npm ci`: passou; 35 pacotes instalados e nenhuma vulnerabilidade reportada.
-- `npm run build`: passou (typecheck, esbuild e SCSS).
+- `npm run build`: passou com build de prévia e com `VERCEL=1` (typecheck, esbuild e SCSS).
 - `git diff --check`: passou.
+- Playwright local com Chromium gerenciado pelo projeto: `frontend/tests/mind.spec.ts`, 9/9
+  passaram no build de prévia. O teste de Livros foi executado separadamente no build público
+  sem configuração e ficou como 1 skip, conforme o estado `.mind-unavailable`.
 - CI [46912133016](https://github.com/Matheus2t/hub-pessoal/actions/runs/46912133016):
-  passou. Os testes de classificação automática, preservação de `Livro` ao editar etiquetas
-  e presença do PDF em **Documentos** passaram nos cenários local e de nuvem simulada.
-- Playwright local não foi executado: o Chromium não estava instalado e o download do
-  navegador falhou por indisponibilidade de DNS no ambiente.
+  passou na revisão `b5ffa1b`. Os testes de classificação automática, preservação de `Livro`
+  ao editar etiquetas e presença do PDF em **Documentos** passaram nos cenários local e de
+  nuvem simulada.
+- A revisão `9ff900c` ainda não tem novo run/check registrado no GitHub Actions; a revalidação
+  remota desse commit segue pendente.
+- Para a primeira execução local, Chromium não estava instalado e o download foi bloqueado por
+  DNS. Depois, o Chromium oficial do Playwright foi baixado temporariamente no workspace para
+  as validações acima; os binários temporários serão removidos após o teste.
 - Comparação completa [46912133268](https://github.com/Matheus2t/hub-pessoal/actions/runs/46912133268):
   inconclusiva. Antes do ajuste abaixo, o Playwright do candidate terminou com código `1`
   (158 testes inesperados); o job baseline foi cancelado ao exceder 35 minutos e o comparador
@@ -99,19 +106,18 @@ Validações desta etapa:
   uma falha adicional: somente o novo teste de Livros. O PR #297 já registrava 157 falhas na
   mesma suíte pública sem configuração da Mente.
 - O teste de Livros agora pula esse cenário público sem biblioteca configurada; ele continua
-  executando nos testes focados de prévia local e de nuvem simulada. Esse ajuste ainda precisa
-  ser validado pelo CI após o próximo push. A comparação ampla segue sem baseline completo.
+  executando nos testes focados de prévia local e de nuvem simulada. O guard passou localmente
+  nos dois modos; a comparação ampla segue sem baseline completo.
 
 Checkpoint, branch e publicação:
 
 - Checkpoint anterior: `checkpoint/2t-obsidian-before-books-20261202` (`fde72b4`).
-- Branch `codex/2t-obsidian-books`, revisão remota validada `b5ffa1bdc5040be4d58e60b230ec8095ead8ff7b`;
-  PR [#298](https://github.com/Matheus2t/hub-pessoal/pull/298) aberto. Há ajustes locais de
-  teste e documentação posteriores a essa revisão, ainda sem novo commit ou push.
-- A implementação foi validada pelo build e pelos testes focados na revisão remota indicada.
-  O ajuste local de teste ainda não está validado. **Não publicado**: o PR não foi mesclado.
-- Próximos passos: validar e enviar os ajustes locais, concluir a revisão dos checks e então
-  mesclar, confirmar o deployment e verificar o funcionamento em produção.
+- Branch `codex/2t-obsidian-books`, commit do guard `9ff900c6886a2a29520faace44002daaf8dcb5a0`;
+  PR [#298](https://github.com/Matheus2t/hub-pessoal/pull/298) aberto.
+- Implementação, build e teste local do guard validados; a confirmação do CI na revisão remota
+  atual continua pendente. **Não publicado**: o PR não foi mesclado.
+- Próximos passos: obter a revalidação do CI para o commit do guard, concluir a revisão dos
+  checks e então mesclar, confirmar o deployment e verificar o funcionamento em produção.
 
 ## Manutenção e limites
 
