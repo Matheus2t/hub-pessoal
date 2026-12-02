@@ -78,8 +78,8 @@ test('C5 hub, daily plan and dashboard share one local evidence snapshot without
  await expect(page.getByRole('link',{name:'Percurso integrado'})).toHaveAttribute('href','#/learn/en/integration');
  await page.locator('learn-page').evaluate((element:any)=>element.activity='integration');await expect(page.locator('learn-integration-hub')).toBeVisible();
  await page.locator('learn-page').evaluate((element:any)=>element.activity='daily');
- await expect(page.locator('.learn-c5-panel')).toContainText('fora da meta do plano legado');
- await expect(page.locator('learn-daily')).toContainText('Monte o plano para começar');
+ await expect(page.locator('.learn-c5-panel')).toContainText('separadas das metas que você escolheu para hoje');
+ await expect(page.locator('learn-daily')).toContainText('Monte seu plano.');
  await page.locator('learn-page').evaluate((element:any)=>element.activity='dashboard');
  const evidence=page.locator('learn-integration-evidence');await expect(evidence).toContainText('Avaliadas');await expect(evidence).toContainText('Incertas');await expect(evidence).toContainText('Não avaliadas');
  await expect(evidence).toContainText('2');await expect(evidence).toContainText('Estas evidências não estimam fluência nem nível CEFR');
