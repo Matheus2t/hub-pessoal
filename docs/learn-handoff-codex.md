@@ -16,6 +16,18 @@ restrições pedagógicas de C1–C5 não mudaram. Consulte
 [`learn-username-auth-2026-12-01.md`](learn-username-auth-2026-12-01.md) para
 checkpoint, modelo de segurança, validações de produção, limitações e próximos passos.
 
+## Atualização do plano diário (02/12/2026)
+
+O plano diário foi alterado localmente para metas por tipo de conteúdo (palavras,
+frases e atividades), modalidade e prioridade de novidade/revisão. A migration
+`20261202152452_learn_daily_preferences_20261202` já está aplicada no Supabase e
+restringe as preferências ao usuário autenticado. Preferências por idioma sincronizam;
+planos montados, tentativas e histórico continuam locais. A branch
+`codex/learn-daily-plan-20261202` passou build, readiness, auditoria de currículo e
+Playwright `learn-d.spec.ts` 17/17. **Código ainda não publicado:** confirmar PR,
+CI, domínio e comportamento antes de mudar esta afirmação. Limites de atualidade e
+progressão seguem em [`learn-daily-plan-2026-12-02.md`](learn-daily-plan-2026-12-02.md).
+
 **Validação pendente de acompanhamento:** o comparativo amplo registrou uma nova
 falha não reproduzida no teste isolado de rollover diário; a suíte pública de auth
 com fixtures também teve uma asserção intermitente de conflito de username, embora

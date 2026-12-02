@@ -29,6 +29,23 @@ export const test=base.extend({
         const url=typeof input==='string'?input:input instanceof URL?input.href:input.url;
         if(url.includes('/auth/v1/user'))return new Response(JSON.stringify(storedUser),{status:200,headers:{'Content-Type':'application/json'}});
         if(url.includes('/auth/v1/token'))return new Response(JSON.stringify(authSession),{status:200,headers:{'Content-Type':'application/json'}});
+        if(url.includes('/rest/v1/learn_daily_preferences')){
+          const storeKey='__learn_test_daily_preferences';
+          const saved=JSON.parse(localStorage.getItem(storeKey)||'{}') as Record<string,Record<string,unknown>>;
+          if((init?.method||'GET').toUpperCase()==='GET'){
+            const query=new URL(url);
+            const userId=query.searchParams.get('user_id')?.replace(/^eq\./,'')||'';
+            const language=query.searchParams.get('language')?.replace(/^eq\./,'')||'';
+            const row=saved[`${userId}:${language}`];
+            return new Response(JSON.stringify(row?[row]:[]),{status:200,headers:{'Content-Type':'application/json','Content-Range':row?'0-0/*':'*/*'}});
+          }
+          if((init?.method||'').toUpperCase()==='POST'){
+            const body=typeof init?.body==='string'?JSON.parse(init.body):{};
+            for(const row of Array.isArray(body)?body:[body])saved[`${String(row.user_id)}:${String(row.language)}`]=row;
+            localStorage.setItem(storeKey,JSON.stringify(saved));
+            return new Response(null,{status:204});
+          }
+        }
         return originalFetch(input,init);
       };
     },{storedUser:user});

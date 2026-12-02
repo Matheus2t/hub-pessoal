@@ -36,15 +36,16 @@ for(const language of ['en','ru'] as const){
  }
 }
 
-test('daily plan configuration stays collapsed until requested',async({page})=>{
+test('daily plan goals stay visible and adjustable on mobile',async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.goto('/#/learn/en/daily');
- const settings=page.locator('learn-daily details.learn-prose').first();
- await expect(settings).toBeVisible();await expect(settings).not.toHaveAttribute('open','');
- await expect(settings.locator('summary')).toHaveText('Definir metas e montar plano');
- await expect(page.locator('learn-daily')).toContainText('Monte o plano para começar');
- await settings.locator('summary').click();
- await expect(settings).toHaveAttribute('open','');
- await expect(settings.getByRole('button',{name:'Salvar e montar plano'})).toBeVisible();
+ const builder=page.locator('.learn-daily-builder');
+ await expect(builder).toBeVisible();
+ await expect(builder.getByRole('heading',{name:'O que você quer estudar?'})).toBeVisible();
+ for(const name of ['Quantidade de palavras','Quantidade de frases','Quantidade de atividades']){
+  await expect(builder.getByRole('spinbutton',{name})).toBeEnabled();
+ }
+ await expect(builder.getByRole('button',{name:/Montar plano de hoje/})).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
 
 for(const width of [320,390] as const){
