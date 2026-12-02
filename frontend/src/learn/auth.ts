@@ -40,5 +40,30 @@ export class LearnAuth extends LightElement {
     finally{this.busy=false}
   }
 
-  render(){return html`<section class="learn-auth" aria-labelledby="learn-auth-title"><p class="learn-eyebrow">2T Learn</p><h1 id="learn-auth-title">${this.mode==='login'?'Entrar no Learn':'Criar conta do Learn'}</h1><p class="learn-auth-intro">Entre com seu username e senha para acessar o Learn.</p>${this.externalError?html`<p class="learn-message" role="alert">${this.externalError}</p><button class="button" ?disabled=${this.busy} @click=${()=>this.onRetry?.()}>Tentar novamente</button>`:nothing}${this.error?html`<p class="learn-message" role="alert">${this.error}</p>`:nothing}<form @submit=${this.submit}><label>Username<input name="username" autocomplete="username" minlength="3" maxlength="32" required .value=${this.username} @input=${(e:Event)=>this.username=(e.target as HTMLInputElement).value}><span class="learn-auth-hint">3 a 32 caracteres: letras, números, hífen ou sublinhado.</span></label><label>Senha<input name="password" type="password" autocomplete=${this.mode==='login'?'current-password':'new-password'} minlength="8" maxlength="128" required .value=${this.password} @input=${(e:Event)=>this.password=(e.target as HTMLInputElement).value}></label><button class="button primary" type="submit" ?disabled=${this.busy||!!this.externalError}>${this.busy?'Aguarde…':this.mode==='login'?'Entrar':'Criar conta'}</button></form><button class="button button-ghost learn-auth-switch" ?disabled=${this.busy} @click=${()=>{this.mode=this.mode==='login'?'register':'login';this.error='';this.password=''}}> ${this.mode==='login'?'Ainda não tenho conta':'Já tenho uma conta'}</button><p class="learn-privacy">Username único · Sem Gmail ou login social · Senha mínima de 8 caracteres</p></section>`}
+  render(){
+    const registering=this.mode==='register';
+    return html`
+      <section class="learn-auth" aria-labelledby="learn-auth-title">
+        <p class="learn-eyebrow">2T Learn</p>
+        <h1 id="learn-auth-title">${registering?'Criar conta':'Entrar'}</h1>
+        ${this.externalError?html`<div class="learn-auth-feedback" role="alert"><p>${this.externalError}</p><button class="learn-auth-retry" type="button" ?disabled=${this.busy} @click=${()=>this.onRetry?.()}>Tentar novamente</button></div>`:nothing}
+        ${this.error?html`<p class="learn-auth-error" role="alert">${this.error}</p>`:nothing}
+        <form @submit=${this.submit}>
+          <label for="learn-auth-username">Username
+            <input id="learn-auth-username" name="username" autocomplete="username" minlength="3" maxlength="32" required aria-describedby=${registering?'learn-auth-username-hint':nothing} .value=${this.username} @input=${(e:Event)=>this.username=(e.target as HTMLInputElement).value}>
+            ${registering?html`<span id="learn-auth-username-hint" class="learn-auth-hint">3–32 caracteres · a–z, 0–9, _ ou -</span>`:nothing}
+          </label>
+          <label for="learn-auth-password">Senha
+            <input id="learn-auth-password" name="password" type="password" autocomplete=${registering?'new-password':'current-password'} minlength="8" maxlength="128" required aria-describedby=${registering?'learn-auth-password-hint':nothing} .value=${this.password} @input=${(e:Event)=>this.password=(e.target as HTMLInputElement).value}>
+            ${registering?html`<span id="learn-auth-password-hint" class="learn-auth-hint">Mínimo de 8 caracteres.</span>`:nothing}
+          </label>
+          <button class="button primary" type="submit" ?disabled=${this.busy||!!this.externalError}>${this.busy?'Aguarde…':registering?'Criar conta':'Entrar'}</button>
+        </form>
+        <p class="learn-auth-switch-row">
+          <span>${registering?'Já tem uma conta?':'Ainda não tem conta?'}</span>
+          <button class="learn-auth-switch" type="button" ?disabled=${this.busy} @click=${()=>{this.mode=registering?'login':'register';this.error='';this.password=''}}>${registering?'Entrar':'Criar conta'}</button>
+        </p>
+      </section>
+    `;
+  }
 }
