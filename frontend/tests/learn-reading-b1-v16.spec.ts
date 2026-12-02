@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from './learn-test';
 import {readFileSync} from 'node:fs';
 import {readingB1V16For,readingB1V16Units} from '../src/learn/reading-b1-v16-content';
 import {isLearnReadingV16PreviewEnabled} from '../src/learn/pilot-preview';

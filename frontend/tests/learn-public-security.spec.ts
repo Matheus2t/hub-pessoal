@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from './learn-test';
 import {existsSync} from 'node:fs';
 import {isAbsolute,relative,resolve,sep} from 'node:path';
 import {serveBuiltSite} from './helpers/serve-built-site';
@@ -38,6 +38,7 @@ test('public hostname and forged preview parameters never unlock V13, V16, V17 o
  const root=resolve('dist'),types:Record<string,string>={'.js':'text/javascript','.css':'text/css','.json':'application/json','.html':'text/html'};
  await page.route('https://matheus2t.com.br/**',async route=>{
   const pathname=decodeURIComponent(new URL(route.request().url()).pathname);
+  if(pathname==='/api/learn/auth-config')return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({url:'https://kadkcuumcahnqrvalloz.supabase.co',publishableKey:'sb_publishable_learn_test'})});
   const candidate=resolve(root,pathname==='/'?'index.html':pathname.slice(1));
   const relativeCandidate=relative(root,candidate);
   if(relativeCandidate==='..'||relativeCandidate.startsWith(`..${sep}`)||isAbsolute(relativeCandidate)||!existsSync(candidate))return route.fulfill({status:404,body:'Not found'});

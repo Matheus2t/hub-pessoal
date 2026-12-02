@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from './learn-test';
 
 const widths=[320,390,768] as const;
 for(const language of ['en','ru'] as const){

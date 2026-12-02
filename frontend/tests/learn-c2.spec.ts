@@ -1,4 +1,4 @@
-import {test,expect,type Page} from '@playwright/test';
+import {test,expect,type Page} from './learn-test';
 import {buildSync} from 'esbuild';
 import {parseBackup} from '../src/learn/backup';
 import {isLearnC2PreviewEnabled,isLearnPilotPreviewEnabled} from '../src/learn/pilot-preview';

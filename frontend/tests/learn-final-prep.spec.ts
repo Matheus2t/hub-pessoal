@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from './learn-test';
 import type {LessonEvidenceEvent} from '../src/learn/model';
 import {makeOpenResponseReviewPacket} from '../src/learn/open-review-contract';
 

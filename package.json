@@ -30,10 +30,12 @@
     "learn:preview-dictation-v14": "npm run build && node scripts/learn-audio-v19/local-study-preview.mjs --experience=dictation-v14"
   },
   "dependencies": {
+    "@supabase/supabase-js": "2.115.0",
     "lit": "^3.2.1"
   },
   "devDependencies": {
     "@playwright/test": "^1.64.1",
+    "@types/node": "26.6.11",
     "esbuild": "^0.28.2",
     "sass": "^1.83.4",
     "typescript": "^5.7.2"

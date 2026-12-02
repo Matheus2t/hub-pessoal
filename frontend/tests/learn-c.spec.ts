@@ -1,4 +1,4 @@
-import {test,expect,type Page} from '@playwright/test';
+import {test,expect,type Page} from './learn-test';
 import {buildSync} from 'esbuild';import {readFileSync} from 'node:fs';import {execFileSync} from 'node:child_process';
 import {validateCurriculum,type Curriculum} from '../src/learn/content';
 import {difficultTopics,errorItems} from '../src/learn/recovery';

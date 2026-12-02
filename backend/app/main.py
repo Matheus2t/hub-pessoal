@@ -1,7 +1,7 @@
 from pathlib import Path
 import mimetypes
 from decimal import Decimal, InvalidOperation, localcontext
-from fastapi import Depends,FastAPI,HTTPException
+from fastapi import Depends,FastAPI,HTTPException,Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy.exc import SQLAlchemyError
@@ -27,6 +27,15 @@ app.include_router(utilities_router)
 app.add_middleware(CORSMiddleware,allow_origins=[x.strip() for x in settings.api_cors_origins.split(',')],allow_methods=['*'],allow_headers=['*'],expose_headers=['Retry-After'])
 @app.get('/api/health')
 def health():return {'status':'ok'}
+@app.get('/api/learn/auth-config')
+def learn_auth_config(response:Response):
+    key=settings.mind_supabase_publishable_key
+    if not settings.mind_cloud_enabled:
+        raise HTTPException(503,'Login do Learn indisponível neste ambiente.')
+    if not settings.mind_supabase_url or key is None:
+        raise HTTPException(503,'Login do Learn indisponível: configuração pública do Supabase ausente.')
+    response.headers['Cache-Control']='no-store'
+    return {'url':settings.mind_supabase_url,'publishableKey':key.get_secret_value()}
 @app.post('/api/calculations',response_model=CalculationResult)
 def calculate(data:CalculationInput,db:Session|None=Depends(get_db)):
     months = data.months * (12 if data.period_unit == 'years' else 1)

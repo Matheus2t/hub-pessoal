@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from './learn-test';
 import {Buffer} from 'node:buffer';
 import {existsSync,readFileSync} from 'node:fs';
 import {extname,resolve,sep} from 'node:path';
@@ -48,6 +48,7 @@ test('official hostname blocks V13 even when the preview query is supplied',asyn
  const root=resolve('dist'),mime:{[key:string]:string}={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.webp':'image/webp','.json':'application/json'};
  await page.route('https://matheus2t.com.br/**',async route=>{
   const pathname=decodeURIComponent(new URL(route.request().url()).pathname);
+  if(pathname==='/api/learn/auth-config')return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({url:'https://kadkcuumcahnqrvalloz.supabase.co',publishableKey:'sb_publishable_learn_test'})});
   if(pathname==='/service-worker.js')return route.fulfill({status:404,body:'disabled in test'});
   const file=resolve(root,pathname==='/'?'index.html':pathname.slice(1));
   if(!file.startsWith(`${root}${sep}`)||!existsSync(file))return route.fulfill({status:404,body:'not found'});

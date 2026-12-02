@@ -1,4 +1,4 @@
-import {test,expect,type Page} from '@playwright/test';
+import {test,expect,type Page} from './learn-test';
 import {buildSync} from 'esbuild';
 import {readFileSync} from 'node:fs';
 import {parseBackup} from '../src/learn/backup';
@@ -26,7 +26,7 @@ function installHarness(page:Page){
   '/learn/en.json':{body:readFileSync('frontend/public/learn/en.json'),contentType:'application/json'},
   '/learn/ru.json':{body:readFileSync('frontend/public/learn/ru.json'),contentType:'application/json'}
  };
- return page.route('**/*',async route=>{const url=new URL(route.request().url()),asset=assets[url.pathname];if(url.hostname==='localhost'&&url.port==='3000'&&asset)await route.fulfill({status:200,contentType:asset.contentType,body:asset.body});else await route.fulfill({status:404,body:'not found'});});
+ return page.route('**/*',async route=>{const url=new URL(route.request().url());if(url.pathname==='/api/learn/auth-config')return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({url:'https://kadkcuumcahnqrvalloz.supabase.co',publishableKey:'sb_publishable_learn_test'})});const asset=assets[url.pathname];if(url.hostname==='localhost'&&url.port==='3000'&&asset)await route.fulfill({status:200,contentType:asset.contentType,body:asset.body});else await route.fulfill({status:404,body:'not found'});});
 }
 async function seed(page:Page){
  await installHarness(page);

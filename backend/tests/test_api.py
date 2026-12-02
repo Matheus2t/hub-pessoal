@@ -2,6 +2,8 @@ from decimal import Decimal
 
 import pytest
 from fastapi import HTTPException
+from fastapi import Response
+from pydantic import SecretStr
 from sqlalchemy.exc import SQLAlchemyError
 
 from app import main
@@ -52,3 +54,37 @@ def test_public_history_is_disabled_without_authentication(monkeypatch):
     with pytest.raises(HTTPException) as error:
         main.history()
     assert error.value.status_code == 404
+
+
+def test_learn_auth_config_returns_only_public_supabase_credentials(monkeypatch):
+    monkeypatch.setattr(main.settings, 'mind_cloud_enabled', True)
+    monkeypatch.setattr(main.settings, 'mind_supabase_url', 'https://example.supabase.co')
+    monkeypatch.setattr(main.settings, 'mind_supabase_publishable_key', SecretStr('sb_publishable_example'))
+    response = Response()
+
+    result = main.learn_auth_config(response)
+
+    assert result == {'url': 'https://example.supabase.co', 'publishableKey': 'sb_publishable_example'}
+    assert response.headers['Cache-Control'] == 'no-store'
+
+
+def test_learn_auth_config_is_unavailable_without_supabase_settings(monkeypatch):
+    monkeypatch.setattr(main.settings, 'mind_cloud_enabled', True)
+    monkeypatch.setattr(main.settings, 'mind_supabase_url', None)
+    monkeypatch.setattr(main.settings, 'mind_supabase_publishable_key', None)
+
+    with pytest.raises(HTTPException) as error:
+        main.learn_auth_config(Response())
+
+    assert error.value.status_code == 503
+
+
+def test_learn_auth_config_stays_disabled_when_cloud_auth_is_off(monkeypatch):
+    monkeypatch.setattr(main.settings, 'mind_cloud_enabled', False)
+    monkeypatch.setattr(main.settings, 'mind_supabase_url', 'https://example.supabase.co')
+    monkeypatch.setattr(main.settings, 'mind_supabase_publishable_key', SecretStr('sb_publishable_example'))
+
+    with pytest.raises(HTTPException) as error:
+        main.learn_auth_config(Response())
+
+    assert error.value.status_code == 503

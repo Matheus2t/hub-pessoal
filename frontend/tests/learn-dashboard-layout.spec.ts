@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './learn-test';
 
 for (const width of [1366, 768, 390]) {
   test(`Learn dashboard insights form a balanced ${width}px grid in both themes`, async ({ page }, info) => {

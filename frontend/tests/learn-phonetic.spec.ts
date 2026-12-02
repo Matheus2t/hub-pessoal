@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from './learn-test';
 import {PhoneticBuffer,transliterate} from '../src/learn/phonetic';
 import {answerLanguage,type Curriculum} from '../src/learn/content';
 import {readFileSync} from 'node:fs';

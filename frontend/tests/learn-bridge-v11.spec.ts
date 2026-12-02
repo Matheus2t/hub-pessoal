@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from './learn-test';
 import {readFileSync} from 'node:fs';
 import {bridgeV11Drafts,bridgeDraftsForLanguage} from '../src/learn/bridge-v11-content';
 import {serveBuiltSite} from './helpers/serve-built-site';
