@@ -107,7 +107,7 @@ def test_investment_goal_reports_when_target_is_already_reached():
 def test_investment_goal_public_api_and_validation():
     response = client.post('/api/finance/investment-goal', json=dict(target_amount=100000, current_amount=0, years=5, annual_rate=0))
     assert response.status_code == 200
-    assert response.json()['monthly_contribution'] == '1666.67'
+    assert response.json()['monthly_contribution'] == 1666.67
     for invalid in [
         dict(target_amount=0, years=5),
         dict(target_amount=1000, current_amount=-1, years=5),

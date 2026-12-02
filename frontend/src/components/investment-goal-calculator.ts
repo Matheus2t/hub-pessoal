@@ -6,8 +6,8 @@ import './form-field';
 
 type InvestmentGoalResult = {
   years: number;
-  monthly_contribution: string;
-  projected_amount: string;
+  monthly_contribution: number | string;
+  projected_amount: number | string;
   already_reached: boolean;
   reached_without_contributions: boolean;
 };
