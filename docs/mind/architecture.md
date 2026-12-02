@@ -68,33 +68,33 @@ indica a pendência, evitando exclusão de um objeto ainda usado.
   no Auth. Essa configuração não foi alterada nesta revisão; verificar no painel antes de
   futuras mudanças de credencial administrativa.
 
-## Redesign 2T Obsidian — 2026-12-01
+## Redesign e publicação 2T Obsidian — 2026-12-02
 
-A página agora usa o mesmo estilo minimalista dos redesigns recentes: título visível, marca
-neutra nos temas claro e escuro, espaçamento maior para leitura e painéis discretos para a
-biblioteca e o leitor. Acima de 1000 px, lista e leitura ficam lado a lado; em telas menores,
-empilham-se. Pesquisa, filtros, edição, favoritos e ações de PDF mantêm seus fluxos.
+A área usa o nome **2T Obsidian** e uma apresentação minimalista alinhada aos redesigns recentes do site. O título é visível e acessível; listas, busca, leitura, edição e controles foram ampliados para leitura confortável em telas grandes e pequenas. A rota, os IDs locais e o armazenamento publicados foram preservados.
 
 Arquivos alterados nesta etapa:
 
 - `frontend/src/mind/page.ts`, `frontend/styles/_mind.scss` e
-  `frontend/src/catalog.ts`: identidade e apresentação da página.
+  `frontend/src/catalog.ts`: identidade e apresentação.
 - `frontend/src/components/app-shell.ts`: nome acessível do atalho no rodapé.
-- `frontend/src/mind/cloud-auth.ts` e `frontend/src/mind/store.ts`: mensagens/comentários
-  atualizados; IDs internos e armazenamento preservados.
-- `frontend/tests/mind.spec.ts` e `frontend/tests/mind-cloud.spec.ts`: expectativas de nome,
-  aparência, responsividade e fluxos.
+- `frontend/src/mind/cloud-auth.ts` e `frontend/src/mind/store.ts`: textos atualizados;
+  IDs internos e armazenamento preservados.
+- `frontend/tests/mind.spec.ts` e `frontend/tests/mind-cloud.spec.ts`: cobertura atualizada.
 
-Validações locais, todas sobre o `main` atualizado em `ba7f60f6`:
+Validações:
 
-- build local com TypeScript e SCSS: passou;
-- Playwright local: 8/8 passaram;
-- build cloud com Supabase simulado e Playwright: 14/14 passaram;
-- build público sem cloud: 1/1 teste passou, confirmando que rascunhos locais não aparecem
-  como conteúdo publicado.
+- Build local TypeScript/SCSS após o rebase: passou.
+- Playwright local da Mente: 8/8 passaram.
+- Cloud simulada com API interceptada: 14/14 passaram.
+- Build público sem cloud: 1/1 passou e bloqueou rascunhos locais.
+- Comparação Playwright completa [46805142575](https://github.com/Matheus2t/hub-pessoal/actions/runs/46805142575): passou; baseline com 153 falhas, candidate com 152, zero novas falhas e uma resolvida.
+- A validação estendida de calculadoras [46805142533](https://github.com/Matheus2t/hub-pessoal/actions/runs/46805142533) falhou em três casos reproduzidos na base sem esta mudança: `amortization saves interest and allows payment versus term`, `CLT shows annual provisions once and switches tax regime` e `finance chart polish keeps keyboard, period filters and negative-value axis`. Nenhum arquivo de calculadoras foi alterado.
 
-**Publicação:** ainda pendente para este redesign. A produção continua no deployment
-`dpl_5TRAvWrJTEhrF5TKvHgbYotP7vHg`, READY e associado ao commit `ba7f60f6`. O próximo passo é
-criar o checkpoint, integrar o branch e fazer deploy explícito; depois, executar o smoke
-anônimo de leitura e PDF em produção. Os testes Playwright locais usam serviços simulados e
-não substituem essa verificação real.
+Publicação e smoke real:
+
+- PR [#294](https://github.com/Matheus2t/hub-pessoal/pull/294), commit de merge `aef6949d5b11de95c9f118b7723a218ae71a7c8c`.
+- Deployment Vercel `dpl_AMAF81mve7P3zfboykWdEZbJoM3t`: **READY**, associado ao mesmo commit e ao domínio `matheus2t.com.br`.
+- Em `https://matheus2t.com.br/#/mente`, o título e o acervo público carregaram. A prévia do PDF ficou visível com estado de documento aberto; o link externo usa nova aba com `noopener noreferrer`; o console do navegador registrou zero erros.
+- Sem sessão, a ação de adicionar PDF abriu o login administrativo. O formulário foi cancelado sem envio, upload ou alteração de conteúdo.
+
+O deploy automático permanece desativado; futuras publicações continuam explícitas. Não houve migration, alteração de RLS/Storage nem reintrodução de vídeos, serviços ou integrações removidos.
