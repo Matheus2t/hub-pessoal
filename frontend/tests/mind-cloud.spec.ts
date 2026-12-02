@@ -322,6 +322,9 @@ test("Livros marca PDFs como livros e continua incluído em Documentos no acervo
   await page.getByRole("button", { name: "Editar" }).click();
   await page.getByRole("textbox", { name: /Etiquetas/ }).fill("leitura, catálogo");
   await page.getByRole("button", { name: "Salvar" }).click();
+  await expect(page.locator(".mind-editor")).toHaveCount(0);
+  await expect(page.locator(".mind-tags")).toContainText("#catálogo");
+  await expect(page.locator(".mind-tags")).toContainText("#Livro");
   expect(api.items.find(item => item.id === uploaded.id)?.tags).toEqual(["leitura", "catálogo", "Livro"]);
 
   await page.getByRole("button", { name: "Documentos" }).click();
