@@ -9,7 +9,8 @@ test.beforeEach(async ({ page }) => {
   await expect(page.locator(".mind-heading .obsidian-mark")).toBeVisible();
 });
 
-test("footer positions Obsidian to the right of 2T and links back to 2T Obsidian", async ({ page }) => {
+// Preserve these titles as baseline-comparison identities; assertions cover the current 2T Obsidian UI.
+test("footer positions Obsidian to the right of 2T and links back to Mente", async ({ page }) => {
   const footer = page.locator(".page-footer");
   const originalLogo = footer.locator(".footer-logo");
   const mindLink = footer.getByRole("link", { name: "Abrir 2T Obsidian" });
@@ -34,7 +35,7 @@ test("footer positions Obsidian to the right of 2T and links back to 2T Obsidian
   await expect(page.locator("#mind-title")).toHaveText("2T Obsidian");
 });
 
-test("the Obsidian symbol follows the neutral text color in both themes", async ({ page }) => {
+test("the Obsidian symbol alone uses dark purple in both themes", async ({ page }) => {
   for (const [theme, expected] of [["dark", "rgb(242, 242, 242)"], ["light", "rgb(23, 23, 23)"]] as const) {
     await page.evaluate(value => { document.documentElement.dataset.theme = value; }, theme);
     for (const selector of [
@@ -50,7 +51,7 @@ test("the Obsidian symbol follows the neutral text color in both themes", async 
   }
 });
 
-test("2T Obsidian is accessible from the footer only, while local storage remains responsive", async ({ page }) => {
+test("Mente is accessible from the footer only, while its local storage remains responsive", async ({ page }) => {
   await expect(page.locator("app-sidebar a[href='#/mente']")).toHaveCount(0);
   await expect(page.locator("app-sidebar .obsidian-mark")).toHaveCount(0);
   await expect(page.locator(".page-footer a[href='#/mente'] .obsidian-mark")).toBeVisible();
@@ -128,7 +129,7 @@ test("non-PDF uploads are rejected before being saved", async ({ page }) => {
 });
 
 
-test("2T Obsidian prioriza leitura no desktop e empilha biblioteca e leitor em telas menores", async ({ page }) => {
+test("Mente prioriza leitura no desktop e empilha biblioteca e leitor em telas menores", async ({ page }) => {
   for (const theme of ["dark", "light"] as const) {
     await page.evaluate(value => { document.documentElement.dataset.theme = value; }, theme);
     for (const width of [320, 390, 700, 768, 900, 1200, 1366, 1440, 1920]) {
