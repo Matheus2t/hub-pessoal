@@ -3,12 +3,31 @@
 ## Estado mais recente — metas do plano diário (02/12/2026)
 
 Login/cadastro por username e senha segue publicado no domínio oficial. O plano
-diário passou a aceitar metas escolhidas de palavras, frases, atividades,
-modalidades e prioridade, com preferências por conta/idioma no Supabase. A migration
-foi aplicada e as verificações locais passaram; a publicação do código ainda está
-pendente. Progresso, planos montados e histórico continuam locais. Detalhes,
-limitações e próximos passos:
+diário aceita metas escolhidas de palavras, frases, atividades, modalidades e
+prioridade, com preferências por conta/idioma no Supabase. A migration foi aplicada;
+preferências por conta/idioma sincronizam, enquanto planos montados, tentativas e
+histórico continuam no IndexedDB local.
+
+O PR #301 foi mesclado em `main` pelo commit
+`41de464cbcfaf9ee740f2daea8d0c0796b6468a5`. O deployment Vercel
+`dpl_FdUc16aVFqfTCZ3YjGc6WdujtUUp` está `READY` para `production`, com source
+SHA `41de464` e alias `matheus2t.com.br`. Na checagem de 02/12/2026, a raiz com
+hash de Learn respondeu `200 text/html`; `bundle.js` e `learn.js` responderam
+`200`, e `learn.js` contém os rótulos dos novos controles do plano.
+
+Build, auditoria/readiness e testes direcionados passaram: `learn-d` 17/17,
+mobile + E 14/14 e C5 4/4. Os workflows de CI de build, conteúdo/readiness,
+integração local, mobile/acessibilidade e teclado fonético ficaram verdes. O
+comparativo Playwright amplo do PR #301 (`46916890632`) ainda estava
+`in_progress` na última consulta; não há conclusão confirmada. A checagem HTTP
+dos assets não comprova interação visual ou fluxo autenticado. A automação do
+browser falhou com `GetCursorPos: access denied`; nenhuma conta real foi criada
+ou usada. Detalhes, limitações e próximos passos:
 [`learn-daily-plan-2026-12-02.md`](learn-daily-plan-2026-12-02.md).
+
+As seções posteriores preservam registros históricos de outras etapas e podem
+conter o estado observado na data de cada etapa; para o plano diário, este é o
+registro atual.
 
 Publicado em **01/11/2026**, domínio oficial **https://matheus2t.com.br/#/learn**.
 Etapas A, B, C, D e E concluídas no escopo funcional homologado.
