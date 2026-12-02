@@ -31,16 +31,37 @@ async function mockSupabase(page:Page,registrationStatus=201){
 
 test('entering Learn requires a username and password before showing language selection',async({page})=>{
  await config(page);await page.goto('/#/learn');
- await expect(page.getByRole('heading',{name:'Entrar no Learn'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Entrar'})).toBeVisible();
  await expect(page.getByLabel('Username')).toBeVisible();await expect(page.getByLabel('Senha')).toBeVisible();
  await expect(page.locator('.learn-languages')).toHaveCount(0);
- await expect(page.getByText('Sem Gmail ou login social')).toBeVisible();
+ await expect(page.locator('input[type="email"]')).toHaveCount(0);
+ await expect(page.locator('.learn-auth-intro,.learn-privacy')).toHaveCount(0);
+ await expect(page.getByRole('button',{name:'Criar conta'})).toBeVisible();
+});
+
+test('minimal access form fits a narrow mobile viewport',async({page})=>{
+ await page.setViewportSize({width:320,height:740});
+ await config(page);await page.goto('/#/learn');
+ const form=page.locator('.learn-auth');
+ await expect(form).toBeVisible();
+ const bounds=await form.boundingBox();
+ expect(bounds).not.toBeNull();
+ expect(bounds!.x).toBeGreaterThanOrEqual(0);
+ expect(bounds!.x+bounds!.width).toBeLessThanOrEqual(320);
+ await expect(page.getByRole('button',{name:'Entrar'})).toBeVisible();
+ await expect(page.getByRole('button',{name:'Criar conta'})).toBeVisible();
+ await page.getByRole('button',{name:'Criar conta'}).click();
+ await expect(page.getByRole('heading',{name:'Criar conta'})).toBeVisible();
+ await expect(page.getByText('3–32 caracteres · a–z, 0–9, _ ou -')).toBeVisible();
+ await expect(page.getByText('Mínimo de 8 caracteres.')).toBeVisible();
 });
 
 test('existing usernames receive a clear registration conflict',async({page})=>{
  await config(page);await mockSupabase(page,409);await page.goto('/#/learn');
- await page.getByRole('button',{name:'Ainda não tenho conta'}).click();
+ await page.getByRole('button',{name:'Criar conta'}).click();
  await page.getByLabel('Username').fill('Matheus');await page.getByLabel('Senha').fill('senha-segura-123');await page.getByRole('button',{name:'Criar conta'}).click();
+ await expect(page.getByText('3–32 caracteres · a–z, 0–9, _ ou -')).toBeVisible();
+ await expect(page.getByText('Mínimo de 8 caracteres.')).toBeVisible();
  await expect(page.getByRole('alert')).toContainText('Esse username já está em uso.');
  const requests=await page.evaluate(()=>((window as any).__learnRequests||[]));
  expect(requests.find((request:any)=>request.url.includes('/learn-register'))?.body).toMatchObject({username:'Matheus',password:'senha-segura-123'});
@@ -48,7 +69,7 @@ test('existing usernames receive a clear registration conflict',async({page})=>{
 
 test('registration creates the username identity and signs in without exposing an email field',async({page})=>{
  await config(page);await mockSupabase(page);await page.goto('/#/learn');
- await page.getByRole('button',{name:'Ainda não tenho conta'}).click();
+ await page.getByRole('button',{name:'Criar conta'}).click();
  await page.getByLabel('Username').fill('Matheus');await page.getByLabel('Senha').fill('senha-segura-123');await page.getByRole('button',{name:'Criar conta'}).click();
  await expect(page.locator('.learn-languages')).toBeVisible();await expect(page.locator('.learn-account')).toContainText('Matheus');
  const requests=await page.evaluate(()=>((window as any).__learnRequests||[]));
