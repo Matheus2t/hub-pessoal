@@ -10,7 +10,17 @@ import {
   type MindItem,
 } from "./store";
 
-type Filter = "all" | "pdf" | "note" | "favorite";
+type Filter = "all" | "pdf" | "note" | "book" | "favorite";
+const BOOK_TAG = "Livro";
+function isBookTag(tag: string) {
+  return tag.trim().toLocaleLowerCase("pt-BR") === BOOK_TAG.toLocaleLowerCase("pt-BR");
+}
+function isBookItem(item: Pick<MindItem, "kind" | "tags">) {
+  return item.kind === "pdf" && item.tags.some(isBookTag);
+}
+function ensureBookTag(tags: string[]) {
+  return [...tags.filter(tag => !isBookTag(tag)).slice(0, 11), BOOK_TAG];
+}
 @customElement("mind-page")
 export class MindPage extends LightElement {
   @state() private items: MindItem[] = [];
@@ -119,6 +129,7 @@ export class MindPage extends LightElement {
     return this.items.filter(item => {
       if (this.filter === "pdf" && item.kind !== "pdf") return false;
       if (this.filter === "note" && item.kind !== "note") return false;
+      if (this.filter === "book" && !isBookItem(item)) return false;
       if (this.filter === "favorite" && !item.favorite) return false;
       if (this.topic !== "all" && item.topic !== this.topic) return false;
       return !q || [item.title, item.topic, item.description, item.content, ...item.tags].join(" ").toLocaleLowerCase("pt-BR").includes(q);
@@ -172,10 +183,13 @@ export class MindPage extends LightElement {
     if (!this.libraryAvailable || !this.draft || this.busy || (mindCloudEnabled() && !this.authenticated)) return;
     const title = this.draft.title.trim();
     if (!title) { this.error = "Informe um título."; return; }
+    const original = this.items.find(item => item.id === this.draft!.id);
+    const book = this.draft.kind === "pdf" && (isBookItem(this.draft) || (original ? isBookItem(original) : this.filter === "book"));
     const item: MindItem = {
       ...this.draft,
       title: title.slice(0, 180),
       topic: this.draft.topic.trim().slice(0, 80) || "Sem assunto",
+      tags: book ? ensureBookTag(this.draft.tags) : this.draft.tags,
       description: this.draft.description.slice(0, 3000),
       content: this.draft.content.slice(0, 250000),
       updatedAt: Date.now(),
@@ -216,7 +230,7 @@ export class MindPage extends LightElement {
         const now = Date.now();
         const item: MindItem = {
           id: crypto.randomUUID(), kind: "pdf", title: file.name.replace(/\.pdf$/i, "").slice(0, 180),
-          topic: this.topic === "all" ? "Sem assunto" : this.topic, tags: [], description: "", content: "",
+          topic: this.topic === "all" ? "Sem assunto" : this.topic, tags: this.filter === "book" ? [BOOK_TAG] : [], description: "", content: "",
           createdAt: now, updatedAt: now, favorite: false,
           fileName: file.name.slice(0, 180), fileSize: file.size, file,
         };
@@ -405,6 +419,12 @@ export class MindPage extends LightElement {
   }
 
   private itemButton(item: MindItem) {
+    const book = isBookItem(item);
+    const subtitle = book
+      ? `Livro${item.topic === "Sem assunto" ? "" : " · " + item.topic}`
+      : item.topic === "Sem assunto"
+        ? (item.kind === "pdf" ? "PDF" : "Nota")
+        : item.topic;
     return html`<button class="mind-item ${this.selectedId === item.id && !this.editing ? "is-selected" : ""}"
       type="button" aria-pressed=${this.selectedId === item.id && !this.editing}
       @click=${() => {
@@ -416,16 +436,19 @@ export class MindPage extends LightElement {
         this.clearMessages();
         this.revealReaderOnSmallScreens();
       }}>
-      <span class="mind-item-symbol" aria-hidden="true">${item.kind === "pdf" ? "PDF" : "✎"}</span>
-      <span class="mind-item-main"><strong>${item.title}</strong><span>${item.topic === "Sem assunto" ? (item.kind === "pdf" ? "PDF" : "Nota") : item.topic}${item.favorite ? " · ★" : ""}</span></span>
+      <span class="mind-item-symbol ${book ? "mind-item-symbol--book" : ""}" aria-hidden="true">${book ? "LIVRO" : item.kind === "pdf" ? "PDF" : "✎"}</span>
+      <span class="mind-item-main"><strong>${item.title}</strong><span>${subtitle}${item.favorite ? " · ★" : ""}</span></span>
     </button>`;
   }
 
   private editor() {
     if (!this.draft) return nothing;
     const d = this.draft;
+    const documentType = d.kind === "pdf"
+      ? (isBookItem(d) ? "LIVRO · PDF" : "DOCUMENTO PDF")
+      : "NOTA";
     return html`<form class="mind-editor" @submit=${this.saveDraft}>
-      <div class="mind-detail-heading"><div><small>${d.kind === "pdf" ? "DOCUMENTO PDF" : "NOTA"}</small><h2>${this.items.some(x => x.id === d.id) ? "Editar item" : "Nova nota"}</h2></div></div>
+      <div class="mind-detail-heading"><div><small>${documentType}</small><h2>${this.items.some(x => x.id === d.id) ? "Editar item" : "Nova nota"}</h2></div></div>
       <label>Título<input name="title" maxlength="180" required .value=${d.title} @input=${(e: Event) => this.setDraft("title", (e.target as HTMLInputElement).value)} /></label>
       <label>Assunto<input name="topic" maxlength="80" placeholder="Ex.: Investimentos" .value=${d.topic} @input=${(e: Event) => this.setDraft("topic", (e.target as HTMLInputElement).value)} /></label>
       <label>Etiquetas <span>(separe por vírgula)</span><input name="tags" maxlength="600" placeholder="2027, ações, estudo" .value=${d.tags.join(", ")} @change=${this.tagsInput} /></label>
@@ -436,10 +459,11 @@ export class MindPage extends LightElement {
   }
 
   private detail(item: MindItem) {
+    const book = isBookItem(item);
     return html`<div class="mind-detail">
       <div class="mind-detail-heading">
         <div class="mind-detail-title">
-          <small>${item.kind === "pdf" ? "PDF · " + displayFileSize(item.fileSize || 0) : "NOTA"}</small>
+          <small>${item.kind === "pdf" ? (book ? "LIVRO · PDF · " : "PDF · ") + displayFileSize(item.fileSize || 0) : "NOTA"}</small>
           <h2>${item.title}</h2>
           <p>${item.topic === "Sem assunto" ? "" : item.topic + " · "}Atualizado em ${new Date(item.updatedAt).toLocaleDateString("pt-BR")}</p>
         </div>
@@ -480,13 +504,20 @@ export class MindPage extends LightElement {
   }
 
   render() {
-     const visible = this.visible;
+    const visible = this.visible;
+    const bookCount = this.items.filter(isBookItem).length;
+    const emptyTitle = this.filter === "book"
+      ? bookCount ? "Nenhum resultado" : "Nenhum livro ainda"
+      : this.items.length ? "Nenhum resultado" : "Acervo vazio";
+    const emptyDescription = this.filter === "book" && bookCount === 0
+      ? "Adicione um PDF aqui; ele será identificado como livro automaticamente."
+      : this.items.length ? "Experimente outro filtro ou pesquisa." : "Os documentos publicados aparecerão aqui.";
     return html`<section class="mind-page" aria-labelledby="mind-title">
       <header class="mind-header">
         <div class="mind-heading"><span class="mind-mark">${obsidianMark}</span><div><p class="mind-eyebrow">2T / BIBLIOTECA PESSOAL</p><h1 id="mind-title">2T Obsidian</h1><p class="mind-tagline">Notas e documentos, organizados para leitura.</p></div></div>
         ${this.libraryAvailable ? html`<div class="mind-header-actions">
-          <button class="mind-primary" type="button" @click=${this.startNote} ?disabled=${this.busy}>+ Nova nota</button>
-          <button type="button" @click=${() => { if (this.requireAdmin("pdf")) this.querySelector<HTMLInputElement>("#mind-pdf-input")?.click(); }} ?disabled=${this.busy}>Adicionar PDF</button>
+          ${this.filter !== "book" ? html`<button class="mind-primary" type="button" @click=${this.startNote} ?disabled=${this.busy}>+ Nova nota</button>` : nothing}
+          <button type="button" @click=${() => { if (this.requireAdmin("pdf")) this.querySelector<HTMLInputElement>("#mind-pdf-input")?.click(); }} ?disabled=${this.busy}>${this.filter === "book" ? "Adicionar livro em PDF" : "Adicionar PDF"}</button>
           ${mindCloudEnabled() ? (this.authenticated ? html`<button class="mind-logout-button" type="button" @click=${this.logout} ?disabled=${this.busy || this.authBusy} title="Encerrar sessão do 2T Obsidian">Sair da conta</button>` : html`<button type="button" @click=${() => { this.pendingAdminAction = null; this.loginVisible = !this.loginVisible; }}>Login do administrador</button>`) : nothing}
           <input id="mind-pdf-input" type="file" accept=".pdf,application/pdf" multiple hidden @change=${this.uploadPdfs} />
         </div>` : nothing}
@@ -501,8 +532,8 @@ export class MindPage extends LightElement {
         ${this.libraryAvailable ? html`
         <aside class="mind-facets" aria-label="Navegação do 2T Obsidian">
           <div class="mind-facet-title sr-only">Explorar</div>
-          <div class="mind-filter-tabs" role="group" aria-label="Filtrar por tipo">
-            ${([["all", "Tudo"], ["pdf", "Documentos"], ["note", "Notas"], ["favorite", "Favoritos"]] as const).map(([id, label]) => html`<button type="button" class=${this.filter === id ? "is-active" : ""} aria-pressed=${this.filter === id} @click=${() => { this.filter = id; }}>${label}</button>`)}
+          <div class="mind-filter-tabs" role="group" aria-label="Filtrar por tipo ou coleção">
+            ${([["all", "Tudo"], ["pdf", "Documentos"], ["book", "Livros"], ["note", "Notas"], ["favorite", "Favoritos"]] as const).map(([id, label]) => html`<button type="button" class=${this.filter === id ? "is-active" : ""} aria-pressed=${this.filter === id} @click=${() => { this.filter = id; }}>${label}</button>`)}
           </div>
           <label class="mind-topic-filter"><span class="sr-only">Filtrar por assunto</span>
             <select aria-label="Filtrar por assunto" .value=${this.topic} @change=${(e: Event) => { this.topic = (e.target as HTMLSelectElement).value; }}>
@@ -522,12 +553,12 @@ export class MindPage extends LightElement {
           </details>` : nothing}
         </aside>
         <div class="mind-list">
-          <div class="mind-list-header"><h2>Acervo <span>${visible.length}</span></h2>
+          <div class="mind-list-header"><h2>${this.filter === "book" ? "Livros" : "Acervo"} <span>${visible.length}</span></h2>
             <label class="mind-search"><span class="sr-only">Pesquisar no acervo</span><input type="search" placeholder="Buscar no acervo…" aria-label="Pesquisar no acervo" .value=${this.query} @input=${(e: Event) => this.query = (e.target as HTMLInputElement).value} /></label>
           </div>
           ${!this.ready ? html`<p class="mind-list-empty">Carregando acervo…</p>` :
             visible.length ? html`<div class="mind-items">${visible.map(item => this.itemButton(item))}</div>` :
-            html`<div class="mind-list-empty"><span aria-hidden="true">◎</span><strong>${this.items.length ? "Nenhum resultado" : "Acervo vazio"}</strong><p>${this.items.length ? "Experimente outro filtro ou pesquisa." : "Os documentos publicados aparecerão aqui."}</p></div>`}
+            html`<div class="mind-list-empty"><span aria-hidden="true">◎</span><strong>${emptyTitle}</strong><p>${emptyDescription}</p></div>`}
           <p class="mind-file-limit">PDFs de até ${displayFileSize(MAX_MIND_PDF_BYTES)} por arquivo. ${mindCloudEnabled() ? "Biblioteca pública sincronizada." : "A capacidade total depende do navegador."}</p>
         </div>
         <div class="mind-inspector" aria-label="Detalhes e editor" id="mind-reader">

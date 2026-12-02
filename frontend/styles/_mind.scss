@@ -96,6 +96,7 @@ mind-page { display:block; width:100%; min-width:0; }
 .mind-page .mind-item.is-selected { background:var(--raised); box-shadow:inset 2px 0 var(--index-highlight); }
 .mind-item-symbol { display:grid; place-items:center; flex:0 0 34px; width:34px; height:36px; border:1px solid var(--line-soft); border-radius:6px;
   color:var(--secondary); font-family:var(--font-mono); font-size:10px; font-weight:640; }
+.mind-item-symbol--book { font-size:7px; letter-spacing:-.04em; }
 .mind-item-main { display:grid; align-content:center; gap:4px; min-width:0; flex:1; }
 .mind-item-main strong { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:14px; font-weight:580; }
 .mind-item-main > span { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;

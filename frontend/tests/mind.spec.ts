@@ -120,6 +120,29 @@ test("PDFs are stored locally and full backup can restore a deleted PDF", async 
   await expect(page.getByRole("button", { name: "Abrir PDF" })).toBeEnabled();
 });
 
+test("Livros identifica PDFs adicionados na coleção e mantém a marca ao editar etiquetas", async ({ page }) => {
+  if (await page.locator(".mind-unavailable").isVisible()) {
+    test.skip(true, "A suíte ampla usa build público sem configuração da biblioteca; o fluxo é coberto nos builds de prévia e nuvem simulada.");
+  }
+  const pdf = Buffer.from("%PDF-1.4\n1 0 obj\n<< /Type /Catalog >>\nendobj\n%%EOF\n");
+  await page.getByRole("button", { name: "Livros" }).click();
+  await expect(page.locator(".mind-list-empty")).toContainText("Nenhum livro ainda");
+  await page.locator("#mind-pdf-input").setInputFiles({ name: "Leitura.pdf", mimeType: "application/pdf", buffer: pdf });
+  await expect(page.locator(".mind-item")).toHaveCount(1);
+  await expect(page.locator(".mind-detail small")).toContainText("LIVRO · PDF");
+  await expect(page.locator(".mind-tags")).toContainText("#Livro");
+
+  await page.getByRole("button", { name: "Editar" }).click();
+  await page.getByRole("textbox", { name: /Etiquetas/ }).fill("leitura, literatura");
+  await page.getByRole("button", { name: "Salvar" }).click();
+  await expect(page.locator(".mind-tags")).toContainText("#Livro");
+  await expect(page.locator(".mind-tags")).toContainText("#literatura");
+
+  await page.getByRole("button", { name: "Documentos" }).click();
+  await expect(page.locator(".mind-item")).toHaveCount(1);
+  await expect(page.locator(".mind-item")).toContainText("Livro");
+});
+
 test("non-PDF uploads are rejected before being saved", async ({ page }) => {
   await page.locator("#mind-pdf-input").setInputFiles({
     name: "documento.pdf", mimeType: "application/pdf", buffer: Buffer.from("This is not a PDF"),

@@ -57,6 +57,69 @@ antigos ou não vinculados só ocorre após consulta confirmando que nenhum regi
 para eles. Se não for possível confirmar o vínculo, o arquivo é preservado e a interface
 indica a pendência, evitando exclusão de um objeto ainda usado.
 
+## Coleção Livros
+
+A aba **Livros** reutiliza os registros e o fluxo de PDF já existentes. Um PDF enviado com
+essa aba selecionada recebe automaticamente a etiqueta reservada `Livro`; a coleção mostra
+esses PDFs, que também continuam visíveis em **Documentos**. Ao editar outras etiquetas, o
+marcador `Livro` é preservado. A inclusão, edição e exclusão continuam restritas ao
+administrador autenticado no modo de nuvem.
+
+Não há tipo novo no banco, migration ou formato de arquivo novo: a coleção aceita o mesmo PDF
+validado pelo sistema (até 25 MiB), com a mesma prévia, download, backup e regras de acesso.
+Como toda a biblioteca publicada, livros e respectivos PDFs são públicos para leitura e
+podem ser abertos por links diretos. Ainda não existe suporte a upload de DOC/DOCX nesta
+coleção.
+
+Implementação local nesta etapa:
+
+- Aba e filtro **Livros**, marcador automático, preservação do marcador na edição e inclusão
+  simultânea em **Documentos**.
+- Arquivos alterados: `frontend/src/mind/page.ts`, `frontend/styles/_mind.scss`,
+  `frontend/tests/mind.spec.ts`, `frontend/tests/mind-cloud.spec.ts` e esta documentação.
+
+Validações desta etapa:
+
+- `npm ci`: passou; 35 pacotes instalados e nenhuma vulnerabilidade reportada.
+- Após rebase em `main` (`41de464`), `npm run build` passou em prévia local e com `VERCEL=1`
+  (typecheck, esbuild e SCSS); `git diff --check origin/main...HEAD` passou.
+- Playwright local com Chromium gerenciado pelo projeto: `frontend/tests/mind.spec.ts`, 9/9
+  passaram na base rebased. O teste de Livros no build público sem configuração ficou como
+  1 skip, conforme o estado `.mind-unavailable`. Os binários temporários foram removidos.
+- CI [46912133016](https://github.com/Matheus2t/hub-pessoal/actions/runs/46912133016):
+  passou na revisão `b5ffa1b`. Os testes de classificação automática, preservação de `Livro`
+  ao editar etiquetas e presença do PDF em **Documentos** passaram nos cenários local e de
+  nuvem simulada.
+- O código foi rebaseado em `main` atual, commit `41de464`. O Actions não registrou novo run
+  para a revisão rebased `4c1838c`; a revalidação remota dessa base segue pendente.
+- Comparação completa [46912133268](https://github.com/Matheus2t/hub-pessoal/actions/runs/46912133268):
+  inconclusiva. Antes do ajuste abaixo, o Playwright do candidate terminou com código `1`
+  (158 testes inesperados); o job baseline foi cancelado ao exceder 35 minutos e o comparador
+  falhou. O candidate usou `VERCEL=1` sem configuração da biblioteca Mente. Nesse build,
+  `scripts/frontend-build-defines.mjs` desliga o modo local e a interface mostra
+  `.mind-unavailable`, portanto o teste de Livros expirou esperando um controle que deve estar
+  indisponível nesse cenário. A comparação das identidades de falha com o candidate do PR #297
+  [46910291911](https://github.com/Matheus2t/hub-pessoal/actions/runs/46910291911) encontrou
+  uma falha adicional: somente o novo teste de Livros. O PR #297 já registrava 157 falhas na
+  mesma suíte pública sem configuração da Mente.
+- O teste de Livros agora pula esse cenário público sem biblioteca configurada; ele continua
+  executando nos testes focados de prévia local e de nuvem simulada. O guard passou localmente
+  nos dois modos; a comparação ampla segue sem baseline completo após o rebase.
+
+Checkpoint, branch e publicação:
+
+- Checkpoint anterior: `checkpoint/2t-obsidian-before-books-20261202` (`fde72b4`).
+- Branch `codex/2t-obsidian-books`, rebased em `main`; revisão de código validada
+  `4c1838cb849ea4e55f5d737a779363e93b108fb1`. PR [#298](https://github.com/Matheus2t/hub-pessoal/pull/298)
+  aberto.
+- Antes da publicação desta coleção, o domínio `matheus2t.com.br` estava **READY** no deployment
+  `dpl_FdUc16aVFqfTCZ3YjGc6WdujtUUp`, commit `41de464`. O domínio está verificado; Livros ainda
+  não está publicado.
+- Implementação, build e testes locais validados; o CI na base rebased ainda não iniciou.
+  **Não publicado**: o PR não foi mesclado.
+- Próximos passos: concluir os checks remotos, mesclar, confirmar o novo deployment e verificar
+  a aba Livros e o acesso em produção.
+
 ## Manutenção e limites
 
 - Projeto, banco, bucket e permissões não devem ser copiados de outro projeto Supabase.
