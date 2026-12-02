@@ -6,7 +6,6 @@ import {newInvestment,readInvestment,type InvestmentDraft} from '../fixed-income
 import './fixed-income-fields';
 import './fixed-income-chart';
 import './fixed-income-evolution';
-import './fixed-income-comparison';
 import './fixed-income-tools';
 
 export const fixedPercent=(n:number|null)=>n===null?'Não definida':`${decimal(n*100)}%`;
@@ -17,7 +16,6 @@ export class FixedIncomePage extends LightElement {
   @state() private draft=newInvestment();
   @state() private redemption='';
   @state() private touched=false;
-  @state() private comparisonOpen=false;
 
   connectedCallback(){super.connectedCallback();this.classList.add('workspace-v2','fixed-workspace')}
 
@@ -107,7 +105,6 @@ export class FixedIncomePage extends LightElement {
           <header class="rf-subsection-header"><div><span class="rf-eyebrow">MAIS OPÇÕES</span><h2 id="rf-tools-title">Ferramentas</h2></div></header>
           <div class="rf-disclosure-list rf-utility-list">
             <div class="rf-refined rf-utility-tools"><details class="rf-tool-drawer"><summary><span><strong>Taxa equivalente</strong></span><span aria-hidden="true" class="rf-chevron">⌄</span></summary><fixed-income-tools .draft=${this.draft}></fixed-income-tools></details></div>
-            <div class="rf-refined rf-utility-comparison"><details class="rf-comparison-section" @toggle=${(event:Event)=>this.comparisonOpen=(event.currentTarget as HTMLDetailsElement).open}><summary><span><strong>Comparar investimentos</strong></span><span aria-hidden="true" class="rf-chevron">⌄</span></summary>${this.comparisonOpen?html`<fixed-income-comparison .draft=${this.draft}></fixed-income-comparison>`:nothing}</details></div>
           </div>
         </section>
       </panel-workspace>
