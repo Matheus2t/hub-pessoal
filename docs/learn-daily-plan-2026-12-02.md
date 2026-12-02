@@ -87,8 +87,14 @@ mesclado em `main` pelo commit `41de464cbcfaf9ee740f2daea8d0c0796b6468a5`.
   falhou com `GetCursorPos: access denied`. Nenhuma conta real foi criada ou usada.
 - Build, auditoria/readiness e os testes direcionados de Learn passaram; os checks
   CI de build, gates/currículo, mobile/acessibilidade e teclado fonético ficaram
-  verdes. O comparativo Playwright amplo `46916890632` ainda estava em execução
-  na última consulta; não há resultado final confirmado.
+  verdes. O workflow de comparação ampla `46916890632` terminou `failure`: 154
+  falhas na base, 152 no candidato, 3 identificadas como novas e 5 resolvidas. O
+  candidato usou o branch antigo `55d332b`; o baseline `8c63377` e o merge
+  publicado `41de464` têm a mesma versão de `extended-finance.spec.ts`, diferente
+  da cópia antiga no candidato. O PR #301 não altera arquivos financeiros. Os três
+  cenários correspondentes, executados com os testes da revisão publicada contra
+  produção, passaram 3/3. Portanto o gate comparativo falhou, mas não confirma
+  regressão de Finanças no código publicado.
 
 Próximos passos:
 
