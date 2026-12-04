@@ -61,9 +61,9 @@ indica a pendência, evitando exclusão de um objeto ainda usado.
 
 A aba **Livros** reutiliza os registros e o fluxo de PDF já existentes. Um PDF enviado com
 essa aba selecionada recebe automaticamente a etiqueta reservada `Livro`; a coleção mostra
-esses PDFs, que também continuam visíveis em **Documentos**. Ao editar outras etiquetas, o
-marcador `Livro` é preservado. A inclusão, edição e exclusão continuam restritas ao
-administrador autenticado no modo de nuvem.
+esses PDFs, que não entram no filtro **Documentos**. Documentos mantém PDFs sem o marcador
+`Livro`. Ao editar outras etiquetas, o marcador é preservado. A inclusão, edição e exclusão
+continuam restritas ao administrador autenticado no modo de nuvem.
 
 Não há tipo novo no banco, migration ou formato de arquivo novo: a coleção aceita o mesmo PDF
 validado pelo sistema (até 25 MiB), com a mesma prévia, download, backup e regras de acesso.
@@ -127,7 +127,7 @@ Publicação e confirmação:
 A publicação foi manual porque o deploy automático continua desativado. Não houve reintrodução de vídeos, serviços ou integrações removidos. Pendências: concluir uma verificação interativa em navegador acessível e obter uma comparação ampla de regressão com baseline completo; melhorias de apresentação da coleção ficam para uma etapa posterior.
 ## Leitor de livros em duas páginas — 2026-12-03
 
-A aba **Livros** abre PDFs em um leitor próprio de duas páginas lado a lado. A primeira página aparece como capa; as seguintes avançam em pares, com animação de virada. Botões, setas do teclado, numeração e texto acessível acompanham a leitura. O leitor abre ampliado e permite voltar à biblioteca. Em **Documentos**, o mesmo PDF continua usando a prévia nativa no iframe.
+A aba **Livros** abre PDFs em um leitor próprio de duas páginas lado a lado. A primeira página aparece como capa; as seguintes avançam em pares, com animação de virada. Botões, setas do teclado, numeração e texto acessível acompanham a leitura. O leitor abre ampliado e permite voltar à biblioteca. Em **Documentos**, PDFs sem o marcador `Livro` mantêm a prévia nativa no iframe; livros ficam somente na coleção Livros.
 
 O leitor usa `pdfjs-dist` empacotado sob demanda; o worker e a licença Apache são servidos pelo mesmo domínio. PDFs locais mantêm a validação existente. PDFs públicos são obtidos sem credenciais pelo fluxo existente e validados por status, MIME, tamanho e assinatura. XFA fica desativado, documentos malformados são interrompidos, imagens/canvas têm limites e o canvas não ativa links de anotação. Não houve alteração no backend, schema, armazenamento, políticas, classificação ou dados da biblioteca. Vídeos, serviços e integrações removidos continuam ausentes.
 
@@ -152,6 +152,21 @@ Publicação e confirmação:
 - Verificação interativa em produção: a área pública abriu um livro já publicado na capa (`1 de 687`) e o controle avançou para as páginas `2–3 de 687`. Nenhum arquivo foi enviado nem item alterado durante a verificação.
 
 Estado: implementado, validado localmente e na nuvem simulada, publicado e confirmado em produção. O leitor está restrito a Livros; Documentos conserva a visualização existente.
+
+## Separação entre Livros e Documentos — 2026-12-04
+
+A coleção **Documentos** agora filtra PDFs que não tenham o marcador reservado `Livro`. O painel de detalhes também é ocultado quando o item selecionado pertence a outra coleção, para não deixar a leitura de um livro aberta em Documentos. A aba **Livros** continua classificando automaticamente como livro qualquer PDF enviado por ela; PDFs comuns continuam visíveis e abrindo na prévia em Documentos.
+
+A alteração usa os metadados existentes e não muda schema, API, armazenamento, permissões ou conteúdo. O suporte a formatos permanece o que já existe: upload de PDF; DOC/DOCX não foi adicionado.
+
+Checkpoint: `checkpoint/2t-obsidian-before-documents-filter-20261204`, base `45bf1e36348274a2908c2239153632ad98c8b82e`. A produção antes desta alteração estava READY no deployment `dpl_6Gm4Ukww8myAppwkVAVjTzSkYHgq`, commit `2b737d6f4e94ccb13c9c73a338c1707c45252f3e`.
+
+Validações nesta etapa:
+- `npm run build`: passou, incluindo typecheck, JavaScript e SCSS.
+- `git diff --check`: passou.
+- Playwright local ainda não chegou às asserções: o Edge encerrou ao iniciar. Chromium não está instalado neste ambiente e o download do Playwright falhou por resolução DNS. Validação remota de CI pendente.
+
+Publicação: pendente de PR, merge e confirmação do deployment.
 
 ## Manutenção e limites
 
