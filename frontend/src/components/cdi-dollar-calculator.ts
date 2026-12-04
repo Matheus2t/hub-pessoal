@@ -1,7 +1,7 @@
 import { html, nothing } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
 import { LightElement, money, parseBrazilian } from '../ui';
-import { simulateCdiDollar, type CdiDollarInput, type CdiDollarOutput, type CdiDollarTaxMode } from '../cdi-dollar';
+import { simulateCdiDollar, type CdiDollarOutput, type CdiDollarTaxMode } from '../cdi-dollar';
 import './form-field';
 import './panel-workspace';
 import './year-navigation';
@@ -20,7 +20,7 @@ const moneyUsd = (n: number) => new Intl.NumberFormat('pt-BR', { style: 'currenc
 const percent = (n: number) => new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n) + '%';
 const fxQuote = (n: number) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2, maximumFractionDigits: 4 }).format(n);
 const gainOrLoss = (n: number) => Math.abs(n) <= 0.005 ? 'Sem ganho ou perda sobre o valor inicial.' :
-  n > 0 ? `Ganho líquido: +${money(n)}.` : `Perda: −${money(Math.abs(n))}.`;
+  n > 0 ? `Ganho vs. valor inicial: +${money(n)}.` : `Perda vs. valor inicial: −${money(Math.abs(n))}.`;
 const parseField = (value: string, key: FieldKey) => {
   const raw = value.trim().replace(/R\$|\s/g, '');
   if (key === 'principal' && /^\d{1,3}(\.\d{3})+$/.test(raw)) return Number(raw.replace(/\./g, ''));
