@@ -4,7 +4,7 @@
     "test:e2e": "playwright test",
     "test:mind": "node --test scripts/write-index.test.cjs",
     "dev": "node scripts/dev-frontend.mjs",
-    "build": "node scripts/learn/build-progression-v12.mjs && npm run typecheck && npm run build:js && npm run build:css && node -e \"require('./scripts/write-index.cjs').writeIndex(); require('fs').copyFileSync('frontend/public/2t-mark.svg','dist/2t-mark.svg'); require('fs').copyFileSync('frontend/public/2t-logo.webp','dist/2t-logo.webp'); require('fs').copyFileSync('frontend/public/manifest.webmanifest','dist/manifest.webmanifest'); require('fs').copyFileSync('frontend/public/service-worker.js','dist/service-worker.js'); require('fs').copyFileSync('frontend/public/call-denoise-worklet.js','dist/call-denoise-worklet.js'); require('fs').copyFileSync('frontend/public/ticker-isolated.html','dist/ticker-isolated.html'); require('fs').copyFileSync('frontend/public/ticker-isolated.js','dist/ticker-isolated.js')\" && node scripts/build-call-config.cjs",
+    "build": "node scripts/learn/build-listening-study.mjs && node scripts/learn/build-progression-v12.mjs && npm run typecheck && npm run build:js && npm run build:css && node -e \"require('./scripts/write-index.cjs').writeIndex(); require('fs').copyFileSync('frontend/public/2t-mark.svg','dist/2t-mark.svg'); require('fs').copyFileSync('frontend/public/2t-logo.webp','dist/2t-logo.webp'); require('fs').copyFileSync('frontend/public/manifest.webmanifest','dist/manifest.webmanifest'); require('fs').copyFileSync('frontend/public/service-worker.js','dist/service-worker.js'); require('fs').copyFileSync('frontend/public/call-denoise-worklet.js','dist/call-denoise-worklet.js'); require('fs').copyFileSync('frontend/public/ticker-isolated.html','dist/ticker-isolated.html'); require('fs').copyFileSync('frontend/public/ticker-isolated.js','dist/ticker-isolated.js')\" && node scripts/build-call-config.cjs",
     "build:js": "node scripts/build-frontend.mjs",
     "build:css": "sass frontend/styles/main.scss dist/styles.css --style=compressed && node scripts/copy-financials.cjs",
     "learn:audit": "node scripts/audit-learn-curriculum.mjs --check",
@@ -27,7 +27,9 @@
     "learn:check-catalogs": "node scripts/learn/check-catalog-determinism.mjs",
     "learn:validate-progression": "node scripts/learn/validate-progression-v12.mjs",
     "learn:preview-v19": "npm run build && node scripts/learn-audio-v19/local-study-preview.mjs",
-    "learn:preview-dictation-v14": "npm run build && node scripts/learn-audio-v19/local-study-preview.mjs --experience=dictation-v14"
+    "learn:preview-dictation-v14": "npm run build && node scripts/learn-audio-v19/local-study-preview.mjs --experience=dictation-v14",
+    "learn:build-listening-study": "node scripts/learn/build-listening-study.mjs",
+    "learn:validate-listening-study": "node scripts/learn/build-listening-study.mjs && node scripts/learn/validate-listening-study.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.115.0",
