@@ -1,5 +1,20 @@
 # 2T Learn — Listening A2/B1 (V13, pacote editorial)
 
+## Estado atualizado: modo de estudo público separado (04/12/2026)
+
+Uma integração posterior disponibiliza 32 roteiros (16 por idioma, A2/B1) em
+pacotes de **estudo sem avaliação**, com áudio sintetizado pelo navegador durante
+a reprodução. Isso não altera o estado editorial/homologação da V13 descrito
+abaixo: os MP3 privados V19 continuam fora do site; não há certificação CEFR,
+nota ou progresso novo. O pacote público contém somente campos necessários para
+estudo, questões, respostas de referência e explicações; a prévia editorial V13
+continua protegida e distinta. A voz pode variar conforme o dispositivo, e a
+transcrição fica disponível como alternativa explícita.
+
+O código e os testes passaram localmente; a publicação depende do handoff mais
+recente. Esta atualização técnica não representa revisão pedagógica independente,
+escuta humana ou piloto com alunos.
+
 **Status:** pacote editorial incorporado tecnicamente à `main`, sem liberação estudantil (`publicRelease:false`). **Esta entrega editorial não produziu nem publicou gravações.** A pipeline V19 gerou posteriormente gravações privadas, com integridade técnica verificada, que ainda **não foram aprovadas por escuta, nem liberadas para uso público ou avaliação de Listening**. Este pacote não certifica A2/B1 pelo CEFR.
 
 ## Reconciliação do PR editorial #118 com a V13 técnica (13/11/2026)
