@@ -164,6 +164,11 @@ learn-daily, learn-dashboard, learn-backup, learn-path { display: block; min-wid
   .learn-listening-study__levels .button { display:flex; align-items:center; justify-content:space-between; min-height:52px; padding:10px 14px; border:1px solid var(--line-soft); background:var(--panel); }
   .learn-listening-study__levels .button[aria-pressed=true] { border-color:var(--line); background:var(--raised); }
   .learn-listening-study__levels .button span { color:var(--muted); font-size:12px; font-weight:400; }
+  @media(max-width:420px) {
+    .learn-listening-study__levels { gap:6px; }
+    .learn-listening-study__levels .button { min-width:0; min-height:60px; padding:8px 6px; flex-direction:column; align-items:flex-start; justify-content:center; gap:3px; white-space:normal; }
+    .learn-listening-study__levels .button span { max-width:100%; font-size:11px; line-height:1.25; overflow-wrap:anywhere; }
+  }
   .learn-listening-study__note { margin:12px 0 18px; padding:11px 13px; border-left:2px solid var(--line); color:var(--secondary); background:var(--raised); font-size:12px; line-height:1.55; }
   .learn-listening-study .learn-practice-setup__header { display:none; }
   .learn-listening-study .learn-practice-setup,
