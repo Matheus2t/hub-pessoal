@@ -4,7 +4,7 @@
 
 A prática está publicada via PR [#313](https://github.com/Matheus2t/hub-pessoal/pull/313),
 commit `cd9027fda90498ccc0dfc048b6575194dc8db997`, deployment Vercel
-`dpl_9LFF3gBkwQouc4Yb7jHhEcCpTZAG` (`READY`, alias `matheus2t.com.br`).
+`dpl_6UmAL4JsRTwdSfqMQA86f8cR2viR` (`READY`, alias `matheus2t.com.br`).
 A1 continua com os 60 MP3 existentes; A2/B1 fornece 32 roteiros sanitizados,
 16 por idioma, reproduzidos pela Web Speech API local e filtrados por idioma.
 A transcrição é uma alternativa explícita. Não há MP3 ou chamada externa nova
