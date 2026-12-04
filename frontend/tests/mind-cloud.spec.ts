@@ -302,7 +302,7 @@ test("login iniciado por Adicionar PDF retoma a seleção do arquivo", async ({ 
   expect(api.requests.some(request => request.method === "POST" && request.path.startsWith("/storage/v1/object/mind-pdfs/"))).toBe(true);
 });
 
-test("Livros marca PDFs como livros e continua incluído em Documentos no acervo público", async ({ page }) => {
+test("Livros fica separado de Documentos e PDFs comuns continuam na coleção pública", async ({ page }) => {
   await serveBuiltSite(page);
   const api = mockApi(page); await api.install();
   await page.goto("/#/mente");
@@ -339,11 +339,16 @@ test("Livros marca PDFs como livros e continua incluído em Documentos no acervo
 
   await page.getByRole("button", { name: "Voltar à biblioteca" }).click();
   await page.getByRole("button", { name: "Documentos" }).click();
-  await expect(page.locator(".mind-item")).toHaveCount(2);
+  await expect(page.locator(".mind-item")).toHaveCount(1);
+  await expect(page.locator(".mind-item")).toContainText("Relatório");
+  await expect(page.locator(".mind-item")).not.toContainText("Leitura pública");
   await expect(page.locator("mind-book-reader")).toHaveCount(0);
+  await expect(page.locator(".mind-pdf-embed iframe")).toHaveCount(0);
+  await page.getByRole("button", { name: /Relatório/ }).click();
   await expect(page.locator(".mind-pdf-embed iframe")).toBeVisible();
   await page.getByRole("button", { name: "Livros" }).click();
   await expect(page.locator(".mind-item")).toHaveCount(1);
+  await page.getByRole("button", { name: /Leitura pública/ }).click();
   await expect(page.locator("mind-book-reader .page-status")).toHaveText("Capa · página 1 de 2");
 });
 
