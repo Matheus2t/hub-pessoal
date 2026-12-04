@@ -1,14 +1,20 @@
 # 2T Learn — Áudio público de Listening
 
-## Cobertura A2/B1 em modo de estudo (04/12/2026)
+## Listening A1–B1 publicado (04/12/2026)
 
-A página de Listening também expõe 32 roteiros públicos sanitizados de A2/B1,
-16 por idioma. Eles usam Web Speech API local, filtrada para inglês ou russo;
-não acrescentam MP3, chamada externa, nota ou registro de competência. A pessoa
-pode escolher abrir a transcrição, e a ausência de voz não bloqueia esse estudo.
-Os 60 MP3 hospedados continuam restritos às 30 atividades A1 de cada idioma.
-Nenhum áudio privado V19 foi copiado para o bundle. A voz e sua pronúncia variam
-por navegador/dispositivo; essa modalidade é prática, não evidência validada.
+A prática está publicada via PR [#313](https://github.com/Matheus2t/hub-pessoal/pull/313),
+commit `cd9027fda90498ccc0dfc048b6575194dc8db997`, deployment Vercel
+`dpl_9LFF3gBkwQouc4Yb7jHhEcCpTZAG` (`READY`, alias `matheus2t.com.br`).
+A1 continua com os 60 MP3 existentes; A2/B1 fornece 32 roteiros sanitizados,
+16 por idioma, reproduzidos pela Web Speech API local e filtrados por idioma.
+A transcrição é uma alternativa explícita. Não há MP3 ou chamada externa nova
+em A2/B1, nota, progresso, histórico ou avaliação de competência. Os JSONs
+públicos EN/RU e a página inicial responderam HTTP 200 no domínio.
+
+A voz e a pronúncia variam conforme navegador/dispositivo. Não houve revisão
+auditiva humana ou piloto com estudantes. O áudio sintetizado é prática de
+estudo, não gravação homologada ou evidência de compreensão. Os arquivos
+privados V19 não foram copiados para o bundle.
 
 ## Escopo e estado
 
