@@ -188,7 +188,20 @@ Arquivos: `frontend/src/mind/book-reader.ts`, `frontend/tests/mind.spec.ts` e es
 
 Checkpoint desta etapa: `checkpoint/2t-obsidian-before-mobile-book-reader-20261204`, criado sobre `main` em `b3c766055277c169c137d78b0371d44a63a8cf47`.
 
-Validações e publicação serão registradas após concluir os testes e verificar o deployment.
+Validações:
+
+- `npm run build` e `git diff --check -- frontend/tests/mind.spec.ts docs/mind/architecture.md`: passaram localmente.
+- CI focado [47373241366](https://github.com/Matheus2t/hub-pessoal/actions/runs/47373241366), execução 749: passou. O teste Playwright `leitor mobile expande em página única e vira páginas pelos lados da tela` passou no Chromium, junto com typecheck, build, smoke tests e validações da Mente.
+- A comparação Playwright completa [47373241389](https://github.com/Matheus2t/hub-pessoal/actions/runs/47373241389) ainda está em execução; não é contabilizada como aprovada nesta etapa.
+
+Publicação e confirmação:
+
+- PR [#314](https://github.com/Matheus2t/hub-pessoal/pull/314) integrado em `main` no commit `c6eac2418afd158749ec388560e63d647346f20b`.
+- Checkpoint preservado em `checkpoint/2t-obsidian-before-mobile-book-reader-20261204`, criado sobre `main` em `b3c766055277c169c137d78b0371d44a63a8cf47`.
+- Deployment Vercel `dpl_BecomyudKsioUmiVkX8TTqy8n9WH`: **READY**, target `production`, no commit `c6eac24`; alias inclui `matheus2t.com.br`.
+- Verificação no domínio de produção com viewport 390×820 confirmou que `/bundle.js` serve o controle de expansão, a regra mobile de 700 px, o tratamento de toque por coordenada e Escape. A interação com um PDF não foi exercitada no site: a visualização pública não apresentou ação para abrir um livro durante a checagem. Nenhum arquivo foi enviado nem dado alterado em produção. A interação completa está validada no Playwright do CI.
+
+Estado: alteração implementada, teste mobile focado aprovado e deployment publicado. A comparação ampla de regressão permanece em execução. A verificação dinâmica do PDF em produção segue pendente até haver um livro selecionável na visualização pública.
 
 ## Manutenção e limites
 
