@@ -207,6 +207,39 @@ test("Livros fica separado de Documentos e PDFs comuns continuam na coleção de
   await expect(page.locator("mind-book-reader .page-status")).toHaveText("Capa · página 1 de 4");
 });
 
+test("leitor mobile expande em página única e vira páginas pelos lados da tela", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 820 });
+  if (await page.locator(".mind-unavailable").isVisible()) {
+    test.skip(true, "O leitor é validado nos builds locais e de nuvem simulada.");
+  }
+  await page.getByRole("button", { name: "Livros" }).click();
+  await page.locator("#mind-pdf-input").setInputFiles({
+    name: "Leitura mobile.pdf", mimeType: "application/pdf", buffer: makeBookPdf(),
+  });
+  await page.getByRole("button", { name: "Ler como livro" }).click();
+
+  const reader = page.locator("mind-book-reader");
+  const stage = reader.locator(".book-stage");
+  await expect(reader.locator(".page-left")).toBeHidden();
+  await expect(reader.locator(".page-right canvas")).toBeVisible();
+  const regularStage = await stage.boundingBox();
+  expect(regularStage).not.toBeNull();
+
+  await reader.getByRole("button", { name: "Expandir leitura" }).click();
+  await expect(reader).toHaveClass(/is-expanded/);
+  await expect(reader.getByRole("button", { name: "Sair da tela cheia" })).toHaveAttribute("aria-pressed", "true");
+  const expandedStage = await stage.boundingBox();
+  expect(expandedStage).not.toBeNull();
+  expect(expandedStage!.height).toBeGreaterThan(regularStage!.height);
+
+  await stage.click({ position: { x: expandedStage!.width - 8, y: expandedStage!.height / 2 } });
+  await expect(reader.locator(".page-status")).toHaveText("Página 2 de 4");
+  await stage.click({ position: { x: 8, y: expandedStage!.height / 2 } });
+  await expect(reader.locator(".page-status")).toHaveText("Capa · página 1 de 4");
+  await page.keyboard.press("Escape");
+  await expect(reader).not.toHaveClass(/is-expanded/);
+});
+
 test("non-PDF uploads are rejected before being saved", async ({ page }) => {
   await page.locator("#mind-pdf-input").setInputFiles({
     name: "documento.pdf", mimeType: "application/pdf", buffer: Buffer.from("This is not a PDF"),
