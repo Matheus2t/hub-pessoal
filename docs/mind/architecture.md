@@ -167,7 +167,7 @@ Validações:
 
 - `npm run build`, `VERCEL=1 npm run build` e `git diff --check`: passaram localmente.
 - CI focado [47357138096](https://github.com/Matheus2t/hub-pessoal/actions/runs/47357138096), execução 726: passou, incluindo typecheck, build, smoke tests Chromium e verificações da Mente pública e do login/sincronização simulados.
-- A comparação Playwright completa [47357137892](https://github.com/Matheus2t/hub-pessoal/actions/runs/47357137892) ainda estava em execução no momento deste registro; não é tratada como validação concluída.
+- A comparação Playwright completa [47357137892](https://github.com/Matheus2t/hub-pessoal/actions/runs/47357137892) concluiu com sucesso: baseline e candidate tiveram 154 falhas existentes, sem falhas novas ou resolvidas.
 - O Playwright local não chegou às asserções porque o Edge encerrou na inicialização; o Chromium não estava instalado e seu download falhou por resolução DNS.
 
 Publicação e confirmação:
@@ -178,6 +178,18 @@ Publicação e confirmação:
 - Verificação interativa em `https://matheus2t.com.br/#/mente`: Livros mostrou 2 itens; Documentos mostrou 2 itens e nenhum marcador `Livro`; nenhum leitor de livros estava ativo durante a consulta a Documentos. A verificação não abriu arquivos nem alterou o acervo.
 
 Estado: implementado, CI focado aprovado, publicado e conferido no domínio de produção. O deploy foi manual; a configuração de deploy automático permanece desativada. Nenhum serviço ou integração removido foi reativado.
+## Leitura de livros no celular — 2026-12-04
+
+O leitor adapta a composição a telas estreitas: mostra uma página por vez para usar a largura disponível. O controle **Expandir leitura** fixa o leitor à tela do celular, respeitando as áreas seguras do aparelho; o mesmo controle ou a tecla Escape fecha a expansão. Toques no lado direito avançam uma página e no lado esquerdo voltam uma página. Setas na interface e teclado continuam disponíveis. No desktop, a dupla de páginas e a animação de livro permanecem.
+
+O comportamento é somente de apresentação e navegação; a validação e a obtenção dos PDFs não mudam. Nenhum dado do acervo ou configuração de armazenamento é alterado.
+
+Arquivos: `frontend/src/mind/book-reader.ts`, `frontend/tests/mind.spec.ts` e esta documentação.
+
+Checkpoint desta etapa: `checkpoint/2t-obsidian-before-mobile-book-reader-20261204`, criado sobre `main` em `b3c766055277c169c137d78b0371d44a63a8cf47`.
+
+Validações e publicação serão registradas após concluir os testes e verificar o deployment.
+
 ## Manutenção e limites
 
 - Projeto, banco, bucket e permissões não devem ser copiados de outro projeto Supabase.
