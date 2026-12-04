@@ -127,23 +127,31 @@ Publicação e confirmação:
 A publicação foi manual porque o deploy automático continua desativado. Não houve reintrodução de vídeos, serviços ou integrações removidos. Pendências: concluir uma verificação interativa em navegador acessível e obter uma comparação ampla de regressão com baseline completo; melhorias de apresentação da coleção ficam para uma etapa posterior.
 ## Leitor de livros em duas páginas — 2026-12-03
 
-A aba Livros agora abre PDFs em um leitor próprio com duas páginas lado a lado e animação de virada. A primeira página funciona como capa; depois, a navegação apresenta pares consecutivos. Há controles de anterior/próxima página, teclado, numeração e texto acessível. Em telas estreitas, o leitor adapta a apresentação.
+A aba **Livros** abre PDFs em um leitor próprio de duas páginas lado a lado. A primeira página aparece como capa; as seguintes avançam em pares, com animação de virada. Botões, setas do teclado, numeração e texto acessível acompanham a leitura. O leitor abre ampliado e permite voltar à biblioteca. Em **Documentos**, o mesmo PDF continua usando a prévia nativa no iframe.
 
-A experiência é exclusiva da aba Livros. Documentos mantém a visualização PDF já existente e seus controles. A implementação usa PDF.js empacotado no próprio site, worker servido na mesma origem e licença Apache publicada junto ao bundle. O carregamento continua usando o arquivo local validado ou o download público já existente; a consulta pública não envia credenciais. XFA permanece desativado, anotações interativas não são renderizadas e há limites de tamanho para canvas/imagens. Não houve mudança de schema, armazenamento, política de acesso, backend ou classificação dos itens, nem reintrodução de vídeos, serviços ou integrações removidos.
+O leitor usa `pdfjs-dist` empacotado sob demanda; o worker e a licença Apache são servidos pelo mesmo domínio. PDFs locais mantêm a validação existente. PDFs públicos são obtidos sem credenciais pelo fluxo existente e validados por status, MIME, tamanho e assinatura. XFA fica desativado, documentos malformados são interrompidos, imagens/canvas têm limites e o canvas não ativa links de anotação. Não houve alteração no backend, schema, armazenamento, políticas, classificação ou dados da biblioteca. Vídeos, serviços e integrações removidos continuam ausentes.
 
-Arquivos: `frontend/src/mind/book-reader.ts` (leitor lazy), `frontend/src/mind/page.ts` (seleção restrita a Livros), `frontend/styles/_mind.scss`, `scripts/build-frontend.mjs`, `package.json`, `package-lock.json`, `frontend/tests/mind.spec.ts`, `frontend/tests/mind-cloud.spec.ts` e `frontend/tests/helpers/serve-built-site.ts`.
+Arquivos: `frontend/src/mind/book-reader.ts`, `frontend/src/mind/page.ts`, `frontend/styles/_mind.scss`, `scripts/build-frontend.mjs`, `package.json`, `package-lock.json`, `frontend/tests/mind.spec.ts`, `frontend/tests/mind-cloud.spec.ts` e `frontend/tests/helpers/serve-built-site.ts`.
 
-Checkpoint anterior: `checkpoint/2t-obsidian-before-book-reader-20261203`, avançado para a base `d85acf4938f3712247797d8f6eeea5fa55c49b62` antes da implementação. A branch de trabalho também parte dessa base.
+Checkpoint: `checkpoint/2t-obsidian-before-book-reader-20261203`, avançado para a base `d85acf4938f3712247797d8f6eeea5fa55c49b62` antes da implementação.
 
-Validações realizadas:
-- `npm run typecheck`: passou.
-- `npm run build` e build público `VERCEL=1 npm run build`: passaram.
+Validações:
+
+- `npm audit`: zero vulnerabilidades reportadas para a instalação local.
+- `npm run typecheck`, `npm run build` e `VERCEL=1 npm run build`: passaram.
 - Playwright cloud com backend simulado: 15/15 passaram.
-- Playwright local da Mente: uma execução anterior passou 9/9; a repetição após a última asserção de texto acessível não iniciou o Edge, que encerrou durante o lançamento no ambiente Windows. Portanto, essa última asserção não teve confirmação por essa repetição.
-- Build público sem configuração da Mente: o teste de Livros foi pulado conforme esperado porque a interface fica indisponível nessa configuração.
+- Playwright local da Mente: 9/9 passaram numa execução anterior. A repetição após a última asserção de acessibilidade não concluiu: o Edge encerrou durante a inicialização no ambiente Windows.
+- O teste de Livros no build público sem configuração da Mente foi pulado como esperado.
 - `git diff --check`: passou.
 
-Publicação em produção: pendente de PR, merge e confirmação do novo deployment. Build local não é evidência de publicação.
+Publicação e confirmação:
+
+- PR [#308](https://github.com/Matheus2t/hub-pessoal/pull/308) mesclado em `630b81fe958acc354f52bf630a99712874439001`.
+- Deployment Vercel `dpl_3bV2aywYgKmhuYMLymLGYpn26uUw`: **READY**, target `production`, no commit `630b81f`; `matheus2t.com.br` está associado ao deployment.
+- No domínio de produção, `GET /`, `/book-reader.js`, `/pdf.worker.min.mjs` e `/pdfjs-LICENSE.txt` responderam `200`; a página raiz carrega o bundle principal.
+- Verificação interativa em produção: a área pública abriu um livro já publicado na capa (`1 de 687`) e o controle avançou para as páginas `2–3 de 687`. Nenhum arquivo foi enviado nem item alterado durante a verificação.
+
+Estado: implementado, validado localmente e na nuvem simulada, publicado e confirmado em produção. O leitor está restrito a Livros; Documentos conserva a visualização existente.
 
 ## Manutenção e limites
 
