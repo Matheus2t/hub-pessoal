@@ -11,7 +11,7 @@ declare const __2T_PUBLIC_BUILD__: boolean;
 
 const modes = ['vocabulary','flashcards','listening','dictation','writing','reading','grammar','test'] as const;
 const descriptions = [
-  'Palavras por tema','Revisão de palavras','Ouvir e responder','Ouvir e escrever',
+  'Palavras por tema','Revisão de palavras','Listening A1–B1','Ouvir e escrever',
   'Formar frases','Textos e perguntas','Regras e exercícios','Questões do curso',
 ] as const;
 const levels = [
