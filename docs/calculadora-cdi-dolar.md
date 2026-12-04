@@ -40,6 +40,10 @@ Arquivos alterados: `frontend/src/components/cdi-dollar-calculator.ts`, `fronten
 
 Checkpoint anterior à implementação: `checkpoint/cdi-dollar-before-2026-12-04`, criado em `630b81fe958acc354f52bf630a99712874439001`. A branch de trabalho atual parte da versão `eaeb8a321e2789866c0ebf466e9a4357ff01a069`, que inclui documentação mais recente do leitor de livros e não altera a calculadora CDI x Dólar.
 
-Validação: foram acrescentados testes do limite de 60 anos, navegação até o mês 720, prazo arbitrário, validação de 1–60 anos e interpretação numérica dos resultados. A execução do workflow de validação e a revisão da publicação estão pendentes.
+Validações realizadas:
 
-Próximos passos: concluir os checks do PR, publicar em produção e acrescentar aqui os resultados efetivamente confirmados e o deployment final.
+- O build de prévia do Vercel ficou `READY` no commit `0e1c43308a5dbc2808f061bb181a304626afaddd`.
+- Na prévia, a interface mostrou saldos, ganhos, vantagem e cotação de equilíbrio; com 60 anos, o detalhamento informou 720 meses.
+- O workflow GitHub Actions não retornou execução para esse PR; portanto, a suíte Playwright incluída no workflow não foi confirmada como executada.
+
+Próximos passos: mesclar o PR, publicar em produção, verificar o deployment e registrar aqui o resultado final.
