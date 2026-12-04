@@ -76,8 +76,8 @@ if (publicLearnBuild) {
   for (const name of ['en.json', 'ru.json']) {
     fs.copyFileSync(path.join('frontend/public/learn', name), path.join('dist/learn', name));
   }
-  // Required by the public legacy audio availability UI; this manifest
-  // exposes only metadata, and never private V13/V14/V19 recordings.
+  // Required by the public legacy audio UI. V13 study scripts are published
+  // separately with no private recording URLs or assessment enabled.
   const audioManifestPath = 'frontend/public/learn/pedagogy-v1/audio-assets.json';
   const audioManifest = JSON.parse(fs.readFileSync(audioManifestPath, 'utf8'));
   fs.copyFileSync(audioManifestPath, 'dist/learn/pedagogy-v1/audio-assets.json');
@@ -101,6 +101,15 @@ if (publicLearnBuild) {
     const target = path.resolve('dist', `.${expectedUrl}`);
     fs.mkdirSync(path.dirname(target), { recursive: true });
     fs.copyFileSync(source, target);
+  }
+  fs.mkdirSync('dist/learn/listening-v13-study', { recursive: true });
+  for (const language of ['en', 'ru']) {
+    const studyPath = `frontend/public/learn/listening-v13-study/${language}.json`;
+    const study = JSON.parse(fs.readFileSync(studyPath, 'utf8'));
+    if (study.language !== language || study.publicStudyOnly !== true || study.assessmentEnabled !== false || study.cefrCertified !== false || study.units?.length !== 16) {
+      throw new Error(`Build público recusado: pacote Listening ${language} inválido ou liberado para avaliação.`);
+    }
+    fs.copyFileSync(studyPath, `dist/learn/listening-v13-study/${language}.json`);
   }
 } else {
   fs.cpSync('frontend/public/learn', 'dist/learn', { recursive: true });
