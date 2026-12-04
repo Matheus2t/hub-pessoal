@@ -9,6 +9,37 @@ test.beforeEach(async ({ page }) => {
   await expect(page.locator(".mind-heading .obsidian-mark")).toBeVisible();
 });
 
+function makeBookPdf(pageCount = 4) {
+  const fontId = 3 + pageCount * 2;
+  const kids = Array.from({ length: pageCount }, (_, index) => (3 + index * 2) + " 0 R").join(" ");
+  const objects = [
+    "<< /Type /Catalog /Pages 2 0 R >>",
+    "<< /Type /Pages /Kids [" + kids + "] /Count " + pageCount + " >>",
+  ];
+  for (let index = 0; index < pageCount; index++) {
+    const pageId = 3 + index * 2;
+    const contentId = pageId + 1;
+    const stream = "BT /F1 18 Tf 40 300 Td (Book page " + (index + 1) + ") Tj ET";
+    objects.push(
+      "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 400] /Resources << /Font << /F1 " +
+        fontId + " 0 R >> >> /Contents " + contentId + " 0 R >>",
+      "<< /Length " + Buffer.byteLength(stream) + " >>\nstream\n" + stream + "\nendstream",
+    );
+  }
+  objects.push("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>");
+  let pdf = "%PDF-1.4\n";
+  const offsets = [0];
+  for (let index = 0; index < objects.length; index++) {
+    offsets.push(Buffer.byteLength(pdf));
+    pdf += (index + 1) + " 0 obj\n" + objects[index] + "\nendobj\n";
+  }
+  const xref = Buffer.byteLength(pdf);
+  pdf += "xref\n0 " + (objects.length + 1) + "\n0000000000 65535 f \n";
+  for (const offset of offsets.slice(1)) pdf += String(offset).padStart(10, "0") + " 00000 n \n";
+  pdf += "trailer\n<< /Size " + (objects.length + 1) + " /Root 1 0 R >>\nstartxref\n" + xref + "\n%%EOF\n";
+  return Buffer.from(pdf, "ascii");
+}
+
 // Preserve these titles as baseline-comparison identities; assertions cover the current 2T Obsidian UI.
 test("footer positions Obsidian to the right of 2T and links back to Mente", async ({ page }) => {
   const footer = page.locator(".page-footer");
@@ -124,7 +155,7 @@ test("Livros identifica PDFs adicionados na coleção e mantém a marca ao edita
   if (await page.locator(".mind-unavailable").isVisible()) {
     test.skip(true, "A suíte ampla usa build público sem configuração da biblioteca; o fluxo é coberto nos builds de prévia e nuvem simulada.");
   }
-  const pdf = Buffer.from("%PDF-1.4\n1 0 obj\n<< /Type /Catalog >>\nendobj\n%%EOF\n");
+  const pdf = makeBookPdf();
   await page.getByRole("button", { name: "Livros" }).click();
   await expect(page.locator(".mind-list-empty")).toContainText("Nenhum livro ainda");
   await page.locator("#mind-pdf-input").setInputFiles({ name: "Leitura.pdf", mimeType: "application/pdf", buffer: pdf });
@@ -132,15 +163,39 @@ test("Livros identifica PDFs adicionados na coleção e mantém a marca ao edita
   await expect(page.locator(".mind-detail small")).toContainText("LIVRO · PDF");
   await expect(page.locator(".mind-tags")).toContainText("#Livro");
 
+  await page.getByRole("button", { name: "Ler como livro" }).click();
+  const reader = page.locator("mind-book-reader");
+  await expect(reader).toBeVisible();
+  await expect(reader.locator(".page-status")).toHaveText("Capa · página 1 de 4");
+  await expect(reader.locator("#page-right")).toHaveAttribute("aria-label", "Página 1");
+  await expect(reader.locator(".page-accessible-text").last()).toContainText("Book page 1");
+  await reader.getByRole("button", { name: "Próxima página" }).click();
+  await expect(reader.locator(".page-status")).toHaveText("Páginas 2–3 de 4");
+  await expect(reader.locator("#page-left")).toHaveAttribute("aria-label", "Página 2");
+  await expect(reader.locator("#page-right")).toHaveAttribute("aria-label", "Página 3");
+  await reader.getByRole("button", { name: "Próxima página" }).click();
+  await expect(reader.locator(".page-status")).toHaveText("Página 4 de 4");
+  await expect(reader.getByRole("button", { name: "Próxima página" })).toBeDisabled();
+  await reader.locator(".book-stage").focus();
+  await page.keyboard.press("ArrowLeft");
+  await expect(reader.locator(".page-status")).toHaveText("Páginas 2–3 de 4");
+  await reader.getByRole("button", { name: "Página anterior" }).click();
+  await expect(reader.locator(".page-status")).toHaveText("Capa · página 1 de 4");
+
   await page.getByRole("button", { name: "Editar" }).click();
   await page.getByRole("textbox", { name: /Etiquetas/ }).fill("leitura, literatura");
   await page.getByRole("button", { name: "Salvar" }).click();
   await expect(page.locator(".mind-tags")).toContainText("#Livro");
   await expect(page.locator(".mind-tags")).toContainText("#literatura");
 
+  await page.getByRole("button", { name: "Voltar à biblioteca" }).click();
   await page.getByRole("button", { name: "Documentos" }).click();
   await expect(page.locator(".mind-item")).toHaveCount(1);
   await expect(page.locator(".mind-item")).toContainText("Livro");
+  await expect(page.locator("mind-book-reader")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Abrir PDF" })).toBeVisible();
+  await page.getByRole("button", { name: "Livros" }).click();
+  await expect(page.locator("mind-book-reader .page-status")).toHaveText("Capa · página 1 de 4");
 });
 
 test("non-PDF uploads are rejected before being saved", async ({ page }) => {

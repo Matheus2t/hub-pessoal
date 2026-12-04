@@ -319,6 +319,16 @@ test("Livros marca PDFs como livros e continua incluído em Documentos no acervo
   const uploaded = api.items.find(item => item.title === "Leitura pública")!;
   expect(uploaded.kind).toBe("pdf");
   expect(uploaded.tags).toContain("Livro");
+  await page.getByRole("button", { name: /Leitura pública/ }).click();
+  const reader = page.locator("mind-book-reader");
+  await expect(reader.locator(".page-status")).toHaveText("Capa · página 1 de 2");
+  await reader.getByRole("button", { name: "Próxima página" }).click();
+  await expect(reader.locator(".page-status")).toHaveText("Página 2 de 2");
+  expect(api.requests.some(request =>
+    request.method === "GET" &&
+    request.path.startsWith("/storage/v1/object/public/mind-pdfs/") &&
+    request.auth === null,
+  )).toBe(true);
   await page.getByRole("button", { name: "Editar" }).click();
   await page.getByRole("textbox", { name: /Etiquetas/ }).fill("leitura, catálogo");
   await page.getByRole("button", { name: "Salvar" }).click();
@@ -327,10 +337,14 @@ test("Livros marca PDFs como livros e continua incluído em Documentos no acervo
   await expect(page.locator(".mind-tags")).toContainText("#Livro");
   expect(api.items.find(item => item.id === uploaded.id)?.tags).toEqual(["leitura", "catálogo", "Livro"]);
 
+  await page.getByRole("button", { name: "Voltar à biblioteca" }).click();
   await page.getByRole("button", { name: "Documentos" }).click();
   await expect(page.locator(".mind-item")).toHaveCount(2);
+  await expect(page.locator("mind-book-reader")).toHaveCount(0);
+  await expect(page.locator(".mind-pdf-embed iframe")).toBeVisible();
   await page.getByRole("button", { name: "Livros" }).click();
   await expect(page.locator(".mind-item")).toHaveCount(1);
+  await expect(page.locator("mind-book-reader .page-status")).toHaveText("Capa · página 1 de 2");
 });
 
 test("upload público usa caminho versionado e exclusão da linha remove apenas seu objeto vinculado", async ({ page }) => {

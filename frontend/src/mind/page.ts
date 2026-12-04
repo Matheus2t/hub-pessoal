@@ -46,6 +46,8 @@ export class MindPage extends LightElement {
   @state() private pdfExpanded = false;
   @state() private pdfFrameStatus: "loading" | "ready" | "loaded" | "error" = "loading";
   @state() private pdfFrameError = "";
+  @state() private bookPdfBlob: Blob | null = null;
+  private bookReaderLoad: Promise<void> | null = null;
   @state() private pendingAdminAction: "note" | "pdf" | null = null;
 
   connectedCallback() {
@@ -396,9 +398,28 @@ export class MindPage extends LightElement {
       this.pdfPreviewGeneration += 1;
       this.pdfInlineId = null;
       this.pdfExpanded = false;
+      this.bookPdfBlob = null;
       return;
     }
     void this.preparePdfPreview(item);
+  }
+
+  private async ensureBookReader() {
+    if (customElements.get("mind-book-reader")) return;
+    if (!this.bookReaderLoad) {
+      const moduleUrl = new URL("/book-reader.js", window.location.origin).href;
+      this.bookReaderLoad = import(moduleUrl).then(() => {
+        if (!customElements.get("mind-book-reader")) throw new Error("Leitor de livros indisponível.");
+      }).catch(error => {
+        this.bookReaderLoad = null;
+        throw error;
+      });
+    }
+    await this.bookReaderLoad;
+  }
+
+  private usesBookReader(item: MindItem) {
+    return this.filter === "book" && isBookItem(item);
   }
 
   private async preparePdfPreview(item: MindItem) {
@@ -407,8 +428,18 @@ export class MindPage extends LightElement {
     this.pdfExpanded = false;
     this.pdfFrameStatus = "loading";
     this.pdfFrameError = "";
+    this.bookPdfBlob = null;
     try {
-      await checkPublicCloudPdf(item);
+      if (this.usesBookReader(item)) {
+        const pdf = mindCloudEnabled() ? await downloadPublicCloudPdf(item) : item.file;
+        if (!pdf) throw new Error("O arquivo PDF deste livro não está disponível neste navegador.");
+        await this.ensureBookReader();
+        if (!this.active || generation !== this.pdfPreviewGeneration) return;
+        this.bookPdfBlob = pdf;
+        this.pdfExpanded = true;
+      } else if (mindCloudEnabled()) {
+        await checkPublicCloudPdf(item);
+      }
       if (!this.active || generation !== this.pdfPreviewGeneration) return;
       this.pdfFrameStatus = "ready";
     } catch (error) {
@@ -432,6 +463,7 @@ export class MindPage extends LightElement {
         this.pdfPreviewGeneration += 1;
         this.pdfInlineId = null;
         this.pdfExpanded = false;
+        this.bookPdfBlob = null;
         if (mindCloudEnabled() && item.kind === "pdf" && item.storagePath) void this.preparePdfPreview(item);
         this.clearMessages();
         this.revealReaderOnSmallScreens();
@@ -460,6 +492,7 @@ export class MindPage extends LightElement {
 
   private detail(item: MindItem) {
     const book = isBookItem(item);
+    const bookReader = this.usesBookReader(item);
     return html`<div class="mind-detail">
       <div class="mind-detail-heading">
         <div class="mind-detail-title">
@@ -475,17 +508,22 @@ export class MindPage extends LightElement {
       </div>
       ${item.tags.length ? html`<div class="mind-tags">${item.tags.map(tag => html`<span>#${tag}</span>`)}</div>` : nothing}
       ${item.description ? html`<p class="mind-description">${item.description}</p>` : nothing}
-      ${item.kind === "pdf" ? html`<div class="mind-actions mind-pdf-actions">${mindCloudEnabled() && item.storagePath ? html`
-          <a class="mind-pdf-external" href=${publicMindPdfUrl(item.storagePath)} target="_blank" rel="noopener noreferrer">Abrir no navegador ↗</a>
-          <button class="mind-pdf-external" type="button" @click=${() => this.fileAction(true)} ?disabled=${this.busy}>Baixar PDF</button>
+      ${item.kind === "pdf" ? html`<div class="mind-actions mind-pdf-actions">
+          ${mindCloudEnabled() && item.storagePath ? html`
+            <a class="mind-pdf-external" href=${publicMindPdfUrl(item.storagePath)} target="_blank" rel="noopener noreferrer">Abrir no navegador ↗</a>
+            <button class="mind-pdf-external" type="button" @click=${() => this.fileAction(true)} ?disabled=${this.busy}>Baixar PDF</button>`
+            : html`<button class="mind-primary" type="button" ?disabled=${!item.file} @click=${() => this.fileAction(false)}>Abrir PDF</button>
+              <button type="button" ?disabled=${!item.file} @click=${() => this.fileAction(true)}>Baixar arquivo</button>`}
           ${this.pdfInlineId === item.id ? html`<button class="mind-pdf-external mind-pdf-expand" type="button" aria-pressed=${this.pdfExpanded} @click=${() => this.pdfExpanded = !this.pdfExpanded}>${this.pdfExpanded ? "Voltar à biblioteca" : "Expandir leitura"}</button>` : nothing}
-          <button class="mind-preview-toggle" type="button" @click=${() => this.togglePdfPreview(item)}>${this.pdfInlineId === item.id ? this.pdfFrameStatus === "error" ? "Tentar novamente" : "Fechar visualização" : "Visualizar PDF"}</button>`
-          : html`<button class="mind-primary" type="button" ?disabled=${!item.file} @click=${() => this.fileAction(false)}>Abrir PDF</button><button type="button" ?disabled=${!item.file} @click=${() => this.fileAction(true)}>Baixar arquivo</button>`}</div>
-        ${mindCloudEnabled() && item.storagePath && this.pdfInlineId === item.id ? html`<div class="mind-pdf-embed">
-          ${this.pdfFrameStatus === "loading" ? html`<p role="status" aria-live="polite">Verificando o arquivo PDF…</p>`
-            : this.pdfFrameStatus === "error" ? html`<p class="mind-error" role="alert">${this.pdfFrameError} Use “Abrir no navegador” para tentar novamente.</p>`
-              : html`<iframe title="Prévia do PDF" src=${publicMindPdfUrl(item.storagePath)} loading="lazy" @load=${() => this.pdfFrameStatus = "loaded"} @error=${() => { this.pdfFrameStatus = "error"; this.pdfFrameError = "Não foi possível carregar a prévia."; }}></iframe>
-                <p role="status" aria-live="polite">${this.pdfFrameStatus === "loaded" ? "Documento aberto. Use os controles do visualizador para navegar e ajustar o zoom; se não aparecer, abra em outra aba." : "Abrindo o visualizador de PDF…"}</p>`}</div>` : nothing}`
+          ${(bookReader || mindCloudEnabled() && !!item.storagePath) ? html`<button class="mind-preview-toggle" type="button" @click=${() => this.togglePdfPreview(item)}>${this.pdfInlineId === item.id ? this.pdfFrameStatus === "error" ? "Tentar novamente" : bookReader ? "Fechar leitura" : "Fechar visualização" : bookReader ? "Ler como livro" : "Visualizar PDF"}</button>` : nothing}
+        </div>
+        ${this.pdfInlineId === item.id ? html`<div class="mind-pdf-embed ${bookReader ? "mind-book-embed" : ""}">
+          ${this.pdfFrameStatus === "loading" ? html`<p role="status" aria-live="polite">${bookReader ? "Preparando a leitura do livro…" : "Verificando o arquivo PDF…"}</p>`
+            : this.pdfFrameStatus === "error" ? html`<p class="mind-error" role="alert">${this.pdfFrameError}${mindCloudEnabled() ? html` Use “Abrir no navegador” para tentar novamente.` : nothing}</p>`
+              : bookReader && this.bookPdfBlob ? html`<mind-book-reader .pdfBlob=${this.bookPdfBlob} .bookTitle=${item.title}></mind-book-reader>`
+                : !bookReader && mindCloudEnabled() && item.storagePath ? html`<iframe title="Prévia do PDF" src=${publicMindPdfUrl(item.storagePath)} loading="lazy" @load=${() => this.pdfFrameStatus = "loaded"} @error=${() => { this.pdfFrameStatus = "error"; this.pdfFrameError = "Não foi possível carregar a prévia."; }}></iframe>
+                  <p role="status" aria-live="polite">${this.pdfFrameStatus === "loaded" ? "Documento aberto. Use os controles do visualizador para navegar e ajustar o zoom; se não aparecer, abra em outra aba." : "Abrindo o visualizador de PDF…"}</p>` : nothing}
+        </div>` : nothing}`
        : html`<div class="mind-note-view">${item.content || "Esta nota ainda não possui conteúdo."}</div>`}
     </div>`;
   }
@@ -533,7 +571,14 @@ export class MindPage extends LightElement {
         <aside class="mind-facets" aria-label="Navegação do 2T Obsidian">
           <div class="mind-facet-title sr-only">Explorar</div>
           <div class="mind-filter-tabs" role="group" aria-label="Filtrar por tipo ou coleção">
-            ${([["all", "Tudo"], ["pdf", "Documentos"], ["book", "Livros"], ["note", "Notas"], ["favorite", "Favoritos"]] as const).map(([id, label]) => html`<button type="button" class=${this.filter === id ? "is-active" : ""} aria-pressed=${this.filter === id} @click=${() => { this.filter = id; }}>${label}</button>`)}
+            ${([["all", "Tudo"], ["pdf", "Documentos"], ["book", "Livros"], ["note", "Notas"], ["favorite", "Favoritos"]] as const).map(([id, label]) => html`<button type="button" class=${this.filter === id ? "is-active" : ""} aria-pressed=${this.filter === id} @click=${() => {
+              this.filter = id;
+              const selected = this.selected;
+              if (id === "book" && selected && isBookItem(selected) &&
+                  !(this.pdfInlineId === selected.id && (this.bookPdfBlob || this.pdfFrameStatus === "loading"))) {
+                void this.preparePdfPreview(selected);
+              }
+            }}>${label}</button>`)}
           </div>
           <label class="mind-topic-filter"><span class="sr-only">Filtrar por assunto</span>
             <select aria-label="Filtrar por assunto" .value=${this.topic} @change=${(e: Event) => { this.topic = (e.target as HTMLSelectElement).value; }}>
