@@ -20,6 +20,8 @@ class MindBookReader extends HTMLElement {
   private renderGeneration = 0;
   private spreadStart = 0;
   private turning = false;
+  private expanded = false;
+  private mobileLayout: boolean | null = null;
   private resizeObserver: ResizeObserver;
 
   constructor() {
@@ -30,6 +32,7 @@ class MindBookReader extends HTMLElement {
         '<header class="toolbar">' +
           '<button type="button" data-action="previous" aria-label="Página anterior">←</button>' +
           '<div class="book-heading"><strong class="book-title"></strong><span class="page-status" role="status" aria-live="polite">Preparando leitura…</span></div>' +
+          '<button class="expand-button" type="button" data-action="expand" aria-label="Expandir leitura" aria-pressed="false">⛶</button>' +
           '<button type="button" data-action="next" aria-label="Próxima página">→</button>' +
         '</header>' +
         '<div class="book-stage" tabindex="0" aria-label="Páginas do livro">' +
@@ -43,6 +46,7 @@ class MindBookReader extends HTMLElement {
           '</div>' +
         '</div>' +
         '<p class="reader-hint">Use as setas, os botões ou clique nas páginas para avançar.</p>' +
+        '<p class="reader-hint mobile-reader-hint">Toque no lado direito para avançar e no esquerdo para voltar.</p>' +
         '<p class="reader-error" role="alert" hidden></p>' +
       '</section>';
 
@@ -51,12 +55,23 @@ class MindBookReader extends HTMLElement {
       const button = target.closest<HTMLButtonElement>("button[data-action]");
       if (button?.dataset.action === "previous") void this.turn("previous");
       else if (button?.dataset.action === "next") void this.turn("next");
-      else if (target.closest(".page-left")) void this.turn("previous");
-      else if (target.closest(".page-right")) void this.turn("next");
+      else if (button?.dataset.action === "expand") this.setExpanded(!this.expanded);
+      else if (target.closest(".book-stage")) {
+        if (this.isMobileLayout()) {
+          if ((event as MouseEvent).detail === 0) return;
+          const stage = this.root.querySelector<HTMLElement>(".book-stage");
+          const bounds = stage?.getBoundingClientRect();
+          if (bounds) void this.turn((event as MouseEvent).clientX < bounds.left + bounds.width / 2 ? "previous" : "next");
+        } else if (target.closest(".page-left")) void this.turn("previous");
+        else if (target.closest(".page-right")) void this.turn("next");
+      }
     });
     this.root.addEventListener("keydown", event => {
       const key = event as KeyboardEvent;
-      if (key.key === "ArrowRight") {
+      if (key.key === "Escape" && this.expanded) {
+        key.preventDefault();
+        this.setExpanded(false);
+      } else if (key.key === "ArrowRight") {
         key.preventDefault();
         void this.turn("next");
       } else if (key.key === "ArrowLeft") {
@@ -65,9 +80,7 @@ class MindBookReader extends HTMLElement {
       }
     });
 
-    this.resizeObserver = new ResizeObserver(() => {
-      if (this.document && !this.turning) void this.drawSpread(this.generation);
-    });
+    this.resizeObserver = new ResizeObserver(() => this.handleViewportResize());
   }
 
   connectedCallback() {
@@ -79,6 +92,7 @@ class MindBookReader extends HTMLElement {
 
   disconnectedCallback() {
     this.generation += 1;
+    this.setExpanded(false);
     this.resizeObserver.disconnect();
     this.cancelRenders();
     const loading = this.loadingTask;
@@ -106,6 +120,31 @@ class MindBookReader extends HTMLElement {
     return this.bookName;
   }
 
+  private isMobileLayout() {
+    return window.matchMedia("(max-width: 700px)").matches;
+  }
+
+  private handleViewportResize() {
+    const mobile = this.isMobileLayout();
+    if (this.mobileLayout && !mobile && this.spreadStart > 0 && this.spreadStart % 2 === 0) {
+      this.spreadStart -= 1;
+    }
+    this.mobileLayout = mobile;
+    if (!mobile) this.setExpanded(false);
+    if (this.document && !this.turning) void this.drawSpread(this.generation);
+  }
+
+  private setExpanded(expanded: boolean) {
+    this.expanded = expanded && this.isMobileLayout();
+    this.classList.toggle("is-expanded", this.expanded);
+    const button = this.root.querySelector<HTMLButtonElement>('[data-action="expand"]');
+    if (button) {
+      button.setAttribute("aria-label", this.expanded ? "Sair da tela cheia" : "Expandir leitura");
+      button.setAttribute("aria-pressed", String(this.expanded));
+      button.textContent = this.expanded ? "⤢" : "⛶";
+    }
+  }
+
   private async openDocument() {
     const generation = ++this.generation;
     this.cancelRenders();
@@ -113,6 +152,8 @@ class MindBookReader extends HTMLElement {
     this.loadingTask = null;
     this.document = null;
     this.turning = false;
+    this.mobileLayout = this.isMobileLayout();
+    this.setExpanded(false);
     const oldLeaf = this.root.querySelector<HTMLElement>(".turn-leaf");
     if (oldLeaf) oldLeaf.hidden = true;
     if (oldLoading) void oldLoading.destroy().catch(() => undefined);
@@ -156,6 +197,7 @@ class MindBookReader extends HTMLElement {
 
   private pageNumbers(start: number) {
     if (!this.document) return { left: 0, right: 0 };
+    if (this.isMobileLayout()) return { left: 0, right: start + 1 };
     return start === 0
       ? { left: 0, right: 1 }
       : { left: start + 1, right: start + 2 };
@@ -163,6 +205,7 @@ class MindBookReader extends HTMLElement {
 
   private hasNext() {
     if (!this.document) return false;
+    if (this.isMobileLayout()) return this.spreadStart + 1 < this.document.numPages;
     return this.spreadStart === 0
       ? this.document.numPages > 1
       : this.spreadStart + 2 < this.document.numPages;
@@ -213,8 +256,9 @@ class MindBookReader extends HTMLElement {
     const base = page.getViewport({ scale: 1 });
     const stage = this.root.querySelector<HTMLElement>(".book-stage");
     const bounds = stage?.getBoundingClientRect();
-    const pageWidth = Math.max(100, ((bounds?.width ?? 800) - 28) / 2);
-    const pageHeight = Math.max(180, (bounds?.height ?? 620) - 18);
+    const mobile = this.isMobileLayout();
+    const pageWidth = Math.max(100, mobile ? (bounds?.width ?? 400) - 18 : ((bounds?.width ?? 800) - 28) / 2);
+    const pageHeight = Math.max(180, (bounds?.height ?? 620) - (mobile ? 14 : 18));
     const scale = Math.min(pageWidth / base.width, pageHeight / base.height, 1.65);
     const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
     const viewport = page.getViewport({ scale: scale * pixelRatio });
@@ -246,13 +290,14 @@ class MindBookReader extends HTMLElement {
     const document = this.document;
     if (!document || this.turning || (direction === "next" ? !this.hasNext() : this.spreadStart === 0)) return;
     const generation = this.generation;
+    const mobile = this.isMobileLayout();
     const targetStart = direction === "next"
-      ? (this.spreadStart === 0 ? 1 : this.spreadStart + 2)
-      : (this.spreadStart === 1 ? 0 : this.spreadStart - 2);
+      ? (mobile ? this.spreadStart + 1 : this.spreadStart === 0 ? 1 : this.spreadStart + 2)
+      : (mobile ? this.spreadStart - 1 : this.spreadStart === 1 ? 0 : this.spreadStart - 2);
     const current = this.pageNumbers(this.spreadStart);
     const target = this.pageNumbers(targetStart);
-    const frontNumber = direction === "next" ? current.right : current.left;
-    const backNumber = direction === "next" ? target.left : target.right;
+    const frontNumber = mobile ? current.right : direction === "next" ? current.right : current.left;
+    const backNumber = mobile ? target.right : direction === "next" ? target.left : target.right;
     const front = this.root.querySelector<HTMLCanvasElement>("#turn-front");
     const back = this.root.querySelector<HTMLCanvasElement>("#turn-back");
     const leaf = this.root.querySelector<HTMLElement>(".turn-leaf");
@@ -294,6 +339,7 @@ class MindBookReader extends HTMLElement {
   }
 
   private spreadLabel(left: number, right: number, total: number) {
+    if (this.isMobileLayout()) return (right === 1 ? "Capa · página " : "Página ") + right + " de " + total;
     if (!left) return "Capa · página 1 de " + total;
     if (right > total) return "Página " + left + " de " + total;
     return "Páginas " + left + "–" + right + " de " + total;
@@ -343,6 +389,7 @@ class MindBookReader extends HTMLElement {
       '.toolbar button{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line-soft,#d9d9d9);border-radius:50%;background:transparent;color:var(--secondary,#555);font:inherit;font-size:19px;cursor:pointer}' +
       '.toolbar button:hover:not(:disabled){background:var(--hover,#eee);color:var(--text,#111)}' +
       '.toolbar button:disabled{opacity:.4;cursor:default}' +
+      '.expand-button{display:none}' +
       '.toolbar button:focus-visible,.book-stage:focus-visible{outline:2px solid var(--focus,#777);outline-offset:3px}' +
       '.book-heading{display:grid;justify-items:center;gap:3px;min-width:0;text-align:center}' +
       '.book-title{max-width:100%;overflow:hidden;color:var(--text,#111);font-size:13px;font-weight:600;text-overflow:ellipsis;white-space:nowrap}' +
@@ -370,7 +417,7 @@ class MindBookReader extends HTMLElement {
       '.reader-hint{color:var(--muted,#777);font-size:11px;line-height:1.5;text-align:center}' +
       '.reader-error{padding:10px 12px;border-left:2px solid var(--border-highlight,#999);color:var(--secondary,#555);font-size:12px;line-height:1.55}' +
       '.reader-error[hidden]{display:none}' +
-      '@media(max-width:700px){.toolbar{grid-template-columns:38px minmax(0,1fr) 38px;gap:6px}.toolbar button{width:36px;height:36px}.book-stage{height:66vh;min-height:340px}.spread{padding:9px 4px}.turn-leaf{top:9px;bottom:9px;width:calc(50% - 4px)}.turn-leaf[data-direction="previous"]{left:4px}.page-number{bottom:5px;font-size:9px}}' +
+      '@media(max-width:700px){:host(.is-expanded){position:fixed;inset:0;z-index:1200;box-sizing:border-box;width:100vw;height:100vh;height:100dvh;max-width:none;margin:0;padding:calc(8px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left));background:var(--panel,#fff)}.reader{grid-template-rows:auto minmax(0,1fr) auto auto}.toolbar{grid-template-columns:36px minmax(0,1fr) 36px 36px;gap:5px}.toolbar button{width:34px;height:34px}.toolbar .expand-button{display:grid;font-size:15px}.book-stage{height:66vh;height:66dvh;min-height:340px}.spread{grid-template-columns:1fr;padding:5px 3px}.page-left{display:none}.page-right{grid-column:1;border-radius:3px;box-shadow:0 8px 19px rgba(0,0,0,.11);cursor:pointer}.turn-leaf{top:5px;bottom:5px;left:3px;width:calc(100% - 6px)}.turn-leaf[data-direction="next"]{left:3px;transform-origin:left center}.turn-leaf[data-direction="previous"]{left:3px;transform-origin:right center}.page-number{bottom:5px;left:50%;right:auto;transform:translateX(-50%);font-size:9px}.reader-hint{display:none}.mobile-reader-hint{display:block;margin:0;text-align:center}.reader-error{margin-top:2px}:host(.is-expanded) .reader{height:100%;min-height:0;gap:6px}:host(.is-expanded) .book-stage{height:auto;min-height:0;max-height:none;border-radius:3px;touch-action:pan-y}}' +
       '@media(prefers-reduced-motion:reduce){.turn-leaf[data-direction="next"],.turn-leaf[data-direction="previous"]{animation-duration:180ms}}';
   }
 }
