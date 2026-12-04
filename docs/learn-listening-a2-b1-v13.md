@@ -4,7 +4,7 @@
 
 O PR [#313](https://github.com/Matheus2t/hub-pessoal/pull/313) publicou em
 produção 32 unidades de estudo derivadas dos roteiros: 16 A2/B1 por idioma.
-O deployment `dpl_9LFF3gBkwQouc4Yb7jHhEcCpTZAG` está `READY` em
+O deployment `dpl_6UmAL4JsRTwdSfqMQA86f8cR2viR` está `READY` em
 `matheus2t.com.br`; os JSONs públicos EN/RU responderam HTTP 200. A interface
 usa Web Speech local e oferece transcrição como alternativa. Não há avaliação,
 nota, progresso ou certificação CEFR; a voz do dispositivo não é evidência
