@@ -40,6 +40,7 @@ holiday-calendar { display: block; min-width: 0; }
 
 /* The calendar is available everywhere, but only as an icon in the footer. */
 .footer-meta { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.footer-dollar { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .footer-calendar-trigger {
   width: 34px; height: 34px; padding: 0; display: grid; place-items: center;
   flex: 0 0 auto; color: var(--muted); border: 1px solid transparent;
@@ -71,5 +72,6 @@ holiday-calendar { display: block; min-width: 0; }
 .calendar-dialog .calendar-panel { border: 0; border-radius: 0; padding: 18px 22px 22px; }
 @media (max-width: 600px) {
   .footer-meta { gap: 5px; }
+  .footer-dollar { font-size: 11px; }
   .calendar-dialog .calendar-panel { padding: 16px; }
 }

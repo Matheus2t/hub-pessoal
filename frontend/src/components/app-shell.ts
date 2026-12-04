@@ -16,6 +16,7 @@ import "./team-page";
 import "./sports-calendar";
 import "./fixed-income-page";
 import "./panel-workspace";
+import "./dollar-quote";
 import "../learn/host";
 
 @customElement("app-shell")
@@ -85,6 +86,7 @@ export class AppShell extends LightElement {
           <footer class="page-footer">
             <span class="footer-logo"><img src="/2t-logo.webp" width="64" height="26" alt="2T" /></span>
             <div class="footer-meta">
+              <dollar-quote></dollar-quote>
               <button type="button" class="footer-calendar-trigger" aria-label="Abrir calendário de feriados" title="Calendário de feriados" aria-haspopup="dialog" @click=${this.openCalendar}>${icon("calendar")}</button>
               <span>matheus2t.com.br</span>
             </div>
