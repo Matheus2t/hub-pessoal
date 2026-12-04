@@ -32,15 +32,17 @@ Atualizado em 4 de dezembro de 2026.
 - Suíte de Games no Playwright — 29 testes aprovados; checagem focada dos filtros responsivos — 12 testes aprovados.
 - Suíte de backend Pong/Call — 117 testes aprovados.
 - `git diff --check` — sem erros de whitespace.
-- Em produção, duas abas reais abriram o convite de Pong: o anfitrião criou a sala, o convidado entrou, ambos ficaram prontos, iniciaram a partida e receberam o placar final 6–7.
+- Em duas abas reais de produção, o anfitrião criou uma sala, o convidado entrou, ambos ficaram prontos e iniciaram. Em uma partida, os dois lados refletiram o placar final 6–7.
+- O convite, a conexão do segundo cliente e o início da partida foram repetidos no deploy Vercel que está atualmente ativo.
 
 ## Publicação confirmada
 
 - Antes do release, `matheus2t.com.br` servia o deploy Vercel `dpl_EmmVx1npminRoEEtzWdrTcc6qA6i`, commit `b3c766055277c169c137d78b0371d44a63a8cf47`, estado `READY`.
-- O deploy de produção Vercel `dpl_BEU9vZTuVNUYCZLaZCw6fviMVqDe`, commit `f7bc84e4e59e174e0500ad46df7e2c83801fa10c`, ficou `READY` e recebeu os aliases `matheus2t.com.br` e `matheus2t.vercel.app`.
-- A configuração pública do frontend confirmou o endpoint `wss://twot-call.onrender.com/call/ws`; o convite de Pong conectou ao caminho `/games/pong/ws` durante a partida real.
+- O deploy Vercel do release de Games foi `dpl_BEU9vZTuVNUYCZLaZCw6fviMVqDe`, commit `f7bc84e4e59e174e0500ad46df7e2c83801fa10c`, estado `READY`, com aliases de produção.
+- A alias de produção agora aponta para `dpl_BecomyudKsioUmiVkX8TTqy8n9WH`, commit `c6eac2418afd158749ec388560e63d647346f20b`, estado `READY`. Esse commit descendente do release altera somente a leitura de livros em celular e seus documentos/testes; não altera arquivos de Games. A configuração pública continua apontando para `wss://twot-call.onrender.com/call/ws`.
 - O serviço Render `2t-call` passou do deploy anterior `dep-dbmkioui0phs73c4qgfg` (commit `6adce043203baea0db376a2701df2337933b287d`) para `dep-dc9ec63m8hqs7394mlk0`, commit `f7bc84e4e59e174e0500ad46df7e2c83801fa10c`, estado `live`.
-- O serviço permanece com uma instância e auto deploy desligado. A branch configurada `codex/2t-call-stage-0` foi avançada por fast-forward até o commit publicado para viabilizar o deploy manual; não foi necessário alterar a configuração do serviço.
+- O convite do Pong conectou ao caminho WebSocket `/games/pong/ws` no serviço Render. O serviço permanece com uma instância e auto deploy desligado.
+- A branch configurada `codex/2t-call-stage-0` foi avançada por fast-forward até o commit publicado para viabilizar o deploy manual; não foi necessário alterar a configuração do serviço.
 
 ## Retorno e próximos passos
 
