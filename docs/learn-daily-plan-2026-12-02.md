@@ -113,7 +113,10 @@ A tela do plano diário recebeu um ajuste de apresentação: texto introdutório
 O escopo foi apenas visual em `frontend/src/learn/daily.ts` e `frontend/styles/_learn.scss`. Montagem do plano, metas, sincronização, progresso, tentativas, conteúdo e dados permaneceram iguais.
 
 - Checkpoint anterior: `checkpoint/learn-daily-layout-before-2026-12-03`, base `d57733799e577d258df19092737fe81e718bbb0c`.
-- PR [#306](https://github.com/Matheus2t/hub-pessoal/pull/306): aberto; merge e produção aguardando verificação.
+- PR [#306](https://github.com/Matheus2t/hub-pessoal/pull/306): mesclado em `69cedcc02568fa8159fc25001fdf15d5a112c2ac`.
+- Deployment Vercel `dpl_33GXeBeC8Y8Ap6QZ26JbvNxBPaQE`: `READY`, target `production`, source `69cedcc`; o alias `matheus2t.com.br` está associado ao deployment.
+- Verificação no domínio: `/`, `/learn.js` e `/styles.css` responderam `200`; o bundle traz o novo texto de introdução e o CSS inclui a regra de tamanho fixo dos radios.
+- A captura mobile local foi revisada com conta simulada e os testes autenticados usaram fixture. Nenhuma conta real foi usada; a tela autenticada não foi inspecionada manualmente em produção.
 - `npm run build`: passou.
 - `npx playwright test frontend/tests/learn-d.spec.ts frontend/tests/learn-mobile-ux-v22.spec.ts`: 27/27 passaram, incluindo larguras de 320 a 1920 px.
 - `git diff --check`: passou.
