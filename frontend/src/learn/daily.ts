@@ -250,30 +250,31 @@ export class LearnDaily extends LightElement {
         <div class="learn-daily-builder__intro">
           <span class="learn-section-intro__index">SUAS METAS</span>
           <h3 id="learn-daily-builder-title">O que você quer estudar?</h3>
-          <p>Escolha uma quantidade de conteúdo. O plano combina novidades e revisões sem definir horas.</p>
+          <p>Defina o que entra na sua prática de hoje.</p>
         </div>
         <div class="learn-daily-targets">
-          <label class="learn-daily-target"><span>Palavras</span><small>Vocabulário do curso</small><input aria-label="Quantidade de palavras" type="number" min="0" max="20" step="1" inputmode="numeric" .value=${String(this.targets.words)} ?disabled=${this.busy||this.preferenceStatus==='loading'} @input=${(event:Event)=>this.changeCount('words',event)}></label>
-          <label class="learn-daily-target"><span>Frases</span><small>Frases do curso</small><input aria-label="Quantidade de frases" type="number" min="0" max="20" step="1" inputmode="numeric" .value=${String(this.targets.phrases)} ?disabled=${this.busy||this.preferenceStatus==='loading'} @input=${(event:Event)=>this.changeCount('phrases',event)}></label>
-          <label class="learn-daily-target"><span>Atividades</span><small>Prática guiada</small><input aria-label="Quantidade de atividades" type="number" min="0" max="10" step="1" inputmode="numeric" .value=${String(this.targets.activities)} ?disabled=${this.busy||this.preferenceStatus==='loading'} @input=${(event:Event)=>this.changeCount('activities',event)}></label>
+          <label class="learn-daily-target"><span>Palavras</span><input aria-label="Quantidade de palavras" type="number" min="0" max="20" step="1" inputmode="numeric" .value=${String(this.targets.words)} ?disabled=${this.busy||this.preferenceStatus==='loading'} @input=${(event:Event)=>this.changeCount('words',event)}></label>
+          <label class="learn-daily-target"><span>Frases</span><input aria-label="Quantidade de frases" type="number" min="0" max="20" step="1" inputmode="numeric" .value=${String(this.targets.phrases)} ?disabled=${this.busy||this.preferenceStatus==='loading'} @input=${(event:Event)=>this.changeCount('phrases',event)}></label>
+          <label class="learn-daily-target"><span>Atividades</span><input aria-label="Quantidade de atividades" type="number" min="0" max="10" step="1" inputmode="numeric" .value=${String(this.targets.activities)} ?disabled=${this.busy||this.preferenceStatus==='loading'} @input=${(event:Event)=>this.changeCount('activities',event)}></label>
         </div>
 
         <fieldset class="learn-daily-modes">
-          <legend>Nas atividades, quero praticar</legend>
+          <legend>Como praticar</legend>
           <div class="learn-daily-modes__options">${dailyActivitySkills.map(mode=>{
             const available=hasPlannableAudio(this.audioAvailable,mode);
             const checked=this.targets.modes.includes(mode);
-            return html`<label><input type="checkbox" .checked=${checked} ?disabled=${this.busy||this.preferenceStatus==='loading'||!available&&!checked} @change=${(event:Event)=>this.changeMode(mode,event)}>${activityLabels[mode]}${!available&&(['listening','dictation'] as string[]).includes(mode)?html` <span class="learn-daily-unavailable">(sem gravação aprovada)</span>`:nothing}</label>`;
+            return html`<label><input type="checkbox" .checked=${checked} ?disabled=${this.busy||this.preferenceStatus==='loading'||!available&&!checked} @change=${(event:Event)=>this.changeMode(mode,event)}><span>${activityLabels[mode]}${!available&&(['listening','dictation'] as string[]).includes(mode)?html` <span class="learn-daily-unavailable">(sem gravação aprovada)</span>`:nothing}</span></label>`;
           })}</div>
         </fieldset>
 
         <fieldset class="learn-daily-priority">
-          <legend>Priorizar na seleção</legend>
-          <label><input type="radio" name="learn-daily-preference" value="new" .checked=${this.targets.preference==='new'} ?disabled=${this.busy||this.preferenceStatus==='loading'} @change=${(event:Event)=>this.changePreference(event)}>Conteúdo novo</label>
-          <label><input type="radio" name="learn-daily-preference" value="review" .checked=${this.targets.preference==='review'} ?disabled=${this.busy||this.preferenceStatus==='loading'} @change=${(event:Event)=>this.changePreference(event)}>Revisões pendentes</label>
+          <legend>Priorizar</legend>
+          <div class="learn-daily-priority__options">
+            <label><input type="radio" name="learn-daily-preference" value="new" .checked=${this.targets.preference==='new'} ?disabled=${this.busy||this.preferenceStatus==='loading'} @change=${(event:Event)=>this.changePreference(event)}><span>Conteúdo novo</span></label>
+            <label><input type="radio" name="learn-daily-preference" value="review" .checked=${this.targets.preference==='review'} ?disabled=${this.busy||this.preferenceStatus==='loading'} @change=${(event:Event)=>this.changePreference(event)}><span>Revisões pendentes</span></label>
+          </div>
         </fieldset>
-        ${!audio?html`<p class="learn-muted">Sem gravações licenciadas e homologadas neste idioma, listening e ditado ficam fora do plano. A síntese do navegador não conta como evidência.</p>`:nothing}
-        <p class="learn-daily-catalog-note">As frases vêm do catálogo deste idioma; o catálogo ainda não registra época, região ou frequência de uso.</p>
+        <p class="learn-daily-catalog-note">${!audio?html`Sem gravações licenciadas e homologadas neste idioma, listening e ditado ficam fora do plano. A síntese do navegador não conta como evidência. `:nothing}As frases vêm do catálogo deste idioma; o catálogo ainda não registra época, região ou frequência de uso.</p>
         <div class="learn-daily-builder__footer">
           <p role="status" class="learn-daily-sync">${syncMessage}</p>
           <button class="button primary" ?disabled=${this.busy||this.preferenceStatus==='loading'} @click=${()=>this.save()}>${this.busy?'Montando…':plan?'Atualizar plano de hoje':'Montar plano de hoje'} <span aria-hidden="true">· ${total} itens</span></button>

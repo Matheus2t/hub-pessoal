@@ -105,3 +105,15 @@ Próximos passos:
 3. Curar vocabulário e frases atuais por idioma, com fontes, região e datas verificáveis.
 4. Projetar expansão curricular B2–C2 e revisar o plano com especialistas e
    aprendizes antes de qualquer alegação de resultado.
+
+## Refinamento visual (03/12/2026)
+
+A tela do plano diário recebeu um ajuste de apresentação: texto introdutório mais curto, metas em controles compactos, modalidades e prioridade agrupadas, e largura alinhada para o configurador, progresso e etapas. Um teste mobile revelou que o estilo global expandia os radios; a regra por tipo de controle foi corrigida para manter o conteúdo dentro da viewport. A captura local com a conta de teste simulada foi conferida.
+
+O escopo foi apenas visual em `frontend/src/learn/daily.ts` e `frontend/styles/_learn.scss`. Montagem do plano, metas, sincronização, progresso, tentativas, conteúdo e dados permaneceram iguais.
+
+- Checkpoint anterior: `checkpoint/learn-daily-layout-before-2026-12-03`, base `d57733799e577d258df19092737fe81e718bbb0c`.
+- PR [#306](https://github.com/Matheus2t/hub-pessoal/pull/306): aberto; merge e produção aguardando verificação.
+- `npm run build`: passou.
+- `npx playwright test frontend/tests/learn-d.spec.ts frontend/tests/learn-mobile-ux-v22.spec.ts`: 27/27 passaram, incluindo larguras de 320 a 1920 px.
+- `git diff --check`: passou.
