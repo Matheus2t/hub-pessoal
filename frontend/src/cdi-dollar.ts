@@ -59,7 +59,7 @@ export function simulateCdiDollar(input: CdiDollarInput): CdiDollarOutput {
   if (!Number.isFinite(principal) || principal < 0.01 || principal > 1e12 ||
       !Number.isFinite(cdiAnnualPercent) || cdiAnnualPercent < 0 || cdiAnnualPercent > 100 ||
       !Number.isFinite(cdiParticipation) || cdiParticipation < 0 || cdiParticipation > 300 ||
-      !Number.isInteger(days) || days < 30 || days > 3650 ||
+      !Number.isInteger(days) || days < 30 || days > 21900 ||
       !Number.isFinite(initialFx) || initialFx <= 0 || initialFx > 1000 ||
       !Number.isFinite(finalFx) || finalFx <= 0 || finalFx > 1000 ||
       !['taxable','exempt'].includes(taxMode))

@@ -22,3 +22,28 @@ O prazo padrão pode ser escolhido diretamente: **6 meses, 1, 2, 3, 5 ou 10 anos
 ## Refinamento da tabela mensal — 29/11/2026
 
 No commit `bdc3154`, o contêiner rolável da evolução mês a mês recebeu uma borda externa destacada e cantos arredondados, usando o token visual `--border-highlight`. Cálculos e dados da tabela não mudaram. Publicado pelo PR #227 no commit `452ada37ee5539b56dd5597322e136628eb3da35`; deploy Vercel `dpl_HrUTBTfkB8DXiCK723L381JjVZdR` ficou `READY` e `matheus2t.com.br` respondeu HTTP 200. Builds JS/CSS e typecheck passaram; testes automatizados e revisão visual manual não foram executados/concluídos.
+
+## Prazo flexível e leitura do resultado — 04/12/2026
+
+O prazo da interface agora aceita qualquer número inteiro de **1 a 60 anos**. O motor recebe esse período como `anos * 365 dias`, seguindo a convenção já usada pela calculadora; o detalhamento continua mensal e pode alcançar 720 meses. O limite do motor foi ampliado de 3.650 para 21.900 dias. As fórmulas financeiras e hipóteses não mudaram.
+
+O resumo agora mostra, em valores numéricos:
+
+- saldo final líquido do CDI e saldo dos dólares convertidos para reais;
+- ganho ou perda de cada alternativa em relação ao capital inicial;
+- qual alternativa terminou à frente e por quanto;
+- cotação futura de equilíbrio do dólar, exibida com até quatro casas decimais, na qual os saldos ficam iguais.
+
+Os detalhes de cálculo/impostos e o gráfico continuam recolhidos inicialmente. A cotação do dólar é uma hipótese inserida pelo usuário, não uma previsão nem cotação ao vivo.
+
+Arquivos alterados: `frontend/src/components/cdi-dollar-calculator.ts`, `frontend/src/cdi-dollar.ts`, `frontend/styles/_cdi-dollar.scss` e `frontend/tests/cdi-dollar.spec.ts`.
+
+Checkpoint anterior à implementação: `checkpoint/cdi-dollar-before-2026-12-04`, criado em `630b81fe958acc354f52bf630a99712874439001`. A branch de trabalho atual parte da versão `eaeb8a321e2789866c0ebf466e9a4357ff01a069`, que inclui documentação mais recente do leitor de livros e não altera a calculadora CDI x Dólar.
+
+Validações realizadas:
+
+- O build de prévia do Vercel ficou `READY` no commit `0e1c43308a5dbc2808f061bb181a304626afaddd`.
+- Na prévia, a interface mostrou saldos, ganhos, vantagem e cotação de equilíbrio; com 60 anos, o detalhamento informou 720 meses.
+- O workflow GitHub Actions não retornou execução para esse PR; portanto, a suíte Playwright incluída no workflow não foi confirmada como executada.
+
+Próximos passos: mesclar o PR, publicar em produção, verificar o deployment e registrar aqui o resultado final.

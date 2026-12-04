@@ -1,7 +1,7 @@
 import { html, nothing } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
 import { LightElement, money, parseBrazilian } from '../ui';
-import { simulateCdiDollar, type CdiDollarInput, type CdiDollarOutput, type CdiDollarTaxMode } from '../cdi-dollar';
+import { simulateCdiDollar, type CdiDollarOutput, type CdiDollarTaxMode } from '../cdi-dollar';
 import './form-field';
 import './panel-workspace';
 import './year-navigation';
@@ -10,23 +10,17 @@ const fields = [
   { name: 'principal', label: 'Valor do investimento', unit: 'R$', value: '10.000,00', min: 0.01, max: 1e12 },
   { name: 'cdiAnnualPercent', label: 'CDI estimado por ano', unit: '% a.a.', value: '12', min: 0, max: 100 },
   { name: 'cdiParticipation', label: 'Quanto rende em relação ao CDI?', unit: '% do CDI', value: '100', min: 0, max: 300 },
-  { name: 'days', label: 'Prazo personalizado', unit: 'dias', value: '365', min: 30, max: 3650, integer: true },
+  { name: 'years', label: 'Prazo', unit: 'anos', value: '10', min: 1, max: 60, integer: true, hint: 'Escolha de 1 a 60 anos.' },
   { name: 'initialFx', label: 'Dólar inicial', unit: 'R$/US$', value: '5,00', min: 0.01, max: 1000 },
   { name: 'finalFx', label: 'Dólar ao final', unit: 'R$/US$', value: '5,60', min: 0.01, max: 1000 },
-] as const;
-
-const durations = [
-  { value: '180', label: '6 meses' },
-  { value: '365', label: '1 ano' },
-  { value: '730', label: '2 anos' },
-  { value: '1095', label: '3 anos' },
-  { value: '1825', label: '5 anos' },
-  { value: '3650', label: '10 anos' },
 ] as const;
 
 type FieldKey = typeof fields[number]['name'];
 const moneyUsd = (n: number) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'USD' }).format(n);
 const percent = (n: number) => new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n) + '%';
+const fxQuote = (n: number) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2, maximumFractionDigits: 4 }).format(n);
+const gainOrLoss = (n: number) => Math.abs(n) <= 0.005 ? 'Sem ganho ou perda sobre o valor inicial.' :
+  n > 0 ? `Ganho vs. valor inicial: +${money(n)}.` : `Perda vs. valor inicial: −${money(Math.abs(n))}.`;
 const parseField = (value: string, key: FieldKey) => {
   const raw = value.trim().replace(/R\$|\s/g, '');
   if (key === 'principal' && /^\d{1,3}(\.\d{3})+$/.test(raw)) return Number(raw.replace(/\./g, ''));
@@ -38,7 +32,6 @@ const parseField = (value: string, key: FieldKey) => {
 export class CdiDollarCalculator extends LightElement {
   @state() private values: Record<FieldKey, string> =
     Object.fromEntries(fields.map(f => [f.name, f.value])) as Record<FieldKey, string>;
-  @state() private duration = '365';
   @state() private taxMode: CdiDollarTaxMode = 'taxable';
   @state() private errors: Partial<Record<FieldKey, string>> = {};
   @state() private output: CdiDollarOutput | null = null;
@@ -56,17 +49,6 @@ export class CdiDollarCalculator extends LightElement {
     if (!fields.some(f => f.name === event.detail.name)) return;
     this.values = { ...this.values, [event.detail.name]: event.detail.value };
     this.errors = { ...this.errors, [event.detail.name]: '' };
-    this.stale = !!this.output;
-    this.error = '';
-  }
-
-  private changeDuration(event: Event) {
-    const next = (event.target as HTMLSelectElement).value;
-    this.duration = next;
-    if (next !== 'custom') {
-      this.values = { ...this.values, days: next };
-      this.errors = { ...this.errors, days: '' };
-    }
     this.stale = !!this.output;
     this.error = '';
   }
@@ -93,7 +75,15 @@ export class CdiDollarCalculator extends LightElement {
       return;
     }
     try {
-      this.output = simulateCdiDollar({ ...values, taxMode: this.taxMode } as CdiDollarInput);
+      this.output = simulateCdiDollar({
+        principal: values.principal,
+        cdiAnnualPercent: values.cdiAnnualPercent,
+        cdiParticipation: values.cdiParticipation,
+        days: values.years * 365,
+        initialFx: values.initialFx,
+        finalFx: values.finalFx,
+        taxMode: this.taxMode,
+      });
       this.error = '';
       this.stale = false;
       this.yearPage = 0;
@@ -106,7 +96,7 @@ export class CdiDollarCalculator extends LightElement {
   private formField(field: typeof fields[number]) {
     return html`<form-field .name=${field.name} idPrefix="cdi-dollar" .label=${field.label} .unit=${field.unit}
       .value=${this.values[field.name]} .integer=${'integer' in field && !!field.integer}
-      .error=${this.errors[field.name] || ''}></form-field>`;
+      .hint=${'hint' in field ? field.hint : ''} .error=${this.errors[field.name] || ''}></form-field>`;
   }
 
   private chart(out: CdiDollarOutput) {
@@ -152,9 +142,14 @@ export class CdiDollarCalculator extends LightElement {
 
   private summary(out: CdiDollarOutput) {
     const difference = Math.abs(out.cdiDifferenceBRL);
-    const winner = out.cdiDifferenceBRL > 0.005 ? 'O CDI rende mais neste cenário.' :
-      out.cdiDifferenceBRL < -0.005 ? 'O dólar rende mais neste cenário.' :
-      'As duas opções terminam empatadas.';
+    const cdiGain = out.netBRL - out.principal;
+    const dollarGain = out.dollarHoldBRL - out.principal;
+    const winner = out.cdiDifferenceBRL > 0.005 ? 'CDI líquido ficou à frente.' :
+      out.cdiDifferenceBRL < -0.005 ? 'Dólar ficou à frente.' :
+      'CDI e dólar terminaram empatados.';
+    const advantage = out.cdiDifferenceBRL > 0.005 ? `Vantagem do CDI: ${money(difference)}.` :
+      out.cdiDifferenceBRL < -0.005 ? `Vantagem do dólar: ${money(difference)}.` :
+      'Diferença entre os saldos: R$ 0,00.';
     return html`<div class="section-heading result-heading">
         <h2>Resultado da comparação</h2>
         <span class="result-status ${this.stale ? 'stale' : ''}">
@@ -163,19 +158,20 @@ export class CdiDollarCalculator extends LightElement {
       ${this.stale ? html`<p class="cdi-dollar-stale" role="status">
         Os resultados abaixo são anteriores à mudança. Clique em <strong>Comparar</strong> para atualizar.
       </p>` : nothing}
-      <div class="cdi-dollar-hero">
-        <span>Até qual cotação o CDI compensa a alta do dólar?</span>
-        <strong>${money(out.fxBreakeven)}</strong>
-        <p>por US$ 1 ao final do investimento · alta máxima estimada: <b>${percent(out.fxBreakevenAppreciation)}</b></p>
-      </div>
       <div class="cdi-dollar-verdict">
         <strong>${winner}</strong>
-        <span>${out.cdiDifferenceBRL === 0 ? 'Sem diferença de valor.' :
-          `Diferença: ${money(difference)}.`}</span>
+        <span>${advantage}</span>
       </div>
       <div class="cdi-dollar-compare">
-        <section><span>Investindo no CDI</span><strong>${money(out.netBRL)}</strong></section>
-        <section><span>Comprando dólares</span><strong>${money(out.dollarHoldBRL)}</strong></section>
+        <section><span>Saldo final no CDI líquido</span><strong>${money(out.netBRL)}</strong>
+          <small>${gainOrLoss(cdiGain)}</small></section>
+        <section><span>Saldo final dos dólares em reais</span><strong>${money(out.dollarHoldBRL)}</strong>
+          <small>${gainOrLoss(dollarGain)}</small></section>
+      </div>
+      <div class="cdi-dollar-hero">
+        <span>Cotação de equilíbrio no fim do prazo</span>
+        <strong>${fxQuote(out.fxBreakeven)}</strong>
+        <p>por US$ 1. Nessa cotação, os saldos empatam; acima dela o dólar fica à frente, abaixo dela o CDI líquido.</p>
       </div>
       <details class="cdi-dollar-details">
         <summary>Ver cálculo e impostos</summary>
@@ -194,12 +190,11 @@ export class CdiDollarCalculator extends LightElement {
         ${this.chart(out)}
       </details>`;
   }
-
   render() {
     const out = this.output;
     const pages = out ? Math.ceil((out.rows.length - 1) / 12) : 0;
     const rows = out?.rows.slice(this.yearPage * 12 + 1, this.yearPage * 12 + 13) ?? [];
-    const mainFields = fields.filter(f => f.name !== 'days' && f.name !== 'cdiParticipation');
+    const mainFields = fields.filter(f => f.name !== 'cdiParticipation');
     return html`<div class="ws-page-heading">
       <h1>CDI x Dólar</h1><p class="cdi-dollar-intro">Compare o rendimento líquido com a valorização da moeda, sem excesso de informações.</p>
     </div>
@@ -213,15 +208,6 @@ export class CdiDollarCalculator extends LightElement {
         <div class="panel-heading"><h2>Simulação</h2></div>
         <form novalidate @field-input=${this.change} @submit=${this.calculate}>
           <div class="form-grid cdi-dollar-fields">${mainFields.map(f => this.formField(f))}</div>
-          <label class="cdi-dollar-duration-label">Prazo do investimento
-            <select aria-label="Prazo do investimento" .value=${this.duration} @change=${this.changeDuration}>
-              ${durations.map(d => html`<option value=${d.value} ?selected=${this.duration === d.value}>${d.label}</option>`)}
-              <option value="custom" ?selected=${this.duration === "custom"}>Personalizar em dias</option>
-            </select>
-          </label>
-          ${this.duration === 'custom' ? html`<div class="cdi-dollar-custom-days">
-            ${this.formField(fields.find(f => f.name === 'days')!)}
-          </div>` : nothing}
           <details class="cdi-dollar-advanced">
             <summary>Opções avançadas <span>${this.values.cdiParticipation}% CDI · ${this.taxMode === 'taxable' ? 'com IR' : 'sem IR'}</span></summary>
             <div class="cdi-dollar-extra-fields">
