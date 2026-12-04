@@ -4,8 +4,25 @@ test("Catálogo lista os dez jogos", async ({ page }) => {
   await page.goto("/#/games");
   await expect(page.locator(".arcade-tile")).toHaveCount(10);
   await expect(page.locator(".arcade-hub-heading p")).toHaveCount(0);
+  await expect(page.locator(".arcade-directory-label")).toHaveText("Categorias");
+  await expect(page.locator(".arcade-hub-heading h1")).toHaveText("Games");
   await page.getByRole("link", { name: "Jogar Sudoku" }).click();
   await expect(page.locator("arcade-sudoku .arcade-sudoku .sudoku-cell")).toHaveCount(81);
+});
+
+test("Games mantém a hierarquia compacta das outras áreas da 2T", async ({page}) => {
+  await page.setViewportSize({width:1366,height:900});
+  await page.goto("/#/games");
+  const catalogTitle=await page.locator(".arcade-hub-heading h1").evaluate(el=>parseFloat(getComputedStyle(el).fontSize));
+  expect(catalogTitle).toBeLessThanOrEqual(40);
+  for(const slug of ["snake","sudoku","2048","breakout","pong","palavra-secreta","digitacao","jogo-da-velha","reflexos","memoria"]){
+    await page.goto("/#/games/"+slug);
+    const title=page.locator(".arcade-game-heading h1");
+    await expect(title).toBeVisible();
+    const size=await title.evaluate(el=>parseFloat(getComputedStyle(el).fontSize));
+    expect(size,`cabeçalho fora da escala em ${slug}`).toBeLessThanOrEqual(40);
+    await expect(page.locator(".arcade-heading-mark")).toBeVisible();
+  }
 });
 
 test('páginas de jogo identificam o título e mantêm retorno para Games', async ({page}) => {
@@ -242,3 +259,4 @@ test("TERMO cabe em celulares estreitos nos dois temas",async({page})=>{
   }
  }
 });
+
