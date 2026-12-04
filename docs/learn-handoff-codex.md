@@ -1,26 +1,33 @@
 
-# 2T Learn — Preparação técnica para o Codex (handoff, não é um prompt)
 
 # 2T Learn — Preparação técnica para o Codex (handoff, não é um prompt)
 
-## Atualização de Listening EN/RU A1–B1 (04/12/2026)
+## Listening EN/RU A1–B1 publicado (04/12/2026)
 
-Implementação preparada para revisão/publicação: a rota `#/learn/{en|ru}/listening`
-mantém o Listening A1 existente e oferece 16 roteiros A2/B1 por idioma (32 no
-total) em um pacote público de estudo sanitizado. A2/B1 usa voz do navegador no
-idioma selecionado; transcrição é opcional. Não há nota, progresso novo,
-certificação CEFR nem promoção de evidência. Os 60 MP3 públicos A1 permanecem os
-mesmos; os áudios privados V19 não foram publicados. Consulte
-[`learn-listening-status.md`](learn-listening-status.md),
-[`learn-listening-a2-b1-v13.md`](learn-listening-a2-b1-v13.md) e
-[`learn-audio-public.md`](learn-audio-public.md).
+O PR [#313](https://github.com/Matheus2t/hub-pessoal/pull/313) foi integrado ao
+`main` no commit `cd9027fda90498ccc0dfc048b6575194dc8db997`. O deployment
+Vercel de produção `dpl_9LFF3gBkwQouc4Yb7jHhEcCpTZAG` está `READY`, com alias
+`matheus2t.com.br`. A raiz e os pacotes
+`/learn/listening-v13-study/en.json` e `ru.json` responderam HTTP 200 no domínio;
+cada pacote tem 16 unidades e declara explicitamente `assessmentEnabled:false`
+e `cefrCertified:false`.
 
-Build de produção, typecheck, validadores de Listening/áudio/progressão e testes
-focados locais passaram; o teste opcional que depende de MP3 V19 ficou ignorado
-porque esse inventário privado não existe neste checkout. O teste do bundle
-público está em execução. **GitHub/deploy ainda pendentes** até a conclusão do
-checkpoint, PR, CI e inspeção real do domínio. A voz gerada pelo navegador varia
-por dispositivo e não valida competência auditiva.
+A tela mantém as 30 gravações públicas A1 por idioma. Em A2/B1, disponibiliza
+16 roteiros por idioma (32 no total) com Web Speech do dispositivo e opção
+explícita de consultar a transcrição. A voz varia por navegador/sistema. Esta
+prática não registra progresso ou histórico, não certifica nível e não produz
+evidência de compreensão auditiva; a conferência de respostas é apoio de estudo.
+Áudios privados V19 continuam fora do build público. O pacote editorial continua
+com `publicRelease:false`, separado da prática pública sem avaliação.
+
+Validação local: typecheck, builds padrão e Vercel, validadores de Listening,
+áudio, progressão e bundle público passaram; Playwright focado: 19 aprovados e
+1 ignorado devido ao inventário privado V19 ausente. CI do PR: 15 checks passaram,
+incluindo o comparador Playwright baseline/candidate e a execução candidata
+completa. Nenhum teste com alunos ou revisão auditiva humana foi realizado.
+O checkpoint de rollback é
+`checkpoint/learn-listening-before-2026-12-04` (produção anterior
+`b036bc38cca136990d539da12b580f11cc3b56b0`).
 
 **Escopo:** preparar as etapas 3–5 do cronograma. O motor pode começar como **protótipo desativado** com os pilotos revisados internamente; **não habilitar publicamente antes da validação linguística e com aprendizes reais**. O trabalho está dividido para economizar a cota semanal do Codex.
 
