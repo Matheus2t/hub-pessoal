@@ -155,19 +155,29 @@ Estado: implementado, validado localmente e na nuvem simulada, publicado e confi
 
 ## Separação entre Livros e Documentos — 2026-12-04
 
-A coleção **Documentos** agora filtra PDFs que não tenham o marcador reservado `Livro`. O painel de detalhes também é ocultado quando o item selecionado pertence a outra coleção, para não deixar a leitura de um livro aberta em Documentos. A aba **Livros** continua classificando automaticamente como livro qualquer PDF enviado por ela; PDFs comuns continuam visíveis e abrindo na prévia em Documentos.
+A coleção **Documentos** filtra PDFs que não tenham o marcador reservado `Livro`. O painel de detalhes também é ocultado quando o item selecionado pertence a outra coleção, para não manter um livro aberto ao trocar para Documentos. A aba **Livros** continua classificando automaticamente os PDFs enviados por ela; PDFs comuns permanecem em Documentos e usam a prévia existente.
 
-A alteração usa os metadados existentes e não muda schema, API, armazenamento, permissões ou conteúdo. O suporte a formatos permanece o que já existe: upload de PDF; DOC/DOCX não foi adicionado.
+A mudança usa metadados existentes; não altera schema, API, armazenamento, permissões ou conteúdo. O suporte continua limitado ao upload de PDF; DOC/DOCX não foi adicionado.
 
-Checkpoint: `checkpoint/2t-obsidian-before-documents-filter-20261204`, base `45bf1e36348274a2908c2239153632ad98c8b82e`. A produção antes desta alteração estava READY no deployment `dpl_6Gm4Ukww8myAppwkVAVjTzSkYHgq`, commit `2b737d6f4e94ccb13c9c73a338c1707c45252f3e`.
+Arquivos desta mudança: `frontend/src/mind/page.ts`, `frontend/tests/mind.spec.ts`, `frontend/tests/mind-cloud.spec.ts` e esta documentação.
 
-Validações nesta etapa:
-- `npm run build`: passou, incluindo typecheck, JavaScript e SCSS.
-- `git diff --check`: passou.
-- Playwright local ainda não chegou às asserções: o Edge encerrou ao iniciar. Chromium não está instalado neste ambiente e o download do Playwright falhou por resolução DNS. Validação remota de CI pendente.
+Checkpoint: `checkpoint/2t-obsidian-before-documents-filter-20261204`, base `45bf1e36348274a2908c2239153632ad98c8b82e`.
 
-Publicação: pendente de PR, merge e confirmação do deployment.
+Validações:
 
+- `npm run build`, `VERCEL=1 npm run build` e `git diff --check`: passaram localmente.
+- CI focado [47357138096](https://github.com/Matheus2t/hub-pessoal/actions/runs/47357138096), execução 726: passou, incluindo typecheck, build, smoke tests Chromium e verificações da Mente pública e do login/sincronização simulados.
+- A comparação Playwright completa [47357137892](https://github.com/Matheus2t/hub-pessoal/actions/runs/47357137892) ainda estava em execução no momento deste registro; não é tratada como validação concluída.
+- O Playwright local não chegou às asserções porque o Edge encerrou na inicialização; o Chromium não estava instalado e seu download falhou por resolução DNS.
+
+Publicação e confirmação:
+
+- PR [#311](https://github.com/Matheus2t/hub-pessoal/pull/311) mesclado em `main` no commit `b036bc38cca136990d539da12b580f11cc3b56b0`.
+- Checkpoint anterior preservado em `checkpoint/2t-obsidian-before-documents-filter-20261204`.
+- Deployment Vercel `dpl_J41Rva4zAKD1HDhri3SqJRBEoZgW`: **READY**, target `production`, no commit `b036bc3`; aliases incluem `matheus2t.com.br`.
+- Verificação interativa em `https://matheus2t.com.br/#/mente`: Livros mostrou 2 itens; Documentos mostrou 2 itens e nenhum marcador `Livro`; o leitor de livros não ficou ativo em Documentos. A verificação não abriu arquivos nem alterou o acervo.
+
+Estado: implementado, CI focado aprovado, publicado e conferido no domínio de produção. O deploy foi manual; a configuração de deploy automático permanece desativada. Nenhum serviço ou integração removido foi reativado.
 ## Manutenção e limites
 
 - Projeto, banco, bucket e permissões não devem ser copiados de outro projeto Supabase.
