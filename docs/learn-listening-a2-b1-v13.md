@@ -1,19 +1,19 @@
 # 2T Learn — Listening A2/B1 (V13, pacote editorial)
 
-## Estado atualizado: modo de estudo público separado (04/12/2026)
+## Estado atualizado: prática pública sem avaliação, separada da V13 editorial (04/12/2026)
 
-Uma integração posterior disponibiliza 32 roteiros (16 por idioma, A2/B1) em
-pacotes de **estudo sem avaliação**, com áudio sintetizado pelo navegador durante
-a reprodução. Isso não altera o estado editorial/homologação da V13 descrito
-abaixo: os MP3 privados V19 continuam fora do site; não há certificação CEFR,
-nota ou progresso novo. O pacote público contém somente campos necessários para
-estudo, questões, respostas de referência e explicações; a prévia editorial V13
-continua protegida e distinta. A voz pode variar conforme o dispositivo, e a
-transcrição fica disponível como alternativa explícita.
+O PR [#313](https://github.com/Matheus2t/hub-pessoal/pull/313) publicou em
+produção 32 unidades de estudo derivadas dos roteiros: 16 A2/B1 por idioma.
+O deployment `dpl_9LFF3gBkwQouc4Yb7jHhEcCpTZAG` está `READY` em
+`matheus2t.com.br`; os JSONs públicos EN/RU responderam HTTP 200. A interface
+usa Web Speech local e oferece transcrição como alternativa. Não há avaliação,
+nota, progresso ou certificação CEFR; a voz do dispositivo não é evidência
+auditiva validada. Nenhum arquivo privado V19 foi publicado.
 
-O código e os testes passaram localmente; a publicação depende do handoff mais
-recente. Esta atualização técnica não representa revisão pedagógica independente,
-escuta humana ou piloto com alunos.
+Isso **não altera** a situação editorial abaixo: o material original mantém
+`publicRelease:false`; a prévia editorial continua protegida. Não houve revisão
+auditiva humana nem piloto com alunos. A publicação é somente uma modalidade de
+estudo sem avaliação, e não declara homologação linguística independente.
 
 **Status:** pacote editorial incorporado tecnicamente à `main`, sem liberação estudantil (`publicRelease:false`). **Esta entrega editorial não produziu nem publicou gravações.** A pipeline V19 gerou posteriormente gravações privadas, com integridade técnica verificada, que ainda **não foram aprovadas por escuta, nem liberadas para uso público ou avaliação de Listening**. Este pacote não certifica A2/B1 pelo CEFR.
 
