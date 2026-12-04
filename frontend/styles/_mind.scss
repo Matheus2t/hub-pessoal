@@ -253,5 +253,7 @@ mind-page { display:block; width:100%; min-width:0; }
 .mind-pdf-external:focus-visible { outline:2px solid var(--focus); outline-offset:3px; }
 .mind-pdf-embed { min-width:0; padding-top:4px; }
 .mind-pdf-embed iframe { display:block; width:100%; height:clamp(560px,86vh,1080px); border:1px solid var(--line-soft); border-radius:5px; background:var(--panel); }
+.mind-book-embed { padding:12px 0 4px; }
+.mind-book-embed mind-book-reader { display:block; width:min(100%,1120px); margin:0 auto; }
 .mind-pdf-embed p { padding-top:8px; color:var(--muted); font-size:11px; line-height:1.5; }
 @media(max-width:700px) { .mind-admin-login { gap:17px; } .mind-pdf-embed iframe { height:65vh; min-height:380px; } }

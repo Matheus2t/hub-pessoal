@@ -125,6 +125,26 @@ Publicação e confirmação:
 - A leitura HTTP da página pública e de `/bundle.js` respondeu 200; o bundle servido contém os rótulos de Livros e Livro. A verificação interativa da interface em produção **não foi concluída**: o navegador do desktop foi bloqueado pelo Windows e o navegador local não resolveu o domínio. Nenhum upload ou alteração de conteúdo foi feito durante o smoke check.
 
 A publicação foi manual porque o deploy automático continua desativado. Não houve reintrodução de vídeos, serviços ou integrações removidos. Pendências: concluir uma verificação interativa em navegador acessível e obter uma comparação ampla de regressão com baseline completo; melhorias de apresentação da coleção ficam para uma etapa posterior.
+## Leitor de livros em duas páginas — 2026-12-03
+
+A aba Livros agora abre PDFs em um leitor próprio com duas páginas lado a lado e animação de virada. A primeira página funciona como capa; depois, a navegação apresenta pares consecutivos. Há controles de anterior/próxima página, teclado, numeração e texto acessível. Em telas estreitas, o leitor adapta a apresentação.
+
+A experiência é exclusiva da aba Livros. Documentos mantém a visualização PDF já existente e seus controles. A implementação usa PDF.js empacotado no próprio site, worker servido na mesma origem e licença Apache publicada junto ao bundle. O carregamento continua usando o arquivo local validado ou o download público já existente; a consulta pública não envia credenciais. XFA permanece desativado, anotações interativas não são renderizadas e há limites de tamanho para canvas/imagens. Não houve mudança de schema, armazenamento, política de acesso, backend ou classificação dos itens, nem reintrodução de vídeos, serviços ou integrações removidos.
+
+Arquivos: `frontend/src/mind/book-reader.ts` (leitor lazy), `frontend/src/mind/page.ts` (seleção restrita a Livros), `frontend/styles/_mind.scss`, `scripts/build-frontend.mjs`, `package.json`, `package-lock.json`, `frontend/tests/mind.spec.ts`, `frontend/tests/mind-cloud.spec.ts` e `frontend/tests/helpers/serve-built-site.ts`.
+
+Checkpoint anterior: `checkpoint/2t-obsidian-before-book-reader-20261203`, avançado para a base `d85acf4938f3712247797d8f6eeea5fa55c49b62` antes da implementação. A branch de trabalho também parte dessa base.
+
+Validações realizadas:
+- `npm run typecheck`: passou.
+- `npm run build` e build público `VERCEL=1 npm run build`: passaram.
+- Playwright cloud com backend simulado: 15/15 passaram.
+- Playwright local da Mente: uma execução anterior passou 9/9; a repetição após a última asserção de texto acessível não iniciou o Edge, que encerrou durante o lançamento no ambiente Windows. Portanto, essa última asserção não teve confirmação por essa repetição.
+- Build público sem configuração da Mente: o teste de Livros foi pulado conforme esperado porque a interface fica indisponível nessa configuração.
+- `git diff --check`: passou.
+
+Publicação em produção: pendente de PR, merge e confirmação do novo deployment. Build local não é evidência de publicação.
+
 ## Manutenção e limites
 
 - Projeto, banco, bucket e permissões não devem ser copiados de outro projeto Supabase.
