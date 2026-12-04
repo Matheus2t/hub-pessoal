@@ -30,6 +30,9 @@ cdi-dollar-calculator {display:block;max-width:100%;min-width:0;}
 .cdi-dollar-calculator .cdi-dollar-compare section + section {border-left:1px solid var(--line-soft);padding:5px 0 5px 20px;}
 .cdi-dollar-calculator .cdi-dollar-compare span {display:block;color:var(--secondary);font-size:12px;margin-bottom:7px;line-height:1.35;}
 .cdi-dollar-calculator .cdi-dollar-compare strong {display:block;color:var(--text);font-size:clamp(20px,2.4vw,27px);letter-spacing:-.03em;font-weight:650;font-variant-numeric:tabular-nums;line-height:1.2;overflow-wrap:anywhere;}
+.cdi-dollar-calculator .cdi-dollar-compare small {display:block;margin-top:7px;color:var(--secondary);font-size:12px;line-height:1.5;font-variant-numeric:tabular-nums;}
+.cdi-dollar-calculator .cdi-dollar-hero > strong {letter-spacing:-.035em;}
+
 .cdi-dollar-calculator .cdi-dollar-details {border-top:1px solid var(--line-soft);margin-top:16px;padding-top:3px;}
 .cdi-dollar-calculator .cdi-dollar-details summary,.cdi-dollar-calculator .cdi-dollar-table-details summary {cursor:pointer;color:var(--text);font-weight:600;font-size:12px;line-height:1.5;padding:12px 0;}
 .cdi-dollar-calculator .cdi-dollar-details dl {margin:0 0 13px;}
