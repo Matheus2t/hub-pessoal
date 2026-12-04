@@ -1,5 +1,25 @@
 # 2T Learn — Listening: implementação e cobertura
 
+## Atualização de estudo público A1–B1 (04/12/2026)
+
+- A rota de Listening mantém A1 e acrescenta acesso a 16 roteiros A2/B1 por
+  idioma (32 unidades no total), com material de estudo público sanitizado.
+- A1 continua usando os 60 MP3 existentes (30 por idioma). A2/B1 reproduz os
+  roteiros com a voz Web Speech do dispositivo, sempre filtrada por idioma; a
+  transcrição pode ser aberta explicitamente como alternativa de estudo.
+- A2/B1 não recebe nota, não salva progresso/histórico, não certifica CEFR e não
+  conta como evidência de compreensão. Nenhum MP3 privado V19 foi incluído.
+- A voz depende do navegador/sistema; se não estiver disponível, a pessoa pode
+  estudar pelo texto. Isso não valida pronúncia nem qualidade da voz.
+- Estado de publicação: **pendente de checkpoint, PR/CI e confirmação do deploy**
+  nesta atualização documental; confirmar o estado real no handoff mais recente.
+
+Validado localmente: build Vercel, typecheck, pacotes V13 e de estudo (32 unidades),
+manifesto de áudio (124 referências, 60 MP3 públicos, zero avaliação ativa),
+progressão sem alteração dos 474 exercícios e testes Playwright focados. O teste
+opcional que precisa dos MP3 V19 privados é ignorado quando esses arquivos não
+estão presentes.
+
 ## Implementado
 
 - `learn-audio` reutiliza a Web Speech API local e oferece repetir, pausar/continuar, parar, volume ajustável e velocidade normal/reduzida.
