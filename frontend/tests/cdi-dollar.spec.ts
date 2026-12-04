@@ -38,6 +38,14 @@ test('multi-year simulations respect final calendar days and IR at redemption',(
  }
 });
 
+test('horizon can reach 60 years and rejects more than 60 years',()=>{
+ const out=simulateCdiDollar({...base,days:60*365});
+ expect(out.rows.at(-1)!.elapsedDays).toBe(60*365);
+ expect(out.rows.length-1).toBe(720);
+ expect(out.irRate).toBe(.15);
+ expect(()=>simulateCdiDollar({...base,days:61*365})).toThrow();
+});
+
 test('IR is only on gains, exemption helps and zero CDI does not protect against USD inflation',()=>{
  const exempt=simulateCdiDollar({...base,taxMode:'exempt'});
  const taxable=simulateCdiDollar(base);
@@ -52,7 +60,7 @@ test('IR is only on gains, exemption helps and zero CDI does not protect against
 
 test('invalid period and negative values are rejected',()=>{
  for(const override of [
-  {principal:0},{initialFx:0},{finalFx:0},{days:29},{days:3651},
+  {principal:0},{initialFx:0},{finalFx:0},{days:29},{days:21901},
   {cdiAnnualPercent:-1},{cdiParticipation:301},{days:180.5}
  ])expect(()=>simulateCdiDollar({...base,...override})).toThrow();
 });
@@ -66,13 +74,15 @@ test('catalog, reduced form and concise summary match 2T layout',async({page})=>
  await expect(tool.locator('panel-workspace')).toHaveAttribute('fixed-layout','');
  await expect(tool.getByLabel('CDI estimado por ano')).toBeVisible();
  await expect(tool.getByLabel('Dólar inicial')).toBeVisible();
- await expect(tool.getByLabel('Prazo do investimento')).toHaveValue('365');
+ await expect(tool.getByLabel('Prazo')).toHaveValue('10');
  await expect(tool.locator('.cdi-dollar-advanced')).not.toHaveAttribute('open','');
  await tool.getByRole('button',{name:'Comparar'}).click();
- await expect(tool.locator('.cdi-dollar-hero')).toContainText('Até qual cotação o CDI compensa a alta do dólar?');
- await expect(tool.locator('.cdi-dollar-hero')).toContainText('alta máxima estimada');
- await expect(tool.locator('.cdi-dollar-verdict')).toContainText('dólar rende mais');
- await expect(tool.locator('.cdi-dollar-compare')).toContainText('Comprando dólares');
+ await expect(tool.locator('.cdi-dollar-hero')).toContainText('Cotação de equilíbrio');
+ await expect(tool.locator('.cdi-dollar-verdict')).toContainText('CDI líquido ficou à frente');
+ await expect(tool.locator('.cdi-dollar-verdict')).toContainText('Vantagem do CDI');
+ await expect(tool.locator('.cdi-dollar-compare')).toContainText('Saldo final no CDI líquido');
+ await expect(tool.locator('.cdi-dollar-compare')).toContainText('Ganho líquido');
+ await expect(tool.locator('.cdi-dollar-compare')).toContainText('Saldo final dos dólares em reais');
  await expect(tool.locator('.cdi-dollar-details')).not.toHaveAttribute('open','');
  await expect(tool.locator('.cdi-dollar-table-details')).not.toHaveAttribute('open','');
  await expect(tool.locator('.cdi-dollar-evolution')).not.toHaveAttribute('open','');
@@ -83,51 +93,37 @@ test('catalog, reduced form and concise summary match 2T layout',async({page})=>
  await expect(tool.locator('.cdi-dollar-chart-top')).toContainText('Início');
 });
 
-test('year presets change simulation from 1 to 10 years without exposing day complexity',async({page})=>{
+test('year input accepts arbitrary terms up to 60 years and monthly detail navigates through year 60',async({page})=>{
  await page.goto('/#/cdi-vs-dolar');
  const tool=page.locator('cdi-dollar-calculator');
- const duration=tool.getByLabel('Prazo do investimento');
- for(const [days,label,months] of [
-   ['365','1 ano','12 meses'],['730','2 anos','24 meses'],
-   ['1095','3 anos','36 meses'],['1825','5 anos','60 meses'],
-   ['3650','10 anos','120 meses']
- ]){
-  await duration.selectOption({label});
-  await expect(duration).toHaveValue(days);
-  await expect(tool.getByLabel('Prazo personalizado')).toHaveCount(0);
+ const term=tool.getByLabel('Prazo');
+ await expect(term).toHaveValue('10');
+ for(const [years,months] of [['1','12'],['2','24'],['5','60'],['10','120'],['30','360'],['60','720']]){
+  await term.fill(years);
   await tool.getByRole('button',{name:'Comparar'}).click();
-  await expect(tool.locator('.cdi-dollar-table-details summary')).toContainText(months);
+  await expect(tool.locator('.cdi-dollar-table-details summary')).toContainText(`${months} meses`);
  }
  await tool.locator('.cdi-dollar-table-details summary').click();
  const nav=tool.locator('year-navigation');
- await nav.getByRole('button',{name:'Ano 10'}).click();
- await expect(nav.getByRole('button',{name:'Ano 10'})).toHaveAttribute('aria-current','page');
- await expect(tool.locator('.cdi-dollar-table tbody tr').first().locator('th')).toHaveText('109');
- await expect(tool.locator('.cdi-dollar-table tbody tr').last().locator('th')).toHaveText('120');
+ await nav.getByRole('button',{name:'Ano 60'}).click();
+ await expect(nav.getByRole('button',{name:'Ano 60'})).toHaveAttribute('aria-current','page');
+ await expect(tool.locator('.cdi-dollar-table tbody tr').first().locator('th')).toHaveText('709');
+ await expect(tool.locator('.cdi-dollar-table tbody tr').last().locator('th')).toHaveText('720');
 });
-
-test('custom days, 6-month preset, invalid period and return to annual presets',async({page})=>{
+test('year term rejects values outside 1 to 60',async({page})=>{
  await page.goto('/#/cdi-vs-dolar');
  const tool=page.locator('cdi-dollar-calculator');
- const duration=tool.getByLabel('Prazo do investimento');
- await duration.selectOption('180');
+ const term=tool.getByLabel('Prazo');
+ for(const value of ['0','61']){
+  await term.fill(value);
+  await tool.getByRole('button',{name:'Comparar'}).click();
+  await expect(tool.getByRole('alert')).toContainText('Revise os campos');
+  await expect(term).toHaveAttribute('aria-invalid','true');
+ }
+ await term.fill('30');
  await tool.getByRole('button',{name:'Comparar'}).click();
- await expect(tool.locator('.cdi-dollar-table-details summary')).toContainText('6 meses');
- await duration.selectOption('custom');
- const days=tool.getByLabel('Prazo personalizado');
- await expect(days).toBeVisible();
- await days.fill('29');
- await tool.getByRole('button',{name:'Comparar'}).click();
- await expect(tool.getByRole('alert')).toContainText('Revise os campos');
- await days.fill('30');
- await tool.getByRole('button',{name:'Comparar'}).click();
- await expect(tool.locator('.cdi-dollar-table-details summary')).toContainText('1 meses');
- await duration.selectOption('730');
- await expect(days).toHaveCount(0);
- await tool.getByRole('button',{name:'Comparar'}).click();
- await expect(tool.locator('.cdi-dollar-table-details summary')).toContainText('24 meses');
+ await expect(tool.locator('.cdi-dollar-table-details summary')).toContainText('360 meses');
 });
-
 test('advanced IR and CDI percentage remain editable, technical content stays available',async({page})=>{
  await page.goto('/#/cdi-vs-dolar');
  const tool=page.locator('cdi-dollar-calculator');
@@ -145,7 +141,7 @@ test('advanced IR and CDI percentage remain editable, technical content stays av
  await expect(tool.locator('.cdi-dollar-stale')).toContainText('resultados abaixo são anteriores');
  await tool.getByRole('button',{name:'Comparar'}).click();
  await expect(tool.locator('.cdi-dollar-stale')).toHaveCount(0);
- await expect(tool.locator('.cdi-dollar-verdict')).toContainText('CDI rende mais');
+ await expect(tool.locator('.cdi-dollar-verdict')).toContainText('CDI líquido ficou à frente');
 });
 
 for(const width of [390,768,1366]){
