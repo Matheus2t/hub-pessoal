@@ -7,6 +7,11 @@ on:
       - 'scripts/learn/validate-listening-v13.mjs'
       - 'scripts/learn/listening-v13-preview.mjs'
       - 'scripts/learn/listening-v13-preview.test.mjs'
+      - 'scripts/learn/build-listening-study.mjs'
+      - 'scripts/learn/validate-listening-study.mjs'
+      - 'frontend/src/learn/listening-study.ts'
+      - 'frontend/public/learn/listening-v13-study/**'
+      - 'frontend/tests/learn-listening-study.spec.ts'
       - 'frontend/public/learn/progression-v12.json'
       - '.github/workflows/learn-v13-editorial-contract.yml'
   push:
@@ -17,6 +22,11 @@ on:
       - 'scripts/learn/validate-listening-v13.mjs'
       - 'scripts/learn/listening-v13-preview.mjs'
       - 'scripts/learn/listening-v13-preview.test.mjs'
+      - 'scripts/learn/build-listening-study.mjs'
+      - 'scripts/learn/validate-listening-study.mjs'
+      - 'frontend/src/learn/listening-study.ts'
+      - 'frontend/public/learn/listening-v13-study/**'
+      - 'frontend/tests/learn-listening-study.spec.ts'
       - 'frontend/public/learn/progression-v12.json'
       - '.github/workflows/learn-v13-editorial-contract.yml'
 permissions:
@@ -32,6 +42,9 @@ jobs:
       - name: Validar sintaxe dos contratos
         run: node --check scripts/learn/validate-listening-v13.mjs
       - name: Validar 32 roteiros, 80 questões, V12 e paridade de prévia
-        run: node scripts/learn/validate-listening-v13.mjs
+        run: |
+          node scripts/learn/validate-listening-v13.mjs
+          node scripts/learn/build-listening-study.mjs
+          node scripts/learn/validate-listening-study.mjs
       - name: Testar isolamento, sanitização e acesso de prévia local
         run: node --test scripts/learn/listening-v13-preview.test.mjs

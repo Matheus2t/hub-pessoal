@@ -3,7 +3,7 @@ import {existsSync,readFileSync} from 'node:fs';
 import {extname,relative,resolve,sep} from 'node:path';
 
 /** Test on a simulated real hostname, NOT localhost (where previews intentionally work). */
-test('published Learn offers both legacy languages and V11 but never unlocks V12–V19 drafts',async({page})=>{
+test('published Learn offers legacy content and ungraded V13 study while private previews stay locked',async({page})=>{
  const root=resolve('dist');
  const types:Record<string,string>={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.webp':'image/webp'};
  await page.route('https://matheus2t.com.br/**',async route=>{
@@ -33,9 +33,9 @@ test('published Learn offers both legacy languages and V11 but never unlocks V12
   await expect(page.getByRole('heading',{name:/Prévia indisponível|Página do Learn não encontrada/}),`Rota pública protegida: ${route}`).toBeVisible();
   await expect(page.locator(component)).toHaveCount(0);
  }
- const names=['/learn/en.json','/learn/ru.json','/learn/pedagogy-v1/audio-assets.json'];
+ const names=['/learn/en.json','/learn/ru.json','/learn/pedagogy-v1/audio-assets.json','/learn/listening-v13-study/en.json','/learn/listening-v13-study/ru.json'];
  const allowed=await page.evaluate(async items=>Promise.all(items.map(async path=>(await fetch(path)).status)),names);
- expect(allowed).toEqual([200,200,200]);
+ expect(allowed).toEqual([200,200,200,200,200]);
  const blocked=['/learn/progression-v12.json','/learn/v13/preview.json','/learn/v14/dictations.json','/learn/v19/preview.json','/learn/audio/en-listen-v13-01.mp3','/learn/pedagogy-v1/en-pilot.json'];
  const denied=await page.evaluate(async items=>Promise.all(items.map(async path=>(await fetch(path)).status)),blocked);
  expect(denied).toEqual(blocked.map(()=>404));

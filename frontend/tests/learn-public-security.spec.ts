@@ -30,8 +30,10 @@ test('public Learn keeps language catalogs working but refuses private editorial
   en:(await fetch('/learn/en.json')).status,
   ru:(await fetch('/learn/ru.json')).status,
   audio:(await fetch('/learn/pedagogy-v1/audio-assets.json')).status,
+  listeningEn:(await fetch('/learn/listening-v13-study/en.json')).status,
+  listeningRu:(await fetch('/learn/listening-v13-study/ru.json')).status,
  }));
- expect(approved).toEqual({en:200,ru:200,audio:200});
+ expect(approved).toEqual({en:200,ru:200,audio:200,listeningEn:200,listeningRu:200});
 });
 
 test('public hostname and forged preview parameters never unlock V13, V16, V17 or V19',async({page})=>{

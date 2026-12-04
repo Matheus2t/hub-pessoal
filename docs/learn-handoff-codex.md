@@ -1,6 +1,27 @@
 
 # 2T Learn — Preparação técnica para o Codex (handoff, não é um prompt)
 
+# 2T Learn — Preparação técnica para o Codex (handoff, não é um prompt)
+
+## Atualização de Listening EN/RU A1–B1 (04/12/2026)
+
+Implementação preparada para revisão/publicação: a rota `#/learn/{en|ru}/listening`
+mantém o Listening A1 existente e oferece 16 roteiros A2/B1 por idioma (32 no
+total) em um pacote público de estudo sanitizado. A2/B1 usa voz do navegador no
+idioma selecionado; transcrição é opcional. Não há nota, progresso novo,
+certificação CEFR nem promoção de evidência. Os 60 MP3 públicos A1 permanecem os
+mesmos; os áudios privados V19 não foram publicados. Consulte
+[`learn-listening-status.md`](learn-listening-status.md),
+[`learn-listening-a2-b1-v13.md`](learn-listening-a2-b1-v13.md) e
+[`learn-audio-public.md`](learn-audio-public.md).
+
+Build de produção, typecheck, validadores de Listening/áudio/progressão e testes
+focados locais passaram; o teste opcional que depende de MP3 V19 ficou ignorado
+porque esse inventário privado não existe neste checkout. O teste do bundle
+público está em execução. **GitHub/deploy ainda pendentes** até a conclusão do
+checkpoint, PR, CI e inspeção real do domínio. A voz gerada pelo navegador varia
+por dispositivo e não valida competência auditiva.
+
 **Escopo:** preparar as etapas 3–5 do cronograma. O motor pode começar como **protótipo desativado** com os pilotos revisados internamente; **não habilitar publicamente antes da validação linguística e com aprendizes reais**. O trabalho está dividido para economizar a cota semanal do Codex.
 
 ## Atualização de acesso (01–02/12/2026)

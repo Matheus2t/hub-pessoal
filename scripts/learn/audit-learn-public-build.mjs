@@ -7,7 +7,7 @@ import {resolve,relative,join,sep} from 'node:path';
 
 const ROOT=resolve('dist');
 const root=resolve(ROOT,'learn');
-const allowed=new Set(['en.json','ru.json','pedagogy-v1/audio-assets.json']);
+const allowed=new Set(['en.json','ru.json','pedagogy-v1/audio-assets.json','listening-v13-study/en.json','listening-v13-study/ru.json']);
 const privatePatterns=[
  /(?:^|\/)en-(?:pilot|diagnostic|reading-guide)\.json$/i,
  /(?:^|\/)ru-(?:pilot|diagnostic|reading-guide)\.json$/i,
@@ -59,6 +59,16 @@ export function verifyLearnPublicAssets(rootFolder=ROOT){
   assert.equal(catalog.language,language);
   assert.equal(catalog.exercises.length,237,`Catálogo legado ${language} alterado`);
  }
+ for(const language of ['en','ru']){
+  const study=JSON.parse(readFileSync(resolve(learnDir,`listening-v13-study/${language}.json`),'utf8'));
+  assert.equal(study.language,language);assert.equal(study.publicStudyOnly,true);
+  assert.equal(study.audioSource,'browser-speech-synthesis');assert.equal(study.assessmentEnabled,false);assert.equal(study.cefrCertified,false);
+  assert.equal(study.units.length,16);assert.equal(study.units.filter(unit=>unit.level==='A2').length,8);assert.equal(study.units.filter(unit=>unit.level==='B1').length,8);
+  for(const unit of study.units){
+   assert.equal(unit.language,language);
+   assert.ok(!JSON.stringify(unit).match(/assetUrl|technicalStatus|ownerReview|reviewStatus|scoring/),`Metadado privado no pacote de estudo ${unit.id}`);
+  }
+ }
  for(const forbidden of ['learn/v13/preview.json','learn/v19/preview.json','learn-listening-v13-en.json','learn-listening-v13-ru.json','private/learn-audio-v19','private/learn-audio-public']){
   assert.ok(!existsSync(resolve(rootFolder,forbidden)),`Arquivo privado incluído na distribuição: ${forbidden}`);
  }
@@ -72,7 +82,7 @@ export function verifyLearnPublicAssets(rootFolder=ROOT){
  };
  assert.equal(publicBundleEditorialData.v16,false,'Propostas V16 de acesso local não podem estar no bundle público.');
  assert.equal(publicBundleEditorialData.v17,false,'Propostas V17 de acesso local não podem estar no bundle público.');
- return {ok:true,files:names,catalogExercises:474,recordingsPublished:0,publicBundleEditorialData};
+ return {ok:true,files:names,catalogExercises:474,recordingsPublished:60,publicListeningUnits:32,publicBundleEditorialData};
 }
 if(process.argv[1]?.replaceAll('\\','/').endsWith('/audit-learn-public-build.mjs')){
  try{console.log(JSON.stringify(verifyLearnPublicAssets(),null,2));}

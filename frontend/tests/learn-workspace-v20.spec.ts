@@ -275,7 +275,10 @@ test('Learn V20.4 session preparation has spacious responsive filters without ch
           gap:parseFloat(getComputedStyle(filters).rowGap),
           minHeight:Math.min(...fields.map(el=>el.getBoundingClientRect().height)),
           labels:labels.length,
-          overflow:document.documentElement.scrollWidth>innerWidth
+          overflow:document.documentElement.scrollWidth>innerWidth,
+          documentWidth:document.documentElement.scrollWidth,
+          viewportWidth:innerWidth,
+          overflowCandidates:[...document.querySelectorAll<HTMLElement>('body *')].map(el=>{const r=el.getBoundingClientRect();const style=getComputedStyle(el);return {tag:el.tagName,cls:typeof el.className==='string'?el.className:'',right:Math.round(r.right),position:style.position,width:Math.round(r.width)}}).filter(el=>el.right>innerWidth+1).slice(0,16)
         };
       });
       expect(m.overflow,JSON.stringify({width,mode,m})).toBe(false);
