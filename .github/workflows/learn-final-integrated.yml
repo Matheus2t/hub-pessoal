@@ -66,6 +66,8 @@ jobs:
         run: |
           node scripts/learn/validate-progression-v12.mjs
           node scripts/learn/validate-listening-v13.mjs
+          node scripts/learn/build-listening-study.mjs
+          node scripts/learn/validate-listening-study.mjs
           node scripts/learn/validate-dictation-v14.mjs
           node scripts/learn/validate-reading-b1-v16.mjs
           node scripts/learn/validate-assessment-progression-v17.mjs
@@ -118,7 +120,7 @@ jobs:
         run: npm run build
         env:
           VERCEL: '1'
-      - name: Verificar 474 exercícios públicos e ausência de dados privados V13–V19
+      - name: Verificar catálogo público, Listening de estudo e ausência de mídia privada
         run: |
           node scripts/learn/audit-learn-public-build.mjs
           node scripts/learn/validate-dictation-v14.mjs --check-dist
