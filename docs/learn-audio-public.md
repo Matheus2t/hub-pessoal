@@ -1,5 +1,15 @@
 # 2T Learn — Áudio público de Listening
 
+## Cobertura A2/B1 em modo de estudo (04/12/2026)
+
+A página de Listening também expõe 32 roteiros públicos sanitizados de A2/B1,
+16 por idioma. Eles usam Web Speech API local, filtrada para inglês ou russo;
+não acrescentam MP3, chamada externa, nota ou registro de competência. A pessoa
+pode escolher abrir a transcrição, e a ausência de voz não bloqueia esse estudo.
+Os 60 MP3 hospedados continuam restritos às 30 atividades A1 de cada idioma.
+Nenhum áudio privado V19 foi copiado para o bundle. A voz e sua pronúncia variam
+por navegador/dispositivo; essa modalidade é prática, não evidência validada.
+
 ## Escopo e estado
 
 - As atividades legadas de Listening agora usam arquivos MP3 servidos pela mesma origem do site: `/learn/audio/{en|ru}/{exercise-id}.mp3`.
