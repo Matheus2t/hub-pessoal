@@ -1,6 +1,6 @@
 import json
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
@@ -36,6 +36,20 @@ def usd_brl():
         _cache = (now, result)
         return result
     except (HTTPError, URLError, TimeoutError, OSError):
+        # Fallback oficial diário para ambientes que bloqueiam a fonte comercial.
+        for offset in range(5):
+            day = datetime.now(timezone.utc).date() - timedelta(days=offset)
+            url = "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/" \
+                f"CotacaoDolarDia(dataCotacao='{day.strftime('%m-%d-%Y')}')?$top=1&$format=json"
+            try:
+                with urlopen(Request(url, headers={'Accept': 'application/json', 'User-Agent': '2T/1.0'}), timeout=8) as response:
+                    rows = json.loads(response.read(100_000)).get('value', [])
+                if rows:
+                    result = {'pair': 'USD/BRL', 'value': float(rows[0]['cotacaoVenda']), 'updated_at': f'{day.isoformat()}T00:00:00+00:00', 'source': 'bcb.gov.br'}
+                    _cache = (now, result)
+                    return result
+            except (HTTPError, URLError, TimeoutError, OSError, KeyError, TypeError, ValueError, json.JSONDecodeError):
+                continue
         raise HTTPException(503, 'Cotação do dólar indisponível no momento.') from None
     except (KeyError, TypeError, ValueError, json.JSONDecodeError):
         raise HTTPException(502, 'A fonte retornou uma cotação inválida.') from None
