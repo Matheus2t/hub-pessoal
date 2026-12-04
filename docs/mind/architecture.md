@@ -175,7 +175,7 @@ Publicação e confirmação:
 - PR [#311](https://github.com/Matheus2t/hub-pessoal/pull/311) mesclado em `main` no commit `b036bc38cca136990d539da12b580f11cc3b56b0`.
 - Checkpoint anterior preservado em `checkpoint/2t-obsidian-before-documents-filter-20261204`.
 - Deployment Vercel `dpl_J41Rva4zAKD1HDhri3SqJRBEoZgW`: **READY**, target `production`, no commit `b036bc3`; aliases incluem `matheus2t.com.br`.
-- Verificação interativa em `https://matheus2t.com.br/#/mente`: Livros mostrou 2 itens; Documentos mostrou 2 itens e nenhum marcador `Livro`; o leitor de livros não ficou ativo em Documentos. A verificação não abriu arquivos nem alterou o acervo.
+- Verificação interativa em `https://matheus2t.com.br/#/mente`: Livros mostrou 2 itens; Documentos mostrou 2 itens e nenhum marcador `Livro`; nenhum leitor de livros estava ativo durante a consulta a Documentos. A verificação não abriu arquivos nem alterou o acervo.
 
 Estado: implementado, CI focado aprovado, publicado e conferido no domínio de produção. O deploy foi manual; a configuração de deploy automático permanece desativada. Nenhum serviço ou integração removido foi reativado.
 ## Manutenção e limites
