@@ -46,4 +46,11 @@ Validações realizadas:
 - Na prévia, a interface mostrou saldos, ganhos, vantagem e cotação de equilíbrio; com 60 anos, o detalhamento informou 720 meses.
 - O workflow GitHub Actions não retornou execução para esse PR; portanto, a suíte Playwright incluída no workflow não foi confirmada como executada.
 
-Próximos passos: mesclar o PR, publicar em produção, verificar o deployment e registrar aqui o resultado final.
+Publicação e verificação em produção:
+
+- PR [#309](https://github.com/Matheus2t/hub-pessoal/pull/309) mesclado no commit `2b737d6f4e94ccb13c9c73a338c1707c45252f3e`.
+- Deployment Vercel `dpl_6Gm4Ukww8myAppwkVAVjTzSkYHgq` ficou `READY`, associado a `matheus2t.com.br`.
+- Na página publicada, com R$ 10.000, CDI estimado em 12% a.a., prazo de 10 anos e dólar de R$ 5,00 para R$ 5,60, o CDI líquido terminou em R$ 27.879,24, os dólares em R$ 11.200,00 e a vantagem do CDI foi R$ 16.679,24. A cotação de equilíbrio exibida foi R$ 13,9396 por US$ 1.
+- A conferência publicada também confirmou que o prazo de 60 anos gera 720 meses.
+
+Próximos passos: acompanhar o uso da calculadora e incorporar ajustes com base em casos reais de comparação.
