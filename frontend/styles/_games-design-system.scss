@@ -354,6 +354,9 @@
 .games-section .snake-controls>button {grid-column:2;grid-row:1;width:44px;height:42px}
 .games-section .snake-controls>div {display:contents}
 .games-section .snake-controls>div button {width:44px;height:42px;border-radius:var(--radius)}
+.games-section .snake-controls>div button:nth-child(1) {grid-column:1;grid-row:2}
+.games-section .snake-controls>div button:nth-child(2) {grid-column:2;grid-row:2}
+.games-section .snake-controls>div button:nth-child(3) {grid-column:3;grid-row:2}
 
 @media(max-width:960px) {
   .arcade-directory-tools {grid-template-columns:minmax(0,1fr)}

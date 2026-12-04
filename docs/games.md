@@ -8,6 +8,7 @@ Atualizado em 4 de dezembro de 2026.
 - A inspeção de produção confirmou o release de Games ativo e os recursos que precisam ser preservados. A atualização é visual: hierarquia do catálogo, filtros e busca, cabeçalhos e superfícies compartilhadas, com proporções e controles específicos de cada jogo.
 - Arquivos alterados nesta etapa: `frontend/src/components/arcade-core.ts`, `frontend/styles/main.scss`, novo `frontend/styles/_games-design-system.scss` e `frontend/tests/games.spec.ts`.
 - `npm run build` — aprovado (TypeScript, JavaScript e SCSS).
+- Foi incluída uma checagem Playwright da geometria do direcional tátil do Snake em 390 px; a suíte ainda precisa executar.
 - A suíte Playwright ainda não foi executada: o ambiente não tem o executável Chromium; o navegador local também não alcança o servidor isolado. Verificação visual e responsiva do preview permanece pendente.
 - **Não publicado.** O próximo passo é conferir o preview em desktop/celular, corrigir o que aparecer e então integrar e publicar.
 

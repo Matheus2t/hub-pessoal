@@ -86,12 +86,12 @@ export class ArcadeHub extends LightElement {
       </header>
       <div class="arcade-directory-tools">
         <div class="arcade-directory-filters">
-        <span class="arcade-directory-label">Categorias</span>
-        <div class="arcade-category-tabs" role="group" aria-label="Filtrar jogos por categoria">
-          ${categories.map(c=>{const count=c.name==="Todos"?GAMES.length:GAMES.filter(g=>g.category===c.name).length;return html`<button type="button" aria-label=${c.name} aria-pressed=${this.category===c.name} @click=${()=>this.category=c.name}>
-            <span class="arcade-category-glyph" aria-hidden="true">${c.glyph}</span><span class="arcade-category-name">${c.name}</span><small aria-hidden="true">${String(count).padStart(2,"0")}</small>
-          </button>`})}
-        </div>
+          <span class="arcade-directory-label">Categorias</span>
+          <div class="arcade-category-tabs" role="group" aria-label="Filtrar jogos por categoria">
+            ${categories.map(c=>{const count=c.name==="Todos"?GAMES.length:GAMES.filter(g=>g.category===c.name).length;return html`<button type="button" aria-label=${c.name} aria-pressed=${this.category===c.name} @click=${()=>this.category=c.name}>
+              <span class="arcade-category-glyph" aria-hidden="true">${c.glyph}</span><span class="arcade-category-name">${c.name}</span><small aria-hidden="true">${String(count).padStart(2,"0")}</small>
+            </button>`})}
+          </div>
         </div>
         <label class="arcade-search"><span class="arcade-search-icon" aria-hidden="true">⌕</span><input type="search" aria-label="Buscar jogos" placeholder="Buscar jogos..." .value=${this.query} @input=${(e:Event)=>this.query=(e.target as HTMLInputElement).value}></label>
       </div>

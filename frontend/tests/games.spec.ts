@@ -97,6 +97,22 @@ test("Snake continua jogável", async ({ page }) => {
   await expect(page.locator(".snake-overlay")).toHaveCount(0);
 });
 
+test("Controles táteis do Snake formam um direcional estável no celular", async ({page}) => {
+  await page.setViewportSize({width:390,height:844});
+  await page.goto("/#/games/snake");
+  const up=await page.getByRole("button",{name:"Cima"}).boundingBox();
+  const left=await page.getByRole("button",{name:"Esquerda"}).boundingBox();
+  const down=await page.getByRole("button",{name:"Baixo"}).boundingBox();
+  const right=await page.getByRole("button",{name:"Direita"}).boundingBox();
+  expect(up).not.toBeNull();expect(left).not.toBeNull();expect(down).not.toBeNull();expect(right).not.toBeNull();
+  expect(up!.x+up!.width/2).toBeCloseTo(down!.x+down!.width/2,1);
+  expect(up!.y).toBeLessThan(down!.y);
+  expect(left!.x).toBeLessThan(down!.x);
+  expect(right!.x).toBeGreaterThan(down!.x);
+  expect(left!.y).toBeCloseTo(down!.y,1);
+  expect(right!.y).toBeCloseTo(down!.y,1);
+});
+
 test("Catálogo filtra por categoria e nome", async ({ page }) => {
   await page.goto("/#/games");
   await page.getByRole("button", { name: "Lógica", exact: true }).click();
