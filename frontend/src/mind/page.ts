@@ -119,7 +119,12 @@ export class MindPage extends LightElement {
     }
   }
 
-  private get selected() { return this.items.find(x => x.id === this.selectedId); }
+  private get selected() {
+    const item = this.items.find(x => x.id === this.selectedId);
+    if (item && this.filter === "pdf" && (item.kind !== "pdf" || isBookItem(item))) return undefined;
+    if (item && this.filter === "book" && !isBookItem(item)) return undefined;
+    return item;
+  }
   private get libraryAvailable() { return mindCloudEnabled() || mindLocalModeEnabled(); }
   private get topics() {
     const count = new Map<string, number>();
@@ -129,7 +134,7 @@ export class MindPage extends LightElement {
   private get visible() {
     const q = this.query.trim().toLocaleLowerCase("pt-BR");
     return this.items.filter(item => {
-      if (this.filter === "pdf" && item.kind !== "pdf") return false;
+      if (this.filter === "pdf" && (item.kind !== "pdf" || isBookItem(item))) return false;
       if (this.filter === "note" && item.kind !== "note") return false;
       if (this.filter === "book" && !isBookItem(item)) return false;
       if (this.filter === "favorite" && !item.favorite) return false;
@@ -544,12 +549,17 @@ export class MindPage extends LightElement {
   render() {
     const visible = this.visible;
     const bookCount = this.items.filter(isBookItem).length;
+    const documentCount = this.items.filter(item => item.kind === "pdf" && !isBookItem(item)).length;
     const emptyTitle = this.filter === "book"
       ? bookCount ? "Nenhum resultado" : "Nenhum livro ainda"
-      : this.items.length ? "Nenhum resultado" : "Acervo vazio";
+      : this.filter === "pdf"
+        ? documentCount ? "Nenhum resultado" : "Nenhum documento ainda"
+        : this.items.length ? "Nenhum resultado" : "Acervo vazio";
     const emptyDescription = this.filter === "book" && bookCount === 0
       ? "Adicione um PDF aqui; ele será identificado como livro automaticamente."
-      : this.items.length ? "Experimente outro filtro ou pesquisa." : "Os documentos publicados aparecerão aqui.";
+      : this.filter === "pdf" && documentCount === 0
+        ? bookCount ? "Os livros aparecem somente na coleção Livros." : "Adicione um PDF para começar."
+        : this.items.length ? "Experimente outro filtro ou pesquisa." : "Os documentos publicados aparecerão aqui.";
     return html`<section class="mind-page" aria-labelledby="mind-title">
       <header class="mind-header">
         <div class="mind-heading"><span class="mind-mark">${obsidianMark}</span><div><p class="mind-eyebrow">2T / BIBLIOTECA PESSOAL</p><h1 id="mind-title">2T Obsidian</h1><p class="mind-tagline">Notas e documentos, organizados para leitura.</p></div></div>
