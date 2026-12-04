@@ -4,11 +4,11 @@ import { LightElement } from "../ui";
 
 export type GameId = "snake"|"sudoku"|"2048"|"breakout"|"pong"|"palavra-secreta"|"digitacao"|"jogo-da-velha"|"reflexos"|"memoria";
 export const GAMES: {id:GameId;name:string;category:string;description:string;glyph:string}[] = [
-  {id:"snake",name:"Snake",category:"Arcade",description:"Cresça, desvie e supere seu recorde.",glyph:"▦"},
+  {id:"snake",name:"Snake",category:"Arcade",description:"Guie a cobrinha, pegue maçãs e acelere.",glyph:"▦"},
   {id:"sudoku",name:"Sudoku",category:"Lógica",description:"Complete a grade em três dificuldades.",glyph:"▥"},
-  {id:"2048",name:"2048",category:"Estratégia",description:"Combine peças e alcance 2048.",glyph:"2048"},
+  {id:"2048",name:"2048",category:"Estratégia",description:"Solte peças nas colunas e una valores iguais.",glyph:"2048"},
   {id:"breakout",name:"Breakout",category:"Arcade",description:"Rebata a bola e destrua os blocos.",glyph:"▤"},
-  {id:"pong",name:"Pong",category:"Arcade",description:"Dispute uma partida contra a máquina.",glyph:"◦"},
+  {id:"pong",name:"Pong",category:"Arcade",description:"Enfrente a máquina ou convide alguém por link.",glyph:"◦"},
   {id:"palavra-secreta",name:"Termo",category:"Palavras",description:"Descubra a palavra em até seis tentativas.",glyph:"ABC"},
   {id:"digitacao",name:"Digitação",category:"Habilidade",description:"Teste velocidade e precisão no teclado.",glyph:"⌨"},
   {id:"jogo-da-velha",name:"Jogo da Velha",category:"Estratégia",description:"Desafie a máquina ou um amigo.",glyph:"×○"},
@@ -51,14 +51,14 @@ const preview=(id:GameId)=>{
     case "memoria": return html`<div class="game-art-memory"><span>◈</span><span>?</span><span>?</span><span>◈</span></div>`;
   }
 };
-export const gameHeader=(id:GameId,subtitle:string)=>{
+export const gameHeader=(id:GameId,subtitle="")=>{
   const index=GAMES.findIndex(g=>g.id===id);
   const game=GAMES[index];
   return html`<header class="arcade-heading arcade-game-heading">
     <a class="arcade-back" href="#/games"><span aria-hidden="true">←</span> Voltar aos jogos</a>
     <div class="arcade-heading-title">
       <div><span class="games-kicker">GAMES <span class="kicker-divider">/</span> ${game.category} <span class="kicker-divider">/</span> ${String(index+1).padStart(2,"0")}</span>
-        <h1>${game.name}</h1><p>${subtitle}</p>
+        <h1>${game.name}</h1>${subtitle?html`<p>${subtitle}</p>`:""}
       </div>
       <span class="arcade-heading-mark" aria-hidden="true">${String(index+1).padStart(2,"0")} <small>/ 10</small></span>
     </div>
@@ -70,7 +70,10 @@ export class ArcadeHub extends LightElement {
   @state() private category="Todos";
   @state() private query="";
   render(){
-    const categories=["Todos","Arcade","Lógica","Estratégia","Palavras","Habilidade"];
+    const categories=[
+      {name:"Todos",glyph:"✦"},{name:"Arcade",glyph:"▦"},{name:"Lógica",glyph:"▤"},
+      {name:"Estratégia",glyph:"◈"},{name:"Palavras",glyph:"ABC"},{name:"Habilidade",glyph:"◎"}
+    ];
     const normalized=this.query.trim().toLocaleLowerCase("pt-BR");
     const games=GAMES.filter(g=>(this.category==="Todos"||g.category===this.category)&&
       (!normalized||`${g.name} ${g.category} ${g.description}`.toLocaleLowerCase("pt-BR").includes(normalized)));
@@ -78,13 +81,14 @@ export class ArcadeHub extends LightElement {
       <header class="arcade-hub-heading">
         <div><span class="games-kicker">2T <span class="kicker-divider">/</span> ENTRETENIMENTO</span>
           <h1>Games<span class="arcade-heading-period">.</span></h1>
-          <p>Clássicos para jogar direto no navegador. Escolha um jogo e comece.</p>
         </div>
         <div class="arcade-hub-total"><strong>10</strong><span>JOGOS<br>DISPONÍVEIS</span></div>
       </header>
       <div class="arcade-directory-tools">
         <div class="arcade-category-tabs" role="group" aria-label="Filtrar jogos por categoria">
-          ${categories.map(c=>html`<button type="button" aria-pressed=${this.category===c} @click=${()=>this.category=c}>${c}</button>`)}
+          ${categories.map(c=>{const count=c.name==="Todos"?GAMES.length:GAMES.filter(g=>g.category===c.name).length;return html`<button type="button" aria-label=${c.name} aria-pressed=${this.category===c.name} @click=${()=>this.category=c.name}>
+            <span class="arcade-category-glyph" aria-hidden="true">${c.glyph}</span><span class="arcade-category-name">${c.name}</span><small aria-hidden="true">${String(count).padStart(2,"0")}</small>
+          </button>`})}
         </div>
         <label class="arcade-search"><span class="arcade-search-icon" aria-hidden="true">⌕</span><input type="search" aria-label="Buscar jogos" placeholder="Buscar jogos..." .value=${this.query} @input=${(e:Event)=>this.query=(e.target as HTMLInputElement).value}></label>
       </div>

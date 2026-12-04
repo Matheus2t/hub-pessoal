@@ -14,7 +14,7 @@
   padding:16px 2px 30px;margin-bottom:24px;border-bottom:1px solid var(--line-soft);
 }
 .arcade-hub-heading h1 {
-  font-size:clamp(48px,6vw,72px);font-weight:640;line-height:1.06;letter-spacing:-.075em;margin:14px 0 12px;
+  font-size:clamp(48px,6vw,72px);font-weight:640;line-height:1.06;letter-spacing:-.075em;margin:14px 0 0;
 }
 .arcade-heading-period {color:var(--muted)}
 .arcade-hub-heading p {max-width:540px;font-size:15px;color:var(--secondary);line-height:1.6}
@@ -28,18 +28,23 @@
 }
 .arcade-hub-total strong {font-size:clamp(38px,4vw,58px);font-weight:550;line-height:.91;letter-spacing:-.075em;font-variant-numeric:tabular-nums}
 .arcade-hub-total span {font-size:10px;line-height:1.5;letter-spacing:.09em;font-weight:650;color:var(--secondary)}
-.arcade-directory-tools {display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:26px}
-.arcade-category-tabs {display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.arcade-directory-tools {display:grid;gap:14px;margin-bottom:26px}
+.arcade-category-tabs {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;align-items:stretch}
 .arcade-category-tabs button {
-  font-size:12px;font-weight:550;color:var(--secondary);background:transparent;border:1px solid transparent;
-  border-radius:6px;padding:9px 12px;min-height:38px;
+  position:relative;display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:10px;
+  min-width:0;min-height:68px;padding:12px 13px;text-align:left;
+  font-size:13px;font-weight:600;color:var(--secondary);background:var(--panel);border:1px solid var(--line-soft);
+  border-radius:9px;transition:background .15s,border-color .15s,color .15s,transform .15s;
 }
-.arcade-category-tabs button:hover {color:var(--text);background:var(--hover)}
+.arcade-category-tabs button:hover {color:var(--text);background:var(--raised);border-color:var(--secondary);transform:translateY(-1px)}
 .arcade-category-tabs button[aria-pressed=true] {
-  background:var(--raised);border-color:var(--line);color:var(--text);
+  background:var(--raised);border-color:var(--text);color:var(--text);box-shadow:inset 0 -2px 0 var(--text);
 }
+.arcade-category-glyph {display:grid;place-items:center;width:32px;height:32px;border-radius:7px;background:var(--raised);color:var(--text);font-size:17px;font-weight:650}
+.arcade-category-name {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.arcade-category-tabs button small {color:var(--muted);font:600 10px var(--font-mono);font-variant-numeric:tabular-nums}
 .arcade-search {
-  display:flex;align-items:center;gap:8px;min-height:42px;padding:0 14px;
+  justify-self:end;display:flex;align-items:center;gap:8px;width:min(340px,100%);min-height:46px;padding:0 14px;
   border-radius:7px;background:var(--panel);border:1px solid var(--line-soft);min-width:220px;
 }
 .arcade-search:focus-within {border-color:var(--secondary)}
@@ -191,9 +196,10 @@
 .arcade-letters button {height:48px;width:45px;font-family:var(--font-mono);font-size:13px;border-radius:6px}
 .arcade-letters button:not(:disabled):hover {background:var(--hover);border-color:var(--secondary)}
 .arcade-letters button:disabled {opacity:.45}
-.arcade-tic-board {width:min(460px,100%);gap:7px;padding:12px;background:var(--raised);border:1px solid var(--line-soft);border-radius:11px}
-.arcade-tic-board button {background:var(--panel);border:1px solid var(--line-soft);border-radius:6px;font-size:clamp(45px,8vw,76px)}
+.arcade-tic-board {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));width:min(460px,100%);aspect-ratio:1;gap:7px;padding:12px;background:var(--raised);border:1px solid var(--line-soft);border-radius:11px;box-sizing:border-box}
+.arcade-tic-board button {display:grid;place-items:center;min-width:0;min-height:0;width:100%;height:100%;padding:0;aspect-ratio:1;background:var(--panel);border:1px solid var(--line-soft);border-radius:6px;font-size:clamp(45px,8vw,76px);line-height:1;box-sizing:border-box;transform:none;transition:background .14s,border-color .14s,color .14s}
 .arcade-tic-board button:hover:not(:disabled) {background:var(--hover);border-color:var(--secondary)}
+.arcade-tic-board button:disabled {transform:none;filter:none;}
 .arcade-memory-board {width:min(720px,100%);gap:9px}
 .arcade-memory-board button {border-radius:7px;background:var(--panel);font-weight:600;border:1px solid var(--line);font-size:clamp(26px,4vw,39px)}
 .arcade-memory-board button:hover:not(:disabled) {background:var(--hover);border-color:var(--secondary)}
@@ -221,26 +227,37 @@
 .snake-stats>div {padding:2px 12px}
 .snake-stats small {font-size:11px;letter-spacing:.02em;color:var(--secondary)}
 .snake-stats strong {display:block;margin-top:2px;font-size:30px;font-weight:620;letter-spacing:-.06em}
+.snake-stats strong.is-boosted {color:#e8bd58}
 .snake-stage {max-width:580px}
-.snake-board {border-color:var(--line);border-radius:7px;background:#0d0e0f}
-.snake-cell.is-food {border:3px solid #0d0e0f}
-.snake-actions {margin:21px 0 0;gap:8px}
+.snake-board {gap:1px;padding:8px;border-color:#303638;border-radius:13px;background:#101817;box-shadow:0 12px 32px rgba(0,0,0,.2)}
+.snake-cell {display:grid;place-items:center;border:0;border-radius:3px;background:rgba(255,255,255,.035);transition:background .08s,transform .08s}
+.snake-cell.is-snake {background:linear-gradient(145deg,#35d89a,#18a979);box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
+.snake-cell.is-head {z-index:1;background:#d4f45d;border-radius:5px;box-shadow:0 0 12px rgba(199,241,76,.38),inset 0 1px 0 rgba(255,255,255,.72)}
+.snake-cell.is-tail {background:#287f8e;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.snake-cell.is-food {overflow:visible;border:0;background:transparent;font-size:clamp(12px,2.5vw,22px);filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.snake-apple {line-height:1;transform:scale(1.2)}
+.snake-cell.is-bonus {overflow:visible;border:0;background:transparent;color:#ffd75f;font-size:clamp(13px,2.6vw,23px);filter:drop-shadow(0 0 6px rgba(255,205,62,.56));animation:snake-star-pulse .8s ease-in-out infinite alternate}
+@keyframes snake-star-pulse {to{transform:scale(1.28)}}
+.snake-actions {margin:21px 0 0;gap:9px}
 .snake-actions button,.snake-controls button,.snake-save button {
   min-height:44px;border-radius:6px;font-size:13px;font-weight:550;padding:10px 15px;
 }
 .snake-actions button:hover,.snake-controls button:hover,.snake-save button:hover {background:var(--hover);border-color:var(--secondary)}
-.snake-actions button:first-child {background:var(--text);color:var(--bg);border-color:var(--text)}
+.snake-actions button {display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:8px}
+.snake-actions button:first-child,.snake-actions .snake-action-primary {background:var(--text);color:var(--bg);border-color:var(--text)}
+.snake-actions button:first-child span {font-size:15px;font-weight:750}
 .snake-actions button:first-child:hover {opacity:.86}
 .snake-controls {margin:18px 0 0;gap:7px}
 .snake-controls>div {gap:7px}
-.snake-controls button {width:53px;height:47px;font-size:20px;padding:0}
+.snake-controls button {width:56px;height:50px;padding:0;border-radius:12px;font-size:21px;font-weight:700;box-shadow:0 2px 0 var(--line-soft);touch-action:manipulation}
+.snake-controls button:active {transform:translateY(1px);box-shadow:none}
 .snake-sidebar {gap:15px}
 .snake-info,.snake-rank {padding:24px}
 .snake-info h2,.snake-rank h2 {font-size:20px;line-height:1.25;letter-spacing:-.04em;margin:11px 0 14px;font-weight:630}
 .snake-info p {font-size:13px;line-height:1.75}
 .snake-info p+p {border-top:1px solid var(--line-soft);padding-top:12px;margin-top:18px}
 .snake-rank li {padding:13px 0}
-.snake-overlay {background:rgba(8,9,11,.79)}
+.snake-overlay {z-index:2;background:rgba(8,9,11,.79)}
 .snake-overlay-content {gap:17px;padding:28px;border:1px solid #4a4a4a;border-radius:10px;background:#141414}
 .snake-overlay-content strong {font-size:clamp(23px,3vw,31px);font-weight:630}
 .snake-primary {min-height:45px}
@@ -248,6 +265,9 @@
   .arcade-tile {transition:none}
   .arcade-tile:hover {transform:none}
   .game-art-typing>i {animation:none}
+}
+@media(max-width:1024px) {
+  .arcade-category-tabs {grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:950px) {
   .arcade-catalog {grid-template-columns:minmax(0,1fr)}
@@ -262,8 +282,11 @@
   .arcade-hub-heading h1 {font-size:51px}
   .arcade-hub-heading p {font-size:13px}
   .arcade-directory-tools {gap:14px}
-  .arcade-category-tabs {width:100%;flex-wrap:wrap;overflow:visible}
-  .arcade-category-tabs button {flex:0 0 auto;min-height:42px}
+  .arcade-category-tabs {width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .arcade-category-tabs button {grid-template-columns:28px minmax(0,1fr);min-height:62px;padding:9px;gap:7px}
+  .arcade-category-glyph {width:28px;height:28px;font-size:15px}
+  .arcade-category-tabs button small {grid-column:2;grid-row:2;margin-top:-8px}
+  .arcade-search {justify-self:stretch;width:100%}
   .arcade-search {width:100%;min-width:0}
   .arcade-game-heading .arcade-heading-title {align-items:flex-end}
   .arcade-toolbar {gap:10px;padding:12px;min-height:0}
@@ -279,6 +302,9 @@
   .snake-sidebar {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:480px) {
+  .arcade-category-tabs {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .arcade-category-tabs button {grid-template-columns:28px minmax(0,1fr) auto}
+  .arcade-category-tabs button small {grid-column:3;grid-row:1;margin-top:0}
   .arcade-hub-total {display:none}
   .arcade-hub-heading h1 {font-size:48px}
   .arcade-tile {min-height:155px;grid-template-columns:110px minmax(0,1fr);gap:0 12px;padding:10px}
@@ -310,4 +336,7 @@
   .arcade-typing textarea {padding:16px;min-height:140px}
   .snake-sidebar {grid-template-columns:1fr}
   .snake-stats strong {font-size:24px}
+  .snake-board {padding:5px;border-radius:10px}
+  .snake-cell {border-radius:2px}
+  .snake-controls button {width:54px;height:48px}
 }
