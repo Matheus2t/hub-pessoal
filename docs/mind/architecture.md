@@ -203,6 +203,18 @@ Publicação e confirmação:
 
 Estado: alteração implementada, teste mobile focado aprovado e deployment publicado. A comparação ampla de regressão permanece em execução. A verificação dinâmica do PDF em produção segue pendente até haver um livro selecionável na visualização pública.
 
+## Re-publicação do leitor mobile após rollback reportado — 2026-12-04
+
+A revisão do estado atual confirmou que `main` ainda contém a adaptação mobile do PR [#314](https://github.com/Matheus2t/hub-pessoal/pull/314). O deployment anterior associado ao domínio também apontava para esse código. Para garantir uma compilação atual servida em produção, foi feito um novo deployment explícito de `main`; nenhum arquivo da aplicação foi alterado nesta republicação.
+
+Checkpoint antes da republicação: `checkpoint/2t-obsidian-mobile-reader-before-republish-20261204`, no commit `d55dc10e42faf9115cb9548b1117ed8af5310a1a`. Deployment anterior: `dpl_BecomyudKsioUmiVkX8TTqy8n9WH`.
+
+Deployment atual: `dpl_7rgx2JtiJsXjXRz3wcuDG9yrd9kZ`, **READY** em `production`, commit `d55dc10`, alias `matheus2t.com.br`.
+
+O CI focado [47373241366](https://github.com/Matheus2t/hub-pessoal/actions/runs/47373241366) aprovou o build e o teste Playwright de página única, expansão, toque à direita/esquerda e Escape. Após a republicação, `GET /bundle.js` no domínio confirmou os marcadores de expansão, breakpoint mobile, coordenada do toque e Escape. A visualização pública não apresentou ação para abrir um livro durante a conferência, então a interação com um PDF real em produção permanece **não confirmada**. Nenhum arquivo foi enviado ou dado alterado.
+
+Estado atual: código mobile presente em `main`, teste mobile focado aprovado e novo deployment confirmado. A conferência visual do leitor aberto com PDF em produção continua pendente até haver um livro selecionável na sessão pública.
+
 ## Manutenção e limites
 
 - Projeto, banco, bucket e permissões não devem ser copiados de outro projeto Supabase.
