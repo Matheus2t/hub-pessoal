@@ -151,7 +151,7 @@ test("PDFs are stored locally and full backup can restore a deleted PDF", async 
   await expect(page.getByRole("button", { name: "Abrir PDF" })).toBeEnabled();
 });
 
-test("Livros identifica PDFs adicionados na coleção e mantém a marca ao editar etiquetas", async ({ page }) => {
+test("Livros fica separado de Documentos e PDFs comuns continuam na coleção de documentos", async ({ page }) => {
   if (await page.locator(".mind-unavailable").isVisible()) {
     test.skip(true, "A suíte ampla usa build público sem configuração da biblioteca; o fluxo é coberto nos builds de prévia e nuvem simulada.");
   }
@@ -190,11 +190,20 @@ test("Livros identifica PDFs adicionados na coleção e mantém a marca ao edita
 
   await page.getByRole("button", { name: "Voltar à biblioteca" }).click();
   await page.getByRole("button", { name: "Documentos" }).click();
+  await expect(page.locator(".mind-item")).toHaveCount(0);
+  await expect(page.getByText("Nenhum documento ainda")).toBeVisible();
+  await expect(page.getByText("Selecione uma nota ou documento para começar.")).toBeVisible();
+  await page.locator("#mind-pdf-input").setInputFiles({
+    name: "Relatório.pdf", mimeType: "application/pdf", buffer: pdf,
+  });
   await expect(page.locator(".mind-item")).toHaveCount(1);
-  await expect(page.locator(".mind-item")).toContainText("Livro");
+  await expect(page.locator(".mind-item")).toContainText("Relatório");
+  await expect(page.locator(".mind-item")).not.toContainText("Leitura");
   await expect(page.locator("mind-book-reader")).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "Abrir PDF" })).toBeVisible();
   await page.getByRole("button", { name: "Livros" }).click();
+  await expect(page.locator(".mind-item")).toHaveCount(1);
+  await page.getByRole("button", { name: /Leitura/ }).click();
+  await page.getByRole("button", { name: "Ler como livro" }).click();
   await expect(page.locator("mind-book-reader .page-status")).toHaveText("Capa · página 1 de 4");
 });
 
