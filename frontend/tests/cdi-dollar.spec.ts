@@ -81,7 +81,7 @@ test('catalog, reduced form and concise summary match 2T layout',async({page})=>
  await expect(tool.locator('.cdi-dollar-verdict')).toContainText('CDI líquido ficou à frente');
  await expect(tool.locator('.cdi-dollar-verdict')).toContainText('Vantagem do CDI');
  await expect(tool.locator('.cdi-dollar-compare')).toContainText('Saldo final no CDI líquido');
- await expect(tool.locator('.cdi-dollar-compare')).toContainText('Ganho líquido');
+ await expect(tool.locator('.cdi-dollar-compare')).toContainText('Ganho vs. valor inicial');
  await expect(tool.locator('.cdi-dollar-compare')).toContainText('Saldo final dos dólares em reais');
  await expect(tool.locator('.cdi-dollar-details')).not.toHaveAttribute('open','');
  await expect(tool.locator('.cdi-dollar-table-details')).not.toHaveAttribute('open','');
