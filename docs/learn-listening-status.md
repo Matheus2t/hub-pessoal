@@ -4,7 +4,7 @@
 
 - O PR [#313](https://github.com/Matheus2t/hub-pessoal/pull/313) está integrado
   no commit `cd9027fda90498ccc0dfc048b6575194dc8db997`; produção está em
-  `READY` no deployment `dpl_9LFF3gBkwQouc4Yb7jHhEcCpTZAG`, com alias
+  `READY` no deployment `dpl_6UmAL4JsRTwdSfqMQA86f8cR2viR`, com alias
   `matheus2t.com.br`.
 - A1 mantém 30 MP3 por idioma. A2/B1 oferece 16 unidades por idioma, 32 no total,
   por Web Speech local; a pessoa pode abrir a transcrição explicitamente.
