@@ -47,6 +47,10 @@ registrado em [`learn-development.md`](learn-development.md).
 Limites de atualidade e progressão seguem em
 [`learn-daily-plan-2026-12-02.md`](learn-daily-plan-2026-12-02.md).
 
+## Refinamento visual do plano diário (03/12/2026)
+
+O PR [#306](https://github.com/Matheus2t/hub-pessoal/pull/306) simplifica visualmente o configurador diário, alinha o conteúdo a uma largura de leitura e corrige o tamanho dos radios/checkboxes que causava overflow em mobile. A mudança é somente de UI: regras, preferências, sincronização, progresso e dados permanecem intactos. Checkpoint prévio: `checkpoint/learn-daily-layout-before-2026-12-03` (base `d57733799e577d258df19092737fe81e718bbb0c`). Build e 27 testes de Learn/mobile passaram; inspeção local usou conta mockada. O PR está aberto e o deploy de produção ainda aguarda merge e confirmação.
+
 ## A. O que já foi decidido e não deve ser rediscutido em código
 
 1. O currículo será organizado por tarefas comunicativas e evidências, não apenas por sequência de questões.
