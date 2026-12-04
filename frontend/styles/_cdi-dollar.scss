@@ -4,11 +4,9 @@ cdi-dollar-calculator {display:block;max-width:100%;min-width:0;}
 .cdi-dollar-calculator .cdi-dollar-intro {margin:5px 0 0;color:var(--secondary);font-size:13px;line-height:1.6;}
 .cdi-dollar-calculator .cdi-dollar-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;}
 .cdi-dollar-calculator .cdi-dollar-fields form-field {min-width:0;}
-.cdi-dollar-calculator .cdi-dollar-duration-label,.cdi-dollar-calculator .cdi-dollar-tax-label {display:block;color:var(--secondary);font-size:13px;font-weight:650;}
-.cdi-dollar-calculator .cdi-dollar-duration-label {margin:16px 0 0;}
-.cdi-dollar-calculator .cdi-dollar-duration-label select,.cdi-dollar-calculator .cdi-dollar-tax-label select {display:block;width:100%;min-width:0;min-height:44px;margin-top:8px;padding:9px 12px;color:var(--text);background:var(--raised);border:1px solid var(--line);border-radius:6px;font:500 13px var(--font-body);}
+.cdi-dollar-calculator .cdi-dollar-tax-label {display:block;color:var(--secondary);font-size:13px;font-weight:650;}
+.cdi-dollar-calculator .cdi-dollar-tax-label select {display:block;width:100%;min-width:0;min-height:44px;margin-top:8px;padding:9px 12px;color:var(--text);background:var(--raised);border:1px solid var(--line);border-radius:6px;font:500 13px var(--font-body);}
 .cdi-dollar-calculator select:focus-visible,.cdi-dollar-calculator summary:focus-visible {outline:2px solid var(--text);outline-offset:2px;}
-.cdi-dollar-calculator .cdi-dollar-custom-days {margin-top:14px;}
 .cdi-dollar-calculator .cdi-dollar-advanced {border-top:1px solid var(--line-soft);margin-top:19px;padding-top:1px;}
 .cdi-dollar-calculator .cdi-dollar-advanced summary {display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;cursor:pointer;font-size:12px;font-weight:650;color:var(--text);padding:14px 0;list-style:revert;}
 .cdi-dollar-calculator .cdi-dollar-advanced summary span {font-weight:500;color:var(--secondary);font-variant-numeric:tabular-nums;}
