@@ -157,6 +157,46 @@ learn-daily, learn-dashboard, learn-backup, learn-path { display: block; min-wid
   .learn-audio-player output { min-width:5em; color:var(--text); font-variant-numeric:tabular-nums; }
   .learn-audio-player__status[role=alert] { color:var(--text); }
   .learn-audio-player button:focus-visible,.learn-audio-player input:focus-visible,.learn-audio-player select:focus-visible,.learn-audio-transcript summary:focus-visible,.learn-audio-options input:focus-visible { outline:2px solid var(--text); outline-offset:3px; }
+  .learn-listening-study { width:min(100%,980px); margin:0 auto; }
+  .learn-listening-study__head h2 { margin:8px 0; font-size:28px; font-weight:550; letter-spacing:-.04em; }
+  .learn-listening-study__head p:last-child { margin:0; color:var(--secondary); font-size:14px; }
+  .learn-listening-study__levels { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:22px 0 12px; }
+  .learn-listening-study__levels .button { display:flex; align-items:center; justify-content:space-between; min-height:52px; padding:10px 14px; border:1px solid var(--line-soft); background:var(--panel); }
+  .learn-listening-study__levels .button[aria-pressed=true] { border-color:var(--line); background:var(--raised); }
+  .learn-listening-study__levels .button span { color:var(--muted); font-size:12px; font-weight:400; }
+  .learn-listening-study__note { margin:12px 0 18px; padding:11px 13px; border-left:2px solid var(--line); color:var(--secondary); background:var(--raised); font-size:12px; line-height:1.55; }
+  .learn-listening-study .learn-practice-setup__header { display:none; }
+  .learn-listening-study .learn-practice-setup,
+  .learn-listening-study .learn-practice-setup .learn-filters { min-width:0; max-width:100%; }
+  .learn-listening-study .learn-practice-setup .learn-practice-translit { display:flex; width:100%; min-width:0; max-width:100%; }
+  .learn-listening-study__picker { display:grid; grid-template-columns:auto minmax(180px,1fr) auto; align-items:center; gap:12px; margin:20px 0 12px; color:var(--secondary); font-size:13px; }
+  .learn-listening-study__picker select { margin:0; }
+  .learn-listening-study__picker > span { font-variant-numeric:tabular-nums; }
+  .learn-listening-study__unit { padding:clamp(16px,3vw,26px); border:1px solid var(--line-soft); border-radius:9px; background:var(--panel); }
+  .learn-listening-study__meta { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; color:var(--muted); font:12px var(--font-mono); }
+  .learn-listening-study__unit > h3 { margin:12px 0 18px; font-size:22px; font-weight:520; letter-spacing:-.025em; }
+  .learn-listening-study__instruction { color:var(--secondary); font-size:13px; line-height:1.5; }
+  .learn-listening-study__questions { display:grid; gap:12px; margin:18px 0; }
+  .learn-listening-study__questions fieldset { min-width:0; margin:0; padding:14px; border:1px solid var(--line-soft); border-radius:7px; }
+  .learn-listening-study__questions legend { max-width:100%; padding:0 5px; color:var(--text); font-size:14px; line-height:1.5; }
+  .learn-listening-study__questions legend > span { margin-right:9px; color:var(--muted); font:12px var(--font-mono); }
+  .learn-listening-study__questions fieldset > label:not(.learn-listening-study__answer) { display:flex; align-items:flex-start; gap:10px; margin:8px 0; padding:9px 10px; border:1px solid var(--line-soft); border-radius:6px; cursor:pointer; }
+  .learn-listening-study__questions input[type=radio] { flex:0 0 18px; width:18px; height:18px; margin:1px 0 0; accent-color:var(--text); }
+  .learn-listening-study__answer { display:grid; gap:6px; color:var(--secondary); font-size:12px; }
+  .learn-listening-study__answer textarea { width:100%; min-height:76px; padding:10px; border:1px solid var(--line-soft); border-radius:6px; background:var(--bg); color:var(--text); font:inherit; font-size:14px; resize:vertical; }
+  .learn-listening-study__check { min-height:44px; }
+  .learn-listening-study__feedback { margin:18px 0; padding:16px; border-left:2px solid var(--line); background:var(--raised); }
+  .learn-listening-study__feedback > strong { font-size:14px; font-weight:600; }
+  .learn-listening-study__feedback article { padding-top:12px; border-top:1px solid var(--line-soft); }
+  .learn-listening-study__feedback h4 { margin:0 0 6px; font-size:13px; font-weight:550; }
+  .learn-listening-study__feedback p { margin:5px 0; color:var(--secondary); font-size:13px; line-height:1.6; }
+  .learn-listening-study__transcript { margin-top:14px; }
+  .learn-listening-study__transcript[aria-expanded=true] { background:var(--raised); }
+  .learn-listening-study__transcript:not(button) { margin-top:10px; padding:14px; border:1px solid var(--line-soft); border-radius:7px; }
+  .learn-listening-study__transcript p { display:grid; grid-template-columns:minmax(80px,auto) 1fr; gap:12px; margin:0; padding:7px 0; line-height:1.65; }
+  .learn-listening-study__transcript p+p { border-top:1px solid var(--line-soft); }
+  .learn-listening-study__transcript p strong { color:var(--muted); font-size:12px; font-weight:500; }
+  .learn-listening-study__pager { display:flex; justify-content:space-between; gap:10px; margin-top:18px; padding-top:14px; border-top:1px solid var(--line-soft); }
   .learn-audio-unavailable { padding:13px 15px; border:1px solid var(--line-soft); border-left:3px solid var(--text); border-radius:6px; background:var(--raised); color:var(--secondary); font-size:13px; line-height:1.55; }
   .learn-audio-recovery { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 16px; }
   .learn-audio-recovery .button { min-height:44px; }
