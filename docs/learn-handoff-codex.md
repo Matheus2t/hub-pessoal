@@ -5,8 +5,7 @@
 ## Listening EN/RU A1–B1 publicado (04/12/2026)
 
 O PR [#313](https://github.com/Matheus2t/hub-pessoal/pull/313) foi integrado ao
-`main` no commit `cd9027fda90498ccc0dfc048b6575194dc8db997`. O deployment
-Vercel de produção `dpl_6UmAL4JsRTwdSfqMQA86f8cR2viR` está `READY`, com alias
+`main` no commit `cd9027fda90498ccc0dfc048b6575194dc8db997`. O deployment de produção Vercel está `READY` e serve o alias
 `matheus2t.com.br`. A raiz e os pacotes
 `/learn/listening-v13-study/en.json` e `ru.json` responderam HTTP 200 no domínio;
 cada pacote tem 16 unidades e declara explicitamente `assessmentEnabled:false`
