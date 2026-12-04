@@ -5,12 +5,13 @@ Atualizado em 4 de dezembro de 2026.
 ## Redesign visual em andamento — 4 de dezembro de 2026
 
 - A branch `codex/games-layout-redesign-20261204` parte do `main` em `acfd53af5fcc3a730a83d70943536e0f2b16b633`; o mesmo commit está preservado em `checkpoint/games-layout-before-redesign-20261204`.
-- A inspeção de produção confirmou o release de Games ativo e os recursos que precisam ser preservados. A atualização é visual: hierarquia do catálogo, filtros e busca, cabeçalhos e superfícies compartilhadas, com proporções e controles específicos de cada jogo.
-- Arquivos alterados nesta etapa: `frontend/src/components/arcade-core.ts`, `frontend/styles/main.scss`, novo `frontend/styles/_games-design-system.scss` e `frontend/tests/games.spec.ts`.
-- `npm run build` — aprovado (TypeScript, JavaScript e SCSS).
-- Foi incluída uma checagem Playwright da geometria do direcional tátil do Snake em 390 px; a suíte ainda precisa executar.
-- A suíte Playwright ainda não foi executada: o ambiente não tem o executável Chromium; o navegador local também não alcança o servidor isolado. Verificação visual e responsiva do preview permanece pendente.
-- **Não publicado.** O próximo passo é conferir o preview em desktop/celular, corrigir o que aparecer e então integrar e publicar.
+- A inspeção de produção confirmou que o release de Games segue ativo. Esta etapa reorganiza catálogo, filtros, busca, cabeçalhos e superfícies compartilhadas, preservando mecânicas, rotas de convite e proporções próprias dos jogos.
+- Arquivos alterados: `frontend/src/components/arcade-core.ts`, `frontend/styles/main.scss`, novo `frontend/styles/_games-design-system.scss`, `frontend/tests/games.spec.ts` e esta documentação.
+- `npm run build` e a validação estendida do GitHub — aprovados.
+- A comparação Playwright executou baseline e candidata, mas o gate terminou em falha: 154 testes já falhavam no baseline e 155 na candidata. A única diferença apontada foi `market-scroll.spec.ts > scroll crosses loaded chart without involuntary movement 390`, fora da área Games; não foi possível confirmar se é flake ou regressão. O CSS novo usa seletores restritos a Games, mas o resultado precisa ser triado antes da integração.
+- A inspeção visual do preview permanece pendente. O Vercel MCP no My Workspace retornou 403; a reconexão foi deixada para depois a pedido do usuário.
+- **Não integrado nem publicado.** PR [#315](https://github.com/Matheus2t/hub-pessoal/pull/315) permanece aberta; checkpoint anterior: `checkpoint/games-layout-before-redesign-20261204` em `acfd53af5fcc3a730a83d70943536e0f2b16b633`.
+
 
 ## Estado publicado
 
