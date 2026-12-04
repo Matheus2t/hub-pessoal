@@ -166,6 +166,9 @@ learn-daily, learn-dashboard, learn-backup, learn-path { display: block; min-wid
   .learn-listening-study__levels .button span { color:var(--muted); font-size:12px; font-weight:400; }
   .learn-listening-study__note { margin:12px 0 18px; padding:11px 13px; border-left:2px solid var(--line); color:var(--secondary); background:var(--raised); font-size:12px; line-height:1.55; }
   .learn-listening-study .learn-practice-setup__header { display:none; }
+  .learn-listening-study .learn-practice-setup,
+  .learn-listening-study .learn-practice-setup .learn-filters { min-width:0; max-width:100%; }
+  .learn-listening-study .learn-practice-setup .learn-practice-translit { display:flex; width:100%; min-width:0; max-width:100%; }
   .learn-listening-study__picker { display:grid; grid-template-columns:auto minmax(180px,1fr) auto; align-items:center; gap:12px; margin:20px 0 12px; color:var(--secondary); font-size:13px; }
   .learn-listening-study__picker select { margin:0; }
   .learn-listening-study__picker > span { font-variant-numeric:tabular-nums; }
