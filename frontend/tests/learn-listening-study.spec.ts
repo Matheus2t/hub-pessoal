@@ -19,9 +19,13 @@ test('public Listening study package keeps EN/RU separate and offers A2/B1 witho
   Object.defineProperty(window,'SpeechSynthesisUtterance',{configurable:true,value:Utterance});
  });
  for(const language of ['en','ru'] as const){
+  await page.setViewportSize({width:320,height:900});
   await page.goto(`/#/learn/${language}/listening`);
   const study=page.locator('learn-listening-study');
   await expect(study.getByRole('heading',{name:'Listening'})).toBeVisible();
+  await expect(study.locator('learn-activity .learn-practice-setup')).toBeVisible();
+  const mobile=await page.evaluate(()=>({scrollWidth:document.documentElement.scrollWidth,viewport:innerWidth,offenders:[...document.querySelectorAll<HTMLElement>('body *')].filter(el=>el.getBoundingClientRect().right>innerWidth+1).slice(0,10).map(el=>({tag:el.tagName,cls:typeof el.className==='string'?el.className:'',right:Math.round(el.getBoundingClientRect().right)}))}));
+  expect(mobile.scrollWidth,`${language} A1 Listening at 320px: ${JSON.stringify(mobile)}`).toBeLessThanOrEqual(320);
   await expect(study.getByRole('button',{name:/A1/})).toBeVisible();
   await study.getByRole('button',{name:/A2/}).click();
   await expect(study.getByLabel('Situação')).toBeVisible();
@@ -40,8 +44,8 @@ test('public Listening study package keeps EN/RU separate and offers A2/B1 witho
   await expect(study.getByText(/Sua escolha corresponde à resposta de referência/)).toBeVisible();
   await expect(study.getByText(open.modelAnswer,{exact:false})).toBeVisible();
   await expect(study.getByText(/sem nota/)).toBeVisible();
-  await page.setViewportSize({width:360,height:800});
-  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+  await page.setViewportSize({width:320,height:800});
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
  }
 });
 
