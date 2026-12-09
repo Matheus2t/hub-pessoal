@@ -9,7 +9,7 @@ test.beforeEach(async ({ page }) => {
   await expect(page.locator(".mind-heading .obsidian-mark")).toBeVisible();
 });
 
-function makeBookPdf(pageCount = 4) {
+function makeBookPdf(pageCount = 4, pageWidth = 300, pageHeight = 400) {
   const fontId = 3 + pageCount * 2;
   const kids = Array.from({ length: pageCount }, (_, index) => (3 + index * 2) + " 0 R").join(" ");
   const objects = [
@@ -21,7 +21,7 @@ function makeBookPdf(pageCount = 4) {
     const contentId = pageId + 1;
     const stream = "BT /F1 18 Tf 40 300 Td (Book page " + (index + 1) + ") Tj ET";
     objects.push(
-      "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 400] /Resources << /Font << /F1 " +
+      "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageWidth + " " + pageHeight + "] /Resources << /Font << /F1 " +
         fontId + " 0 R >> >> /Contents " + contentId + " 0 R >>",
       "<< /Length " + Buffer.byteLength(stream) + " >>\nstream\n" + stream + "\nendstream",
     );
@@ -238,6 +238,37 @@ test("leitor mobile expande em página única e vira páginas pelos lados da tel
   await expect(reader.locator(".page-status")).toHaveText("Capa · página 1 de 4");
   await page.keyboard.press("Escape");
   await expect(reader).not.toHaveClass(/is-expanded/);
+});
+
+test("leitor aumenta a página em telas grandes e preserva a composição do notebook", async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 900 });
+  if (await page.locator(".mind-unavailable").isVisible()) {
+    test.skip(true, "O leitor é validado nos builds locais e de nuvem simulada.");
+  }
+  await page.getByRole("button", { name: "Livros" }).click();
+  await page.locator("#mind-pdf-input").setInputFiles({
+    name: "Livro em tela grande.pdf", mimeType: "application/pdf", buffer: makeBookPdf(4, 600, 800),
+  });
+  await page.getByRole("button", { name: "Ler como livro" }).click();
+
+  const reader = page.locator("mind-book-reader");
+  const stage = reader.locator(".book-stage");
+  const canvas = reader.locator(".page-right canvas");
+  await expect(reader.locator(".page-status")).toHaveText("Capa · página 1 de 4");
+  const notebookReader = await reader.boundingBox();
+  const notebookStage = await stage.boundingBox();
+  const notebookPage = await canvas.boundingBox();
+  expect(notebookReader).not.toBeNull();
+  expect(notebookStage).not.toBeNull();
+  expect(notebookPage).not.toBeNull();
+
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await expect.poll(async () => (await reader.boundingBox())?.width ?? 0)
+    .toBeGreaterThan(notebookReader!.width + 100);
+  await expect.poll(async () => (await stage.boundingBox())?.height ?? 0)
+    .toBeGreaterThan(notebookStage!.height + 150);
+  await expect.poll(async () => (await canvas.boundingBox())?.width ?? 0)
+    .toBeGreaterThan(notebookPage!.width + 100);
 });
 
 test("non-PDF uploads are rejected before being saved", async ({ page }) => {
