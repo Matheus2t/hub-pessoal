@@ -223,13 +223,21 @@ Arquivos: `frontend/src/mind/book-reader.ts`, `frontend/styles/_mind.scss`, `fro
 
 Checkpoint: `checkpoint/2t-obsidian-before-large-book-reader-20261209`, sobre `main` no commit `acfd53af5fcc3a730a83d70943536e0f2b16b633`.
 
-Validações até este registro:
+Validações:
 
-- `npm run build`: passou, incluindo typecheck, bundle e SCSS.
-- `git diff --check` nos arquivos de código e teste: passou.
-- O teste Playwright responsivo foi criado para comparar 1366×900 e 1920×1080. No ambiente local, o Edge fechou durante a inicialização; asserções não foram executadas. CI ainda pendente.
+- `npm run build` e `git diff --check` nos arquivos de código e teste passaram localmente.
+- O Edge encerrou durante a inicialização do Playwright local, antes das asserções. O CI [48413334116](https://github.com/Matheus2t/hub-pessoal/actions/runs/48413334116) passou; a etapa `Validate homepage, Mente and closed public utility gates` executou `frontend/tests/mind.spec.ts`, incluindo o teste responsivo entre 1366×900 e 1920×1080.
+- A comparação completa [48413334295](https://github.com/Matheus2t/hub-pessoal/actions/runs/48413334295) continuava em execução ao registrar esta etapa e não está contabilizada como aprovação.
 
-Publicação: ainda não publicada neste registro. Aguardar CI, merge e verificação do deployment de produção.
+Publicação e confirmação:
+
+- PR [#316](https://github.com/Matheus2t/hub-pessoal/pull/316) integrado por squash em `main` no commit `ec7f5398c3324b22da37063cede18412bc85362f`.
+- O checkpoint anterior permanece em `checkpoint/2t-obsidian-before-large-book-reader-20261209`.
+- Deployment Vercel `dpl_D9vvaQkNXfEQCJBop1fzhGF1idB4`: **READY**, target `production`, código no commit `ec7f539`; o domínio `matheus2t.com.br` está associado ao deployment.
+- `GET /`, `/styles.css`, `/bundle.js` e `/book-reader.js` no domínio responderam HTTP 200. A folha contém o limite de 1320 px e o módulo do leitor contém a altura ampliada para telas grandes.
+- Na conferência interativa da produção em 1920×1080, um livro já publicado abriu e avançou da capa para as páginas 2–3 de 491, visíveis lado a lado e legíveis. Nenhum arquivo ou dado do acervo foi alterado.
+
+Estado: mudança implementada, teste focado da Mente aprovado no CI, publicada e conferida com um livro em produção. A comparação completa de regressões permanece pendente.
 
 ## Manutenção e limites
 
