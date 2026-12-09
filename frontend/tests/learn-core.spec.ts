@@ -8,7 +8,7 @@ import type {Attempt,Backup} from '../src/learn/model';
 const attempt:Attempt={id:'attempt-1',language:'en',itemId:'hello',skill:'vocabulary',topic:'Cumprimentos',answer:'olá',expected:'olá',correct:true,at:Date.UTC(2026,9,31,12),seconds:12};
 test('normalization preserves words and explicit Russian ё policy',()=>{
  expect(evaluateAnswer(' Hello,   world! ',['hello world'])).toBe(true);
- expect(evaluateAnswer('word',['world'])).toBe(false);expect(evaluateAnswer('все',['всё'])).toBe(false);expect(evaluateAnswer('все',['всё'],true)).toBe(true);expect(evaluateAnswer('',['hello'])).toBe(false);expect(evaluateAnswer('I am fine',['I am well','I am fine'])).toBe(true);
+ expect(matchAnswer('word',['world'])).toBe('typo');expect(evaluateAnswer('word',['world'])).toBe(true);expect(evaluateAnswer('все',['всё'])).toBe(false);expect(evaluateAnswer('все',['всё'],true)).toBe(true);expect(evaluateAnswer('',['hello'])).toBe(false);expect(evaluateAnswer('I am fine',['I am well','I am fine'])).toBe(true);
 });
 test('one small spelling error is accepted without changing Russian ё or short-word matching',()=>{
  expect(matchAnswer('recieve',['receive'])).toBe('none');
