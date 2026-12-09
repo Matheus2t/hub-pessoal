@@ -215,6 +215,22 @@ O CI focado [47373241366](https://github.com/Matheus2t/hub-pessoal/actions/runs/
 
 Estado atual: código mobile presente em `main`, teste mobile focado aprovado e novo deployment confirmado. A conferência visual do leitor aberto com PDF em produção continua pendente até haver um livro selecionável na sessão pública.
 
+## Leitura maior em telas grandes — 2026-12-09
+
+A partir de 1440 px de largura, o leitor pode ocupar até 1320 px e a área das páginas cresce até `min(78vh, 960px)`. Abaixo desse breakpoint, os limites atuais permanecem: a composição confortável de notebooks menores e o layout mobile não mudam. O canvas continua ajustando cada página à área disponível. Não houve mudança no PDF, no armazenamento, nos dados ou nas permissões.
+
+Arquivos: `frontend/src/mind/book-reader.ts`, `frontend/styles/_mind.scss`, `frontend/tests/mind.spec.ts` e esta documentação.
+
+Checkpoint: `checkpoint/2t-obsidian-before-large-book-reader-20261209`, sobre `main` no commit `acfd53af5fcc3a730a83d70943536e0f2b16b633`.
+
+Validações até este registro:
+
+- `npm run build`: passou, incluindo typecheck, bundle e SCSS.
+- `git diff --check` nos arquivos de código e teste: passou.
+- O teste Playwright responsivo foi criado para comparar 1366×900 e 1920×1080. No ambiente local, o Edge fechou durante a inicialização; asserções não foram executadas. CI ainda pendente.
+
+Publicação: ainda não publicada neste registro. Aguardar CI, merge e verificação do deployment de produção.
+
 ## Manutenção e limites
 
 - Projeto, banco, bucket e permissões não devem ser copiados de outro projeto Supabase.
