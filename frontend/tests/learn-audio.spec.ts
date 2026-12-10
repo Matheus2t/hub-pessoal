@@ -174,7 +174,7 @@ test('a corrupt hosted file can be retried without counting the failed playback'
 });
 
 
-test('Grok playback sends the selected language through the authenticated API and stays unvalidated',async({page})=>{
+test('Azure Speech playback sends the selected language through the authenticated API and stays unvalidated',async({page})=>{
   const manifest=JSON.parse(readFileSync('frontend/public/learn/pedagogy-v1/audio-assets.json','utf8')) as {assets:Array<{language:string;assetUrl:string|null;releaseType?:string}>};
   const clip=manifest.assets.find(asset=>asset.language==='ru'&&asset.releaseType==='public-study-only'&&asset.assetUrl);
   expect(clip?.assetUrl).toBeTruthy();
@@ -200,12 +200,12 @@ test('Grok playback sends the selected language through the authenticated API an
   await page.evaluate(()=>{
     const audio=document.createElement('learn-audio') as HTMLElement&{text:string;language:'ru'};
     audio.text='Здравствуйте';audio.language='ru';
-    audio.addEventListener('heard',(event)=>((window as any).__grokHeard=(event as CustomEvent).detail));
+    audio.addEventListener('heard',(event)=>((window as any).__azureHeard=(event as CustomEvent).detail));
     document.body.append(audio);
   });
   const player=page.locator('learn-audio').last();
   await player.getByRole('button',{name:'Ouvir / repetir'}).click();
-  await expect(player).toContainText('Voz Grok em reprodução');
-  await expect.poll(()=>page.evaluate(()=>(window as any).__grokHeard)).toMatchObject({source:'grok-tts',validated:false,assessmentEligible:false});
+  await expect(player).toContainText('Voz Dariya em reprodução');
+  await expect.poll(()=>page.evaluate(()=>(window as any).__azureHeard)).toMatchObject({source:'azure-tts',validated:false,assessmentEligible:false});
   expect(sent).toEqual({authorization:'Bearer learn-test-token',body:{text:'Здравствуйте',language:'ru'}});
 });

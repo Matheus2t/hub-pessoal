@@ -1,30 +1,23 @@
-## Continuidade atual — TTS Grok (10/12/2026)
+## Continuidade atual — vozes Azure Speech no TTS (10/12/2026)
 
-A implementação está na branch `codex/learn-grok-tts-20261209`, no commit `ef83baf3e5bcc7e897d10aa42578db38cc3386a1`, baseada
-no `main` `a2062739e9a7db0ba51a855b6b087a6631a77d8d`. O PR
-[#318](https://github.com/Matheus2t/hub-pessoal/pull/318) continua aberto e em
-rascunho; `main` e a produção não foram alteradas.
+O trabalho está isolado na branch `codex/learn-grok-tts-20261209` e no PR
+[#318](https://github.com/Matheus2t/hub-pessoal/pull/318), ainda em rascunho e
+baseado no `main` `a2062739e9a7db0ba51a855b6b087a6631a77d8d`. A branch e o nome
+histórico do PR não alteram `main` nem produção.
 
-A prévia Vercel está `READY` em
-[https://matheus2t-i8ifd34gw-matheus2ts-projects.vercel.app](https://matheus2t-i8ifd34gw-matheus2ts-projects.vercel.app)
-(deployment `dpl_2htzQ12DamY1f13oHCSY1aE4zkEF`, commit `ef83baf3e5bcc7e897d10aa42578db38cc3386a1`). A raiz e
-`/api/health` responderam 200. `/api/learn/auth-config` respondeu 503
-(`Login do Learn indisponível neste ambiente.`), então a experiência autenticada
-não pode ser validada nessa prévia.
+O provedor experimental usa Azure Speech com Aria Dragon HD Latest para inglês
+(`en-US-Aria:DragonHDLatestNeural`) e Dariya para russo
+(`ru-RU-DariyaNeural`). As flags global, Aria HD e Dariya estão desligadas por
+padrão; não há chave/configuração Azure neste projeto e nenhuma chamada paga foi
+feita. O teste usa MP3 simulado. O TTS segue não homologado e não pontua Listening.
+Veja “Vozes Azure Speech no Learn” em
+[`docs/learn-audio-public.md`](learn-audio-public.md) para custo, segredo,
+privacidade e limitações.
 
-O endpoint Grok segue desativado por padrão. `XAI_API_KEY` não está configurada
-no projeto consultado; não houve chamada paga à xAI. O teste de integração usa
-resposta de áudio simulada, não uma voz Grok real. Build, backend, regressão do
-teclado fonético, auditoria mobile/acessibilidade e homologação integrada do Learn
-passaram; a integrada reportou 236 testes aprovados e 1 skip opcional. A
-comparação ampla de Playwright do Desencurtador foi cancelada sem resultado;
-essa validação é separada do Learn. Não houve escuta humana nem teste com alunos.
-
-Leia a seção “TTS Grok no Learn” em
-[`docs/learn-audio-public.md`](learn-audio-public.md) para arquitetura,
-configuração e limitações. Não habilite produção; a prévia não permite entrar nem
-ouvir a voz gerada até configurar autenticação no preview e uma chave xAI no
-servidor, com uma conta permitida.
+Estado de preview e resultados da validação deste commit: pendentes. Não houve
+escuta real das vozes, piloto com alunos nem publicação. O login no preview
+anterior estava indisponível em `/api/learn/auth-config` (503); verificar se
+continua assim após o próximo deploy de preview.
 
 # 2T Learn — Preparação técnica para o Codex (handoff, não é um prompt)
 

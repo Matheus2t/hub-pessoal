@@ -2,7 +2,7 @@ import {html,type PropertyValues} from 'lit';
 import {customElement,property,state} from 'lit/decorators.js';
 import {LightElement} from '../ui';
 import {LearnSpeech} from './speech';
-import {learnGrokAudio} from './grok-tts';
+import {learnAzureAudio} from './azure-tts';
 import {registerLearnAudioPlayer,stopOtherLearnAudioPlayers} from './audio-playback';
 import type {Language} from './model';
 
@@ -17,7 +17,7 @@ export class LearnAudio extends LightElement {
   @state() private fallbackReason='';
   @state() private preparing=false;
   @state() private playing=false;
-  @state() private provider:'grok'|'browser'='grok';
+  @state() private provider:'azure'|'browser'='azure';
 
   private speech=new LearnSpeech();
   private generation=0;
@@ -25,7 +25,7 @@ export class LearnAudio extends LightElement {
   private audioSource?:AudioBufferSourceNode;
   private gainNode?:GainNode;
   private completeGeneratedPlayback?:()=>void;
-  private grokRequest?:AbortController;
+  private azureRequest?:AbortController;
   private releaseAudioPlayer?:()=>void;
 
   connectedCallback(){
@@ -46,14 +46,14 @@ export class LearnAudio extends LightElement {
       this.stop();
       this.error='';
       this.fallbackReason='';
-      this.provider='grok';
+      this.provider='azure';
     }
   }
 
   private stop(){
     this.generation++;
-    this.grokRequest?.abort();
-    this.grokRequest=undefined;
+    this.azureRequest?.abort();
+    this.azureRequest=undefined;
     this.speech.stop();
     this.clearGeneratedPlayback();
     void this.audioContext?.suspend().catch(()=>{});
@@ -107,24 +107,24 @@ export class LearnAudio extends LightElement {
   private async play(){
     const token=++this.generation;
     stopOtherLearnAudioPlayers(this.stopPlayback);
-    this.error='';this.fallbackReason='';this.provider='grok';this.preparing=true;this.playing=true;
-    this.grokRequest=new AbortController();
+    this.error='';this.fallbackReason='';this.provider='azure';this.preparing=true;this.playing=true;
+    this.azureRequest=new AbortController();
     try{
       await this.ensureAudioContext();
-      const audio=await learnGrokAudio(this.text,this.language,this.grokRequest.signal);
+      const audio=await learnAzureAudio(this.text,this.language,this.azureRequest.signal);
       if(token!==this.generation||!this.isConnected)return;
       this.preparing=false;
       await this.playGenerated(audio,token);
       if(token===this.generation&&this.isConnected){
-        this.dispatchEvent(new CustomEvent('heard',{bubbles:true,composed:true,detail:{source:'grok-tts',validated:false,assessmentEligible:false}}));
+        this.dispatchEvent(new CustomEvent('heard',{bubbles:true,composed:true,detail:{source:'azure-tts',validated:false,assessmentEligible:false}}));
       }
-    }catch(grokFailure){
+    }catch(azureFailure){
       if(token!==this.generation||!this.isConnected)return;
       this.preparing=false;
       this.clearGeneratedPlayback();
       void this.audioContext?.suspend().catch(()=>{});
       this.provider='browser';
-      this.fallbackReason=grokFailure instanceof Error?grokFailure.message:'serviço indisponível';
+      this.fallbackReason=azureFailure instanceof Error?azureFailure.message:'serviço indisponível';
       try{
         await this.speech.play(this.text,this.language,this.rate,this.volume);
         if(token===this.generation&&this.isConnected){
@@ -132,13 +132,13 @@ export class LearnAudio extends LightElement {
         }
       }catch{
         if(token===this.generation&&this.isConnected){
-          this.error='Não foi possível reproduzir este áudio com Grok nem com a voz do dispositivo.';
+          this.error='Não foi possível reproduzir este áudio com Azure Speech nem com a voz do dispositivo.';
           this.dispatchEvent(new CustomEvent('playback-error',{bubbles:true,composed:true}));
         }
       }
     }finally{
       if(token===this.generation&&this.isConnected){
-        this.grokRequest=undefined;this.playing=false;this.paused=false;
+        this.azureRequest=undefined;this.playing=false;this.paused=false;
         void this.audioContext?.suspend().catch(()=>{});
       }
     }
@@ -148,10 +148,10 @@ export class LearnAudio extends LightElement {
     if(!this.playing)return;
     try{
       if(this.paused){
-        if(this.provider==='grok')await this.audioContext?.resume();else this.speech.resume();
+        if(this.provider==='azure')await this.audioContext?.resume();else this.speech.resume();
         this.paused=false;
       }else{
-        if(this.provider==='grok')await this.audioContext?.suspend();else this.speech.pause();
+        if(this.provider==='azure')await this.audioContext?.suspend();else this.speech.pause();
         this.paused=true;
       }
     }catch{
@@ -171,10 +171,11 @@ export class LearnAudio extends LightElement {
   }
 
   render(){
-    const status=this.error?'':this.preparing?'Preparando áudio Grok…':this.playing
-      ?this.provider==='grok'?'Voz Grok em reprodução · áudio sintético, não homologado para avaliação.':'Grok indisponível; voz local do navegador em reprodução · material de prática.'
-      :this.fallbackReason?'Grok indisponível: '+this.fallbackReason+' · a voz do navegador é material de prática, não avaliado.'
-      :'Voz Grok para prática quando habilitada; áudio sintetizado não é material de avaliação.';
+    const voice=this.language==='en'?'Aria Dragon HD Latest':'Dariya';
+    const status=this.error?'':this.preparing?'Preparando voz '+voice+'…':this.playing
+      ?this.provider==='azure'?'Voz '+voice+' em reprodução · áudio sintético, não homologado para avaliação.':'Azure Speech indisponível; voz local do navegador em reprodução · material de prática.'
+      :this.fallbackReason?'Azure Speech indisponível: '+this.fallbackReason+' · a voz do navegador é material de prática, não avaliado.'
+      :'Voz '+voice+' para prática quando habilitada; áudio sintetizado não é material de avaliação.';
     return html`<div class="learn-audio" aria-label="Reprodução de áudio para prática">
       <div class="learn-audio__controls">
         <button class="button" aria-label="Ouvir / repetir" ?disabled=${!this.text.trim()||this.playing} @click=${()=>void this.play()}>${this.playing?'Reproduzindo…':'Ouvir / repetir'}</button>

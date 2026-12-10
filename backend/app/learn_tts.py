@@ -1,4 +1,6 @@
+import html
 import json
+import re
 import threading
 import time
 import urllib.error
@@ -19,8 +21,23 @@ RATE_WINDOW_SECONDS = 60
 _rate_lock = threading.Lock()
 _rate_windows: dict[str, deque[float]] = defaultdict(deque)
 
+VOICES = {
+    "en": {
+        "locale": "en-US",
+        "name": "en-US-Aria:DragonHDLatestNeural",
+        "label": "Aria Dragon HD Latest",
+        "output_format": "audio-48khz-96kbitrate-mono-mp3",
+    },
+    "ru": {
+        "locale": "ru-RU",
+        "name": "ru-RU-DariyaNeural",
+        "label": "Dariya",
+        "output_format": "audio-24khz-48kbitrate-mono-mp3",
+    },
+}
 
-class LearnGrokTtsRequest(BaseModel):
+
+class LearnTtsRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     text: str = Field(min_length=1, max_length=MAX_TEXT_CHARS)
@@ -38,21 +55,29 @@ class LearnGrokTtsRequest(BaseModel):
 def _enabled_usernames() -> set[str]:
     return {
         username.strip().casefold()
-        for username in settings.learn_grok_tts_allowed_usernames.split(",")
+        for username in settings.learn_azure_tts_allowed_usernames.split(",")
         if username.strip()
     }
 
 
-def _require_configuration() -> str:
-    if not settings.learn_grok_tts_enabled:
-        raise HTTPException(status_code=503, detail="A voz Grok ainda não está habilitada neste ambiente.")
-    if settings.xai_api_key is None or not settings.xai_api_key.get_secret_value():
-        raise HTTPException(status_code=503, detail="A voz Grok ainda não está configurada neste ambiente.")
+def _require_configuration(language: Literal["en", "ru"]) -> tuple[str, str]:
+    if not settings.learn_azure_tts_enabled:
+        raise HTTPException(status_code=503, detail="A voz Azure Speech ainda não está habilitada neste ambiente.")
+    voice_enabled = (
+        settings.learn_azure_tts_aria_hd_enabled if language == "en" else settings.learn_azure_tts_dariya_enabled
+    )
+    if not voice_enabled:
+        raise HTTPException(status_code=503, detail=f"A voz {VOICES[language]['label']} está desativada neste ambiente.")
+    if settings.azure_speech_key is None or not settings.azure_speech_key.get_secret_value():
+        raise HTTPException(status_code=503, detail="Azure Speech ainda não está configurado neste ambiente.")
+    region = settings.azure_speech_region.strip().casefold()
+    if not region or not re.fullmatch(r"[a-z0-9]+", region):
+        raise HTTPException(status_code=503, detail="A região do recurso Azure Speech não está configurada.")
     if not _enabled_usernames():
-        raise HTTPException(status_code=503, detail="A voz Grok ainda não está liberada para nenhuma conta.")
+        raise HTTPException(status_code=503, detail="A voz Azure Speech ainda não está liberada para nenhuma conta.")
     if not settings.mind_cloud_enabled or not settings.mind_supabase_url or not settings.mind_supabase_publishable_key:
         raise HTTPException(status_code=503, detail="A autenticação do Learn não está disponível neste ambiente.")
-    return settings.xai_api_key.get_secret_value()
+    return settings.azure_speech_key.get_secret_value(), region
 
 
 def _read_response(request: urllib.request.Request, limit: int) -> tuple[int, bytes, str]:
@@ -101,43 +126,43 @@ def _check_rate_limit(user_id: str, now: float | None = None) -> None:
             retry_after = max(1, int(RATE_WINDOW_SECONDS - (current - window[0]) + 1))
             raise HTTPException(
                 status_code=429,
-                detail="Limite temporário de áudio Grok atingido. Tente novamente em instantes.",
+                detail="Limite temporário de áudio Azure atingido. Tente novamente em instantes.",
                 headers={"Retry-After": str(retry_after)},
             )
         window.append(current)
 
 
 @router.post("/api/learn/tts", response_class=Response)
-def speak_with_grok(
-    data: LearnGrokTtsRequest,
+def speak_with_azure(
+    data: LearnTtsRequest,
     authorization: str | None = Header(default=None),
 ) -> Response:
-    api_key = _require_configuration()
+    api_key, region = _require_configuration(data.language)
     if not authorization or not authorization.startswith("Bearer "):
-        raise HTTPException(status_code=401, detail="Entre no Learn para usar a voz Grok.")
+        raise HTTPException(status_code=401, detail="Entre na sua conta do Learn para usar a voz.")
 
     user = _authenticated_learn_user(authorization[7:].strip())
     app_metadata = user.get("app_metadata") if isinstance(user.get("app_metadata"), dict) else {}
     user_metadata = user.get("user_metadata") if isinstance(user.get("user_metadata"), dict) else {}
     username = str(app_metadata.get("learn_username") or user_metadata.get("learn_username") or "").strip().casefold()
     if not username or username not in _enabled_usernames():
-        raise HTTPException(status_code=403, detail="Esta conta ainda não está liberada para a voz Grok.")
+        raise HTTPException(status_code=403, detail="Esta conta ainda não está liberada para a voz Azure Speech.")
 
     _check_rate_limit(user["id"])
-    payload = json.dumps(
-        {
-            "text": data.text,
-            "voice_id": settings.learn_grok_tts_voice_id,
-            "language": data.language,
-            "output_format": {"codec": "mp3", "sample_rate": 24000, "bit_rate": 128000},
-        }
+    voice = VOICES[data.language]
+    ssml = (
+        f'<speak version="1.0" xml:lang="{voice["locale"]}">'
+        f'<voice xml:lang="{voice["locale"]}" name="{voice["name"]}">{html.escape(data.text)}</voice>'
+        "</speak>"
     ).encode("utf-8")
     request = urllib.request.Request(
-        "https://api.x.ai/v1/tts",
-        data=payload,
+        f"https://{region}.tts.speech.microsoft.com/cognitiveservices/v1",
+        data=ssml,
         headers={
-            "Authorization": "Bearer " + api_key,
-            "Content-Type": "application/json",
+            "Ocp-Apim-Subscription-Key": api_key,
+            "Content-Type": "application/ssml+xml",
+            "X-Microsoft-OutputFormat": voice["output_format"],
+            "User-Agent": "2T-Learn",
             "Accept": "audio/mpeg",
         },
         method="POST",
@@ -146,11 +171,11 @@ def speak_with_grok(
     if status == 429:
         raise HTTPException(
             status_code=429,
-            detail="A voz Grok está temporariamente ocupada. Tente novamente em instantes.",
+            detail="A voz Azure Speech está temporariamente ocupada. Tente novamente em instantes.",
             headers={"Retry-After": "30"},
         )
     if status != 200 or not content_type.lower().startswith("audio/") or not audio or len(audio) > MAX_AUDIO_BYTES:
-        raise HTTPException(status_code=502, detail="Não foi possível gerar o áudio Grok agora.")
+        raise HTTPException(status_code=502, detail="Não foi possível gerar o áudio Azure Speech agora.")
 
     return Response(
         content=audio,

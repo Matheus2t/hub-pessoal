@@ -18,7 +18,7 @@ export class LearnSession extends LightElement {
  @property({attribute:false}) words:Word[]=[];@property({attribute:false}) exercises:Exercise[]=[];
  @property({attribute:false}) catalog?:Curriculum;
  @property() attemptKey='';
- @state() private index=0;@state() private answer='';@state() private selectedOptionId='';@state() private revealed=false;@state() private saved=false;@state() private busy=false;@state() private error='';@state() private heard=false;@state() private heardValidated=false;@state() private heardSource:'recording'|'browser-synthesis'|'grok-tts'='browser-synthesis';@state() private heardAssetId='';@state() private transcriptViewedBeforeAttempt=false;@state() private audioAsset?:LearnAudioAsset;@state() private audioPolicy:LearnAudioPolicy={audioAssessmentEnabled:false,validatedRecordings:0,generatedAtPlaybackIsDraft:true};@state() private audioLoading=false;@state() private audioStudyMode=false;@state() private audioPlaybackFailed=false;
+ @state() private index=0;@state() private answer='';@state() private selectedOptionId='';@state() private revealed=false;@state() private saved=false;@state() private busy=false;@state() private error='';@state() private heard=false;@state() private heardValidated=false;@state() private heardSource:'recording'|'browser-synthesis'|'grok-tts'|'azure-tts'='browser-synthesis';@state() private heardAssetId='';@state() private transcriptViewedBeforeAttempt=false;@state() private audioAsset?:LearnAudioAsset;@state() private audioPolicy:LearnAudioPolicy={audioAssessmentEnabled:false,validatedRecordings:0,generatedAtPlaybackIsDraft:true};@state() private audioLoading=false;@state() private audioStudyMode=false;@state() private audioPlaybackFailed=false;
  @state() private results:AttemptOutcome[]=[];
  @state() private duplicate=false;
  @state() private savedGrade?:Grade;
@@ -60,7 +60,7 @@ export class LearnSession extends LightElement {
   catch{if(token===this.audioGeneration&&this.isConnected)this.audioAsset=undefined;}
    finally{if(token===this.audioGeneration&&this.isConnected){this.audioLoading=false;if(exercise.skill==='listening'&&!canPlayLearnAudio(this.audioAsset,this.audioPolicy))this.audioPlaybackFailed=true;}}
  }
- private onAudioHeard(event:CustomEvent<{source:string;assetId?:string;validated?:boolean;assessmentEligible?:boolean}>){const detail=event.detail;this.heard=true;this.heardValidated=detail.source==='recording'&&detail.validated===true&&detail.assessmentEligible===true;this.heardSource=detail.source==='recording'?'recording':detail.source==='grok-tts'?'grok-tts':'browser-synthesis';this.heardAssetId=detail.assetId||''}
+ private onAudioHeard(event:CustomEvent<{source:string;assetId?:string;validated?:boolean;assessmentEligible?:boolean}>){const detail=event.detail;this.heard=true;this.heardValidated=detail.source==='recording'&&detail.validated===true&&detail.assessmentEligible===true;this.heardSource=detail.source==='recording'?'recording':detail.source==='grok-tts'?'grok-tts':detail.source==='azure-tts'?'azure-tts':'browser-synthesis';this.heardAssetId=detail.assetId||''}
   private enterAudioStudyMode(){this.audioStudyMode=true;this.transcriptViewedBeforeAttempt=true;this.audioPlaybackFailed=false;this.error=''}
   private onAudioUnavailable(){this.audioPlaybackFailed=true;}
   private next(){this.generation++;this.index++;this.reset();void this.focusCurrentStep(this.generation)}

@@ -1,3 +1,4 @@
+import html
 import json
 
 import pytest
@@ -29,40 +30,53 @@ class FakeResponse:
 
 
 def configure(monkeypatch):
-    monkeypatch.setattr(settings, "learn_grok_tts_enabled", True)
-    monkeypatch.setattr(settings, "learn_grok_tts_allowed_usernames", "matheus")
-    monkeypatch.setattr(settings, "learn_grok_tts_voice_id", "luna")
-    monkeypatch.setattr(settings, "xai_api_key", SecretStr("test-xai-secret"))
+    monkeypatch.setattr(settings, "learn_azure_tts_enabled", True)
+    monkeypatch.setattr(settings, "learn_azure_tts_aria_hd_enabled", True)
+    monkeypatch.setattr(settings, "learn_azure_tts_dariya_enabled", True)
+    monkeypatch.setattr(settings, "learn_azure_tts_allowed_usernames", "matheus")
+    monkeypatch.setattr(settings, "azure_speech_key", SecretStr("test-azure-secret"))
+    monkeypatch.setattr(settings, "azure_speech_region", "brazilsouth")
     monkeypatch.setattr(settings, "mind_cloud_enabled", True)
     monkeypatch.setattr(settings, "mind_supabase_url", "https://example.supabase.co")
     monkeypatch.setattr(settings, "mind_supabase_publishable_key", SecretStr("test-supabase-key"))
     learn_tts._rate_windows.clear()
 
 
-def test_grok_tts_is_disabled_by_default():
+def test_azure_tts_is_disabled_by_default():
     config = Settings(_env_file=None)
-    assert config.learn_grok_tts_enabled is False
-    assert config.xai_api_key is None
-    assert config.learn_grok_tts_allowed_usernames == ""
+    assert config.learn_azure_tts_enabled is False
+    assert config.learn_azure_tts_aria_hd_enabled is False
+    assert config.learn_azure_tts_dariya_enabled is False
+    assert config.azure_speech_key is None
+    assert config.learn_azure_tts_allowed_usernames == ""
 
 
-def test_grok_tts_rejects_blank_or_oversized_text():
+def test_azure_tts_rejects_blank_or_oversized_text_and_unknown_language():
     with pytest.raises(ValidationError):
-        learn_tts.LearnGrokTtsRequest(text="   ", language="en")
+        learn_tts.LearnTtsRequest(text="   ", language="en")
     with pytest.raises(ValidationError):
-        learn_tts.LearnGrokTtsRequest(text="x" * 3001, language="en")
+        learn_tts.LearnTtsRequest(text="x" * 3001, language="en")
     with pytest.raises(ValidationError):
-        learn_tts.LearnGrokTtsRequest(text="Hello", language="pt")
+        learn_tts.LearnTtsRequest(text="Hello", language="pt")
 
 
-def test_grok_tts_requires_a_bearer_token(monkeypatch):
+def test_azure_tts_requires_a_bearer_token(monkeypatch):
     configure(monkeypatch)
     with pytest.raises(HTTPException) as error:
-        learn_tts.speak_with_grok(learn_tts.LearnGrokTtsRequest(text="Hello", language="en"), authorization=None)
+        learn_tts.speak_with_azure(learn_tts.LearnTtsRequest(text="Hello", language="en"), authorization=None)
     assert error.value.status_code == 401
 
 
-def test_grok_tts_allows_only_configured_username(monkeypatch):
+def test_azure_tts_cannot_use_a_voice_until_its_individual_flag_is_enabled(monkeypatch):
+    configure(monkeypatch)
+    monkeypatch.setattr(settings, "learn_azure_tts_aria_hd_enabled", False)
+    with pytest.raises(HTTPException) as error:
+        learn_tts.speak_with_azure(learn_tts.LearnTtsRequest(text="Hello", language="en"), "Bearer valid-token")
+    assert error.value.status_code == 503
+    assert "Aria Dragon HD" in error.value.detail
+
+
+def test_azure_tts_allows_only_configured_username(monkeypatch):
     configure(monkeypatch)
     user = {"id": "user-id", "app_metadata": {"learn_username": "another"}}
     monkeypatch.setattr(
@@ -71,17 +85,26 @@ def test_grok_tts_allows_only_configured_username(monkeypatch):
         lambda *_args, **_kwargs: FakeResponse(200, json.dumps(user).encode()),
     )
     with pytest.raises(HTTPException) as error:
-        learn_tts.speak_with_grok(
-            learn_tts.LearnGrokTtsRequest(text="Hello", language="en"),
+        learn_tts.speak_with_azure(
+            learn_tts.LearnTtsRequest(text="Hello", language="en"),
             "Bearer valid-token",
         )
     assert error.value.status_code == 403
 
 
-def test_grok_tts_returns_unvalidated_audio_and_keeps_secrets_server_side(monkeypatch):
+@pytest.mark.parametrize(
+    ("language", "text", "voice_name", "output_format", "locale"),
+    [
+        ("en", "Hello & goodbye <friend>", "en-US-Aria:DragonHDLatestNeural", "audio-48khz-96kbitrate-mono-mp3", "en-US"),
+        ("ru", "Здравствуйте", "ru-RU-DariyaNeural", "audio-24khz-48kbitrate-mono-mp3", "ru-RU"),
+    ],
+)
+def test_azure_tts_uses_the_selected_voice_and_returns_unvalidated_audio(
+    monkeypatch, language, text, voice_name, output_format, locale
+):
     configure(monkeypatch)
     user = {"id": "user-id", "app_metadata": {"learn_username": "Matheus"}}
-    mp3 = b"ID3\x04\x00\x00fixture-audio"
+    mp3 = b"ID3\x04\x00fixture-audio"
     seen = []
 
     def fake_urlopen(request, **_kwargs):
@@ -91,8 +114,8 @@ def test_grok_tts_returns_unvalidated_audio_and_keeps_secrets_server_side(monkey
         return FakeResponse(200, mp3, "audio/mpeg")
 
     monkeypatch.setattr(learn_tts.urllib.request, "urlopen", fake_urlopen)
-    response = learn_tts.speak_with_grok(
-        learn_tts.LearnGrokTtsRequest(text="Здравствуйте", language="ru"),
+    response = learn_tts.speak_with_azure(
+        learn_tts.LearnTtsRequest(text=text, language=language),
         "Bearer valid-token",
     )
 
@@ -102,17 +125,20 @@ def test_grok_tts_returns_unvalidated_audio_and_keeps_secrets_server_side(monkey
     assert response.headers["X-Learn-Audio-Validated"] == "false"
     assert len(seen) == 2
     assert seen[0].get_header("Authorization") == "Bearer valid-token"
-    tts_request = json.loads(seen[1].data)
-    assert tts_request == {
-        "text": "Здравствуйте",
-        "voice_id": "luna",
-        "language": "ru",
-        "output_format": {"codec": "mp3", "sample_rate": 24000, "bit_rate": 128000},
-    }
-    assert "test-xai-secret" not in str(response.headers)
+    tts_request = seen[1]
+    assert tts_request.full_url == "https://brazilsouth.tts.speech.microsoft.com/cognitiveservices/v1"
+    headers = {key.casefold(): value for key, value in tts_request.header_items()}
+    assert headers["ocp-apim-subscription-key"] == "test-azure-secret"
+    assert headers["x-microsoft-outputformat"] == output_format
+    assert headers["content-type"] == "application/ssml+xml"
+    body = tts_request.data.decode()
+    assert f'<speak version="1.0" xml:lang="{locale}">' in body
+    assert f'<voice xml:lang="{locale}" name="{voice_name}">' in body
+    assert html.escape(text) in body
+    assert "test-azure-secret" not in str(response.headers)
 
 
-def test_grok_tts_rate_limit_returns_retry_after():
+def test_azure_tts_rate_limit_returns_retry_after():
     learn_tts._rate_windows.clear()
     for second in range(learn_tts.RATE_LIMIT):
         learn_tts._check_rate_limit("user-id", now=float(second))

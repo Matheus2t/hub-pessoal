@@ -69,41 +69,49 @@ Os 60 arquivos passaram por verificações de origem/hash, estrutura MP3, entreg
 - O skip é o teste opcional de MP3 V13 regenerado, indisponível neste checkout; não foi tratado como homologação auditiva.
 
 
-## TTS Grok no Learn — implementação para revisão (09/12/2026)
+## Vozes Azure Speech no Learn — integração em revisão (10/12/2026)
 
-A branch `codex/learn-grok-tts-20261209`, criada a partir do `main` em
-`a2062739e9a7db0ba51a855b6b087a6631a77d8d`, integra a síntese Grok ao componente
-secundário `learn-audio`. O backend FastAPI faz proxy para `POST /v1/tts`; o
-navegador envia apenas texto e idioma com a sessão Supabase. A chave xAI fica no
-servidor. A voz padrão é `luna` (perfil descrito pela xAI como educacional),
-para `en` e `ru`, com fallback explícito à síntese local.
+A branch `codex/learn-grok-tts-20261209` mantém o PR
+[#318](https://github.com/Matheus2t/hub-pessoal/pull/318) em rascunho e troca o
+provedor TTS experimental para Azure Speech. A voz é definida pelo idioma da
+atividade: `en-US-Aria:DragonHDLatestNeural` (Aria Dragon HD Latest, inglês dos
+EUA) e `ru-RU-DariyaNeural` (Dariya, russo da Rússia). A lista oficial confirma
+os nomes, idiomas e perfis feminino; Aria é Neural HD e Dariya é voz Neural
+padrão.
 
-O endpoint fica desligado por padrão e só responde quando existem
-`XAI_API_KEY`, `LEARN_GROK_TTS_ENABLED=true` e nomes autorizados em
-`LEARN_GROK_TTS_ALLOWED_USERNAMES`. Confere a sessão Supabase, limita cada texto a
-3.000 caracteres e o processo a 12 solicitações por minuto por conta. O limite
-em memória do processo é uma proteção contra uso acidental, não uma quota global;
-a lista de contas autorizadas restringe o piloto. O cliente mantém até 16 áudios
-em memória da aba para evitar cobrar de novo ao repetir a mesma fala. O backend
-não persiste áudio ou texto.
+O backend FastAPI envia SSML para Azure Speech somente depois de confirmar a
+sessão Supabase e uma lista explícita de usernames. A chave e a região ficam no
+servidor; texto e idioma são enviados ao Azure para sintetizar o áudio. O backend
+não persiste texto ou áudio; o navegador pode manter até 16 áudios na memória da
+aba para repetição. Limites: texto de até 3.000 caracteres e 12 requisições por
+minuto por conta e processo, sendo este último limite apenas uma proteção local,
+não uma quota global.
 
-A API oficial da xAI lista inglês e russo entre os idiomas suportados e informa
-preço de US$ 15 por 1 milhão de caracteres de entrada. A voz e a qualidade de
-pronúncia ainda precisam de escuta humana; essa integração não é homologação
-linguística. Todo TTS permanece `validated: false` e não pode pontuar Listening.
-Os MP3 públicos e os artefatos privados V19 permanecem fora da mudança.
+**Custo e ativação:** todas as flags começam desligadas. A voz Dariya é Neural
+padrão e a página oficial de preços informa até 500 mil caracteres gratuitos por
+mês na categoria Neural F0, sujeito às condições da conta e da região. Aria
+Dragon HD pertence à categoria Neural HD, separada da cota F0 padrão; o preço
+exato depende da região/subscrição e precisa ser conferido no Azure antes de
+ativá-la. Não presumimos que Aria HD seja gratuita. Não há chave Azure configurada
+neste trabalho, nenhuma chamada real ao Azure foi feita e nenhum custo foi
+gerado.
 
-**Estado verificado (10/12/2026):** o PR
-[#318](https://github.com/Matheus2t/hub-pessoal/pull/318) segue aberto em
-rascunho na branch `codex/learn-grok-tts-20261209`, commit `ef83baf3e5bcc7e897d10aa42578db38cc3386a1`. A prévia Vercel está
-[READY](https://matheus2t-i8ifd34gw-matheus2ts-projects.vercel.app). A raiz e
-`/api/health` responderam HTTP 200; `/api/learn/auth-config` respondeu 503,
-portanto login e teste autenticado da voz não estão disponíveis nessa prévia.
-`XAI_API_KEY` não está configurada e a flag permanece desligada por padrão.
-Nenhuma chamada paga à xAI foi feita; o teste de integração simula o retorno de
-MP3. Build, backend, regressões de teclado, acessibilidade/mobile e integração
-Learn passaram (236 aprovados, 1 skip opcional). Não houve revisão auditiva
-humana nem teste com estudantes. `main` e produção permanecem inalteradas.
+As flags são independentes: `LEARN_AZURE_TTS_ENABLED`,
+`LEARN_AZURE_TTS_ARIA_HD_ENABLED` e `LEARN_AZURE_TTS_DARIYA_ENABLED`, além de
+`AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION` e
+`LEARN_AZURE_TTS_ALLOWED_USERNAMES`. A aplicação usa a voz do navegador se o
+serviço remoto estiver desativado ou indisponível. TTS permanece registrado como
+áudio sintético (`validated: false`); não pontua Listening nem substitui os MP3
+públicos, gravações ou critérios de avaliação.
 
-Fontes oficiais da implementação: [TTS xAI](https://docs.grok.com/developers/model-capabilities/audio/text-to-speech)
-e [preço xAI](https://docs.grok.com/developers/models/text-to-speech).
+**Validação:** testes do backend e do frontend simulam resposta MP3; não chamam
+Azure. A conferência da voz real exige uma chave e uma região compatível, e a
+avaliação de pronúncia/naturalidade exige escuta humana. O preview anterior
+respondia HTTP 503 em `/api/learn/auth-config`, então não permite login ou
+audição autenticada; a prévia deste commit e o estado do CI serão registrados no
+handoff após a execução.
+
+Fontes oficiais: [REST Text to Speech](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/rest-text-to-speech),
+[lista de vozes e idiomas](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support),
+[vozes HD](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/high-definition-voices)
+e [preços do Azure Speech](https://azure.microsoft.com/en-us/pricing/details/speech/).

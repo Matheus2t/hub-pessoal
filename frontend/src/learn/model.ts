@@ -13,7 +13,7 @@ export interface Attempt {
   /** Additive v3 evidence; absent on historical records. Used only for unrecognized open writing. */
   assessmentOutcome?: 'uncertain';
   /** Additive provenance for future audio attempts; absent on historical records. */
-  audioEvidence?: {source:'recording'|'browser-synthesis'|'grok-tts';recordingId?:string;validated:boolean;transcriptViewedBeforeAttempt:boolean};
+  audioEvidence?: {source:'recording'|'browser-synthesis'|'grok-tts'|'azure-tts';recordingId?:string;validated:boolean;transcriptViewedBeforeAttempt:boolean};
   grade?: Grade;
 }
 export interface Card {
