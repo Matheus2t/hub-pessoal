@@ -344,7 +344,7 @@ test("Livros fica separado de Documentos e PDFs comuns continuam na coleção p�
   await expect(page.locator(".mind-list-empty")).toContainText("Nenhum livro ainda");
 
   const chooserPromise = page.waitForEvent("filechooser");
-  await page.getByRole("button", { name: "Adicionar livro em PDF" }).click();
+  await page.getByRole("button", { name: "Adicionar livros em PDF" }).click();
   await (await chooserPromise).setFiles({ name: "Leitura pública.pdf", mimeType: "application/pdf", buffer: pdfBytes });
   await expect(page.locator(".mind-item")).toHaveCount(1);
   await expect(page.locator(".mind-detail small")).toContainText("LIVRO · PDF");
