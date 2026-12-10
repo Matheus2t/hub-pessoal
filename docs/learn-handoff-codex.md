@@ -43,6 +43,13 @@ restrições pedagógicas de C1–C5 não mudaram. Consulte
 [`learn-username-auth-2026-12-01.md`](learn-username-auth-2026-12-01.md) para
 checkpoint, modelo de segurança, validações de produção, limitações e próximos passos.
 
+Em 10/12/2026, a branch `codex/learn-demo-login-20261210` adicionou uma entrada
+local de demonstração somente para Vercel Preview quando a configuração de
+contas falha. Ela não cria sessão Supabase e mantém progresso em IndexedDB
+separado; produção não a habilita. Builds locais e Playwright focado passaram
+6/6. O deployment remoto ainda não foi verificado. Detalhes e limitações estão em
+[`learn-username-auth-2026-12-01.md`](learn-username-auth-2026-12-01.md).
+
 ## Atualização do plano diário (02/12/2026)
 
 O PR #301 foi mesclado em `main` pelo commit `41de464`. O deployment de produção

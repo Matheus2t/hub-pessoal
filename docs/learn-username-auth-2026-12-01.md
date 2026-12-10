@@ -164,3 +164,28 @@ validação de recuperação de conta.
   histórico e backups continuam somente no IndexedDB deste dispositivo.
 - Revisar separadamente a proteção global contra senhas vazadas com impacto na
   Mente antes de alterar a configuração compartilhada do Supabase.
+
+## Acesso de demonstração no Preview (10/12/2026)
+
+Na branch `codex/learn-demo-login-20261210`, baseada em `d5989f5`, foi preparado
+um acesso de demonstração para que o proprietário consiga revisar a interface
+quando a API de configuração de contas não estiver disponível no Preview. A
+flag é compilada somente em deploys Vercel Preview (`VERCEL_ENV=preview`); em
+produção ela fica desativada. A demonstração não cria usuário no Supabase, não
+autentica contra o serviço, usa identidade sem `userId` para impedir sincronização
+das metas do plano e grava em `2t-learn-demo`, separado do banco normal
+`2t-learn`. O modo da sessão permanece na aba para recarga e é removido ao sair.
+
+Validação local: `npm run typecheck`, build completo via `npm run dev`, builds JS
+e CSS e `frontend/tests/learn-auth.spec.ts` (7/7) passaram. A suíte inclui erro de
+senha, ausência de tráfego Supabase, banco separado, plano diário sem identidade
+de conta, persistência ao recarregar e saída da demonstração. Um build JavaScript
+com `VERCEL=1` e `VERCEL_ENV=production` também passou; o bundle compilou os
+valores de demonstração como strings vazias. Nenhuma conta real foi criada.
+
+**Estado de publicação:** ainda não publicado em produção. O Preview de branch e
+seu comportamento remoto permanecem **não confirmados** até a criação e inspeção
+do deployment Vercel. Checkpoint criado e enviado ao GitHub antes do envio do
+feature branch: `checkpoint/learn-demo-login-before-20261210`, baseada no commit
+`d5989f51764012118d868e434503cf1fb7cdba5e`. A `main` e o deployment de produção
+não foram alterados.
