@@ -15,6 +15,7 @@ export class LearnAudio extends LightElement {
   @state() private volume=1;
   @state() private error='';
   @state() private fallbackReason='';
+  @state() private preparing=false;
   @state() private playing=false;
   @state() private provider:'grok'|'browser'='grok';
 
@@ -56,6 +57,7 @@ export class LearnAudio extends LightElement {
     this.speech.stop();
     this.clearGeneratedPlayback();
     void this.audioContext?.suspend().catch(()=>{});
+    this.preparing=false;
     this.playing=false;
     this.paused=false;
   }
@@ -105,18 +107,20 @@ export class LearnAudio extends LightElement {
   private async play(){
     const token=++this.generation;
     stopOtherLearnAudioPlayers(this.stopPlayback);
-    this.error='';this.fallbackReason='';this.provider='grok';this.playing=true;
+    this.error='';this.fallbackReason='';this.provider='grok';this.preparing=true;this.playing=true;
     this.grokRequest=new AbortController();
     try{
       await this.ensureAudioContext();
       const audio=await learnGrokAudio(this.text,this.language,this.grokRequest.signal);
       if(token!==this.generation||!this.isConnected)return;
+      this.preparing=false;
       await this.playGenerated(audio,token);
       if(token===this.generation&&this.isConnected){
         this.dispatchEvent(new CustomEvent('heard',{bubbles:true,composed:true,detail:{source:'grok-tts',validated:false,assessmentEligible:false}}));
       }
     }catch(grokFailure){
       if(token!==this.generation||!this.isConnected)return;
+      this.preparing=false;
       this.clearGeneratedPlayback();
       void this.audioContext?.suspend().catch(()=>{});
       this.provider='browser';
@@ -167,7 +171,7 @@ export class LearnAudio extends LightElement {
   }
 
   render(){
-    const status=this.error?'':this.playing
+    const status=this.error?'':this.preparing?'Preparando áudio Grok…':this.playing
       ?this.provider==='grok'?'Voz Grok em reprodução · áudio sintético, não homologado para avaliação.':'Grok indisponível; voz local do navegador em reprodução · material de prática.'
       :this.fallbackReason?'Grok indisponível: '+this.fallbackReason+' · a voz do navegador é material de prática, não avaliado.'
       :'Voz Grok para prática quando habilitada; áudio sintetizado não é material de avaliação.';
