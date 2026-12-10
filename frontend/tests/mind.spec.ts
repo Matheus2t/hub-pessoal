@@ -151,6 +151,25 @@ test("PDFs are stored locally and full backup can restore a deleted PDF", async 
   await expect(page.getByRole("button", { name: "Abrir PDF" })).toBeEnabled();
 });
 
+test("Livros importa vários PDFs em lote e continua após ignorar um arquivo inválido", async ({ page }) => {
+  if (await page.locator(".mind-unavailable").isVisible()) {
+    test.skip(true, "O envio em lote é validado nos builds locais e de nuvem simulada.");
+  }
+  await page.getByRole("button", { name: "Livros" }).click();
+  await page.locator("#mind-pdf-input").setInputFiles([
+    { name: "Livro Um.pdf", mimeType: "application/pdf", buffer: makeBookPdf() },
+    { name: "arquivo-invalido.pdf", mimeType: "application/pdf", buffer: Buffer.from("not a PDF") },
+    { name: "Livro Dois.pdf", mimeType: "application/pdf", buffer: makeBookPdf() },
+  ]);
+
+  await expect(page.locator(".mind-item")).toHaveCount(2);
+  await expect(page.locator(".mind-item").filter({ hasText: "Livro Um" })).toHaveCount(1);
+  await expect(page.locator(".mind-item").filter({ hasText: "Livro Dois" })).toHaveCount(1);
+  await expect(page.locator(".mind-notice")).toHaveText("2 livros armazenados localmente.");
+  await expect(page.getByRole("alert")).toContainText("PDF inválido");
+  await expect(page.getByRole("alert")).toContainText("arquivo-invalido.pdf");
+});
+
 test("Livros fica separado de Documentos e PDFs comuns continuam na coleção de documentos", async ({ page }) => {
   if (await page.locator(".mind-unavailable").isVisible()) {
     test.skip(true, "A suíte ampla usa build público sem configuração da biblioteca; o fluxo é coberto nos builds de prévia e nuvem simulada.");
