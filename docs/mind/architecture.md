@@ -171,6 +171,33 @@ Publicação e confirmação:
 Estado: lote implementado, CI focado aprovado e publicado; seleção múltipla e CTA confirmados
 na interface de produção. A comparação ampla permanece pendente.
 
+## Importação de livros por pasta — 2026-12-10
+
+Na coleção **Livros**, **Adicionar pasta de livros** abre um seletor de pasta que inclui PDFs
+encontrados também nas subpastas. Os PDFs passam pelo mesmo processamento sequencial do envio
+em lote: validação individual, marcador automático `Livro`, progresso e continuação após falhas.
+Arquivos que não são PDF são ignorados. Os caminhos relativos servem apenas para identificar
+o arquivo no progresso e em avisos; o acervo salva o nome do arquivo, sem armazenar o caminho
+local da pasta. Se a pasta não contiver PDFs, a interface informa isso sem criar registros.
+O seletor continua sujeito ao login administrativo já exigido para publicar.
+
+A seleção de pastas usa o atributo `webkitdirectory`; navegadores antigos sem esse recurso
+continuam podendo selecionar vários PDFs pelo botão de envio em lote existente. Não houve
+mudança no formato, limite de 25 MiB por PDF, banco, políticas, Storage ou classificação dos
+documentos.
+
+Arquivos desta etapa: `frontend/src/mind/page.ts`, `frontend/tests/mind-cloud.spec.ts`
+e esta documentação.
+
+Checkpoint: `checkpoint/2t-obsidian-before-folder-import-20261210`, criado sobre `main`
+no commit `ae2adbbf06de35cae2313d6c98a3b5d826ecfeb4`. Antes desta mudança, a produção
+estava em **READY** no deployment `dpl_L9asNjMNazqyXd8fFUPoQj2iyKX9`, commit
+`ec1a5c9c74606d43810bfe5aa6d9d24f7b615574`, associado ao domínio `matheus2t.com.br`.
+
+Validações e publicação desta etapa ainda estão pendentes; o build local já passou. Os
+resultados finais serão registrados depois do CI, da incorporação e da confirmação no domínio
+de produção.
+
 ## Leitor de livros em duas páginas — 2026-12-03
 
 A aba **Livros** abre PDFs em um leitor próprio de duas páginas lado a lado. A primeira página aparece como capa; as seguintes avançam em pares, com animação de virada. Botões, setas do teclado, numeração e texto acessível acompanham a leitura. O leitor abre ampliado e permite voltar à biblioteca. Em **Documentos**, PDFs sem o marcador `Livro` mantêm a prévia nativa no iframe; livros ficam somente na coleção Livros.
