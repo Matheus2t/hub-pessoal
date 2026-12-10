@@ -1,4 +1,36 @@
+## Continuidade atual — vozes Azure Speech no TTS (10/12/2026)
 
+O trabalho está na branch isolada `codex/learn-grok-tts-20261209`, PR
+[#318](https://github.com/Matheus2t/hub-pessoal/pull/318), em rascunho contra
+`main` `a2062739e9a7db0ba51a855b6b087a6631a77d8d`. Nem `main` nem produção foram
+alteradas. O nome histórico do branch ainda menciona Grok. O checkpoint anterior à mudança Azure
+está preservado na branch `codex/checkpoint-learn-before-azure-20261210`, SHA
+`7de3e432055534900badc87be4d67d2daa823ab6`; ele contém o estado Grok anterior e
+serve como referência direta de reversão.
+
+A integração usa Aria Dragon HD Latest em inglês
+(`en-US-Aria:DragonHDLatestNeural`) e Dariya em russo (`ru-RU-DariyaNeural`).
+As flags global e de cada voz estão desligadas; não existe chave Azure neste
+projeto. TTS continua sintético, sem homologação e inelegível para nota.
+Nenhuma chamada real ao Azure foi feita.
+
+**Validações no commit de código** `9153befb4e1a4d0aa00dcccd6176826f8a3fa911`:
+backend Python, build 2T, teclado fonético russo, auditoria mobile/acessibilidade,
+regressão V17 e calculadoras estendidas passaram. A homologação integrada Learn
+reportou 236 aprovados e 1 skip opcional. Os testes simulam áudio e não chamam
+Azure.
+
+O preview Vercel `dpl_B2ZRzoqeKCWq8L7aPvMS3TkVbRLx` está READY:
+[abrir preview da branch](https://matheus2t-npvbdvp23-matheus2ts-projects.vercel.app).
+A raiz e `/api/health` retornam 200; `/api/learn/auth-config` retorna 503, então
+não é possível fazer login nem ouvir a voz autenticada no preview. Também não
+houve escuta humana ou teste com estudantes. Consulte
+[`docs/learn-audio-public.md`](learn-audio-public.md) para custo, configuração,
+privacidade e fontes.
+
+Pendências: confirmar o custo/região do Aria HD antes de habilitar, configurar
+segredos e allowlist somente depois dessa decisão, e testar a voz real com revisão
+auditiva. Não habilitar produção nem integrar o PR sem revisão do usuário.
 
 # 2T Learn — Preparação técnica para o Codex (handoff, não é um prompt)
 

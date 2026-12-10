@@ -67,3 +67,57 @@ Os 60 arquivos passaram por verificações de origem/hash, estrutura MP3, entreg
 - Playwright do bundle público: 3 testes aprovados, incluindo catálogo legado, recusa de conteúdo editorial privado e bloqueio de rotas por parâmetros de prévia.
 - Chromium decodificou os 60 MP3s reais. O inventário do build preservou 474 exercícios e não incluiu arquivos privados.
 - O skip é o teste opcional de MP3 V13 regenerado, indisponível neste checkout; não foi tratado como homologação auditiva.
+
+
+## Vozes Azure Speech no Learn — integração em revisão (10/12/2026)
+
+A branch `codex/learn-grok-tts-20261209` mantém o PR
+[#318](https://github.com/Matheus2t/hub-pessoal/pull/318) em rascunho e troca o
+provedor TTS experimental para Azure Speech. A voz é definida pelo idioma da
+atividade: `en-US-Aria:DragonHDLatestNeural` (Aria Dragon HD Latest, inglês dos
+EUA) e `ru-RU-DariyaNeural` (Dariya, russo da Rússia). A lista oficial confirma
+os nomes, idiomas e perfis feminino; Aria é Neural HD e Dariya é voz Neural
+padrão.
+
+O backend FastAPI envia SSML para Azure Speech somente depois de confirmar a
+sessão Supabase e uma lista explícita de usernames. A chave e a região ficam no
+servidor; texto e idioma são enviados ao Azure para sintetizar o áudio. O backend
+não persiste texto ou áudio; o navegador pode manter até 16 áudios na memória da
+aba para repetição. Limites: texto de até 3.000 caracteres e 12 requisições por
+minuto por conta e processo, sendo este último limite apenas uma proteção local,
+não uma quota global.
+
+**Custo e ativação:** todas as flags começam desligadas. A voz Dariya é Neural
+padrão e a página oficial de preços informa até 500 mil caracteres gratuitos por
+mês na categoria Neural F0, sujeito às condições da conta e da região. Aria
+Dragon HD pertence à categoria Neural HD, separada da cota F0 padrão; o preço
+exato depende da região/subscrição e precisa ser conferido no Azure antes de
+ativá-la. Não presumimos que Aria HD seja gratuita. Não há chave Azure configurada
+neste trabalho, nenhuma chamada real ao Azure foi feita e nenhum custo foi
+gerado.
+
+As flags são independentes: `LEARN_AZURE_TTS_ENABLED`,
+`LEARN_AZURE_TTS_ARIA_HD_ENABLED` e `LEARN_AZURE_TTS_DARIYA_ENABLED`, além de
+`AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION` e
+`LEARN_AZURE_TTS_ALLOWED_USERNAMES`. A aplicação usa a voz do navegador se o
+serviço remoto estiver desativado ou indisponível. TTS permanece registrado como
+áudio sintético (`validated: false`); não pontua Listening nem substitui os MP3
+públicos, gravações ou critérios de avaliação.
+
+**Validação do commit de código** `9153befb4e1a4d0aa00dcccd6176826f8a3fa911`:
+build do site, testes Python, teclado fonético russo, auditoria mobile/acessibilidade,
+regressão V17 e validação estendida passaram. A homologação integrada do Learn
+reportou 236 testes aprovados e 1 skip opcional. Os testes TTS usam respostas MP3
+simuladas; não fazem chamadas ao Azure.
+
+O preview Vercel `dpl_B2ZRzoqeKCWq8L7aPvMS3TkVbRLx` está READY em
+[URL de preview](https://matheus2t-npvbdvp23-matheus2ts-projects.vercel.app),
+na branch de revisão. A raiz e `/api/health` responderam HTTP 200.
+`/api/learn/auth-config` respondeu 503; portanto login e audição autenticada não
+podem ser verificados neste preview. Não houve escuta humana das vozes nem teste
+com estudantes. Nenhuma chave Azure foi configurada ou chamada real executada.
+
+Fontes oficiais: [REST Text to Speech](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/rest-text-to-speech),
+[lista de vozes e idiomas](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support),
+[vozes HD](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/high-definition-voices)
+e [preços do Azure Speech](https://azure.microsoft.com/en-us/pricing/details/speech/).
