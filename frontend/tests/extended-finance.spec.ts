@@ -32,6 +32,10 @@ test('investment goal keeps the form short and shows one monthly result', async 
   await tool.getByRole('button',{name:'Calcular aporte mensal'}).click();
   await expect(tool.locator('.investment-goal-amount')).toContainText('R$ 321,50');
   await expect(tool.locator('.investment-goal-result')).toContainText('Aporte mensal necessário');
+  const assumptions = tool.locator('details.calculator-disclosure');
+  await expect(assumptions).not.toHaveAttribute('open', '');
+  await assumptions.locator('summary').click();
+  await expect(assumptions).toContainText('aporte no fim do mês');
   expect(submitted).toEqual({target_amount:50000,current_amount:5000,years:10,annual_rate:8.5});
 });
 
@@ -155,8 +159,8 @@ test('housing labels explain entry, equity, initial cash and who actually wins',
   await expect(tool.getByLabel('Por quantos anos comparar?')).toBeVisible();
   await expect(tool.getByLabel('Anos para quitar o financiamento')).toBeVisible();
   await tool.getByRole('button',{name:'Comparar cenários'}).click();
-  await expect(tool.locator('.metric-card').first()).toContainText('Total que você teria se comprasse');
-  await expect(tool.locator('.metric-card').nth(1)).toContainText('Total investido se continuasse alugando');
+  await expect(tool.locator('.metric-card').first()).toContainText('Patrimônio comprando');
+  await expect(tool.locator('.metric-card').nth(1)).toContainText('Patrimônio alugando');
   await tool.getByText('Ver composição dos cenários',{exact:true}).click();
   const explainer = tool.locator('.housing-explainer');
   await expect(explainer).toContainText('Entrada (vira parte do imóvel)');
@@ -184,6 +188,6 @@ test('housing comparison never labels a negative difference as buying advantage'
   await tool.getByLabel('Valorização do imóvel por ano').fill('0');
   await tool.getByLabel('Rendimento dos investimentos por ano').fill('30');
   await tool.getByRole('button',{name:'Comparar cenários'}).click();
-  await expect(tool.locator('.metric-card').nth(2)).toContainText('Alugar termina com mais');
+  await expect(tool.locator('.metric-card').nth(2)).toContainText('Alugar à frente');
   await expect(tool.locator('.metric-card').nth(2).locator('strong')).not.toContainText('-');
 });

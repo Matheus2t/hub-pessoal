@@ -36,3 +36,7 @@ No mesmo PR a ferramenta CDI x Dólar mantém sua fórmula de rendimento e tribu
 ## Refinamento da tabela mensal — 29/11/2026
 
 No commit `bdc3154`, o contêiner rolável do IPCA mês a mês recebeu uma borda externa destacada e cantos arredondados, usando o token visual `--border-highlight`. Cálculos e dados da tabela não mudaram. Publicado pelo PR #227 no commit `452ada37ee5539b56dd5597322e136628eb3da35`; deploy Vercel `dpl_HrUTBTfkB8DXiCK723L381JjVZdR` ficou `READY` e `matheus2t.com.br` respondeu HTTP 200. Builds JS/CSS e typecheck passaram; testes automatizados e revisão visual manual não foram executados/concluídos.
+
+## Textos compactos — 10/12/2026
+
+No preview local da branch `codex/calculators-minimalist-preview`, a introdução repetida foi removida e a explicação do poder de compra foi encurtada. Fórmula, fator acumulado, referência do IBGE e ressalva de que o IPCA mede inflação passada continuam em **Metodologia e fonte**. Nenhum dado ou arredondamento foi alterado. Não publicado.

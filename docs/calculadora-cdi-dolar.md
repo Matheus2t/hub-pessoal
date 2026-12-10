@@ -54,3 +54,7 @@ Publicação e verificação em produção:
 - A conferência publicada também confirmou que o prazo de 60 anos gera 720 meses.
 
 Próximos passos: acompanhar o uso da calculadora e incorporar ajustes com base em casos reais de comparação.
+
+## Resumo compacto — 10/12/2026
+
+No preview local da branch `codex/calculators-minimalist-preview`, a vantagem entre CDI e dólar foi condensada em uma frase; os dois saldos finais, ganhos/perdas e cotação de equilíbrio continuam destacados. A memória de cálculo, impostos e premissas de câmbio ficam em detalhes recolhidos. A fórmula, o limite de 60 anos e as demais opções foram preservados. Não publicado.

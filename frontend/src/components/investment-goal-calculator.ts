@@ -105,11 +105,11 @@ export class InvestmentGoalCalculator extends LightElement {
       ${result ? html`<section class="workspace-panel investment-goal-result" aria-live="polite" aria-busy=${this.loading}>
         <div class="investment-goal-result-heading">
           <span class="investment-goal-result-label">Aporte mensal necessário</span>
-          <span class="result-status">${this.stale ? 'Valores alterados. Calcule novamente.' : 'Simulação concluída'}</span>
+          ${this.stale ? html`<span class="result-status stale">Atualize o cálculo.</span>` : nothing}
         </div>
         <p class="investment-goal-amount">${money(result.monthly_contribution)}<span>/mês</span></p>
         <p class="investment-goal-explanation">${explanation}</p>
-        <p class="investment-goal-assumption">Considera rendimento anual constante e aportes no fim de cada mês, sem impostos ou taxas.</p>
+        <details class="calculator-disclosure investment-goal-assumption"><summary>Premissas</summary><p>Rendimento anual constante, aporte no fim do mês e sem impostos ou taxas.</p></details>
       </section>` : nothing}`;
   }
 }

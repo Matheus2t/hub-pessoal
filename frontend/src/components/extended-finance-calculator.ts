@@ -41,11 +41,11 @@ const configurations: Record<Kind, { title: string; button: string; note: string
     note: 'A comparação considera o mesmo dinheiro inicial para as duas opções. Quem gastar menos por mês com moradia investe a diferença.',
     fields: [
       field('propertyPrice','Preço do imóvel','R$','400.000,00',1e10,false,false,0.01),
-      field('downPercent','Entrada do imóvel','%','20',100,false,false,0,'Porcentagem do preço paga à vista'),
+      field('downPercent','Entrada do imóvel','%','20',100),
       field('rent','Aluguel por mês (hoje)','R$','2.000,00',1e8),
       field('mortgageRate','Juros do financiamento por ano','% a.a.','11',100),
-      field('mortgageYears','Anos para quitar o financiamento','anos','30',50,false,true,1,'Prazo do contrato com o banco'),
-      field('horizonYears','Por quantos anos comparar?','anos','20',50,false,true,1,'Não altera o prazo do financiamento'),
+      field('mortgageYears','Anos para quitar o financiamento','anos','30',50,false,true,1),
+      field('horizonYears','Por quantos anos comparar?','anos','20',50,false,true,1,'Só define o período da comparação'),
       field('closingPercent','Documentação e taxas da compra','% do imóvel','4',20,true,false,0,'ITBI, escritura, registro e despesas iniciais'),
       field('rentGrowth','Aumento do aluguel por ano','% a.a.','4',30,true),
       field('propertyGrowth','Valorização do imóvel por ano','% a.a.','4',30,true),
@@ -244,17 +244,16 @@ export class ExtendedFinanceCalculator extends LightElement {
         { label: 'Meta de patrimônio', amount: out.data.targetAssets },
       ] : [
         { label: 'Patrimônio projetado', amount: out.data.finalAssets },
-        { label: 'Renda mensal estimada em reais de hoje', amount: out.data.projectedMonthlyIncomeToday },
+      { label: 'Renda mensal em valores de hoje', amount: out.data.projectedMonthlyIncomeToday },
         { label: 'Aporte necessário para sua meta', amount: out.data.requiredMonthlyContribution },
       ];
       case 'housing': return [
-        { label: 'Total que você teria se comprasse', amount: out.data.buyWealth, detail: 'Valor do imóvel − dívida + investimentos' },
-        { label: 'Total investido se continuasse alugando', amount: out.data.rentWealth, detail: 'Dinheiro que não foi gasto na compra, aplicado' },
-        { label: Math.abs(out.data.difference) < 0.01 ? 'Resultado da comparação' :
-            out.data.difference > 0 ? 'Comprar termina com mais' : 'Alugar termina com mais',
+        { label: 'Patrimônio comprando', amount: out.data.buyWealth },
+        { label: 'Patrimônio alugando', amount: out.data.rentWealth },
+        { label: Math.abs(out.data.difference) < 0.01 ? 'Empate' :
+            out.data.difference > 0 ? 'Comprar à frente' : 'Alugar à frente',
           amount: Math.abs(out.data.difference),
-          detail: Math.abs(out.data.difference) < 0.01 ? 'Mesmo resultado nas duas opções' :
-            `Diferença após ${out.data.comparisonYears} ${out.data.comparisonYears===1?'ano':'anos'}` },
+          detail: `Diferença após ${out.data.comparisonYears} ${out.data.comparisonYears===1?'ano':'anos'}` },
       ];
       case 'amortization': return this.hasAmortizationExtras(out) ? [
         { label: 'Juros economizados com antecipações', amount: out.data.interestSaved },
@@ -271,18 +270,6 @@ export class ExtendedFinanceCalculator extends LightElement {
         { label: 'Custo total no horizonte', amount: out.data.totalProjectedCost },
       ];
     }
-  }
-  private resultExplanation(): string {
-    const out = this.output;
-    if (!out) return '';
-    if (out.kind === 'retirement') return out.data.mode === 'goal'
-      ? 'O aporte mensal é estimado para alcançar a renda desejada, considerando patrimônio atual e as taxas informadas.'
-      : 'A renda projetada vem do aporte escolhido, do patrimônio atual e das taxas informadas.';
-    if (out.kind === 'housing') return 'A comparação usa o patrimônio líquido ao final do período: imóvel menos dívida mais investimentos, contra os investimentos de quem aluga.';
-    if (out.kind === 'amortization') return this.hasAmortizationExtras(out)
-      ? 'Cada parcela amortiza o saldo. A economia compara os juros do cronograma original com os pagamentos antecipados informados.'
-      : 'A cada parcela, os juros são calculados sobre o saldo e o restante reduz a dívida; não há pagamento antecipado neste cenário.';
-    return 'A estimativa reúne salários, 13º, adicional de férias, encargos e benefícios informados para o regime selecionado.';
   }
   private amortizationExtrasSummary(): string {
     const lump = parseFinanceField(this.values.extraLump ?? '0', 'R$');
@@ -481,12 +468,13 @@ export class ExtendedFinanceCalculator extends LightElement {
                 <option value="simples">Simples Nacional — outros anexos</option>
                 <option value="annex4">Simples Nacional — Anexo IV</option>
               </select></label>
-              <p class="clt-regime-note">${this.regime === 'annex4'
+              <p class="clt-regime-note">Alíquotas iniciais editáveis; encargos variam conforme o regime.</p>
+              <details class="clt-tax-glossary"><summary>Regras e encargos</summary>
+                <p class="clt-regime-note">${this.regime === 'annex4'
                 ? 'No Anexo IV, a CPP fica fora do DAS. O preset usa valores iniciais editáveis; confira o enquadramento da empresa.'
                 : this.regime === 'simples'
                   ? 'Nos demais anexos, a CPP geralmente compõe o DAS. O simulador não calcula o DAS, que depende da receita.'
                   : 'Alíquotas de folha são exemplos editáveis e variam conforme a atividade e o enquadramento.'}</p>
-              <details class="clt-tax-glossary"><summary>Entender os encargos</summary>
                 <dl>
                   <div><dt>CPP / INSS patronal</dt><dd>Contribuição da empresa sobre a folha. Em geral integra o DAS nos demais anexos do Simples; no Anexo IV, é recolhida fora do DAS.</dd></div>
                   <div><dt>RAT/FAP</dt><dd>Encargo ligado aos riscos do trabalho. A taxa efetiva depende da atividade e do FAP da empresa.</dd></div>
@@ -504,7 +492,7 @@ export class ExtendedFinanceCalculator extends LightElement {
             </div>` : nothing}
             ${this.kind === 'amortization' ? html`<label class="extended-select">Sistema de amortização
               <select .value=${this.system} @change=${this.selectSystem}><option value="price">PRICE — parcela aproximadamente fixa</option><option value="sac">SAC — parcela vai diminuindo</option></select>
-            </label><p class="amortization-core-note">A parcela normal já contém amortização do saldo. Os campos recolhidos tratam somente de pagamentos antecipados.</p>` : nothing}
+            </label><p class="amortization-core-note">A parcela normal já amortiza o saldo; os campos extras são antecipações.</p>` : nothing}
             ${this.kind === 'amortization' ? html`<div class="unit-controls single-unit" @unit-change=${this.changeAmortizationPeriod}>
               <unit-select label="Prazo informado em" name="term" .value=${this.amortizationPeriodUnit} .options=${[['months','Meses'],['years','Anos']]}></unit-select>
             </div>` : nothing}
@@ -513,7 +501,7 @@ export class ExtendedFinanceCalculator extends LightElement {
             ).map(f => this.renderField(f))}</div>
             ${config.fields.some(f => f.advanced) ? html`<details class="extended-advanced" ?open=${this.advancedOpen || Object.keys(this.errors).some(k => config.fields.find(f => f.key === k)?.advanced)} @toggle=${(e: Event) => { this.advancedOpen = (e.currentTarget as HTMLDetailsElement).open; }}>
               <summary>${this.kind === 'amortization' ? html`Pagamentos antecipados (opcional)<span>${this.amortizationExtrasSummary()}</span>` : 'Parâmetros avançados'}</summary>
-              ${this.kind === 'amortization' ? html`<p class="amortization-optional-note">Informe apenas valores que pretende pagar além da parcela normal.</p><label class="extended-select amortization-mode">Usar antecipação para
+              ${this.kind === 'amortization' ? html`<p class="amortization-optional-note">Valores adicionais são aplicados após a parcela.</p><label class="extended-select amortization-mode">Usar antecipação para
                 <select .value=${this.mode} @change=${this.selectMode}><option value="term">Reduzir prazo</option><option value="payment">Reduzir parcelas</option></select>
               </label>` : nothing}
               <div class="form-grid finance-extended-fields">${config.fields.filter(f => f.advanced &&
@@ -521,18 +509,16 @@ export class ExtendedFinanceCalculator extends LightElement {
                 !(this.kind==='amortization' && f.key==='extraMonth' && !hasLumpAmortization)
               ).map(f => this.renderField(f))}</div>
             </details>` : nothing}
-            ${this.kind === 'housing' ? html`<p class="housing-input-help"><strong>Prazo do financiamento</strong> é quando você termina de pagar o banco. <strong>Anos da comparação</strong> é só até quando quer analisar as duas opções.</p>` : nothing}
-            <p class="form-note extended-note">${config.note}</p>
+            <details class="calculator-disclosure extended-assumptions"><summary>Premissas</summary><p>${config.note}</p></details>
             <div class="form-bottom"><button type="submit" class="button primary">${config.button}</button></div>
             ${this.error ? html`<p class="message error" role="alert">${this.error}</p>` : nothing}
           </form>
         </section>
-        <section slot="empty" class="workspace-panel calculator-empty" aria-live="polite"><div><h2>Resultados</h2><p>Preencha os campos e simule.</p></div></section>
+      <section slot="empty" class="workspace-panel calculator-empty" aria-live="polite"><div><h2>Resultados</h2><p>Calcule para ver os resultados.</p></div></section>
         <section slot="summary" class="workspace-panel" aria-live="polite">
-          ${this.output ? html`<div class="section-heading result-heading"><h2>Resultados</h2><span class="result-status ${this.stale ? 'stale':''}">${this.stale ? 'Parâmetros alterados. Simule novamente.' : 'Simulação concluída'}</span></div>
+          ${this.output ? html`<div class="section-heading result-heading"><h2>Resultados</h2>${this.stale && this.kind !== 'housing' ? html`<span class="result-status stale">Atualize.</span>` : nothing}</div>
             ${this.kind === 'housing' && this.stale ? html`<p class="housing-stale-warning" role="status">Você mudou os valores. Os resultados abaixo ainda são da simulação anterior. Clique em <strong>Comparar cenários</strong> para atualizá-los.</p>` : nothing}
             <div class="metrics-grid">${this.summary().map((m,i) => html`<article class="metric-card ${i === 0 ? 'accent':''}"><div class="metric-label">${m.label}</div><strong>${m.unit === 'meses' ? `${m.amount} meses` : money(m.amount)}</strong>${m.detail ? html`<p>${m.detail}</p>` : nothing}</article>`)}</div>
-            <p class="result-explanation">${this.resultExplanation()}</p>
             ${this.kind === 'amortization' ? this.details() : html`<details class="extended-result-details">
               <summary>${this.kind === 'retirement' ? 'Ver detalhes da projeção' : this.kind === 'housing' ? 'Ver composição dos cenários' : 'Ver composição do custo'}</summary>
               ${this.details()}

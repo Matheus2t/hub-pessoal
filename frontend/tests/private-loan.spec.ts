@@ -27,8 +27,12 @@ test('empréstimo privado simula taxas mensais do contrato', async ({ page }) =>
   await page.getByRole('button', { name: 'Calcular' }).click();
 
   await expect.poll(() => body).toEqual({ capital: 1000, periods: 3, rates: [2, 3, 4] });
-  await expect(page.getByText('Simulação concluída')).toBeVisible();
+  await expect(page.getByText('Simulação concluída')).toHaveCount(0);
   await expect(page.getByText('R$ 1.092,62').first()).toBeVisible();
+  const assumptions = page.locator('details.calculator-disclosure');
+  await expect(assumptions).not.toHaveAttribute('open', '');
+  await assumptions.locator('summary').click();
+  await expect(assumptions).toContainText('Juros capitalizados mês a mês sobre o saldo anterior');
   const formBox = await page.locator('.private-loan-simulation').boundingBox();
   const resultBox = await page.locator('.private-loan-summary').boundingBox();
   expect(formBox).not.toBeNull();

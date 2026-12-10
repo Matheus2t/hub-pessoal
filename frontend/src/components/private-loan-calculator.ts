@@ -100,30 +100,30 @@ export class PrivateLoanCalculator extends LightElement {
           <form novalidate @submit=${this.calculate} @field-input=${(event: CustomEvent) => this.changed(event.detail.name, event.detail.value)}>
             <div class="form-grid private-loan-fields">
               <form-field name="capital" label="Valor emprestado" unit="R$" .value=${this.values.capital} .disabled=${this.loading}></form-field>
-              <form-field name="periods" label="Prazo do contrato" unit="meses" .value=${this.values.periods} .integer=${true} hint="Informe de 1 a 600 meses." .disabled=${this.loading}></form-field>
+              <form-field name="periods" label="Prazo do contrato" unit="meses" .value=${this.values.periods} .integer=${true} hint="1–600 meses." .disabled=${this.loading}></form-field>
               <div class="form-field private-loan-rates">
                 <label for="private-loan-rates">Taxas mensais do contrato</label>
                 <div class="field-input"><input id="private-loan-rates" name="rates" type="text" inputmode="text" autocomplete="off" .value=${this.values.rates} ?disabled=${this.loading}
                   aria-describedby="private-loan-rates-hint" @input=${(event: Event) => this.changed('rates', (event.target as HTMLInputElement).value)} />
                   <span class="field-suffix">% a.m.</span></div>
-                <p id="private-loan-rates-hint" class="field-hint">Uma taxa se repete no contrato. Para variar, informe uma por mês: 2; 3; 4.</p>
+                <p id="private-loan-rates-hint" class="field-hint">Uma taxa para todo o prazo ou uma por mês, separadas por ponto e vírgula.</p>
               </div>
             </div>
-            <div class="form-bottom"><p class="form-note">Juros calculados sobre o saldo de cada mês. Sem parcelas intermediárias ou multa.</p><button class="button primary" ?disabled=${this.loading}>${this.loading ? 'Calculando…' : 'Calcular'}</button></div>
+            <div class="form-bottom"><button class="button primary" ?disabled=${this.loading}>${this.loading ? 'Calculando…' : 'Calcular'}</button></div>
             ${this.error ? html`<p class="message error" role="alert">${this.error}</p>` : nothing}
           </form>
         </section>
 
-        <section slot="empty" class="workspace-panel calculator-empty" aria-live="polite"><div><h2>Resultado do contrato</h2><p>${this.loading ? 'Calculando…' : 'Informe o valor, o prazo e as taxas mensais.'}</p></div></section>
+        <section slot="empty" class="workspace-panel calculator-empty" aria-live="polite"><div><h2>Resultado do contrato</h2><p>${this.loading ? 'Calculando…' : 'Calcule para ver os resultados.'}</p></div></section>
 
         <section slot="summary" class="workspace-panel private-loan-summary" aria-live="polite" aria-busy=${this.loading}>
-          ${result ? html`<div class="section-heading result-heading"><h2>Resultado do contrato</h2><span class="result-status">${this.stale ? 'Valores alterados. Calcule novamente.' : 'Simulação concluída'}</span></div>
+          ${result ? html`<div class="section-heading result-heading"><h2>Resultado do contrato</h2>${this.stale ? html`<span class="result-status stale">Atualize o cálculo.</span>` : nothing}</div>
             <div class="metrics-grid">
               <metric-card tone="accent" label="Saldo projetado" .value=${result.final_amount}></metric-card>
               <metric-card label="Valor emprestado" .value=${result.capital}></metric-card>
               <metric-card label="Juros do contrato" .value=${result.total_interest}></metric-card>
             </div>
-            <p class="result-explanation">Saldo projetado = valor emprestado + juros de cada mês. Cada taxa mensal incide sobre o saldo atualizado do mês anterior.</p>` : nothing}
+            <details class="calculator-disclosure"><summary>Premissas do contrato</summary><p>Juros capitalizados mês a mês sobre o saldo anterior. Sem parcelas intermediárias ou multa.</p></details>` : nothing}
         </section>
 
         <section slot="table" class="workspace-panel private-loan-table">

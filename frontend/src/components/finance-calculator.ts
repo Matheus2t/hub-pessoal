@@ -109,27 +109,27 @@ export class FinanceCalculator extends LightElement {
           <div class="form-grid finance-fields">
             <form-field name="capital" .label=${simple ? 'Capital inicial' : 'Valor financiado'} unit="R$" .value=${this.values.capital} .disabled=${this.loading}></form-field>
             <form-field name="rate" .label=${this.rateUnit === 'monthly' ? 'Taxa mensal' : 'Taxa anual'} unit="%" .value=${this.values.rate} .disabled=${this.loading}></form-field>
-            <form-field name="periods" label="Prazo" .unit=${this.periodUnit === 'years' ? 'anos' : 'meses'} .hint=${this.periodUnit === 'years' ? 'Frações de ano representam meses (1,5 ano = 18 meses).' : 'Informe um prazo entre 1 e 600 meses.'} .integer=${this.periodUnit === 'months'} .value=${this.values.periods} .disabled=${this.loading}></form-field>
-            ${simple ? html`<form-field name="monthly_withdrawal" label="Retirada mensal (opcional)" unit="R$" hint="Feita ao fim do mês, limitada ao saldo disponível." .value=${this.values.monthly_withdrawal} .disabled=${this.loading}></form-field>` : nothing}
+            <form-field name="periods" label="Prazo" .unit=${this.periodUnit === 'years' ? 'anos' : 'meses'} .hint=${this.periodUnit === 'years' ? 'Até 50 anos; frações são aceitas.' : 'De 1 a 600 meses.'} .integer=${this.periodUnit === 'months'} .value=${this.values.periods} .disabled=${this.loading}></form-field>
+            ${simple ? html`<form-field name="monthly_withdrawal" label="Retirada mensal (opcional)" unit="R$" hint="Fim do mês; limitada ao saldo." .value=${this.values.monthly_withdrawal} .disabled=${this.loading}></form-field>` : nothing}
           </div>
-          <div class="form-bottom"><p class="form-note">${simple ? 'Sem aportes. Retiradas opcionais ao fim do mês.' : 'Primeira parcela após um mês. Sem tarifas, seguros ou IOF.'}</p><button class="button primary" ?disabled=${this.loading}>${this.loading ? 'Calculando…' : 'Calcular'}</button></div>
+          <div class="form-bottom"><button class="button primary" ?disabled=${this.loading}>${this.loading ? 'Calculando…' : 'Calcular'}</button></div>
           ${this.error ? html`<p class="message error" role="alert">${this.error}</p>` : nothing}
         </form>
       </section>
 
-      <section slot="empty" class="workspace-panel calculator-empty" aria-live="polite"><div><h2>Resultados</h2><p>${this.loading?'Calculando…':'Preencha os campos e calcule.'}</p></div></section>
-      <section slot="summary" class="workspace-panel ${simple ? 'investment-summary' : 'loan-summary'}" aria-live="polite" aria-busy=${this.loading}>${result?html`<div class="section-heading result-heading"><h2>Resultados</h2><div class="result-actions"><span class="result-status">${this.stale ? 'Valores alterados. Calcule novamente.' : 'Simulação concluída'}</span>${simple ? html`<button type="button" class="button secondary chart-toggle" aria-controls="simple-evolution-chart" aria-expanded=${this.showChart} @click=${() => this.showChart = !this.showChart}>${this.showChart ? 'Ocultar gráfico' : 'Mostrar gráfico'}</button>` : nothing}</div></div>
+      <section slot="empty" class="workspace-panel calculator-empty" aria-live="polite"><div><h2>Resultados</h2><p>${this.loading?'Calculando…':'Calcule para ver os resultados.'}</p></div></section>
+      <section slot="summary" class="workspace-panel ${simple ? 'investment-summary' : 'loan-summary'}" aria-live="polite" aria-busy=${this.loading}>${result?html`<div class="section-heading result-heading"><h2>Resultados</h2><div class="result-actions">${this.stale ? html`<span class="result-status stale">Atualize a simulação.</span>` : nothing}${simple ? html`<button type="button" class="button secondary chart-toggle" aria-controls="simple-evolution-chart" aria-expanded=${this.showChart} @click=${() => this.showChart = !this.showChart}>${this.showChart ? 'Ocultar gráfico' : 'Mostrar gráfico'}</button>` : nothing}</div></div>
           <div class="metrics-grid">
             <metric-card tone="accent" .label=${simple ? 'Valor final' : 'Total a pagar'} .value=${investment?.final_amount ?? loan?.total_paid}></metric-card>
             <metric-card .label=${simple && Number(investment?.monthly_withdrawal) > 0 ? 'Total retirado' : simple ? 'Capital inicial' : 'Primeira parcela'} .value=${simple && Number(investment?.monthly_withdrawal) > 0 ? investment?.total_withdrawn : investment?.total_invested ?? loan?.first_payment}></metric-card>
             <metric-card .label=${simple ? 'Juros gerados' : 'Juros totais'} .value=${result.total_interest}></metric-card>
           </div>
-          <p class="result-explanation">${simple
-            ? Number(investment?.monthly_withdrawal) > 0
-              ? 'As retiradas ocorrem após os juros do mês; usam primeiro os juros acumulados e depois reduzem o capital. Os juros simples incidem sobre o capital ainda aplicado.'
-              : 'Juros simples são calculados sobre o capital inicial, sem aportes. Uma retirada pode ser informada para cada mês.'
-            : `Total a pagar = soma das parcelas calculadas pelo sistema ${this.kind.toUpperCase()}.`}</p>
           ${investment && Number(investment.withdrawal_shortfall) > 0 ? html`<p class="message" role="status">Ficou faltando, no total, ${money(investment.withdrawal_shortfall)} para atender às retiradas; cada uma foi limitada ao saldo disponível.</p>` : nothing}
+          <details class="calculator-disclosure"><summary>Premissas</summary><p>${simple
+            ? Number(investment?.monthly_withdrawal) > 0
+              ? 'Sem aportes. As retiradas ocorrem após os juros do mês; usam primeiro os juros acumulados e depois reduzem o capital. Os juros simples incidem sobre o capital ainda aplicado.'
+              : 'Juros simples sobre o capital inicial, sem aportes. A retirada mensal é opcional.'
+            : `Soma das parcelas calculadas pelo sistema ${this.kind.toUpperCase()}. Primeira parcela após um mês; sem tarifas, seguros ou IOF.`}</p></details>
 `:nothing}</section>
       <section id="simple-evolution-chart" slot="chart" class="workspace-panel">${investment?html`<evolution-chart .rows=${investment.evolution}></evolution-chart>`:nothing}</section>
       <section slot="table" class="workspace-panel">

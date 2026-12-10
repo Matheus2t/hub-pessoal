@@ -25,31 +25,31 @@ const fieldDefinitions: {
     name: "initial_capital",
     label: "Capital inicial",
     unit: "R$",
-    hint: "Valor inicial do investimento",
+    hint: "",
   },
   {
     name: "monthly_contribution",
     label: "Aporte mensal",
     unit: "R$",
-    hint: "Valor investido todos os meses",
+    hint: "",
   },
   {
     name: "monthly_withdrawal",
     label: "Retirada mensal (opcional)",
     unit: "R$",
-    hint: "Opcional. Retirada ao fim do mês, limitada ao saldo disponível.",
+    hint: "Fim do mês; limitada ao saldo disponível.",
   },
   {
     name: "monthly_rate",
     label: "Taxa de juros mensal",
     unit: "% a.m.",
-    hint: "Rendimento mensal esperado",
+    hint: "",
   },
   {
     name: "months",
     label: "Prazo da simulação",
     unit: "meses",
-    hint: "Informe um período entre 1 e 600 meses",
+    hint: "De 1 a 600 meses.",
   },
 ];
 @customElement("compound-calculator")
@@ -230,7 +230,7 @@ export class CompoundCalculator extends LightElement {
                   .name=${f.name}
                   .label=${f.name === 'monthly_rate' && this.rateUnit === 'annual' ? 'Taxa de juros anual' : f.label}
                   .unit=${f.name === 'monthly_rate' && this.rateUnit === 'annual' ? '% a.a.' : f.name === 'months' && this.periodUnit === 'years' ? 'anos' : f.unit}
-                  .hint=${f.name === 'monthly_rate' && this.rateUnit === 'annual' ? 'Rendimento anual efetivo esperado' : f.name === 'months' && this.periodUnit === 'years' ? 'Use frações se quiser informar menos de um ano (1 ano = 12 meses).' : f.hint}
+                  .hint=${f.name === 'months' && this.periodUnit === 'years' ? 'Até 50 anos; frações são aceitas.' : f.hint}
                   .value=${this.values[f.name]}
                   .error=${this.errors[f.name] || ""}
                   .integer=${f.name === "months" && this.periodUnit === 'months'}
@@ -265,17 +265,11 @@ export class CompoundCalculator extends LightElement {
             : nothing}
         </form>
       </section>
-      <section slot="empty" class="workspace-panel calculator-empty" aria-live="polite"><div><h2>Resultados</h2><p>${this.loading?'Preparando sua simulação…':'Preencha os campos e simule.'}</p></div></section>
+      <section slot="empty" class="workspace-panel calculator-empty" aria-live="polite"><div><h2>Resultados</h2><p>${this.loading?'Calculando…':'Calcule para ver os resultados.'}</p></div></section>
       <section slot="summary" class="workspace-panel interest-summary" aria-live="polite" aria-busy=${this.loading}>
         ${this.result ? html`<div class="section-heading result-heading">
-                <div>
-                  <p class="eyebrow">SEU CENÁRIO</p>
-                  <h2>Resultados</h2>
-                </div>
-                <div class="result-actions"><span class="result-status ${this.stale ? "stale" : ""}"
-                  >${icon(this.stale ? "info" : "check")}${this.stale
-                    ? "Parâmetros alterados. Simule novamente."
-                    : "Simulação concluída"}</span>
+                <h2>Resultados</h2>
+                <div class="result-actions">${this.stale ? html`<span class="result-status stale">${icon("info")}Atualize a simulação.</span>` : nothing}
                   <button type="button" class="button secondary chart-toggle" aria-controls="compound-evolution-chart" aria-expanded=${this.showChart} @click=${() => this.showChart = !this.showChart}>${this.showChart ? 'Ocultar gráfico' : 'Mostrar gráfico'}</button>
                 </div>
               </div>
@@ -301,9 +295,9 @@ export class CompoundCalculator extends LightElement {
                   glyph="layers"
                 ></metric-card>
               </div>
-              <p class="result-explanation">${Number(this.result.monthly_withdrawal) > 0
+              <details class="calculator-disclosure"><summary>Sobre o cálculo</summary><p>${Number(this.result.monthly_withdrawal) > 0
                 ? 'Saldo final = capital + aportes + juros gerados − retiradas. A retirada ocorre ao fim do mês, depois dos juros, e é limitada ao saldo disponível.'
-                : 'Patrimônio final = capital inicial + aportes realizados + juros gerados.'}</p>
+                : 'Patrimônio final = capital inicial + aportes realizados + juros gerados.'}</p></details>
               ${Number(this.result.withdrawal_shortfall) > 0 ? html`<p class="message" role="status">Ficou faltando, no total, ${money(this.result.withdrawal_shortfall)} para atender às retiradas; cada uma foi limitada ao saldo disponível.</p>` : nothing}
 ` : nothing}
       </section>

@@ -188,6 +188,29 @@
   font-size: 13px;
   line-height: 1.6;
 }
+.calculator-disclosure {
+  margin-top: 12px;
+  border-top: 1px solid var(--line-soft);
+  color: var(--secondary);
+}
+.calculator-disclosure > summary {
+  padding: 10px 0;
+  color: var(--secondary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.calculator-disclosure > p {
+  margin: 0 0 10px;
+  color: var(--secondary);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.calculator-disclosure a {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 .metrics-grid {
   display: grid;
   grid-template-columns: 1.3fr 1fr 1fr;

@@ -235,3 +235,17 @@ O controle de “Taxa informada”/“Período em” deixou de usar o `<select>`
 **Estado:** concluída e publicada.
 
 **Próximos passos:** nenhum ajuste pendente no escopo da Meta de investimento. Revisar em separado os testes antigos de Renda Fixa apontados pela regressão mais ampla.
+
+## Revisão minimalista das 12 calculadoras — 10/12/2026
+
+**Pedido confirmado:** reduzir texto e ruído visual nas 12 ferramentas do catálogo, mantendo suas funcionalidades e regras de cálculo. O trabalho foi isolado na branch `codex/calculators-minimalist-preview`, baseada no `origin/main` de 09/12/2026. A solicitação é para avaliação em localhost; não criar PR, integrar à `main` nem publicar.
+
+**Alterações de interface:** mensagens genéricas de “simulação concluída” foram removidas; estados desatualizados continuam visíveis, em mensagens mais curtas. Instruções repetidas nos campos foram cortadas, textos de vazio padronizados e premissas de cálculo movidas para seções recolhidas. A composição detalhada do CLT e das alternativas de moradia, a memória de CDI x Dólar, metodologia e fonte do IPCA, tabelas, gráficos e demais opções continuam acessíveis. O resumo de CDI x Dólar comunica a diferença em uma única frase. Nenhuma fórmula, unidade, arredondamento, validação, valor padrão, chamada de API ou controle funcional foi alterado.
+
+**Arquivos da interface:** componentes das 12 calculadoras em `frontend/src/components/`, estilos em `frontend/styles/_calculator.scss`, `_cdi-dollar.scss` e `_ipca-calculator.scss`; descrição do catálogo em `README.md`. As regressões Playwright atualizadas estão em `frontend/tests/`.
+
+**Validação:** `npm run typecheck`, `npm run build:js`, `npm run build:css` e `git diff --check` passaram. A suíte Playwright selecionada passou em **77/77 testes** no preview local. O teste que espera frontend, assets e API em uma única porta foi excluído porque o ambiente local serve frontend em `localhost:3000` e API em `localhost:8000`. Revisão visual no navegador confirmou o exemplo de R$ 1.000,00, aporte de R$ 100,00, taxa de 1% a.m. por 3 meses: patrimônio final de R$ 1.333,31, total investido de R$ 1.300,00 e juros de R$ 33,31; a fórmula está recolhida e o status genérico não aparece.
+
+**Prévia local:** frontend no worktree isolado em `http://localhost:3000/#/calculadora`, com a API local em `localhost:8000`. A mudança está **não publicada** e não foi integrada à `main`; a branch `codex/calculators-minimalist-preview` serve para revisão do usuário.
+
+**Próximo passo:** revisão do usuário pela prévia local antes de decidir novos ajustes ou publicação.
