@@ -183,10 +183,9 @@ build de produção. A suíte cobre os fluxos normais de cadastro/login, entrada
 demo, armazenamento isolado, plano diário sem identidade de conta, recarga,
 saída e falha segura sem `sessionStorage`. Nenhuma conta real foi criada.
 
-**Estado de publicação:** código em revisão para publicação; a produção ainda
-não recebeu esta mudança. O Preview anterior (`dpl_3nDsgYTtXgNUajhV9eY9xvibXCX8`,
-`READY`, `target:null`) foi criado a partir do commit `2e97ce0` antes de a opção
-demo ser liberada para produção. Checkpoint remoto anterior à mudança:
-`checkpoint/learn-demo-login-before-20261210`, commit
-`d5989f51764012118d868e434503cf1fb7cdba5e`. Antes da publicação, será criada uma
-nova revisão Preview e confirmado o deployment de produção anterior.
+**Estado de publicação nesta revisão:** a branch foi rebaseada sobre `main`
+(`7ac57639b74ffed08657e9d48002a2d3c3f56626`). O checkpoint remoto anterior à
+publicação é `checkpoint/learn-demo-login-before-publish-20261210`, nesse mesmo
+commit. O Preview antigo (`dpl_3nDsgYTtXgNUajhV9eY9xvibXCX8`) antecede a liberação
+da opção demo para produção e não serve como validação desta revisão. A publicação
+e a confirmação do novo deployment ainda estão pendentes.
