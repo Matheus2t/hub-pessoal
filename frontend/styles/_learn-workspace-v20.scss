@@ -278,6 +278,7 @@ learn-home { display:block; min-width:0; width:100%; }
 .learn-page .learn-progression-details { margin-top:18px; }
 .learn-auth-preview { margin:12px 0 16px; padding:12px; border:1px solid var(--line-soft); border-radius:9px; background:var(--panel); }
 .learn-auth-preview p { margin:0 0 10px; color:var(--secondary); font-size:12px; line-height:1.5; }
+.learn-auth-preview__credentials strong { color:var(--text); font-weight:600; }
 .learn-auth-preview__button { min-height:42px; width:100%; border:1px solid var(--line-soft); border-radius:8px; background:var(--panel); color:var(--text); font:inherit; font-size:13px; cursor:pointer; }
 .learn-page .learn-progression-bridges { margin:24px 0 0; border-radius:11px; }
 .learn-page .learn-progression-caveat { margin-top:auto!important; font-size:11px!important; }

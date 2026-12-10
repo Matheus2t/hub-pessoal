@@ -104,6 +104,26 @@ test('branch preview offers an isolated demonstration without creating an accoun
   await expect(page.locator('.learn-privacy')).toContainText('somente neste navegador de preview');
   await expect(page.locator('.learn-progression-stage')).toHaveCount(15);
 });
+
+test('branch preview accepts the default demo credentials without calling Supabase', async ({ page }) => {
+  await page.route('**/api/learn/auth-config', route => route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ detail: 'Login do Learn indisponível neste ambiente.' }) }));
+  let supabaseRequests=0;
+  await page.route('https://kadkcuumcahnqrvalloz.supabase.co/**', route => {supabaseRequests++;return route.abort()});
+  await page.goto('/?learn-preview=progression-v12#/learn/en/progression');
+  await expect(page.getByLabel('Username')).toHaveValue('matheus');
+  await expect(page.getByLabel('Senha')).toHaveValue('matheus');
+  await expect(page.getByRole('button',{name:'Entrar'})).toBeEnabled();
+  await page.getByLabel('Senha').fill('senha-incorreta');
+  await page.getByRole('button',{name:'Entrar'}).click();
+  await expect(page.locator('.learn-auth-error')).toContainText('Use o acesso de demonstração');
+  expect(supabaseRequests).toBe(0);
+  await page.getByLabel('Senha').fill('matheus');
+  await page.getByRole('button',{name:'Entrar'}).click();
+  await expect(page.getByRole('heading',{name:'Progressão de estudo'})).toBeVisible();
+  await expect(page.locator('.learn-account')).toContainText('Prévia A1–B1');
+  expect(supabaseRequests).toBe(0);
+});
+
 test('direct V12 route without the local preview flag shows only the blocked state', async ({ page }) => {
   await page.goto('/#/learn/en/progression');
   await expect(page.getByRole('heading', { name: 'Prévia indisponível' })).toBeVisible();
