@@ -20,6 +20,9 @@ certificado. Não houve revisão linguística humana nem teste com estudantes.
 Detalhes, achados EN/RU, limites e checklist da próxima fase:
 [learn-foundation-review-2026-12-10.md](learn-foundation-review-2026-12-10.md).
 
+PR #321 permanece em rascunho. Preview Vercel READY para o commit 94804d4 (target:null), deployment dpl_2mLKdryjJ45dERPQoPK59XXCd7C8. A raiz e os assets do Learn responderam HTTP 200. Nenhum merge ou deploy de produção ocorreu.
+
+
 
 ## Listening EN/RU A1–B1 publicado (04/12/2026)
 
