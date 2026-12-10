@@ -57,9 +57,11 @@ A distribuição é a **mesma em Inglês e Russo**, total **474** exercícios. E
 
 ### Mapeamento das 30 etapas
 
-`docs/learn-progressao-a1-b1-v10.json` contém **15 unidades por idioma**, na ordem atual das lições; cada unidade identifica a lição existente, perguntas gramaticais, leitura de apoio no mesmo nível, perguntas de leitura, objetivo comunicativo, pré-requisito e exemplo de verificação da saída.
+`docs/learn-progressao-a1-b1-v10.json` contém **15 unidades por idioma**, na ordem atual das lições; cada unidade identifica a lição existente, perguntas gramaticais, leitura de apoio no mesmo nível, perguntas de leitura, objetivo comunicativo, pré-requisito, resposta-modelo bilíngue e exemplo de verificação da saída.
 
 **Limite:** a leitura foi associada por nível e ordem, não por correspondência temática comprovada. O Codex não deve tratar esse pareamento como relação pedagógica definitiva sem revisão; são pistas para planejar interface/trilha, não alterações automáticas de rotas.
+
+Cada unidade também traz workedExample, uma resposta de referência no idioma estudado e sua tradução em português. É um modelo para comparação, não gabarito único: não é pontuado nem registrado, e outras respostas podem estar corretas.
 
 ### Exercícios-ponte originais
 

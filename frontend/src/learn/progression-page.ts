@@ -31,7 +31,8 @@ export class LearnProgression extends LightElement {
       const manifest = await response.json() as ProgressionManifest;
       if (manifest.schemaVersion !== 1 || manifest.publicRelease !== false || manifest.cefrCertified !== false || manifest.languageTracks?.en?.stages.length !== 15 || manifest.languageTracks?.ru?.stages.length !== 15) throw new Error('Contrato inválido.');
       const completeSelfChecks = (['en', 'ru'] as const).every(language => manifest.languageTracks[language].stages.every(stage => Array.isArray(stage.selfCheckPt) && stage.selfCheckPt.length >= 2 && stage.selfCheckPt.every(line => typeof line === 'string' && line.trim().length > 0)));
-      if (!completeSelfChecks) throw new Error('Critérios de auto-revisão inválidos.');
+      const completeWorkedExamples = (['en','ru'] as const).every(language => manifest.languageTracks[language].stages.every(stage => !!stage.workedExample && typeof stage.workedExample.text === 'string' && !!stage.workedExample.text.trim() && typeof stage.workedExample.translationPt === 'string' && !!stage.workedExample.translationPt.trim()));
+      if (!completeSelfChecks || !completeWorkedExamples) throw new Error('Conteúdo das tarefas incompleto.');
       if (generation === this.generation && this.isConnected) this.manifest = manifest;
     } catch {
       if (generation === this.generation && this.isConnected) this.loadError = true;
@@ -84,6 +85,12 @@ export class LearnProgression extends LightElement {
             <div class="learn-progression-practice__top"><span>TAREFA SUGERIDA</span><span>5–10 min · estimativa</span></div>
             <h4>Desafio da etapa</h4>
             <p>${stage.checkpointDraft}</p>
+            <details class="learn-progression-example">
+              <summary>Ver um exemplo possível</summary>
+              <p lang=${this.language}>${stage.workedExample.text}</p>
+              <p class="learn-progression-example__translation" lang="pt-BR">${stage.workedExample.translationPt}</p>
+              <p class="learn-progression-example__note">É uma possibilidade para comparar; outras respostas também podem estar corretas.</p>
+            </details>
             <details class="learn-progression-self-check">
               <summary>Critérios para conferir sua resposta</summary>
               <ul>${stage.selfCheckPt.map(item => html`<li>${item}</li>`)}</ul>

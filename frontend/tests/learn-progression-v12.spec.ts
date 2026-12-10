@@ -34,7 +34,7 @@ test('V12 declares 30 ordered stages and keeps all 474 catalog exercises untouch
     expect(stages).toHaveLength(15);
     expect(stages.map(stage => stage.sequence)).toEqual(Array.from({ length: 15 }, (_, i) => i + 1));
     expect(['A1', 'A2', 'B1'].map(level => stages.filter(stage => stage.level === level).length)).toEqual([4, 6, 5]);
-    expect(stages.every(stage => stage.checkpointDraft.trim().length > 0 && stage.canDoTarget.trim().length > 0 && stage.selfCheckPt.length >= 2 && stage.selfCheckPt.every(item => item.trim().length > 0))).toBe(true);
+    expect(stages.every(stage => stage.checkpointDraft.trim().length > 0 && stage.canDoTarget.trim().length > 0 && stage.workedExample.text.trim().length > 0 && stage.workedExample.translationPt.trim().length > 0 && stage.selfCheckPt.length >= 2 && stage.selfCheckPt.every(item => item.trim().length > 0))).toBe(true);
     expect(new Set((language === 'en' ? en : ru).exercises.map(exercise => exercise.id)).size).toBe(237);
   }
   expect(en.exercises.length + ru.exercises.length).toBe(474);
@@ -70,6 +70,7 @@ test('local route displays the guided progression and keeps bridge activities un
       await expect(page.getByRole('heading', { name: 'Progressão de estudo' })).toBeVisible();
       await expect(page.locator('.learn-progression-stage')).toHaveCount(15);
       await expect(page.locator('.learn-progression-practice')).toHaveCount(15);
+      await expect(page.locator('.learn-progression-example')).toHaveCount(15);
       await expect(page.locator('.learn-progression-practice').first()).toContainText('5–10 min');
       await expect(page.getByText('Atividades-ponte V11 disponíveis para prática')).toBeVisible();
   await expect(page.getByRole('link',{name:'Abrir atividades-ponte'})).toHaveAttribute('href', /#\/learn\/(en|ru)\/bridges/);
@@ -86,8 +87,23 @@ test('Russian stage data remains isolated in the interface', async ({ page }) =>
   await expect(page.locator('.learn-progression-practice').first()).toContainText('Copie cinco palavras apresentadas na etapa');
   await expect(page.getByRole('heading', { name: 'Грамматика', exact: true })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Cirílico e leitura' })).toBeVisible();
+  const example = page.locator('.learn-progression-example').first();
+  await example.locator('summary').click();
+  await expect(example.locator('[lang="ru"]')).toContainText('дом · ёлка');
+  await expect(example.locator('[lang="pt-BR"]')).toContainText('casa · árvore de Natal');
 });
 
+test('branch preview offers an isolated demonstration without creating an account', async ({ page }) => {
+  await page.route('**/api/learn/auth-config', route => route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ detail: 'Login do Learn indisponível neste ambiente.' }) }));
+  await page.goto('/?learn-preview=progression-v12#/learn/en/progression');
+  await expect(page.getByRole('heading', { name: 'Entrar' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Abrir demonstração A1–B1' })).toBeVisible();
+  await page.getByRole('button', { name: 'Abrir demonstração A1–B1' }).click();
+  await expect(page.getByRole('heading', { name: 'Progressão de estudo' })).toBeVisible();
+  await expect(page.locator('.learn-account')).toContainText('Prévia A1–B1');
+  await expect(page.locator('.learn-privacy')).toContainText('somente neste navegador de preview');
+  await expect(page.locator('.learn-progression-stage')).toHaveCount(15);
+});
 test('direct V12 route without the local preview flag shows only the blocked state', async ({ page }) => {
   await page.goto('/#/learn/en/progression');
   await expect(page.getByRole('heading', { name: 'Prévia indisponível' })).toBeVisible();
@@ -123,6 +139,11 @@ test('suggested communicative task is visible and does not get counted as questi
   const card = page.locator('.learn-progression-stage').first();
   await expect(card.locator('.learn-progression-practice')).toContainText('Escreva uma apresentação de três frases');
   await expect(card.locator('.learn-progression-practice')).toContainText('A auto-revisão não tem nota e não altera o progresso registrado.');
+  const example = card.locator('.learn-progression-example');
+  await example.locator('summary').click();
+  await expect(example.locator('[lang="en"]')).toContainText('Hello, I am Ana.');
+  await expect(example.locator('[lang="pt-BR"]')).toContainText('Oi, sou Ana.');
+  await expect(example).toContainText('outras respostas também podem estar corretas');
   const selfCheck = card.locator('.learn-progression-self-check');
   await selfCheck.locator('summary').click();
   await expect(selfCheck.locator('li')).toHaveCount(2);

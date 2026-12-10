@@ -23,6 +23,7 @@ for (const language of ['en', 'ru']) {
       existingObjective: unit.existingObjective,
       canDoTarget: unit.canDoTarget,
       checkpointDraft: unit.checkpointDraft,
+      workedExample: unit.workedExample,
       selfCheckPt: unit.selfCheckPt,
       prerequisiteNodeIds: unit.prerequisiteNodeIds,
       pairedReadingId: unit.pairedReadingId,

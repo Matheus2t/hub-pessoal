@@ -2,6 +2,12 @@
 
 # 2T Learn — Preparação técnica para o Codex (handoff, não é um prompt)
 
+## Última continuação da revisão A1–B1 (10/12/2026)
+
+Branch codex/learn-foundation-20261210. A V12 inclui resposta-modelo bilíngue em cada uma das 30 etapas e um botão de demonstração restrito à prévia/localhost para inspecionar a trilha quando o endpoint de login está indisponível. A demonstração não cria conta nem sincroniza progresso. Typecheck, validadores de progressão/currículo, Playwright V12 (10/10), regressão de login (5/5), build Preview e auditoria do build público passaram. A implantação e URL atualizadas ainda serão registradas após push. Nenhuma alteração em main ou produção.
+
+Checkpoint anterior ao incremento: checkpoint/learn-worked-examples-before-20261210 (58019aed0b8b7dca5e3c8650be9d6b76dbd9ebac). Ver limitações linguísticas e o histórico detalhado em learn-foundation-review-2026-12-10.md.
+
 ## Revisão da fundação A1–B1 em branch (10/12/2026)
 
 Branch codex/learn-foundation-20261210, rebaseada sobre main d5989f5; checkpoint anterior

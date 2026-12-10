@@ -75,7 +75,11 @@
           "selfCheckPt": [
             "Inclua nome, origem e estado atual em três frases curtas.",
             "Confira se am/is/are corresponde a cada sujeito."
-          ]
+          ],
+          "workedExample": {
+            "text": "Hello, I am Ana. I am from Brazil. I am fine today.",
+            "translationPt": "Oi, sou Ana. Sou do Brasil. Estou bem hoje."
+          }
         },
         {
           "nodeId": "en-path-02",
@@ -105,7 +109,11 @@
           "selfCheckPt": [
             "Apresente duas pessoas e um objeto antes de retomá-los.",
             "Confira se he, she, it ou they aponta para o referente certo."
-          ]
+          ],
+          "workedExample": {
+            "text": "This is Ana. She is my sister. This is Leo. He is my friend. They are at home. This is my phone. It is new.",
+            "translationPt": "Esta é Ana. Ela é minha irmã. Este é Leo. Ele é meu amigo. Eles estão em casa. Este é meu telefone. Ele é novo."
+          }
         },
         {
           "nodeId": "en-path-03",
@@ -135,7 +143,11 @@
           "selfCheckPt": [
             "Apresente o objeto com a/an conforme o som inicial da palavra.",
             "Use the ao mencionar de novo o mesmo objeto."
-          ]
+          ],
+          "workedExample": {
+            "text": "I have an apple. The apple is red.",
+            "translationPt": "Tenho uma maçã. A maçã é vermelha."
+          }
         },
         {
           "nodeId": "en-path-04",
@@ -165,7 +177,11 @@
           "selfCheckPt": [
             "Separe sua rotina da rotina da outra pessoa.",
             "Confira o -s do verbo na frase sobre he/she/it."
-          ]
+          ],
+          "workedExample": {
+            "text": "I drink coffee in the morning. My sister drinks tea.",
+            "translationPt": "Eu tomo café de manhã. Minha irmã toma chá."
+          }
         },
         {
           "nodeId": "en-path-05",
@@ -195,7 +211,11 @@
           "selfCheckPt": [
             "Faça duas perguntas com do/does e verbo na forma base.",
             "Confira se cada resposta combina com a pergunta e se a negativa está clara."
-          ]
+          ],
+          "workedExample": {
+            "text": "Do you study on Mondays? Yes, I do. Does Leo study on Sundays? No, he doesn't. He studies on Saturdays.",
+            "translationPt": "Você estuda às segundas? Sim. Leo estuda aos domingos? Não. Ele estuda aos sábados."
+          }
         },
         {
           "nodeId": "en-path-06",
@@ -225,7 +245,11 @@
           "selfCheckPt": [
             "Deixe claro quem possui cada um dos três objetos.",
             "Confira se cada forma possessiva combina com a pessoa e a construção escolhida."
-          ]
+          ],
+          "workedExample": {
+            "text": "Mom, this is my cup. This is your bag. These are our keys.",
+            "translationPt": "Mãe, esta é minha xícara. Esta é sua bolsa. Estas são nossas chaves."
+          }
         },
         {
           "nodeId": "en-path-07",
@@ -255,7 +279,11 @@
           "selfCheckPt": [
             "Inclua lugar, dia e horário com as preposições praticadas na lição.",
             "Confira se a outra pessoa entende o encontro ou a mudança proposta."
-          ]
+          ],
+          "workedExample": {
+            "text": "Can we meet at the coffee shop on Friday at six? Six works for me. Could we meet at seven instead? Sure, at the same place.",
+            "translationPt": "Podemos nos encontrar na cafeteria na sexta-feira às seis? Seis horas está bom para mim. Podemos nos encontrar às sete? Claro, no mesmo lugar."
+          }
         },
         {
           "nodeId": "en-path-08",
@@ -285,7 +313,11 @@
           "selfCheckPt": [
             "Use there is para um item e there are para mais de um.",
             "Confira se as quantidades descrevem o cômodo escolhido."
-          ]
+          ],
+          "workedExample": {
+            "text": "There is one table and there are four chairs in the room.",
+            "translationPt": "Há uma mesa e quatro cadeiras no cômodo."
+          }
         },
         {
           "nodeId": "en-path-09",
@@ -315,7 +347,11 @@
           "selfCheckPt": [
             "Use presente simples para a rotina e present continuous para agora.",
             "Confira os marcadores de tempo e be + verbo em -ing na ação atual."
-          ]
+          ],
+          "workedExample": {
+            "text": "I walk to work every day. I am taking the bus now.",
+            "translationPt": "Vou a pé para o trabalho todos os dias. Agora estou pegando o ônibus."
+          }
         },
         {
           "nodeId": "en-path-10",
@@ -345,7 +381,11 @@
           "selfCheckPt": [
             "Relate uma ação encerrada usando um verbo irregular estudado.",
             "Depois de did not, confira se o verbo voltou à forma base."
-          ]
+          ],
+          "workedExample": {
+            "text": "Yesterday, I went to the library. I borrowed a book. I did not cook dinner.",
+            "translationPt": "Ontem, fui à biblioteca. Peguei um livro emprestado. Não preparei o jantar."
+          }
         },
         {
           "nodeId": "en-path-11",
@@ -375,7 +415,11 @@
           "selfCheckPt": [
             "Conte uma experiência sem data com present perfect.",
             "Conte o evento datado com past simple e mantenha os marcadores de tempo coerentes."
-          ]
+          ],
+          "workedExample": {
+            "text": "I have visited Rio twice. I visited Recife in 2024.",
+            "translationPt": "Já visitei o Rio duas vezes. Visitei Recife em 2024."
+          }
         },
         {
           "nodeId": "en-path-12",
@@ -405,7 +449,11 @@
           "selfCheckPt": [
             "Na condição plausível, use if + presente simples.",
             "No resultado esperado, use will + forma base do verbo."
-          ]
+          ],
+          "workedExample": {
+            "text": "If the weather is good on Saturday, we will walk in the park.",
+            "translationPt": "Se o tempo estiver bom no sábado, caminharemos no parque."
+          }
         },
         {
           "nodeId": "en-path-13",
@@ -435,7 +483,11 @@
           "selfCheckPt": [
             "Destaque primeiro o resultado ou serviço alterado.",
             "Confira be + particípio passado; informe o agente só quando ajudar."
-          ]
+          ],
+          "workedExample": {
+            "text": "The library was renovated last month. The team added a study room.",
+            "translationPt": "A biblioteca foi reformada no mês passado. A equipe acrescentou uma sala de estudos."
+          }
         },
         {
           "nodeId": "en-path-14",
@@ -465,7 +517,11 @@
           "selfCheckPt": [
             "Use who para acrescentar informação sobre uma pessoa.",
             "Use which ou that para ligar uma informação ao objeto ou lugar citado."
-          ]
+          ],
+          "workedExample": {
+            "text": "I recommend Ana, who explains things clearly. This is the dictionary that helps me study.",
+            "translationPt": "Recomendo Ana, que explica as coisas com clareza. Este é o dicionário que me ajuda a estudar."
+          }
         },
         {
           "nodeId": "en-path-15",
@@ -495,7 +551,11 @@
           "selfCheckPt": [
             "Mostre a ação que já estava acontecendo com was/were + -ing.",
             "Use past simple para a interrupção e deixe clara a ordem dos fatos."
-          ]
+          ],
+          "workedExample": {
+            "text": "I was walking home when it started to rain. I was carrying my books. I called a friend for help.",
+            "translationPt": "Eu estava voltando para casa a pé quando começou a chover. Eu estava carregando meus livros. Liguei para um amigo pedindo ajuda."
+          }
         }
       ],
       "identifiedGaps": [
@@ -583,7 +643,11 @@
           "selfCheckPt": [
             "Copie cinco palavras que aparecem no material desta etapa.",
             "Mantenha ё onde aparece e compare sua forma visual com е; não precisa traduzir a leitura."
-          ]
+          ],
+          "workedExample": {
+            "text": "дом · ёлка · Лена · чай · книги",
+            "translationPt": "casa · árvore de Natal · Lena · chá · livros"
+          }
         },
         {
           "nodeId": "ru-path-02",
@@ -613,7 +677,11 @@
           "selfCheckPt": [
             "Escreva três frases nominais simples sobre você e inclua os pronomes estudados.",
             "No presente, confira a regra ensinada para a omissão de быть."
-          ]
+          ],
+          "workedExample": {
+            "text": "Я Анна. Я дома. Я здесь.",
+            "translationPt": "Sou Ana. Estou em casa. Estou aqui."
+          }
         },
         {
           "nodeId": "ru-path-03",
@@ -643,7 +711,11 @@
           "selfCheckPt": [
             "Classifique substantivos familiares do material, incluindo um terminado em ь.",
             "Confira o gênero de cada palavra no exemplo ou na lição; ь sozinho não determina o gênero."
-          ]
+          ],
+          "workedExample": {
+            "text": "Мужской: стол, папа. Женский: дверь, кровать. Средний: имя.",
+            "translationPt": "Masculino: mesa, pai. Feminino: porta, cama. Neutro: nome."
+          }
         },
         {
           "nodeId": "ru-path-04",
@@ -673,7 +745,11 @@
           "selfCheckPt": [
             "Escolha três substantivos familiares apresentados nesta etapa.",
             "Compare cada plural com os padrões ensinados; não suponha que todos sigam uma única terminação."
-          ]
+          ],
+          "workedExample": {
+            "text": "стол — столы; книга — книги; окно — окна.",
+            "translationPt": "mesa — mesas; livro — livros; janela — janelas."
+          }
         },
         {
           "nodeId": "ru-path-05",
@@ -703,7 +779,11 @@
           "selfCheckPt": [
             "Faça etiquetas com substantivos no nominativo e os possessivos da etapa.",
             "Confira a concordância do possessivo com o gênero e o número do substantivo."
-          ]
+          ],
+          "workedExample": {
+            "text": "мой стол; моя книга; моё окно; мои книги.",
+            "translationPt": "minha mesa; meu livro; minha janela; meus livros."
+          }
         },
         {
           "nodeId": "ru-path-06",
@@ -733,7 +813,11 @@
           "selfCheckPt": [
             "Use sujeitos diferentes nas três frases sobre estudar ou ler.",
             "Confira se a forma do verbo no presente corresponde a cada sujeito."
-          ]
+          ],
+          "workedExample": {
+            "text": "Я читаю книгу. Ты читаешь дома. Они читают.",
+            "translationPt": "Eu leio um livro. Você lê em casa. Eles leem."
+          }
         },
         {
           "nodeId": "ru-path-07",
@@ -763,7 +847,11 @@
           "selfCheckPt": [
             "Em uma resposta, negue uma ação com не antes do verbo.",
             "Na outra, use нет como resposta; não precisa demonstrar o genitivo nesta etapa."
-          ]
+          ],
+          "workedExample": {
+            "text": "Ты читаешь? — Нет, я не читаю. Вы дома? — Нет.",
+            "translationPt": "Você lê? — Não, eu não leio. Você está em casa? — Não."
+          }
         },
         {
           "nodeId": "ru-path-08",
@@ -793,7 +881,11 @@
           "selfCheckPt": [
             "Faça perguntas com кто, где e когда, uma para cada informação.",
             "Responda cada uma de forma breve e diretamente ligada ao que foi perguntado."
-          ]
+          ],
+          "workedExample": {
+            "text": "Кто это? — Это Анна. Где книга? — Дома. Когда урок? — Сегодня.",
+            "translationPt": "Quem é? — É a Ana. Onde está o livro? — Em casa. Quando é a aula? — Hoje."
+          }
         },
         {
           "nodeId": "ru-path-09",
@@ -823,7 +915,11 @@
           "selfCheckPt": [
             "Monte frases simples usando книгу e машину como objetos diretos.",
             "Confira as formas de acusativo ensinadas sem acrescentar construções ainda não estudadas."
-          ]
+          ],
+          "workedExample": {
+            "text": "Мама читает книгу. Я вижу машину.",
+            "translationPt": "Mamãe lê um livro. Eu vejo um carro."
+          }
         },
         {
           "nodeId": "ru-path-10",
@@ -853,7 +949,11 @@
           "selfCheckPt": [
             "Use один/одна, две e пять com substantivos dos exemplos da etapa.",
             "Confira cada combinação na lição; a tarefa não pede que generalize para todo substantivo."
-          ]
+          ],
+          "workedExample": {
+            "text": "один стол; одна книга; две книги; пять столов.",
+            "translationPt": "uma mesa; um livro; dois livros; cinco mesas."
+          }
         },
         {
           "nodeId": "ru-path-11",
@@ -883,7 +983,11 @@
           "selfCheckPt": [
             "Use um par aspectual ensinado para mostrar processo e resultado.",
             "Confira se o contexto deixa claro qual ação está em curso e qual chegou ao resultado."
-          ]
+          ],
+          "workedExample": {
+            "text": "Я читал книгу весь вечер. Я прочитал книгу. Она каждый день пишет письма.",
+            "translationPt": "Passei a noite lendo um livro. Terminei de ler o livro. Ela escreve cartas todos os dias."
+          }
         },
         {
           "nodeId": "ru-path-12",
@@ -913,7 +1017,11 @@
           "selfCheckPt": [
             "Diga o que não existe ou não possui usando нет com o genitivo praticado.",
             "Indique a quem pertence um objeto com uma forma de genitivo estudada."
-          ]
+          ],
+          "workedExample": {
+            "text": "У меня нет времени. Это книга моего брата.",
+            "translationPt": "Eu não tenho tempo. Este é o livro do meu irmão."
+          }
         },
         {
           "nodeId": "ru-path-13",
@@ -943,7 +1051,11 @@
           "selfCheckPt": [
             "Use мне para expressar a sensação ou necessidade praticada.",
             "Indique o destinatário de algo com o dativo e confira a forma nos exemplos da lição."
-          ]
+          ],
+          "workedExample": {
+            "text": "Мне холодно. Я звоню другу.",
+            "translationPt": "Estou com frio. Telefono para um amigo."
+          }
         },
         {
           "nodeId": "ru-path-14",
@@ -973,7 +1085,11 @@
           "selfCheckPt": [
             "Use с + instrumental para dizer com quem alguém está.",
             "Use работать + instrumental para uma profissão, conforme os modelos da etapa."
-          ]
+          ],
+          "workedExample": {
+            "text": "Она работает врачом. Я говорю с другом.",
+            "translationPt": "Ela trabalha como médica. Converso com um amigo."
+          }
         },
         {
           "nodeId": "ru-path-15",
@@ -1003,7 +1119,11 @@
           "selfCheckPt": [
             "Separe o deslocamento a pé do deslocamento por transporte.",
             "Confira se as formas escolhidas distinguem uma ida atual de um trajeto habitual, conforme os exemplos estudados."
-          ]
+          ],
+          "workedExample": {
+            "text": "Сейчас я иду домой. Обычно я хожу пешком. Сейчас брат едет на такси. Обычно он ездит на такси.",
+            "translationPt": "Agora estou indo para casa a pé. Costumo caminhar. Agora meu irmão está indo de táxi. Ele costuma andar de táxi."
+          }
         }
       ],
       "identifiedGaps": [

@@ -256,6 +256,11 @@ learn-home { display:block; min-width:0; width:100%; }
 .learn-page .learn-progression-practice__top > span:last-child { color:var(--muted); font-size:11px; }
 .learn-page .learn-progression-practice h4 { margin:12px 0 5px; font-size:14px; font-weight:600; }
 .learn-page .learn-progression-practice > p { margin:0; font-size:13px; line-height:1.55; }
+.learn-page .learn-progression-example { margin-top:10px; }
+.learn-page .learn-progression-example summary { width:fit-content; color:var(--secondary); font-size:12px; cursor:pointer; }
+.learn-page .learn-progression-example p { margin:7px 0 0; font-size:13px; line-height:1.55; }
+.learn-page .learn-progression-example__translation { color:var(--secondary); }
+.learn-page .learn-progression-example .learn-progression-example__note { color:var(--muted); font-size:11px; }
 .learn-page .learn-progression-self-check { margin-top:10px; }
 .learn-page .learn-progression-self-check summary { width:fit-content; color:var(--secondary); font-size:12px; cursor:pointer; }
 .learn-page .learn-progression-self-check ul { margin:8px 0 0; padding-left:19px; color:var(--secondary); font-size:12px; line-height:1.55; }
@@ -271,6 +276,9 @@ learn-home { display:block; min-width:0; width:100%; }
 .learn-page .learn-progression-actions > a { padding:7px 3px; font-size:12px; line-height:1.4; align-self:center; text-align:center; }
 .learn-page .learn-progression-contents { margin-top:14px; padding-top:14px; }
 .learn-page .learn-progression-details { margin-top:18px; }
+.learn-auth-preview { margin:12px 0 16px; padding:12px; border:1px solid var(--line-soft); border-radius:9px; background:var(--panel); }
+.learn-auth-preview p { margin:0 0 10px; color:var(--secondary); font-size:12px; line-height:1.5; }
+.learn-auth-preview__button { min-height:42px; width:100%; border:1px solid var(--line-soft); border-radius:8px; background:var(--panel); color:var(--text); font:inherit; font-size:13px; cursor:pointer; }
 .learn-page .learn-progression-bridges { margin:24px 0 0; border-radius:11px; }
 .learn-page .learn-progression-caveat { margin-top:auto!important; font-size:11px!important; }
 

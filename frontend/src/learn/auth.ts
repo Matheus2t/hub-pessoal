@@ -19,6 +19,8 @@ export class LearnAuth extends LightElement {
   @state() private busy=false;
   @property() externalError='';
   @property() onRetry?:()=>void;
+  @property({type:Boolean}) canUsePreview=false;
+  @property({attribute:false}) onPreview?:()=>void;
   onSuccess?: (user:LearnUser)=>void;
 
   private async submit(event:Event){
@@ -48,6 +50,7 @@ export class LearnAuth extends LightElement {
         <h1 id="learn-auth-title">${registering?'Criar conta':'Entrar'}</h1>
         ${this.externalError?html`<div class="learn-auth-feedback" role="alert"><p>${this.externalError}</p><button class="learn-auth-retry" type="button" ?disabled=${this.busy} @click=${()=>this.onRetry?.()}>Tentar novamente</button></div>`:nothing}
         ${this.error?html`<p class="learn-auth-error" role="alert">${this.error}</p>`:nothing}
+        ${this.canUsePreview&&this.externalError?html`<div class="learn-auth-preview"><p>Esta demonstração usa dados locais do preview; nenhuma conta é criada.</p><button class="learn-auth-preview__button" type="button" @click=${()=>this.onPreview?.()}>Abrir demonstração A1–B1</button></div>`:nothing}
         <form @submit=${this.submit}>
           <label for="learn-auth-username">Username
             <input id="learn-auth-username" name="username" autocomplete="username" minlength="3" maxlength="32" required aria-describedby=${registering?'learn-auth-username-hint':nothing} .value=${this.username} @input=${(e:Event)=>this.username=(e.target as HTMLInputElement).value}>

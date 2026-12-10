@@ -105,3 +105,14 @@ frontend/src/learn/assessment.ts, home.ts, path-page.ts, session.ts, frontend/st
 - npx playwright test frontend/tests/learn-progression-v12.spec.ts: 9/9; conferiu os critérios em EN/RU, expansão por teclado, responsividade e contagem de progresso inalterada.
 - Checkpoint anterior ao código deste incremento: branch checkpoint/learn-selfcheck-before-20261210, no commit 167e9c3e30c8002794a62815e709fc21da8450b8.
 - O commit de código e a nova implantação Preview ainda serão registrados após push; nenhuma publicação em produção foi feita.
+
+
+## Continuação — respostas-modelo e acesso de demonstração (10/12/2026)
+
+- As 30 etapas da V12 agora mostram, quando solicitado, uma resposta-modelo no idioma de estudo e a tradução em português: 15 EN e 15 RU. A nota explica que é uma possibilidade, não um gabarito único. Os modelos não pontuam nem criam progresso por si só. O catálogo de 474 exercícios e seus IDs permaneceram iguais.
+- Para inspecionar a trilha na prévia mesmo quando o serviço de login retorna 503, a tela oferece “Abrir demonstração A1–B1” somente com a flag da V12 em localhost ou no host Vercel Preview autorizado pela branch. A demonstração usa um identificador sintético, não cria conta e não autentica no Supabase. O progresso da demonstração fica no armazenamento local daquela origem; não sincroniza com uma conta.
+- Em produção, o build de controle continuou sem o asset V12 e sem a habilitação da demonstração. A flag de URL não substitui autenticação nem libera a demonstração no domínio publicado.
+- Validações desta continuação: typecheck passou; validação V12 passou com 30 etapas e 474 exercícios preservados; validação de currículo passou com 30 etapas, 180 vínculos únicos e 474 exercícios; Playwright V12 passou 10/10, incluindo idioma RU e demonstração sem conta; regressão de login passou 5/5; build Preview passou e a auditoria reportou learnFoundationBranchPreview=true; build de controle público passou e a auditoria reportou learnFoundationBranchPreview=false, sem progression-v12.json.
+- A resposta do endpoint de configuração de login no preview segue HTTP 503. O novo caminho permite visualizar a trilha, mas não valida login real, sincronização entre dispositivos nem persistência associada a conta.
+- Naturalidade e adequação linguística dos 30 modelos, frequência contemporânea, correspondência integral com os objetivos e revisão por docente continuam sem validação independente. Não declarar homologação nem conclusão total de A1–B1.
+- Checkpoint anterior ao código: checkpoint/learn-worked-examples-before-20261210 em 58019aed0b8b7dca5e3c8650be9d6b76dbd9ebac. A nova prévia de branch será registrada após push; nenhum merge ou deploy de produção está autorizado.
