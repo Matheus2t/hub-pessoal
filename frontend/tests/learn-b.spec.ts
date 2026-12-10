@@ -38,6 +38,26 @@ test('write failures cannot produce saved feedback; retries remain idempotent',a
  await page.evaluate(()=>sessionStorage.setItem('deny-write','no'));await page.getByRole('button',{name:'Verificar resposta'}).click();await expect(page.locator('.learn-feedback')).toContainText('encontrada nas opções cadastradas');await page.getByRole('link',{name:'Encerrar sessão',exact:true}).click();await expect(page.locator('.learn-summary')).toContainText('Respostas');
  await page.goto('/#/learn/ru');await expect(page.locator('.learn-summary dl div').first().locator('dd')).toHaveText('0');
 });
+test('answer feedback uses rounded color icons and labels a small typo in both Learn languages',async({page})=>{
+ for(const language of ['en','ru']){
+  await page.goto(`/#/learn/${language}/writing`);await page.getByRole('button',{name:'Iniciar prática'}).click();
+  const expected=await page.locator('learn-session').evaluate((session:any)=>session.exercises[0].answers[0]);
+  const match=expected.match(/\p{L}{4,}/u);expect(match).not.toBeNull();
+  const chars=Array.from(match![0]),replacement=language==='ru'?(chars[1]==='я'?'ж':'я'):(chars[1]==='q'?'z':'q');
+  const typo=expected.replace(match![0],chars[0]+replacement+chars.slice(2).join(''));
+  await page.getByLabel('Sua resposta').fill(typo);await page.getByRole('button',{name:'Verificar resposta'}).click();
+  await expect(page.locator('.learn-feedback')).toHaveAttribute('data-outcome','correct');
+  await expect(page.locator('.learn-feedback__icon')).toHaveText('✓');
+  await expect(page.locator('.learn-feedback')).toContainText('pequeno erro de digitação');
+  await expect(page.locator('.learn-feedback')).toContainText(expected);
+
+  await page.goto(`/#/learn/${language}/vocabulary`);await page.getByRole('button',{name:'Iniciar prática'}).click();
+  await page.getByLabel('Sua resposta').fill('resposta completamente incorreta');
+  await page.getByRole('button',{name:'Verificar resposta'}).click();
+  await expect(page.locator('.learn-feedback')).toHaveAttribute('data-outcome','incorrect');
+  await expect(page.locator('.learn-feedback__icon')).toHaveText('×');
+ }
+});
 for(const width of [1920,1366,768,390,320])test(`study visuals ${width}`,async({page:basePage},info)=>{
  for(const language of ['en','ru']){const page=await basePage.context().newPage();await page.setViewportSize({width,height:1000});await fakeVoice(page,language);for(const mode of ['vocabulary','flashcards','listening','dictation','writing']){await page.goto('/#/learn/'+language+'/'+mode);await expect(page.getByRole('button',{name:'Iniciar prática'})).toBeEnabled();if(mode!=='vocabulary')await page.getByRole('button',{name:'Iniciar prática'}).click();if(mode==='flashcards')await page.getByRole('button',{name:'Revelar resposta'}).click();for(const theme of ['dark','light']){await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await page.screenshot({path:info.outputPath(`${language}-${mode}-${theme}.png`),animations:'disabled'});}}await page.close();}
 });

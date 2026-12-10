@@ -1,6 +1,6 @@
 import {test,expect} from './learn-test';
 import {buildSync} from 'esbuild';
-import {attemptOutcome,evaluateExerciseAnswer,newCard,schedule,evaluateAnswer,summarize,DAY} from '../src/learn/engine';
+import {attemptOutcome,evaluateExerciseAnswer,newCard,schedule,evaluateAnswer,matchAnswer,summarize,DAY} from '../src/learn/engine';
 import {validateCurriculum} from '../src/learn/content';
 import {parseBackup,validAttempt} from '../src/learn/backup';
 import {errorItems,difficultTopics} from '../src/learn/recovery';
@@ -8,11 +8,24 @@ import type {Attempt,Backup} from '../src/learn/model';
 const attempt:Attempt={id:'attempt-1',language:'en',itemId:'hello',skill:'vocabulary',topic:'Cumprimentos',answer:'olá',expected:'olá',correct:true,at:Date.UTC(2026,9,31,12),seconds:12};
 test('normalization preserves words and explicit Russian ё policy',()=>{
  expect(evaluateAnswer(' Hello,   world! ',['hello world'])).toBe(true);
- expect(evaluateAnswer('word',['world'])).toBe(false);expect(evaluateAnswer('все',['всё'])).toBe(false);expect(evaluateAnswer('все',['всё'],true)).toBe(true);expect(evaluateAnswer('',['hello'])).toBe(false);expect(evaluateAnswer('I am fine',['I am well','I am fine'])).toBe(true);
+ expect(matchAnswer('word',['world'])).toBe('typo');expect(evaluateAnswer('word',['world'])).toBe(true);expect(evaluateAnswer('все',['всё'])).toBe(false);expect(evaluateAnswer('все',['всё'],true)).toBe(true);expect(evaluateAnswer('',['hello'])).toBe(false);expect(evaluateAnswer('I am fine',['I am well','I am fine'])).toBe(true);
+});
+test('one small spelling error is accepted without changing Russian ё or short-word matching',()=>{
+ expect(matchAnswer('recieve',['receive'])).toBe('none');
+ expect(matchAnswer('becautiful',['beautiful'])).toBe('typo');
+ expect(evaluateAnswer('becautiful',['beautiful'])).toBe(true);
+ expect(evaluateAnswer('I work from apartment',['I work from apartmant'])).toBe(true);
+ expect(evaluateAnswer('I work from hmoe',['I work from home'])).toBe(false);
+ expect(evaluateAnswer('cat',['cut'])).toBe(false);
+ expect(evaluateAnswer('I work at apartmxyz',['I work from apartment'])).toBe(false);
+ expect(matchAnswer('I work from apartment',['I work from apartment','I work at apartment'])).toBe('exact');
+ expect(matchAnswer('ёлочка',['елочка'])).toBe('none');
+ expect(evaluateAnswer('ёлочка',['елочка'])).toBe(false);
 });
 test('writing accepts only reviewed variants and leaves unrecognized semantics uncertain',()=>{
  const writing={skill:'writing' as const,answers:['I work from home.','I work at home.']};
  expect(evaluateExerciseAnswer('I work at home!',writing)).toBe('correct');
+ expect(evaluateExerciseAnswer('I work from homr.',{skill:'writing',answers:['I work from home.']})).toBe('correct');
  expect(evaluateExerciseAnswer('I work from my apartment.',writing)).toBe('uncertain');
  expect(evaluateExerciseAnswer('He work yesterday.',writing)).toBe('uncertain');
  expect(evaluateExerciseAnswer('неверный ответ',{...writing,skill:'test'})).toBe('incorrect');
