@@ -186,18 +186,37 @@ continuam podendo selecionar vários PDFs pelo botão de envio em lote existente
 mudança no formato, limite de 25 MiB por PDF, banco, políticas, Storage ou classificação dos
 documentos.
 
-Arquivos desta etapa: `frontend/src/mind/page.ts`, `frontend/tests/mind-cloud.spec.ts`
-e esta documentação.
+Arquivos: `frontend/src/mind/page.ts`, `frontend/tests/mind-cloud.spec.ts` e esta
+documentação.
 
-Checkpoint: `checkpoint/2t-obsidian-before-folder-import-20261210`, criado sobre `main`
-no commit `ae2adbbf06de35cae2313d6c98a3b5d826ecfeb4`. Antes desta mudança, a produção
-estava em **READY** no deployment `dpl_L9asNjMNazqyXd8fFUPoQj2iyKX9`, commit
-`ec1a5c9c74606d43810bfe5aa6d9d24f7b615574`, associado ao domínio `matheus2t.com.br`.
+Checkpoint: `checkpoint/2t-obsidian-before-folder-import-20261210`, criado antes da alteração
+sobre `main` no commit `ae2adbbf06de35cae2313d6c98a3b5d826ecfeb4`. Antes desta mudança, a
+produção estava **READY** no deployment `dpl_L9asNjMNazqyXd8fFUPoQj2iyKX9`, commit
+`ec1a5c9c74606d43810bfe5aa6d9d24f7b615574`, associado a `matheus2t.com.br`.
 
-Validações e publicação desta etapa ainda estão pendentes; o build local já passou. Os
-resultados finais serão registrados depois do CI, da incorporação e da confirmação no domínio
-de produção.
+Validações:
 
+- `npm run build` (incluindo typecheck) e `git diff --check`: passaram localmente.
+- CI [48466030397](https://github.com/Matheus2t/hub-pessoal/actions/runs/48466030397):
+  passou. A suíte Mente local teve 22 testes aprovados e 3 skips esperados; a suíte da Mente
+  com nuvem simulada teve 17 aprovados, incluindo o teste de seleção de pasta com PDFs em
+  subpastas após o login.
+- A comparação completa [48466030366](https://github.com/Matheus2t/hub-pessoal/actions/runs/48466030366)
+  continuava em execução na última consulta e não é contabilizada como aprovação.
+
+Publicação e confirmação:
+
+- PR [#320](https://github.com/Matheus2t/hub-pessoal/pull/320) mesclado em `main` no commit
+  `f46aeda3ed21b859e1b4c155a82001403dd0404b`.
+- O checkpoint anterior permanece em `checkpoint/2t-obsidian-before-folder-import-20261210`.
+- Deployment Vercel `dpl_AFknTi6pipVhEjBsBnv9AtZGQvxB`: **READY**, target `production`,
+  fonte no commit `f46aeda`; aliases incluem `matheus2t.com.br`.
+- A interface em `https://matheus2t.com.br/#/mente` mostrou **Adicionar pasta de livros**
+  na coleção Livros. O input publicado confirmou `multiple`, `webkitdirectory` e filtro PDF.
+  Nenhum arquivo foi enviado durante a verificação.
+
+Estado: implementação, CI focado e publicação confirmados; a comparação ampla permanece
+pendente.
 ## Leitor de livros em duas páginas — 2026-12-03
 
 A aba **Livros** abre PDFs em um leitor próprio de duas páginas lado a lado. A primeira página aparece como capa; as seguintes avançam em pares, com animação de virada. Botões, setas do teclado, numeração e texto acessível acompanham a leitura. O leitor abre ampliado e permite voltar à biblioteca. Em **Documentos**, PDFs sem o marcador `Livro` mantêm a prévia nativa no iframe; livros ficam somente na coleção Livros.
