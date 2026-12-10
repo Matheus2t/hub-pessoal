@@ -1,67 +1,93 @@
-/* Home: one clear entry into the platform, with an editorial two-row area map. */
+/* Home: an editorial dashboard with one clear financial anchor. */
 .main-content:has(home-page) { min-height:calc(100svh - 72px); display:flex; flex-direction:column; }
 .main-content:has(home-page) .page-footer { margin-top:auto; }
-home-page { display:flex; flex:1; flex-direction:column; gap:20px; padding-block:8px 28px; }
-home-page > .platform-intro { order:0; width:100%; max-width:1440px; margin-inline:auto; }
-home-page > .platform-areas { order:1; }
-home-page > .home-utilities { order:2; }
-.platform-intro h1 { font-size:clamp(28px,3vw,40px); font-weight:590; letter-spacing:-.055em; line-height:1.12; }
-.platform-areas { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); width:100%; max-width:1440px; margin-inline:auto; gap:16px 20px; align-items:stretch; }
-.platform-areas::before { content:"Áreas"; grid-column:1/-1; margin:2px 0 1px; color:var(--secondary); font-size:13px; font-weight:560; letter-spacing:.01em; }
+home-page {
+  --home-accent:#8db7ef;
+  --home-accent-soft:#142238;
+  --home-accent-line:#345274;
+  display:flex; flex:1; flex-direction:column; gap:18px; padding-block:4px 24px;
+}
+:root[data-theme="light"] home-page { --home-accent:#35689f; --home-accent-soft:#edf4fc; --home-accent-line:#b7cde5; }
+home-page > .platform-intro { width:100%; max-width:1440px; margin:0 auto; }
+home-page .home-hero {
+  display:flex; align-items:end; justify-content:space-between; gap:28px; padding:10px 0 22px;
+  border-bottom:1px solid var(--line-soft);
+}
+home-page .home-hero-copy { min-width:0; }
+home-page .home-eyebrow { display:flex; align-items:center; gap:9px; margin:0 0 14px; color:var(--secondary); font-size:12px; font-weight:620; letter-spacing:.11em; }
+home-page .home-eyebrow > span { width:7px; height:7px; border-radius:2px; background:var(--home-accent); }
+home-page .home-hero h1 { margin:0; font-size:clamp(34px,4.7vw,58px); font-weight:560; letter-spacing:-.065em; line-height:1.02; }
+home-page .home-hero h1 span { color:var(--home-accent); }
+home-page .home-hero-description { margin-top:13px; color:var(--secondary); font-size:15px; line-height:1.5; }
+home-page .home-hero-aside { max-width:28ch; margin:0 0 4px; color:var(--muted); font-size:13px; line-height:1.55; text-align:right; }
+home-page .platform-areas {
+  display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); grid-auto-rows:minmax(178px,auto);
+  width:100%; max-width:1440px; margin:0 auto; gap:12px; align-items:stretch;
+}
 home-page .area-card {
-  display:grid; grid-template-rows:auto 1fr auto; align-items:stretch; min-width:0; min-height:258px; height:auto;
-  padding:clamp(20px,2vw,28px); gap:13px; border:1px solid var(--line-soft); border-radius:var(--radius-lg); background:var(--panel);
-  transition:background var(--duration) var(--ease),border-color var(--duration) var(--ease),transform var(--duration) var(--ease);
+  display:grid; grid-template-rows:auto 1fr auto; align-items:stretch; min-width:0; min-height:0; height:auto;
+  padding:20px; gap:13px; border:1px solid var(--line-soft); border-radius:5px; background:var(--panel); color:var(--text);
+  text-decoration:none; transition:background var(--duration) var(--ease),border-color var(--duration) var(--ease),transform var(--duration) var(--ease);
 }
-home-page .area-calculators { grid-column:span 7; }
-home-page .area-market { grid-column:span 5; }
-home-page .area-fixed-income { grid-column:span 5; }
-home-page .area-learn { grid-column:span 7; }
-home-page .area-card:hover { border-color:var(--border-highlight); background:var(--raised); transform:translateY(-2px); }
-home-page .area-card:focus-visible { outline:2px solid var(--focus); outline-offset:3px; }
-home-page .area-icon { width:32px; height:32px; color:var(--secondary); }
-home-page .area-icon .icon { width:30px; height:30px; }
-home-page .area-content { display:grid; grid-template-columns:minmax(0,1fr) minmax(130px,.62fr); align-items:end; gap:18px; min-width:0; }
-home-page .area-copy { align-self:start; min-width:0; }
-home-page .area-copy h2 { margin:0 0 8px; font-size:clamp(19px,1.7vw,24px); font-weight:580; letter-spacing:-.035em; line-height:1.22; }
-home-page .area-copy p { max-width:34ch; color:var(--secondary); font-size:13px; line-height:1.55; }
-home-page .area-preview { width:100%; max-height:98px; margin-top:auto; }
-.area-preview { fill:none; color:var(--secondary); opacity:.66; transition:opacity var(--duration),transform var(--duration); }
-.preview-grid { stroke:var(--line); stroke-width:1; }
-.preview-bars { stroke:var(--line); stroke-width:10; }
-.preview-line,.preview-wicks { stroke:currentColor; stroke-width:1.5; }
-.preview-candles { stroke:currentColor; stroke-width:7; }
+home-page .area-calculators { grid-column:span 7; grid-row:span 2; padding:25px; border-color:var(--home-accent-line); background:linear-gradient(135deg,var(--home-accent-soft),var(--panel) 68%); }
+home-page .area-fixed-income,home-page .area-learn { grid-column:span 5; }
+home-page .area-market { grid-column:1/-1; grid-template-columns:minmax(0,1fr) minmax(220px,.7fr); grid-template-rows:1fr; align-items:center; min-height:142px; }
+home-page .area-card:hover { border-color:var(--home-accent-line); background-color:var(--raised); transform:translateY(-2px); }
+home-page .area-card:focus-visible { outline:2px solid var(--home-accent); outline-offset:3px; }
+home-page .area-card-top { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+home-page .area-category { color:var(--muted); font-size:12px; font-weight:620; letter-spacing:.08em; text-transform:uppercase; }
+home-page .area-icon { display:grid; place-items:center; width:28px; height:28px; color:var(--secondary); }
+home-page .area-icon .icon { width:20px; height:20px; }
+home-page .area-calculators .area-icon,home-page .area-calculators .area-action,home-page .area-fixed-income .area-icon,home-page .area-learn .area-icon { color:var(--home-accent); }
+home-page .area-content { display:flex; align-items:end; justify-content:space-between; gap:18px; min-width:0; }
+home-page .area-copy { align-self:center; min-width:0; }
+home-page .area-copy h2 { margin:0 0 7px; font-size:clamp(18px,1.55vw,22px); font-weight:580; letter-spacing:-.035em; line-height:1.2; }
+home-page .area-calculators .area-copy h2 { font-size:clamp(24px,2.3vw,32px); }
+home-page .area-copy p { max-width:36ch; color:var(--secondary); font-size:13px; line-height:1.55; }
+home-page .area-preview { display:block; flex:0 1 46%; width:46%; max-height:118px; margin:0; fill:none; color:var(--home-accent); opacity:.78; transition:opacity var(--duration),transform var(--duration); }
+home-page .area-calculators .area-preview { flex-basis:48%; width:48%; max-height:184px; }
+home-page .compact-preview { flex-basis:39%; width:39%; max-height:78px; }
+home-page .area-market .area-preview { justify-self:end; width:min(100%,390px); max-height:100px; }
+home-page .area-preview .preview-grid { stroke:var(--line); stroke-width:1; }
+home-page .area-preview .preview-bars { stroke:var(--home-accent); stroke-width:10; opacity:.16; }
+home-page .area-preview .preview-line,home-page .area-preview .preview-wicks { stroke:currentColor; stroke-width:2; }
+home-page .area-preview .preview-line-muted { opacity:.38; stroke-dasharray:4 5; }
+home-page .area-preview .preview-candles { stroke:currentColor; stroke-width:8; }
 home-page .area-card:hover .area-preview { opacity:1; transform:translateY(-2px); }
-home-page .area-access { display:flex; justify-content:space-between; align-items:center; min-height:34px; padding-top:10px; border-top:1px solid var(--line-soft); color:var(--secondary); font-size:12px; }
-home-page .area-arrow { color:var(--text); font-size:20px; line-height:1; }
+home-page .area-access { display:flex; justify-content:space-between; align-items:center; gap:12px; min-height:32px; padding-top:9px; border-top:1px solid var(--line-soft); color:var(--muted); font-size:12px; }
+home-page .area-action { color:var(--text); font-size:12px; font-weight:560; white-space:nowrap; }
+home-page .area-market-copy { display:grid; grid-template-rows:auto 1fr auto; align-self:stretch; min-width:0; }
+home-page .area-market .area-copy { align-self:center; }
 
-/* Call and Games share a compact, clearly secondary access row. */
-home-page .home-utilities { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px 16px; width:100%; max-width:1440px; margin-inline:auto; }
-home-page .home-utilities::before { content:"Acesso rápido"; grid-column:1/-1; margin:0 0 1px; color:var(--secondary); font-size:13px; font-weight:560; }
+/* Call, Games and the link utility remain available as a quiet text row. */
+home-page .home-utilities { width:100%; max-width:1440px; margin:4px auto 0; }
+home-page .home-utilities h2 { margin:0 0 5px; color:var(--muted); font-size:12px; font-weight:620; letter-spacing:.08em; text-transform:uppercase; }
+home-page .home-utility-links { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-top:1px solid var(--line-soft); border-bottom:1px solid var(--line-soft); }
 home-page .home-call {
-  display:grid; grid-template-columns:40px minmax(0,1fr) auto; align-items:center; gap:14px;
-  width:100%; min-width:0; min-height:88px; margin:0; padding:15px 17px;
-  border:1px solid var(--line-soft); border-radius:var(--radius); background:transparent; color:var(--text);
-  text-decoration:none; transition:background var(--duration),border-color var(--duration);
+  display:flex; align-items:baseline; gap:12px; min-width:0; min-height:44px; padding:12px 14px 12px 0;
+  color:var(--secondary); text-decoration:none; transition:color var(--duration),background var(--duration);
 }
-home-page .home-call:hover { background:var(--panel); border-color:var(--line); }
-home-page .home-call:focus-visible { outline:2px solid var(--focus); outline-offset:3px; }
-.home-call-icon { display:grid; place-items:center; width:38px; height:38px; border:1px solid var(--line-soft); border-radius:var(--radius); color:var(--secondary); }
-.home-call-icon svg { width:25px; height:25px; }
-.home-call-copy { display:grid; min-width:0; gap:3px; }
-.home-call-copy strong { font-size:16px; line-height:1.25; font-weight:580; letter-spacing:-.02em; }
-.home-call-copy > span { color:var(--secondary); font-size:12px; line-height:1.45; }
-.home-call-action { display:inline-flex; align-items:center; gap:10px; padding-left:16px; border-left:1px solid var(--line-soft); color:var(--secondary); font-size:12px; white-space:nowrap; }
-.home-call-action span { color:var(--text); font-size:18px; line-height:1; }
-home-page .home-games-entry { min-height:88px; }
-home-page .home-games-entry .home-call-icon { width:34px; height:34px; border:0; }
-home-page .home-games-entry .home-call-icon svg { width:25px; height:25px; }
+home-page .home-call + .home-call { padding-left:14px; border-left:1px solid var(--line-soft); }
+home-page .home-call strong { color:var(--text); font-size:13px; font-weight:560; }
+home-page .home-call > span { min-width:0; color:var(--muted); font-size:12px; }
+home-page .home-call:hover strong,home-page .home-call:hover > span { color:var(--home-accent); }
+home-page .home-call:focus-visible { outline:2px solid var(--home-accent); outline-offset:2px; }
 home-page .home-resolver-entry--pending { cursor:default; }
-home-page .home-resolver-entry--pending:hover { background:transparent; border-color:var(--line-soft); }
-home-page .home-resolver-entry--pending .home-call-action { color:var(--muted); }
+home-page .home-resolver-entry--pending strong { color:var(--secondary); }
+home-page .home-resolver-entry--pending > span { color:var(--muted); }
+.main-content:has(home-page) .footer-mind-link { color:var(--muted); opacity:.7; transition:color var(--duration),opacity var(--duration); }
+.main-content:has(home-page) .footer-mind-link:hover { color:var(--home-accent); opacity:1; background:transparent; }
+.main-content:has(home-page) .footer-mind-link:focus-visible { color:var(--home-accent); opacity:1; }
 @media(max-width:1100px) and (min-width:701px) {
-  home-page .home-utilities { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  home-page .home-hero { padding-bottom:18px; }
+  home-page .home-hero-aside { max-width:22ch; }
+  home-page .platform-areas { grid-template-columns:repeat(12,minmax(0,1fr)); grid-auto-rows:minmax(190px,auto); }
+  home-page .area-calculators,home-page .area-fixed-income,home-page .area-learn,home-page .area-market { grid-column:span 6; grid-row:auto; min-height:210px; padding:18px; }
+  home-page .area-market { grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto; min-height:242px; }
+  home-page .area-market .area-preview { justify-self:start; width:min(100%,300px); max-height:68px; }
+  home-page .home-utility-links { grid-template-columns:repeat(2,minmax(0,1fr)); }
   home-page .home-resolver-entry { grid-column:1/-1; }
+  home-page .home-resolver-entry + .home-call { border-left:0; }
 }
 
 /* Calculator catalogue uses the same hierarchy but keeps its task-specific grid. */
@@ -95,10 +121,7 @@ tool-card { height:100%; }
 .tool-card:hover .tool-arrow { color:var(--text); transform:translateX(3px); }
 
 @media(max-width:1199px) {
-  .platform-areas { gap:14px; }
-  home-page .area-calculators,home-page .area-market,home-page .area-fixed-income,home-page .area-learn { grid-column:span 6; }
-  home-page .area-card { min-height:240px; }
-  home-page .area-content { grid-template-columns:minmax(0,1fr) minmax(100px,.55fr); }
+  home-page .platform-areas { gap:12px; }
   .tool-collection { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .tool-collection .tool-card { min-height:230px; }
 }
@@ -106,15 +129,23 @@ tool-card { height:100%; }
   .main-content:has(home-page) { min-height:0; padding-top:20px; }
   .main-content:has(home-page) .page-footer { margin-top:16px; padding-top:12px; }
   home-page { flex:initial; gap:14px; padding-block:2px 16px; }
-  home-page .area-calculators,home-page .area-market,home-page .area-fixed-income,home-page .area-learn { grid-column:1/-1; }
-  home-page .area-card { min-height:206px; padding:19px; }
-  home-page .area-content { grid-template-columns:minmax(0,1fr) minmax(100px,.48fr); gap:12px; }
+  home-page .home-hero { display:block; padding:5px 0 17px; }
+  home-page .home-hero h1 { font-size:clamp(34px,8.6vw,48px); }
+  home-page .home-hero-aside { max-width:36ch; margin:12px 0 0; text-align:left; }
+  home-page .platform-areas { grid-template-columns:minmax(0,1fr); grid-auto-rows:auto; gap:10px; }
+  home-page .area-calculators,home-page .area-fixed-income,home-page .area-learn,home-page .area-market { grid-column:1/-1; grid-row:auto; }
+  home-page .area-calculators { min-height:258px; padding:19px; }
+  home-page .area-fixed-income,home-page .area-learn { min-height:185px; padding:17px; }
+  home-page .area-market { grid-template-columns:minmax(0,1fr); min-height:190px; padding:17px; }
   home-page .area-copy h2 { font-size:20px; }
+  home-page .area-calculators .area-copy h2 { font-size:26px; }
   home-page .area-copy p { font-size:13px; }
-  home-page .area-preview { max-height:76px; }
-  home-page .home-utilities { grid-template-columns:minmax(0,1fr); gap:10px; }
-  home-page .home-call { grid-template-columns:38px minmax(0,1fr); gap:9px 12px; min-height:0; padding:13px; }
-  home-page .home-call-action { grid-column:2; padding:0; border:0; }
+  home-page .area-preview { max-height:78px; }
+  home-page .area-calculators .area-preview { max-height:108px; }
+  home-page .area-market .area-preview { justify-self:start; width:min(100%,330px); max-height:82px; }
+  home-page .home-utility-links { grid-template-columns:minmax(0,1fr); }
+  home-page .home-call,home-page .home-call + .home-call { min-height:42px; padding:11px 0; border-left:0; }
+  home-page .home-call + .home-call { border-top:1px solid var(--line-soft); }
   .home-intro { align-items:stretch; flex-direction:column; gap:16px; }
   .catalog-search { min-width:0; }
   .tool-collection { grid-template-columns:minmax(0,1fr); gap:10px; }
@@ -123,10 +154,14 @@ tool-card { height:100%; }
   .tool-collection .tool-card { min-height:196px; padding:19px; gap:13px; }
 }
 @media(max-width:360px) {
-  .platform-areas { gap:10px; }
-  home-page .area-card { min-height:190px; padding:15px; }
-  home-page .area-content { grid-template-columns:minmax(0,1fr) 86px; gap:8px; }
-  home-page .area-preview { max-height:65px; }
+  home-page .platform-areas { gap:9px; }
+  home-page .area-calculators,home-page .area-fixed-income,home-page .area-learn,home-page .area-market { padding:15px; }
+  home-page .area-content { gap:8px; }
+  home-page .area-preview,home-page .compact-preview { flex-basis:35%; width:35%; min-width:84px; max-height:66px; }
+  home-page .area-calculators .area-preview { flex-basis:38%; width:38%; max-height:92px; }
   home-page .area-copy p { font-size:12px; }
+  home-page .area-access { gap:8px; font-size:12px; }
+  home-page .area-action { font-size:12px; }
+  home-page .home-call { align-items:flex-start; flex-direction:column; gap:2px; }
 }
 @media(prefers-reduced-motion:reduce) { home-page .area-card:hover,.tool-card:hover { transform:none; } }

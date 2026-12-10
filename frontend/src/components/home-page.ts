@@ -1,76 +1,92 @@
 import { html } from "lit";
 import { customElement } from "lit/decorators.js";
 import { LightElement, icon } from "../ui";
+import { tools } from "../catalog";
 import { linkResolverPreviewEnabled } from "../utilities/flags";
 
 @customElement("home-page")
 export class HomePage extends LightElement {
   render() {
     const resolverAvailable = linkResolverPreviewEnabled();
-    const resolverContent = html`
-      <span class="home-call-icon home-resolver-icon" aria-hidden="true">
-        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-          <path d="m16 24-2 2a6 6 0 0 1-8-8l6-6a6 6 0 0 1 8 0"/>
-          <path d="m24 16 2-2a6 6 0 0 1 8 8l-6 6a6 6 0 0 1-8 0"/>
-          <path d="m15 25 10-10"/>
-        </svg>
-      </span>
-      <span class="home-call-copy">
-        <strong>Desencurtador de Links</strong>
-        <span>Descubra o destino de links encurtados sem abrir a página.</span>
-      </span>`;
+    const calculatorCount = tools.filter((tool) => tool.category === "Calculadoras").length;
+    const resolver = resolverAvailable
+      ? html`<a class="home-call home-resolver-entry" href="#/utilitarios/desencurtador">
+          <strong>Desencurtador de Links</strong><span>Ver destino de um link</span>
+        </a>`
+      : html`<span class="home-call home-resolver-entry home-resolver-entry--pending" aria-label="Desencurtador de Links em preparação">
+          <strong>Desencurtador de Links</strong><span>Em preparação</span>
+        </span>`;
+
     return html`
-      <section class="platform-intro">
-        <h1>Início</h1>
-      </section>
-      <section class="platform-areas" aria-label="Áreas disponíveis">
-        <a class="tool-card area-card area-calculators" href="#/calculadoras"><span class="area-icon">${icon("calculator")}</span>
-          <div class="area-content"><div class="area-copy"><h2>Calculadoras</h2><p>Simule juros, aportes e parcelas de financiamentos.</p></div>
-            <svg class="area-preview" viewBox="0 0 200 110" aria-hidden="true" focusable="false"><path class="preview-grid" d="M10 90H190M10 60H190M10 30H190"/><path class="preview-bars" d="M24 90V78M52 90V68M80 90V55M108 90V42M136 90V24M164 90V10"/><path class="preview-line" d="M10 85C65 85 116 66 190 9"/></svg>
-          </div>
-          <div class="area-access"><span>Explorar</span><span class="area-arrow" aria-hidden="true">↗</span></div>
-        </a>
-        <a class="tool-card area-card area-market" href="#/acoes"><span class="area-icon">${icon("chart")}</span>
-          <div class="area-content"><div class="area-copy"><h2>Mercado de Ações</h2><p>Consulte empresas da B3, indicadores e gráficos.</p></div>
-            <svg class="area-preview" viewBox="0 0 200 110" aria-hidden="true" focusable="false"><path class="preview-grid" d="M10 90H190M10 60H190M10 30H190"/><path class="preview-wicks" d="M25 40V90M58 15V65M91 34V91M124 20V78M157 8V60M184 24V76"/><path class="preview-candles" d="M25 55V75M58 26V48M91 49V72M124 36V60M157 20V42M184 35V58"/></svg>
-          </div>
-          <div class="area-access"><span>Explorar</span><span class="area-arrow" aria-hidden="true">↗</span></div>
-        </a>
-        <a class="tool-card area-card area-fixed-income" href="#/renda-fixa"><span class="area-icon">${icon("wallet")}</span>
-          <div class="area-content"><div class="area-copy"><h2>Renda Fixa</h2><p>Simule e compare CDB, LCI, LCA e Tesouro.</p></div>
-            <svg class="area-preview" viewBox="0 0 200 110" aria-hidden="true" focusable="false"><path class="preview-grid" d="M10 90H190M10 60H190M10 30H190"/><path class="preview-line" d="M10 90Q90 78 190 16"/><path class="preview-wicks" stroke-dasharray="4 4" d="M10 90Q90 82 190 38"/></svg>
-          </div><div class="area-access"><span>Explorar</span><span class="area-arrow" aria-hidden="true">↗</span></div>
-        </a>
-        <a class="tool-card area-card area-learn" href="#/learn"><span class="area-icon">${icon("layers")}</span>
-          <div class="area-content"><div class="area-copy"><h2>Learn / Изучать</h2><p>Inglês e russo. Vocabulário, exercícios e revisões.</p></div>
-            <svg class="area-preview" viewBox="0 0 200 110" aria-hidden="true"><path class="preview-line" d="M20 20h65q15 0 15 15v65q-15-12-30-12H20Zm160 0h-65q-15 0-15 15v65q15-12 30-12h50Z"/><path class="preview-grid" d="M34 40h40m-40 15h40m-40 15h30m62-30h40m-40 15h40m-40 15h30"/></svg>
-          </div><div class="area-access"><span>Explorar</span><span class="area-arrow" aria-hidden="true">↗</span></div>
-        </a>
-      </section>
-      <section class="home-utilities" aria-label="Acesso rápido">
-        <a class="home-call" href="#/call" aria-label="Acessar Call">
-          <span class="home-call-icon" aria-hidden="true">
-            <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="6" y="11" width="24" height="22" rx="4"/><path d="m30 18 8-5v18l-8-5"/><path d="M12 39h18"/>
+      <header class="platform-intro home-hero" aria-labelledby="home-title">
+        <div class="home-hero-copy">
+          <p class="home-eyebrow"><span aria-hidden="true"></span>2T · FERRAMENTAS E CONHECIMENTO</p>
+          <h1 id="home-title">Planeje. Analise.<br /><span>Aprenda.</span></h1>
+          <p class="home-hero-description">Simulações financeiras, leitura de mercado e estudo no seu ritmo.</p>
+        </div>
+        <p class="home-hero-aside">Um espaço para transformar perguntas em próximos passos.</p>
+      </header>
+
+      <section class="platform-areas" aria-label="Áreas principais">
+        <a class="tool-card area-card area-calculators" href="#/calculadoras">
+          <div class="area-card-top"><span class="area-category">Planejamento financeiro</span><span class="area-icon">${icon("calculator")}</span></div>
+          <div class="area-content">
+            <div class="area-copy"><h2>Calculadoras</h2><p>Explore juros, parcelas, metas e cenários para decidir com mais clareza.</p></div>
+            <svg class="area-preview calculator-preview" viewBox="0 0 240 150" aria-hidden="true" focusable="false">
+              <path class="preview-grid" d="M8 25H232M8 65H232M8 105H232M8 145H232" />
+              <path class="preview-bars" d="M32 145V118M70 145V99M108 145V77M146 145V57M184 145V36M222 145V13" />
+              <path class="preview-line" d="M8 131C58 128 72 111 112 96S173 54 232 18" />
             </svg>
-          </span>
-          <span class="home-call-copy"><strong>Call</strong><span>Salas privadas para até 5 pessoas, com voz, câmera e compartilhamento de tela.</span></span>
-          <span class="home-call-action">Acessar <span aria-hidden="true">↗</span></span>
+          </div>
+          <div class="area-access"><span>${calculatorCount} ferramentas disponíveis</span><span class="area-action">Explorar calculadoras</span></div>
         </a>
-        <a class="home-call home-games-entry" href="#/games" aria-label="Explorar Games">
-          <span class="home-call-icon home-games-icon" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"><rect x="4" y="10" width="32" height="20" rx="7"/><path d="M12 17v7m-3.5-3.5h7M26 18h.1M30 22h.1"/></svg></span>
-          <span class="home-call-copy"><strong>Games</strong><span>10 jogos clássicos. Arcade, lógica, palavras e desafios de habilidade.</span></span>
-          <span class="home-call-action">Explorar jogos <span aria-hidden="true">↗</span></span>
+
+        <a class="tool-card area-card area-fixed-income" href="#/renda-fixa">
+          <div class="area-card-top"><span class="area-category">Investimentos</span><span class="area-icon">${icon("wallet")}</span></div>
+          <div class="area-content">
+            <div class="area-copy"><h2>Renda Fixa</h2><p>Compare CDB, LCI, LCA e Tesouro em cenários claros.</p></div>
+            <svg class="area-preview compact-preview" viewBox="0 0 200 92" aria-hidden="true" focusable="false">
+              <path class="preview-grid" d="M4 20H196M4 48H196M4 76H196" />
+              <path class="preview-line" d="M4 72C42 68 56 62 84 58S130 44 196 16" />
+              <path class="preview-line preview-line-muted" d="M4 76C48 72 68 67 96 64S143 53 196 37" />
+            </svg>
+          </div>
+          <div class="area-access"><span>Projeções líquidas e comparação</span><span class="area-action">Abrir Renda Fixa</span></div>
         </a>
-        ${resolverAvailable
-          ? html`<a class="home-call home-resolver-entry" href="#/utilitarios/desencurtador" aria-label="Abrir Desencurtador de Links">
-              ${resolverContent}
-              <span class="home-call-action">Abrir ferramenta <span aria-hidden="true">↗</span></span>
-            </a>`
-          : html`<article class="home-call home-resolver-entry home-resolver-entry--pending" aria-label="Desencurtador de Links em preparação">
-              ${resolverContent}
-              <span class="home-call-action">Em preparação</span>
-            </article>`}
+
+        <a class="tool-card area-card area-learn" href="#/learn">
+          <div class="area-card-top"><span class="area-category">Idiomas · EN / RU</span><span class="area-icon">${icon("layers")}</span></div>
+          <div class="area-content">
+            <div class="area-copy"><h2>Learn</h2><p>Vocabulário, leitura e prática para avançar no seu ritmo.</p></div>
+            <svg class="area-preview compact-preview learn-preview" viewBox="0 0 200 92" aria-hidden="true" focusable="false">
+              <path class="preview-line" d="M12 16H78Q96 16 96 34V82Q82 71 65 71H12ZM188 16H122Q104 16 104 34V82Q118 71 135 71H188Z" />
+              <path class="preview-grid" d="M24 34H70M24 47H70M24 60H58M130 34H176M130 47H176M130 60H164" />
+            </svg>
+          </div>
+          <div class="area-access"><span>Inglês e russo</span><span class="area-action">Continuar aprendendo</span></div>
+        </a>
+
+        <a class="tool-card area-card area-market" href="#/acoes">
+          <div class="area-market-copy">
+            <div class="area-card-top"><span class="area-category">Mercado · B3</span><span class="area-icon">${icon("chart")}</span></div>
+            <div class="area-copy"><h2>Mercado de Ações</h2><p>Empresas, indicadores e gráficos em uma visão organizada.</p></div>
+            <div class="area-access"><span>Explore empresas e dados</span><span class="area-action">Abrir mercado</span></div>
+          </div>
+          <svg class="area-preview market-preview" viewBox="0 0 400 118" aria-hidden="true" focusable="false">
+            <path class="preview-grid" d="M4 18H396M4 58H396M4 98H396" />
+            <path class="preview-wicks" d="M32 22V87M88 12V73M144 31V105M200 19V80M256 8V68M312 25V92M368 14V76" />
+            <path class="preview-candles" d="M32 43V65M88 23V48M144 57V81M200 36V59M256 20V45M312 48V70M368 28V53" />
+          </svg>
+        </a>
+      </section>
+
+      <section class="home-utilities" aria-label="Outras ferramentas da 2T">
+        <h2>Mais da 2T</h2>
+        <nav class="home-utility-links" aria-label="Acessos rápidos">
+          <a class="home-call" href="#/call"><strong>Call</strong><span>Salas e chamadas</span></a>
+          <a class="home-call home-games-entry" href="#/games"><strong>Games</strong><span>Jogos e desafios</span></a>
+          ${resolver}
+        </nav>
       </section>`;
   }
 }

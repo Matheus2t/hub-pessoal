@@ -21,9 +21,11 @@ for(const width of [1920,1366,1024,768,600,390,320])test(`editorial home, theme 
   for(const b of boxes)expect(b.w).toBeGreaterThan(0);
   if(width>=1200){
    expect(Math.abs(boxes[0].y-boxes[1].y)).toBeLessThan(2);
-   expect(Math.abs(boxes[2].y-boxes[3].y)).toBeLessThan(2);
+   expect(boxes[2].y).toBeGreaterThan(boxes[1].y);
+   expect(boxes[3].y).toBeGreaterThan(boxes[2].y);
    expect(boxes[0].w).toBeGreaterThan(boxes[1].w*1.2);
    expect(boxes[3].w).toBeGreaterThan(boxes[2].w*1.2);
+   expect(boxes[0].h).toBeGreaterThan(boxes[1].h*1.5);
   }else if(width>700){
    expect(Math.abs(boxes[0].y-boxes[1].y)).toBeLessThan(2);
    expect(Math.abs(boxes[2].y-boxes[3].y)).toBeLessThan(2);
