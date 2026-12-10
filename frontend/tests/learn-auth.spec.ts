@@ -136,6 +136,7 @@ test('public login offers a local demo while keeping normal account login availa
  await expect(page.getByLabel('Senha')).toHaveValue('matheus');
  await page.getByRole('button',{name:'Entrar'}).click();
  await expect(page.locator('.learn-account')).toContainText('Demonstração');
+ await expect.poll(async()=>page.evaluate(async()=>(await indexedDB.databases()).map(db=>db.name)),{timeout:10000}).toContain('2t-learn-demo');
  const databases=await page.evaluate(async()=>(await indexedDB.databases()).map(db=>db.name));
  expect(databases).toContain('2t-learn-demo');
  expect(databases).not.toContain('2t-learn');
