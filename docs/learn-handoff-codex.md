@@ -1,3 +1,13 @@
+## Continuidade atual — TTS Grok (09/12/2026)
+
+A integração está sendo revisada na branch `codex/learn-grok-tts-20261209`, baseada
+no `main` `a2062739e9a7db0ba51a855b6b087a6631a77d8d`. Leia
+[`docs/learn-audio-public.md`](learn-audio-public.md), seção “TTS Grok no Learn”,
+para arquitetura, limites e configuração pendente. A chave `XAI_API_KEY` não está
+configurada no projeto Vercel; não publicar em produção. A prévia de staging deve
+ser criada após os validadores e permanecer desligada até o proprietário incluir
+a chave e a lista de username autorizada no ambiente de preview.
+
 
 
 # 2T Learn — Preparação técnica para o Codex (handoff, não é um prompt)

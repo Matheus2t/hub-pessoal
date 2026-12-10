@@ -67,3 +67,35 @@ Os 60 arquivos passaram por verificações de origem/hash, estrutura MP3, entreg
 - Playwright do bundle público: 3 testes aprovados, incluindo catálogo legado, recusa de conteúdo editorial privado e bloqueio de rotas por parâmetros de prévia.
 - Chromium decodificou os 60 MP3s reais. O inventário do build preservou 474 exercícios e não incluiu arquivos privados.
 - O skip é o teste opcional de MP3 V13 regenerado, indisponível neste checkout; não foi tratado como homologação auditiva.
+
+
+## TTS Grok no Learn — implementação para revisão (09/12/2026)
+
+A branch `codex/learn-grok-tts-20261209`, criada a partir do `main` em
+`a2062739e9a7db0ba51a855b6b087a6631a77d8d`, integra a síntese Grok ao componente
+secundário `learn-audio`. O backend FastAPI faz proxy para `POST /v1/tts`; o
+navegador envia apenas texto e idioma com a sessão Supabase. A chave xAI fica no
+servidor. A voz padrão é `luna` (perfil descrito pela xAI como educacional),
+para `en` e `ru`, com fallback explícito à síntese local.
+
+O endpoint fica desligado por padrão e só responde quando existem
+`XAI_API_KEY`, `LEARN_GROK_TTS_ENABLED=true` e nomes autorizados em
+`LEARN_GROK_TTS_ALLOWED_USERNAMES`. Confere a sessão Supabase, limita cada texto a
+3.000 caracteres e o processo a 12 solicitações por minuto por conta. O limite
+em memória do processo é uma proteção contra uso acidental, não uma quota global;
+a lista de contas autorizadas restringe o piloto. O cliente mantém até 16 áudios
+em memória da aba para evitar cobrar de novo ao repetir a mesma fala. O backend
+não persiste áudio ou texto.
+
+A API oficial da xAI lista inglês e russo entre os idiomas suportados e informa
+preço de US$ 15 por 1 milhão de caracteres de entrada. A voz e a qualidade de
+pronúncia ainda precisam de escuta humana; essa integração não é homologação
+linguística. Todo TTS permanece `validated: false` e não pode pontuar Listening.
+Os MP3 públicos e os artefatos privados V19 permanecem fora da mudança.
+
+**Estado desta revisão:** chave `XAI_API_KEY` não encontrada na configuração de
+variáveis do projeto Vercel consultada em 09/12/2026. Assim, a prévia sem
+configuração usa o fallback do navegador e não prova o som Grok. `main` e a
+produção não foram alteradas. O deploy de staging, os testes e o PR devem ser
+registrados aqui após confirmação.
+

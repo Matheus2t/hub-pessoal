@@ -172,3 +172,40 @@ test('a corrupt hosted file can be retried without counting the failed playback'
   await expect.poll(()=>session.evaluate((element:any)=>element.heard)).toBe(true);
   expect(await session.evaluate((element:any)=>element.heardValidated)).toBe(false);
 });
+
+
+test('Grok playback sends the selected language through the authenticated API and stays unvalidated',async({page})=>{
+  const manifest=JSON.parse(readFileSync('frontend/public/learn/pedagogy-v1/audio-assets.json','utf8')) as {assets:Array<{language:string;assetUrl:string|null;releaseType?:string}>};
+  const clip=manifest.assets.find(asset=>asset.language==='ru'&&asset.releaseType==='public-study-only'&&asset.assetUrl);
+  expect(clip?.assetUrl).toBeTruthy();
+  const mp3=readFileSync('frontend/public'+clip!.assetUrl!);
+  await page.addInitScript(()=>{
+    localStorage.setItem('2t-learn-auth-token',JSON.stringify({
+      access_token:'learn-test-token',refresh_token:'learn-test-refresh',token_type:'bearer',
+      expires_in:3600,expires_at:4102444800,
+      user:{id:'33333333-3333-4333-8333-333333333333',aud:'authenticated',role:'authenticated',
+        email:'matheus@learn.matheus2t.com.br',app_metadata:{learn_username:'matheus'},
+        user_metadata:{},identities:[],created_at:'2026-12-01T00:00:00.000Z'}
+    }));
+  });
+  await serveBuiltSite(page);
+  let sent:{authorization?:string;body?:{text?:string;language?:string}}|undefined;
+  await page.route('**/api/learn/tts',async route=>{
+    const request=route.request();
+    sent={authorization:request.headers()['authorization'],body:request.postDataJSON()};
+    await route.fulfill({status:200,contentType:'audio/mpeg',body:mp3});
+  });
+  await page.goto('/');
+  await page.evaluate(()=>import('/learn.js'));
+  await page.evaluate(()=>{
+    const audio=document.createElement('learn-audio') as HTMLElement&{text:string;language:'ru'};
+    audio.text='Здравствуйте';audio.language='ru';
+    audio.addEventListener('heard',(event)=>((window as any).__grokHeard=(event as CustomEvent).detail));
+    document.body.append(audio);
+  });
+  const player=page.locator('learn-audio').last();
+  await player.getByRole('button',{name:'Ouvir / repetir'}).click();
+  await expect(player).toContainText('Voz Grok em reprodução');
+  await expect.poll(()=>page.evaluate(()=>(window as any).__grokHeard)).toMatchObject({source:'grok-tts',validated:false,assessmentEligible:false});
+  expect(sent).toEqual({authorization:'Bearer learn-test-token',body:{text:'Здравствуйте',language:'ru'}});
+});

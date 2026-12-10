@@ -19,6 +19,10 @@ class Settings(BaseSettings):
     mind_supabase_url: str|None=None
     mind_supabase_publishable_key: SecretStr|None=None
     mind_cloud_enabled: bool=False
+    xai_api_key: SecretStr|None=None
+    learn_grok_tts_enabled: bool=False
+    learn_grok_tts_allowed_usernames: str=''
+    learn_grok_tts_voice_id: str=Field(default='luna',min_length=1,max_length=40)
     background_remover_enabled: bool=False
     link_resolver_max_redirects: int=Field(default=8,ge=0,le=8)
     link_resolver_total_timeout_seconds: float=Field(default=12.0,gt=0,le=12.0)
