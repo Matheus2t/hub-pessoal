@@ -21,6 +21,11 @@ for(const language of ['en','ru'] as const){
    await expect(feedback).toBeVisible();
    await expect(feedback).toHaveAttribute('role','status');
    await expect(feedback).toHaveAttribute('data-outcome',/^(correct|incorrect|uncertain)$/);
+   const outcome=await feedback.getAttribute('data-outcome');
+   const mark=feedback.locator('.learn-outcome-mark');
+   await expect(mark).toHaveAttribute('aria-hidden','true');
+   await expect(mark).toHaveAttribute('data-outcome',outcome!);
+   expect(await mark.evaluate(el=>getComputedStyle(el,'::before').content)).toBe(outcome==='correct'?'"✓"':outcome==='incorrect'?'"×"':'"·"');
    await expect(feedback).toBeFocused();
    expect(await page.evaluate(()=>{
     const target=document.querySelector<HTMLElement>('learn-session .learn-feedback')!;
@@ -35,6 +40,26 @@ for(const language of ['en','ru'] as const){
   });
  }
 }
+
+test('incorrect grammar feedback renders a red X marker',async({page})=>{
+ await page.goto('/#/learn/en/grammar');
+ await page.locator('.learn-unit-choice').first().click();
+ await page.getByRole('button',{name:'Responder questões'}).click();
+ await page.getByLabel('Sua resposta').fill('definitely not the expected answer 8392');
+ await page.getByRole('button',{name:'Verificar resposta'}).click();
+ const feedback=page.locator('.learn-feedback');
+ await expect(feedback).toHaveAttribute('data-outcome','incorrect');
+ const mark=feedback.locator('.learn-outcome-mark');
+ await expect(mark).toHaveAttribute('data-outcome','incorrect');
+ expect(await mark.evaluate(el=>getComputedStyle(el,'::before').content)).toBe('"×"');
+});
+
+test('Learn tools hide backup while keeping the daily plan',async({page})=>{
+ await page.goto('/#/learn/en');
+ await page.locator('.learn-more > summary').click();
+ await expect(page.locator('.learn-more nav a').filter({hasText:'Backup'})).toHaveCount(0);
+ await expect(page.locator('.learn-more nav a').filter({hasText:'Plano diário'})).toHaveCount(1);
+});
 
 test('daily plan goals stay visible and adjustable on mobile',async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.goto('/#/learn/en/daily');

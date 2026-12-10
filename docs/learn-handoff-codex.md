@@ -2,6 +2,25 @@
 
 # 2T Learn — Preparação técnica para o Codex (handoff, não é um prompt)
 
+## Revisão da fundação A1–B1 em branch (10/12/2026)
+
+Branch codex/learn-foundation-20261210, base a206273; checkpoint anterior
+checkpoint/learn-before-foundation-20261210. A revisão padroniza visual interno,
+marcadores de resposta (verde ✓, vermelho ×, neutro ·), explicação de progresso e
+remove o atalho de backup da home sem excluir rota ou dados. A avaliação não
+chama um resultado isolado de domínio. Listening, catálogo, vozes e experiência
+publicada não foram alterados intencionalmente.
+
+Build completo e validações pedagógicas/estruturais passaram; Playwright focado
+passou 27/27. learn:check-catalogs permanece indisponível neste ambiente porque
+Python não está instalado. Cobertura de objetivos ainda é 37/491 EN e 36/491 RU,
+com problemas de pareamento documentados; não considerar A1–B1 concluído ou
+certificado. Não houve revisão linguística humana nem teste com estudantes.
+
+Detalhes, achados EN/RU, limites e checklist da próxima fase:
+[learn-foundation-review-2026-12-10.md](learn-foundation-review-2026-12-10.md).
+
+
 ## Listening EN/RU A1–B1 publicado (04/12/2026)
 
 O PR [#313](https://github.com/Matheus2t/hub-pessoal/pull/313) foi integrado ao

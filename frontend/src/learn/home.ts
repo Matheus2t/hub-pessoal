@@ -23,8 +23,7 @@ const tools = [
   {route:'daily',name:'Plano diário'},
   {route:'dashboard',name:'Acompanhamento'},
   {route:'errors',name:'Caderno de erros'},
-  {route:'targeted',name:'Treino direcionado'},
-  {route:'backup',name:'Backup'},
+  {route:'targeted',name:'Treino direcionado'}
 ] as const;
 
 /**
