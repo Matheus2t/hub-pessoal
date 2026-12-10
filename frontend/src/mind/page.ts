@@ -48,7 +48,7 @@ export class MindPage extends LightElement {
   @state() private pdfFrameError = "";
   @state() private bookPdfBlob: Blob | null = null;
   private bookReaderLoad: Promise<void> | null = null;
-  @state() private pendingAdminAction: "note" | "pdf" | null = null;
+  @state() private pendingAdminAction: "note" | "pdf" | "book-folder" | null = null;
 
   connectedCallback() {
     super.connectedCallback();
@@ -81,6 +81,7 @@ export class MindPage extends LightElement {
       this.pendingAdminAction = null;
       if (pending === "note") this.startNote();
       if (pending === "pdf") void this.updateComplete.then(() => this.querySelector<HTMLInputElement>("#mind-pdf-input")?.click());
+      if (pending === "book-folder") void this.updateComplete.then(() => this.querySelector<HTMLInputElement>("#mind-book-folder-input")?.click());
     } catch (e) { this.error = this.message(e); }
     finally { this.authBusy = false; }
   }
@@ -143,7 +144,7 @@ export class MindPage extends LightElement {
     });
   }
 
-  private requireAdmin(action: "note" | "pdf"): boolean {
+  private requireAdmin(action: "note" | "pdf" | "book-folder"): boolean {
     if (!this.libraryAvailable) {
       this.error = "A biblioteca compartilhada não está configurada neste deployment.";
       return false;
@@ -220,9 +221,23 @@ export class MindPage extends LightElement {
 
   private async uploadPdfs(event: Event) {
     const input = event.currentTarget as HTMLInputElement;
-    const files = [...(input.files ?? [])];
+    const selectedFiles = [...(input.files ?? [])];
+    const folderUpload = input.id === "mind-book-folder-input";
+    const files = folderUpload
+      ? selectedFiles.filter(file => file.type === "application/pdf" || /\.pdf$/i.test(file.name))
+      : selectedFiles;
+    const ignoredNonPdf = selectedFiles.length - files.length;
     input.value = "";
-    if (!this.libraryAvailable || !files.length || this.busy || (mindCloudEnabled() && !this.authenticated)) return;
+    if (!this.libraryAvailable || this.busy || (mindCloudEnabled() && !this.authenticated)) return;
+    if (!files.length) {
+      if (folderUpload) {
+        this.clearMessages();
+        this.notice = selectedFiles.length
+          ? "Nenhum PDF encontrado na pasta selecionada; os outros arquivos foram ignorados."
+          : "Nenhum PDF encontrado na pasta selecionada.";
+      }
+      return;
+    }
     this.busy = true;
     this.clearMessages();
     let imported = 0;
@@ -232,16 +247,22 @@ export class MindPage extends LightElement {
     const failed: string[] = [];
     const summarizeNames = (names: string[]) =>
       names.slice(0, 3).join(", ") + (names.length > 3 ? " e mais " + (names.length - 3) : "");
+    const skippedFilesMessage = ignoredNonPdf === 1
+      ? "1 arquivo que não é PDF foi ignorado."
+      : ignoredNonPdf + " arquivos que não são PDF foram ignorados.";
     try {
       for (let index = 0; index < files.length; index += 1) {
         const file = files[index];
+        const fileLabel = folderUpload
+          ? (file as File & { webkitRelativePath?: string }).webkitRelativePath || file.name
+          : file.name;
         this.notice = (this.filter === "book" ? "Processando livros " : "Processando PDFs ") +
-          (index + 1) + " de " + files.length + ": " + file.name;
+          (index + 1) + " de " + files.length + ": " + fileLabel;
         await this.updateComplete;
         let validPdf = false;
         try { validPdf = await checkedPdf(file); } catch { validPdf = false; }
         if (!validPdf) {
-          rejected.push(file.name);
+          rejected.push(fileLabel);
           continue;
         }
         const now = Date.now();
@@ -260,7 +281,7 @@ export class MindPage extends LightElement {
           if (this.message(error).includes("O upload foi preservado porque não foi possível confirmar com segurança")) {
             cleanupReviewPending = true;
           }
-          failed.push(file.name);
+          failed.push(fileLabel);
         }
       }
       if (imported || failed.length) await this.reload();
@@ -275,6 +296,7 @@ export class MindPage extends LightElement {
           (mindCloudEnabled() ? "na biblioteca 2T." : "localmente.");
         if (cleanupPending) this.notice += " Um arquivo anterior ainda precisa de limpeza.";
       } else this.notice = "";
+      if (ignoredNonPdf) this.notice += (this.notice ? " " : "Nenhum PDF foi importado. ") + skippedFilesMessage;
       const issues: string[] = [];
       if (rejected.length) issues.push(
         "Arquivos ignorados (PDF inválido ou acima de 25 MB): " + summarizeNames(rejected) + ".",
@@ -605,8 +627,10 @@ export class MindPage extends LightElement {
         ${this.libraryAvailable ? html`<div class="mind-header-actions">
           ${this.filter !== "book" ? html`<button class="mind-primary" type="button" @click=${this.startNote} ?disabled=${this.busy}>+ Nova nota</button>` : nothing}
           <button type="button" @click=${() => { if (this.requireAdmin("pdf")) this.querySelector<HTMLInputElement>("#mind-pdf-input")?.click(); }} ?disabled=${this.busy}>${this.filter === "book" ? "Adicionar livros em PDF" : "Adicionar PDF"}</button>
+          ${this.filter === "book" ? html`<button type="button" @click=${() => { if (this.requireAdmin("book-folder")) this.querySelector<HTMLInputElement>("#mind-book-folder-input")?.click(); }} ?disabled=${this.busy}>Adicionar pasta de livros</button>` : nothing}
           ${mindCloudEnabled() ? (this.authenticated ? html`<button class="mind-logout-button" type="button" @click=${this.logout} ?disabled=${this.busy || this.authBusy} title="Encerrar sessão do 2T Obsidian">Sair da conta</button>` : html`<button type="button" @click=${() => { this.pendingAdminAction = null; this.loginVisible = !this.loginVisible; }}>Login do administrador</button>`) : nothing}
           <input id="mind-pdf-input" type="file" accept=".pdf,application/pdf" multiple hidden @change=${this.uploadPdfs} />
+          <input id="mind-book-folder-input" type="file" accept=".pdf,application/pdf" multiple webkitdirectory hidden @change=${this.uploadPdfs} />
         </div>` : nothing}
       </header>
       ${mindCloudEnabled() ? html`<div class="mind-local-warning" role="note"><span class="mind-storage-dot" aria-hidden="true"></span><span><strong>2T Obsidian público</strong> · Leitura livre, edição restrita</span><details><summary>Sobre os dados</summary><p>Notas e PDFs desta biblioteca são públicos e podem ser acessados por qualquer pessoa, inclusive por links diretos. Somente o administrador autenticado pode publicar, editar e excluir. Faça backups regulares. Dados locais antigos não são publicados automaticamente.</p></details></div>` : mindLocalModeEnabled() ?
