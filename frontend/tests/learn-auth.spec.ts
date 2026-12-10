@@ -108,8 +108,8 @@ test('demo credentials open isolated local progress without a Supabase session w
  await page.getByRole('button',{name:'Entrar'}).click();
  await expect(page.locator('.learn-account')).toContainText('Demonstração');
  await expect(page.locator('.learn-languages')).toBeVisible();
+ await expect.poll(async()=>page.evaluate(async()=>(await indexedDB.databases()).map(db=>db.name)),{timeout:10000}).toContain('2t-learn-demo');
  const databases=await page.evaluate(async()=>(await indexedDB.databases()).map(db=>db.name));
- expect(databases).toContain('2t-learn-demo');
  expect(databases).not.toContain('2t-learn');
  expect(supabaseRequests).toBe(0);
  await page.goto('/#/learn/en/daily');
