@@ -1,9 +1,15 @@
 import type {Attempt,Backup,Card,Language,LessonEvidenceEvent,LessonProgress,PlanningRecord} from './model';
 import {parseBackup,validAttempt,validCard,validLessonEvent,validLessonProgress,validPlanning} from './backup';
 const NAME='2t-learn';
+const DEMO_NAME='2t-learn-demo';
+const DEMO_MODE_KEY='2t-learn-demo-mode';
+export function setLearnDemoStorageMode(enabled:boolean):boolean{
+  try{if(enabled)sessionStorage.setItem(DEMO_MODE_KEY,'1');else sessionStorage.removeItem(DEMO_MODE_KEY);return true}catch{return false}
+}
+export function isLearnDemoStorageMode():boolean{try{return sessionStorage.getItem(DEMO_MODE_KEY)==='1'}catch{return false}}
 export function openLearnDB():Promise<IDBDatabase> {
   return new Promise((resolve,reject)=>{
-    const req=indexedDB.open(NAME,3);
+    const req=isLearnDemoStorageMode()?indexedDB.open(DEMO_NAME,3):indexedDB.open(NAME,3);
     req.onupgradeneeded=()=>{
       const db=req.result;
       if(!db.objectStoreNames.contains('attempts'))db.createObjectStore('attempts',{keyPath:'id'}).createIndex('language','language');

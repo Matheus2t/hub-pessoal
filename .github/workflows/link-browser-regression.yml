@@ -52,6 +52,8 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Typecheck and production-style build
         run: npm run build
+        env:
+          VERCEL_ENV: ${{ matrix.revision == 'candidate' && 'preview' || '' }}
       - name: Start FastAPI with built frontend (loopback only)
         run: |
           python -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8123 > /tmp/link-browser-api.log 2>&1 &

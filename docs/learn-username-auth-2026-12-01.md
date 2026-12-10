@@ -164,3 +164,30 @@ validação de recuperação de conta.
   histórico e backups continuam somente no IndexedDB deste dispositivo.
 - Revisar separadamente a proteção global contra senhas vazadas com impacto na
   Mente antes de alterar a configuração compartilhada do Supabase.
+
+## Acesso de demonstração local (10/12/2026)
+
+A branch de publicação `codex/learn-demo-login-publish-20261210`, baseada em
+`7ac5763`, inclui uma opção explícita de demonstração local na tela pública do Learn. Quando o serviço
+de contas está indisponível, o formulário também oferece essa opção diretamente.
+O acesso de demonstração é público e não deve ser tratado como credencial
+segura: não cria sessão nem usuário Supabase, usa `userId` vazio para impedir
+sincronização de metas e grava em `2t-learn-demo`, separado do banco de contas
+`2t-learn`. O estado de demo fica na aba para recarga, é removido ao sair e não
+acessa dados de contas autenticadas. O login Supabase normal e o cadastro
+continuam disponíveis separadamente.
+
+Validação local: `npm run typecheck`, build completo via `npm run dev` e
+`frontend/tests/learn-auth.spec.ts` (8/8) passaram usando flags equivalentes ao
+build de produção. Os builds de teste local usam a flag `LEARN_DEMO_LOGIN=1`
+ou `VERCEL_ENV=preview`; builds públicos de segurança mantêm o caminho de conta
+real separado. A suíte cobre os fluxos normais de cadastro/login, entrada
+demo, armazenamento isolado, plano diário sem identidade de conta, recarga,
+saída e falha segura sem `sessionStorage`. Nenhuma conta real foi criada.
+
+**Estado de publicação nesta revisão:** a branch foi rebaseada sobre `main`
+(`7ac57639b74ffed08657e9d48002a2d3c3f56626`). O checkpoint remoto anterior à
+publicação é `checkpoint/learn-demo-login-before-publish-20261210`, nesse mesmo
+commit. O Preview antigo (`dpl_3nDsgYTtXgNUajhV9eY9xvibXCX8`) antecede a liberação
+da opção demo para produção e não serve como validação desta revisão. A publicação
+e a confirmação do novo deployment ainda estão pendentes.
