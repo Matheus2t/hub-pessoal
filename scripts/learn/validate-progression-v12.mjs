@@ -15,7 +15,7 @@ const projectedTracks = Object.fromEntries(['en', 'ru'].map(language => {
       nodeId: unit.nodeId, sequence: unit.sequence, level: unit.level,
       existingLessonId: unit.existingLessonId, existingLessonTitle: unit.existingLessonTitle,
       existingObjective: unit.existingObjective, canDoTarget: unit.canDoTarget,
-      checkpointDraft: unit.checkpointDraft, prerequisiteNodeIds: unit.prerequisiteNodeIds,
+      checkpointDraft: unit.checkpointDraft, workedExample: unit.workedExample, selfCheckPt: unit.selfCheckPt, prerequisiteNodeIds: unit.prerequisiteNodeIds,
       pairedReadingId: unit.pairedReadingId, readingQuestionIds: unit.readingQuestionIds,
       grammarQuestionIds: unit.grammarQuestionIds, linkingCaveat: unit.linkingCaveat, status: unit.status,
     })),
@@ -37,8 +37,8 @@ for (const language of ['en', 'ru']) {
   assert.deepEqual(published.stages.map(({ nodeId, sequence, level }) => ({ nodeId, sequence, level })),
     track.units.map(({ nodeId, sequence, level }) => ({ nodeId, sequence, level })));
   assert.deepEqual(published.stageGuides, track.stageGuides);
-  assert.deepEqual(published.stages.map(({ nodeId, sequence, level, existingLessonId, existingLessonTitle, existingObjective, canDoTarget, checkpointDraft, prerequisiteNodeIds, pairedReadingId, readingQuestionIds, grammarQuestionIds, linkingCaveat, status }) => ({ nodeId, sequence, level, existingLessonId, existingLessonTitle, existingObjective, canDoTarget, checkpointDraft, prerequisiteNodeIds, pairedReadingId, readingQuestionIds, grammarQuestionIds, linkingCaveat, status })),
-    track.units.map(({ nodeId, sequence, level, existingLessonId, existingLessonTitle, existingObjective, canDoTarget, checkpointDraft, prerequisiteNodeIds, pairedReadingId, readingQuestionIds, grammarQuestionIds, linkingCaveat, status }) => ({ nodeId, sequence, level, existingLessonId, existingLessonTitle, existingObjective, canDoTarget, checkpointDraft, prerequisiteNodeIds, pairedReadingId, readingQuestionIds, grammarQuestionIds, linkingCaveat, status })));
+  assert.deepEqual(published.stages.map(({ nodeId, sequence, level, existingLessonId, existingLessonTitle, existingObjective, canDoTarget, checkpointDraft, workedExample, selfCheckPt, prerequisiteNodeIds, pairedReadingId, readingQuestionIds, grammarQuestionIds, linkingCaveat, status }) => ({ nodeId, sequence, level, existingLessonId, existingLessonTitle, existingObjective, canDoTarget, checkpointDraft, workedExample, selfCheckPt, prerequisiteNodeIds, pairedReadingId, readingQuestionIds, grammarQuestionIds, linkingCaveat, status })),
+    track.units.map(({ nodeId, sequence, level, existingLessonId, existingLessonTitle, existingObjective, canDoTarget, checkpointDraft, workedExample, selfCheckPt, prerequisiteNodeIds, pairedReadingId, readingQuestionIds, grammarQuestionIds, linkingCaveat, status }) => ({ nodeId, sequence, level, existingLessonId, existingLessonTitle, existingObjective, canDoTarget, checkpointDraft, workedExample, selfCheckPt, prerequisiteNodeIds, pairedReadingId, readingQuestionIds, grammarQuestionIds, linkingCaveat, status })));
   assert.equal(published.stages.length, 15);
   assert.deepEqual(['A1', 'A2', 'B1'].map(level => published.stages.filter(stage => stage.level === level).length), [4, 6, 5]);
   const lessons = new Map(catalog.lessons.map(item => [item.id, item]));
@@ -48,6 +48,9 @@ for (const language of ['en', 'ru']) {
   for (const [index, stage] of published.stages.entries()) {
     assert.equal(stage.sequence, index + 1);
     assert.equal(stage.status, 'draft_mapping_not_published');
+    assert.equal(Array.isArray(stage.selfCheckPt) && stage.selfCheckPt.length >= 2, true);
+    assert.equal(typeof stage.workedExample?.text === 'string' && stage.workedExample.text.trim().length > 0, true, language+':'+stage.nodeId+': example text');
+    assert.equal(typeof stage.workedExample?.translationPt === 'string' && stage.workedExample.translationPt.trim().length > 0, true, language+':'+stage.nodeId+': example translation');
     assert.equal(lessons.get(stage.existingLessonId)?.title, stage.existingLessonTitle);
     assert.equal(readings.has(stage.pairedReadingId), true);
     assert.equal(stage.prerequisiteNodeIds.every(id => published.stages.findIndex(x => x.nodeId === id) < index), true);

@@ -1,5 +1,6 @@
 export type PilotPreviewId='c1'|'c2';
 export type DiagnosticPreviewLanguage='en'|'ru';
+declare global { var __2T_LEARN_FOUNDATION_PREVIEW__: boolean | undefined; }
 
 function isLoopback(host:string):boolean {
  const hostname=host.toLowerCase();
@@ -9,7 +10,9 @@ export function isLearnIntegrationPreviewEnabled(host=globalThis.location?.hostn
  return isLoopback(host)&&new URLSearchParams(search).get('learn-preview')==='c5-integration';
 }
 export function isLearnProgressionPreviewEnabled(host=globalThis.location?.hostname||'',search=globalThis.location?.search||''):boolean {
- return isLoopback(host)&&new URLSearchParams(search).get('learn-preview')==='progression-v12';
+ const hostname=host.toLowerCase();
+ const isFoundationBranchPreview=globalThis.__2T_LEARN_FOUNDATION_PREVIEW__===true&&hostname.endsWith('.vercel.app');
+ return (isLoopback(host)||isFoundationBranchPreview)&&new URLSearchParams(search).get('learn-preview')==='progression-v12';
 }
 export function isLearnAudioFixturePreviewEnabled(host=globalThis.location?.hostname||'',search=globalThis.location?.search||''):boolean {
  return isLoopback(host)&&new URLSearchParams(search).get('learn-preview')==='audio-v15';

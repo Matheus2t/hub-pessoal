@@ -34,6 +34,7 @@ test('V12 declares 30 ordered stages and keeps all 474 catalog exercises untouch
     expect(stages).toHaveLength(15);
     expect(stages.map(stage => stage.sequence)).toEqual(Array.from({ length: 15 }, (_, i) => i + 1));
     expect(['A1', 'A2', 'B1'].map(level => stages.filter(stage => stage.level === level).length)).toEqual([4, 6, 5]);
+    expect(stages.every(stage => stage.checkpointDraft.trim().length > 0 && stage.canDoTarget.trim().length > 0 && stage.workedExample.text.trim().length > 0 && stage.workedExample.translationPt.trim().length > 0 && stage.selfCheckPt.length >= 2 && stage.selfCheckPt.every(item => item.trim().length > 0))).toBe(true);
     expect(new Set((language === 'en' ? en : ru).exercises.map(exercise => exercise.id)).size).toBe(237);
   }
   expect(en.exercises.length + ru.exercises.length).toBe(474);
@@ -68,6 +69,9 @@ test('local route displays the guided progression and keeps bridge activities un
       await page.goto('/?learn-preview=progression-v12#/learn/en/progression');
       await expect(page.getByRole('heading', { name: 'Progressão de estudo' })).toBeVisible();
       await expect(page.locator('.learn-progression-stage')).toHaveCount(15);
+      await expect(page.locator('.learn-progression-practice')).toHaveCount(15);
+      await expect(page.locator('.learn-progression-example')).toHaveCount(15);
+      await expect(page.locator('.learn-progression-practice').first()).toContainText('5–10 min');
       await expect(page.getByText('Atividades-ponte V11 disponíveis para prática')).toBeVisible();
   await expect(page.getByRole('link',{name:'Abrir atividades-ponte'})).toHaveAttribute('href', /#\/learn\/(en|ru)\/bridges/);
       await expect(page.getByText(/en-bridge-v10/)).toHaveCount(0);
@@ -80,8 +84,44 @@ test('Russian stage data remains isolated in the interface', async ({ page }) =>
   await page.goto('/?learn-preview=progression-v12#/learn/ru/progression');
   await expect(page.locator('.learn-progression-kicker')).toContainText('РУССКИЙ');
   await expect(page.locator('.learn-progression-stage')).toHaveCount(15);
+  await expect(page.locator('.learn-progression-practice').first()).toContainText('Copie cinco palavras apresentadas na etapa');
   await expect(page.getByRole('heading', { name: 'Грамматика', exact: true })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Cirílico e leitura' })).toBeVisible();
+  const example = page.locator('.learn-progression-example').first();
+  await example.locator('summary').click();
+  await expect(example.locator('[lang="ru"]')).toContainText('дом · ёлка');
+  await expect(example.locator('[lang="pt-BR"]')).toContainText('casa · árvore de Natal');
+});
+
+test('branch preview offers an isolated demonstration without creating an account', async ({ page }) => {
+  await page.route('**/api/learn/auth-config', route => route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ detail: 'Login do Learn indisponível neste ambiente.' }) }));
+  await page.goto('/?learn-preview=progression-v12#/learn/en/progression');
+  await expect(page.getByRole('heading', { name: 'Entrar' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Abrir demonstração A1–B1' })).toBeVisible();
+  await page.getByRole('button', { name: 'Abrir demonstração A1–B1' }).click();
+  await expect(page.getByRole('heading', { name: 'Progressão de estudo' })).toBeVisible();
+  await expect(page.locator('.learn-account')).toContainText('Prévia A1–B1');
+  await expect(page.locator('.learn-privacy')).toContainText('somente neste navegador de preview');
+  await expect(page.locator('.learn-progression-stage')).toHaveCount(15);
+});
+
+test('branch preview accepts the default demo credentials without calling Supabase', async ({ page }) => {
+  await page.route('**/api/learn/auth-config', route => route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ detail: 'Login do Learn indisponível neste ambiente.' }) }));
+  let supabaseRequests=0;
+  await page.route('https://kadkcuumcahnqrvalloz.supabase.co/**', route => {supabaseRequests++;return route.abort()});
+  await page.goto('/?learn-preview=progression-v12#/learn/en/progression');
+  await expect(page.getByLabel('Username')).toHaveValue('matheus');
+  await expect(page.getByLabel('Senha')).toHaveValue('matheus');
+  await expect(page.getByRole('button',{name:'Entrar'})).toBeEnabled();
+  await page.getByLabel('Senha').fill('senha-incorreta');
+  await page.getByRole('button',{name:'Entrar'}).click();
+  await expect(page.locator('.learn-auth-error')).toContainText('Use o acesso de demonstração');
+  expect(supabaseRequests).toBe(0);
+  await page.getByLabel('Senha').fill('matheus');
+  await page.getByRole('button',{name:'Entrar'}).click();
+  await expect(page.getByRole('heading',{name:'Progressão de estudo'})).toBeVisible();
+  await expect(page.locator('.learn-account')).toContainText('Prévia A1–B1');
+  expect(supabaseRequests).toBe(0);
 });
 
 test('direct V12 route without the local preview flag shows only the blocked state', async ({ page }) => {
@@ -106,10 +146,38 @@ test('submitted activity IDs persist and resume once after reload; wrong answers
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Progressão de estudo' })).toBeVisible();
   const card = page.locator('.learn-progression-stage').first();
-  await expect(card.getByText('1/6 atividades respondidas')).toBeVisible();
+  await expect(card.getByText('1/6 questões de apoio respondidas')).toBeVisible();
   await expect(card.getByText('Em andamento')).toBeVisible();
   await page.getByRole('button', { name: 'Continuar Gramática' }).first().click();
   await expect(page.locator('learn-session')).toBeVisible();
   await page.getByRole('button', { name: 'Voltar à progressão' }).click();
-  await expect(page.locator('.learn-progression-stage').first().getByText('1/6 atividades respondidas')).toBeVisible();
+  await expect(page.locator('.learn-progression-stage').first().getByText('1/6 questões de apoio respondidas')).toBeVisible();
+});
+
+test('suggested communicative task is visible and does not get counted as question progress', async ({ page }) => {
+  await page.goto('/?learn-preview=progression-v12#/learn/en/progression');
+  const card = page.locator('.learn-progression-stage').first();
+  await expect(card.locator('.learn-progression-practice')).toContainText('Escreva uma apresentação de três frases');
+  await expect(card.locator('.learn-progression-practice')).toContainText('A auto-revisão não tem nota e não altera o progresso registrado.');
+  const example = card.locator('.learn-progression-example');
+  await example.locator('summary').click();
+  await expect(example.locator('[lang="en"]')).toContainText('Hello, I am Ana.');
+  await expect(example.locator('[lang="pt-BR"]')).toContainText('Oi, sou Ana.');
+  await expect(example).toContainText('outras respostas também podem estar corretas');
+  const selfCheck = card.locator('.learn-progression-self-check');
+  await selfCheck.locator('summary').click();
+  await expect(selfCheck.locator('li')).toHaveCount(2);
+  await expect(card.getByText('0/6 questões de apoio respondidas')).toBeVisible();
+});
+
+test('foundation branch preview exposes V12 only on a Vercel host and never on the production domain', () => {
+  const previous = globalThis.__2T_LEARN_FOUNDATION_PREVIEW__;
+  globalThis.__2T_LEARN_FOUNDATION_PREVIEW__ = true;
+  try {
+    expect(isLearnProgressionPreviewEnabled('matheus2t-git-codex-learn-foundation-d4fcfe-matheus2ts-projects.vercel.app', '?learn-preview=progression-v12')).toBe(true);
+    expect(isLearnProgressionPreviewEnabled('matheus2t.com.br', '?learn-preview=progression-v12')).toBe(false);
+    expect(isLearnProgressionPreviewEnabled('matheus2t.vercel.app', '')).toBe(false);
+  } finally {
+    globalThis.__2T_LEARN_FOUNDATION_PREVIEW__ = previous;
+  }
 });

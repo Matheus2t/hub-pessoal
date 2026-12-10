@@ -1,18 +1,22 @@
 #!/usr/bin/env node
-/** Fail closed if localhost-only Learn editorial assets are copied into a public build. */
+/** Keep private Learn assets out of production; allow only the named branch preview manifest. */
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
+import {createRequire} from 'node:module';
 import {existsSync,readFileSync,readdirSync,lstatSync} from 'node:fs';
 import {resolve,relative,join,sep} from 'node:path';
+const require=createRequire(import.meta.url);
+const isLearnFoundationBranchPreview=require('./foundation-preview-env.cjs');
 
 const ROOT=resolve('dist');
 const root=resolve(ROOT,'learn');
-const allowed=new Set(['en.json','ru.json','pedagogy-v1/audio-assets.json','listening-v13-study/en.json','listening-v13-study/ru.json']);
+const foundationPreviewBuild=isLearnFoundationBranchPreview();
+const allowed=new Set(['en.json','ru.json','pedagogy-v1/audio-assets.json','listening-v13-study/en.json','listening-v13-study/ru.json',...(foundationPreviewBuild?['progression-v12.json']:[])]);
 const privatePatterns=[
  /(?:^|\/)en-(?:pilot|diagnostic|reading-guide)\.json$/i,
  /(?:^|\/)ru-(?:pilot|diagnostic|reading-guide)\.json$/i,
  /(?:^|\/)readiness-manifest\.json$/i,
- /(?:^|\/)progression-v12\.json$/i,
+ ...(foundationPreviewBuild?[]:[/(?:^|\/)progression-v12\.json$/i]),
  /(?:^|\/)pilot-task-rubrics\.json$/i,
  /(?:^|\/)evaluation-policy\.json$/i,
  /(?:^|\/)evidence-contract\.json$/i,
@@ -35,6 +39,12 @@ export function verifyLearnPublicAssets(rootFolder=ROOT){
  assert.equal(manifest.policy.audioAssessmentEnabled,false,'Avaliação auditiva deve estar desativada');
  assert.equal(manifest.policy.validatedRecordings,0);
  assert.ok(manifest.assets.length>0);
+ if(foundationPreviewBuild){
+  const progression=JSON.parse(readFileSync(resolve(learnDir,'progression-v12.json'),'utf8'));
+  assert.equal(progression.publicRelease,false,'A prévia de currículo não pode virar liberação pública.');
+  assert.equal(progression.cefrCertified,false,'A prévia de currículo não pode alegar certificação CEFR.');
+  for(const language of ['en','ru'])assert.equal(progression.languageTracks?.[language]?.stages?.length,15,'Trilha '+language+' incompleta no preview de branch.');
+ }
  const studyAudio=manifest.assets.filter(asset=>asset.releaseType==='public-study-only');
  assert.equal(studyAudio.length,60);
  assert.equal(studyAudio.filter(asset=>asset.language==='en').length,30);
@@ -82,7 +92,7 @@ export function verifyLearnPublicAssets(rootFolder=ROOT){
  };
  assert.equal(publicBundleEditorialData.v16,false,'Propostas V16 de acesso local não podem estar no bundle público.');
  assert.equal(publicBundleEditorialData.v17,false,'Propostas V17 de acesso local não podem estar no bundle público.');
- return {ok:true,files:names,catalogExercises:474,recordingsPublished:60,publicListeningUnits:32,publicBundleEditorialData};
+ return {ok:true,files:names,catalogExercises:474,recordingsPublished:60,publicListeningUnits:32,publicBundleEditorialData,learnFoundationBranchPreview:foundationPreviewBuild};
 }
 if(process.argv[1]?.replaceAll('\\','/').endsWith('/audit-learn-public-build.mjs')){
  try{console.log(JSON.stringify(verifyLearnPublicAssets(),null,2));}

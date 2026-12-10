@@ -41,6 +41,7 @@ export class LearnPage extends LightElement {
   @state() private storageError=false;
   @state() private contentError=false;
   @state() private user?:LearnUser;
+  @state() private previewDemo=false;
   @state() private authLoading=true;
   @state() private authError='';
   private authSubscription?:Subscription;
@@ -65,8 +66,11 @@ export class LearnPage extends LightElement {
     catch{this.user=undefined;this.authError='Não foi possível conectar ao serviço de contas do Learn. Tente novamente.'}
     finally{this.authLoading=false;if(this.user)void this.load()}
   }
+  private canOpenProgressionDemo():boolean{return this.activity==='progression'&&(this.language==='en'||this.language==='ru')&&isLearnProgressionPreviewEnabled()}
+  private openProgressionDemo(){if(!this.canOpenProgressionDemo())return;this.previewDemo=true;this.authenticated({id:'learn-foundation-preview',username:'Prévia A1–B1'})}
+  private privacyNote():string{return this.previewDemo?'Modo demonstração: respostas e progresso ficam somente neste navegador de preview e não são vinculados a uma conta.':'As metas do plano diário sincronizam com sua conta quando a conexão está disponível. Tentativas, revisões e histórico continuam neste navegador.'}
   private authenticated(user:LearnUser){this.user=user;this.authError='';void this.load()}
-  private async signOut(){try{const supabase=await learnSupabase();await supabase.auth.signOut({scope:'local'})}catch{this.authError='Não foi possível encerrar a sessão. Tente novamente.'}finally{this.user=undefined;this.data=undefined}}
+  private async signOut(){if(this.previewDemo){this.previewDemo=false;this.user=undefined;this.data=undefined;this.authError='Demonstração encerrada. O login não está disponível neste preview.';return}try{const supabase=await learnSupabase();await supabase.auth.signOut({scope:'local'})}catch{this.authError='Não foi possível encerrar a sessão. Tente novamente.'}finally{this.user=undefined;this.data=undefined}}
   private async load(){
     const generation=++this.generation;
     this.data=undefined;this.storageError=false;this.contentError=false;this.loading=true;
@@ -90,7 +94,7 @@ export class LearnPage extends LightElement {
   private async refreshProgress(){const generation=this.generation;try{const data=await snapshot();if(generation===this.generation&&this.isConnected)this.data=data}catch{if(generation===this.generation&&this.isConnected)this.storageError=true}}
   render(){
     if(this.authLoading)return html`<section class="learn-message" role="status"><h1>2T Learn</h1><p>Verificando seu acesso…</p></section>`;
-    if(!this.user)return html`<learn-auth .externalError=${this.authError} .onSuccess=${(user:LearnUser)=>this.authenticated(user)} .onRetry=${()=>this.checkAuth()}></learn-auth>`;
+    if(!this.user)return html`<learn-auth .externalError=${this.authError} .canUsePreview=${this.canOpenProgressionDemo()} .onPreview=${()=>this.openProgressionDemo()} .onSuccess=${(user:LearnUser)=>this.authenticated(user)} .onRetry=${()=>this.checkAuth()}></learn-auth>`;
     if(this.invalid)return html`<section class="learn-message"><h1>Página do Learn não encontrada</h1><p>Escolha Inglês ou Russo para continuar.</p><a class="button" href="#/learn">Selecionar idioma</a></section>`;
     if(this.activity==='pilot-c1'||this.activity==='pilot-c2')return this.isPilotPreviewEnabled()?html`<article class="learn-page learn-page--activity learn-page--pilot"><learn-pilot-player .language=${this.language as Language} .pilotId=${this.pilotId()}></learn-pilot-player></article>`:html`<section class="learn-message" role="status"><h1>Prévia indisponível</h1><p>Esta aula só abre em uma prévia controlada do Learn.</p><a class="button" href=${`#/learn/${this.language==='ru'?'ru':'en'}`}>Voltar ao ${this.language==='ru'?'Russo':'Inglês'}</a></section>`;
     if(this.activity==='diagnostic')return this.isDiagnosticPreviewEnabled()?html`<article class="learn-page learn-page--activity learn-page--diagnostic"><learn-diagnostic-player .language=${this.language as Language}></learn-diagnostic-player></article>`:html`<section class="learn-message" role="status"><h1>Prévia indisponível</h1><p>O diagnóstico só abre em localhost com a flag de prévia específica.</p><a class="button" href=${`#/learn/${this.language==='ru'?'ru':'en'}`}>Voltar ao ${this.language==='ru'?'Russo':'Inglês'}</a></section>`;
@@ -112,7 +116,7 @@ export class LearnPage extends LightElement {
     if(this.activity==='dictation-v14')return (this.language==='en'||this.language==='ru')&&isLearnDictationV14PreviewEnabled()
       ?html`<article class="learn-page learn-page--activity learn-page--dictation-v14"><learn-dictation-v14 .language=${this.language as Language}></learn-dictation-v14></article>`
       :html`<section class="learn-message" role="status"><h1>Prévia indisponível</h1><p>Ditados V14 exigem localhost, flag específica e sessão autenticada. Nada está publicado para estudantes.</p><a class="button" href="#/learn">Voltar ao Learn</a></section>`;
-    if(this.activity==='progression'&&!isLearnProgressionPreviewEnabled())return html`<section class="learn-message" role="status"><h1>Prévia indisponível</h1><p>A progressão V12 continua restrita a localhost/loopback enquanto o mapeamento pedagógico não tiver liberação pública.</p><a class="button" href=${`#/learn/${this.language==='ru'?'ru':'en'}`}>Voltar ao ${this.language==='ru'?'Russo':'Inglês'}</a></section>`;
+    if(this.activity==='progression'&&!isLearnProgressionPreviewEnabled())return html`<section class="learn-message" role="status"><h1>Prévia indisponível</h1><p>A progressão A1–B1 só abre no preview controlado desta branch ou em localhost com a flag específica.</p><a class="button" href=${`#/learn/${this.language==='ru'?'ru':'en'}`}>Voltar ao ${this.language==='ru'?'Russo':'Inglês'}</a></section>`;
     if(this.activity==='dashboard'&&this.isIntegrationPreviewEnabled())return !this.data||!this.catalog?html`<article class="learn-page learn-page--activity"><p role="status" class="learn-message">${this.loading?'Carregando acompanhamento local…':'O catálogo não está disponível. Seu histórico foi preservado.'}</p></article>`:html`<article class="learn-page learn-page--activity"><nav class="learn-internal"><a href=${`#/learn/${this.language}`}>Voltar às áreas de ${this.language==='ru'?'Russo':'Inglês'}</a><a href=${`#/learn/${this.language}/integration`}>Percurso integrado</a></nav>${renderLearnFlowNav(this.language as Language,'dashboard')}<learn-integration-evidence .language=${this.language as Language} .progress=${this.data}></learn-integration-evidence><learn-advanced mode="dashboard" .language=${this.language as Language} .catalog=${this.catalog} .progress=${this.data}></learn-advanced></article>`;
     const language=this.language as Language,label=labels[language];
     return html`<article class=${`learn-page ${label?"learn-page--language":"learn-page--index"} ${this.activity?"learn-page--activity":"learn-page--hub"}`}>
@@ -156,7 +160,7 @@ export class LearnPage extends LightElement {
         ${this.activity?html`<nav class="learn-internal learn-internal--workspace" aria-label="Navegação do Learn"><a href=${`#/learn/${language}`}>← Áreas de ${label.name}</a><div class="learn-internal__links"><a href=${`#/learn/${language}/path`}>Trilha</a><a href=${`#/learn/${language}/daily`}>Plano diário</a><a href=${`#/learn/${language}/dashboard`}>Histórico</a></div></nav>${this.activity==='daily'&&this.isIntegrationPreviewEnabled()?renderLearnFlowNav(language,'daily'):nothing}${this.catalog&&this.data?keyed(`${language}:${this.activity}`,html`${this.activity==='listening'?html`<learn-listening-study .language=${language} .catalog=${this.catalog} .progress=${this.data} @progress-saved=${async()=>{const generation=this.generation;try{const data=await snapshot();if(generation===this.generation&&this.isConnected)this.data=data}catch{this.storageError=true}}}></learn-listening-study>`:['reading','grammar','test','errors','targeted','daily','dashboard','backup','path','progression'].includes(this.activity)?html`<learn-advanced .language=${language} .mode=${this.activity} .userId=${this.user.id} .catalog=${this.catalog} .progress=${this.data} @progress-saved=${()=>this.refreshProgress()}></learn-advanced>`:html`<learn-activity .language=${language} .mode=${this.activity} .catalog=${this.catalog} .progress=${this.data} @progress-saved=${async()=>{const generation=this.generation;try{const data=await snapshot();if(generation===this.generation&&this.isConnected)this.data=data}catch{this.storageError=true}}}></learn-activity>`}`):nothing}`:html`<learn-home .language=${language} .catalog=${this.catalog} .progress=${this.data}></learn-home>`}
 
       `}
-      ${!label?html`<nav class="learn-grade learn-continue-links" aria-label="Continuar estudando"><a class="button" href="#/learn/en/daily">Continuar Inglês</a><a class="button" href="#/learn/ru/daily">Continuar Russo</a></nav>`:nothing}${this.activity||!label?html`<p class="learn-privacy">As metas do plano diário sincronizam com sua conta quando a conexão está disponível. Tentativas, revisões e histórico continuam neste navegador.</p>`:nothing}
+      ${!label?html`<nav class="learn-grade learn-continue-links" aria-label="Continuar estudando"><a class="button" href="#/learn/en/daily">Continuar Inglês</a><a class="button" href="#/learn/ru/daily">Continuar Russo</a></nav>`:nothing}${this.activity||!label?html`<p class="learn-privacy">${this.privacyNote()}</p>`:nothing}
     </article>`;
   }
 }

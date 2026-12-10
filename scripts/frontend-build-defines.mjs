@@ -1,7 +1,12 @@
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const isLearnFoundationBranchPreview = require("./learn/foundation-preview-env.cjs");
 const isEnabled = (name) => /^(1|true|yes)$/i.test(process.env[name] ?? "");
 
 export function frontendBuildDefines({ publicBuild = false, devServer = false } = {}) {
   const localPreview = !publicBuild;
+  const learnFoundationBranchPreview = isLearnFoundationBranchPreview();
   const publicLinkResolver = publicBuild && isEnabled("LINK_RESOLVER_PUBLIC_UI_ENABLED");
   const supabaseUrl = (process.env.MIND_SUPABASE_URL ?? "").trim();
   const supabaseKey = (process.env.MIND_SUPABASE_PUBLISHABLE_KEY ?? "").trim();
@@ -22,5 +27,6 @@ export function frontendBuildDefines({ publicBuild = false, devServer = false } 
     "globalThis.__2T_LINK_RESOLVER_ENABLED__": JSON.stringify((localPreview && isEnabled("LINK_RESOLVER_ENABLED")) || publicLinkResolver),
     "globalThis.__2T_BACKGROUND_REMOVER_ENABLED__": JSON.stringify(localPreview && isEnabled("BACKGROUND_REMOVER_ENABLED")),
     "globalThis.__2T_LINK_RESOLVER_PUBLIC_UI_ENABLED__": JSON.stringify(publicLinkResolver),
+    "globalThis.__2T_LEARN_FOUNDATION_PREVIEW__": JSON.stringify(learnFoundationBranchPreview),
   };
 }

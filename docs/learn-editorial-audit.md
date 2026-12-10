@@ -1,5 +1,17 @@
 # 2T Learn — Auditoria editorial e linguística
 
+## Reconciliação do estado atual (10/12/2026)
+
+A afirmação abaixo de 40/52 explicações genéricas por idioma descreve a auditoria
+histórica, não o catálogo verificado hoje. O comando learn:quality-audit na branch
+codex/learn-foundation-20261210 encontrou **0/52** explicações genéricas em inglês
+e **0/52** em russo, além de zero grupos conhecidos de avaliação repetidos. Essa
+checagem mecânica não equivale à revisão linguística humana: naturalidade,
+contexto e dificuldade continuam pendentes. O estado e as limitações desta
+revisão estão em
+[learn-foundation-review-2026-12-10.md](learn-foundation-review-2026-12-10.md).
+
+
 Status desta revisão: **auditoria técnica concluída; aprovação linguística independente pendente**.  
 Base: catálogos `en.json` e `ru.json`, versão 1; materiais pedagógicos C1–C5 e readiness contracts existentes.
 

@@ -9,6 +9,8 @@ export interface ProgressionStage {
   existingObjective: string;
   canDoTarget: string;
   checkpointDraft: string;
+  workedExample: { text: string; translationPt: string };
+  selfCheckPt: string[];
   prerequisiteNodeIds: string[];
   pairedReadingId: string;
   readingQuestionIds: string[];

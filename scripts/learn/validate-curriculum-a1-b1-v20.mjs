@@ -39,7 +39,7 @@ for(const language of ['en','ru']){
    nodeId:unit.nodeId,sequence:unit.sequence,level:unit.level,
    existingLessonId:unit.existingLessonId,existingLessonTitle:unit.existingLessonTitle,
    existingObjective:unit.existingObjective,canDoTarget:unit.canDoTarget,
-   checkpointDraft:unit.checkpointDraft,prerequisiteNodeIds:unit.prerequisiteNodeIds,
+   checkpointDraft:unit.checkpointDraft,workedExample:unit.workedExample,selfCheckPt:unit.selfCheckPt,prerequisiteNodeIds:unit.prerequisiteNodeIds,
    pairedReadingId:unit.pairedReadingId,readingQuestionIds:unit.readingQuestionIds,
    grammarQuestionIds:unit.grammarQuestionIds,linkingCaveat:unit.linkingCaveat,status:unit.status,
   };
@@ -48,6 +48,7 @@ for(const language of ['en','ru']){
   const previous=index===0?[]:[`${language}-path-${String(index).padStart(2,'0')}`];
   requireValid(JSON.stringify(unit.prerequisiteNodeIds)===JSON.stringify(previous),where,'pré-requisito fora da sequência');
   requireValid(unit.status==='draft_mapping_not_published',where,'etapa publicada sem autorização');
+  requireValid(!!unit.workedExample?.text?.trim()&&!!unit.workedExample?.translationPt?.trim(),where,'exemplo de referência bilíngue ausente');
   const note=unit.linkingCaveat||'';
   requireValid(note.length>95&&note.startsWith('Leitura')&&!note.includes('O pareamento de leitura por nível e ordem'),where,'falta ressalva individual de ponte gramática/leitura');
   const lesson=lessons.get(unit.existingLessonId),reading=readings.get(unit.pairedReadingId);

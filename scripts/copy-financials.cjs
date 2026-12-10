@@ -70,11 +70,16 @@ fs.cpSync('frontend/public/teams', 'dist/teams', { recursive: true });
 // draft answer keys, or loopback preview manifests to the web asset directory.
 // Local npm builds retain those files for existing localhost-only previews.
 const publicLearnBuild = process.env.VERCEL === '1' || process.env.LEARN_PUBLIC_BUILD === '1';
+const isLearnFoundationBranchPreview = require('./learn/foundation-preview-env.cjs');
+const learnFoundationBranchPreview = publicLearnBuild && isLearnFoundationBranchPreview();
 fs.rmSync('dist/learn', { recursive: true, force: true });
 if (publicLearnBuild) {
   fs.mkdirSync('dist/learn/pedagogy-v1', { recursive: true });
   for (const name of ['en.json', 'ru.json']) {
     fs.copyFileSync(path.join('frontend/public/learn', name), path.join('dist/learn', name));
+  }
+  if (learnFoundationBranchPreview) {
+    fs.copyFileSync('frontend/public/learn/progression-v12.json', 'dist/learn/progression-v12.json');
   }
   // Required by the public legacy audio UI. V13 study scripts are published
   // separately with no private recording URLs or assessment enabled.

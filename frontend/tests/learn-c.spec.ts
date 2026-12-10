@@ -24,9 +24,13 @@ for(const l of ['en','ru'] as Language[])for(const mode of ['reading','grammar']
 for(const l of ['en','ru'] as Language[])test(`assessment draft reload, atomic completion, dedup and new attempt ${l}`,async({page})=>{
  const qs=catalogs[l].exercises.filter(e=>e.skill==='test').slice(0,30);await page.goto(`/#/learn/${l}/test`);await page.getByRole('button',{name:'Iniciar avaliação'}).click();await storage(page);
  await page.getByRole('button',{name:'Finalizar avaliação'}).click();await expect(page.getByRole('alert')).toContainText('Responda todas');
- for(let i=0;i<qs.length;i++){await page.getByLabel('Sua resposta').fill(qs[i].answers[0]);if(i===1){await page.reload();await expect(page.getByLabel('Sua resposta')).toHaveValue(qs[i].answers[0]);await storage(page);expect((await page.evaluate(async()=> (window as any).LearnC.snapshot())).attempts).toHaveLength(0);}
+ for(let i=0;i<qs.length;i++){await page.getByLabel('Sua resposta').fill(l==='en'&&i===0?'this answer cannot match 8392':qs[i].answers[0]);if(i===1){await page.reload();await expect(page.getByLabel('Sua resposta')).toHaveValue(qs[i].answers[0]);await storage(page);expect((await page.evaluate(async()=> (window as any).LearnC.snapshot())).attempts).toHaveLength(0);}
  if(i<qs.length-1)await page.getByRole('button',{name:'Próxima questão',exact:true}).click();}
- await expect(page.getByRole('heading',{name:'Correção',exact:true})).toHaveCount(0);await page.getByRole('button',{name:'Finalizar avaliação'}).dblclick();await expect(page.getByRole('heading',{name:'Resultado',exact:true})).toBeVisible();await expect(page.locator('learn-assessment')).toContainText('30 questões · 30 acertos · 0 erros · 100%');
+ await expect(page.getByRole('heading',{name:'Correção',exact:true})).toHaveCount(0);await page.getByRole('button',{name:'Finalizar avaliação'}).dblclick();await expect(page.getByRole('heading',{name:'Resultado',exact:true})).toBeVisible();await expect(page.locator('learn-assessment')).toContainText(l==='en'?'30 questões · 29 acertos · 1 erro':'30 questões · 30 acertos · 0 erros · 100%');
+  await expect(page.locator('learn-assessment')).toContainText('Desempenho alto nesta avaliação');
+  const mark=page.locator('learn-assessment .learn-outcome-mark').first();
+  await expect(mark).toHaveAttribute('data-outcome',l==='en'?'incorrect':'correct');
+  expect(await mark.evaluate(el=>getComputedStyle(el,'::before').content)).toBe(l==='en'?'"×"':'"✓"');
  await page.reload();await storage(page);expect((await page.evaluate(async()=> (window as any).LearnC.snapshot())).attempts).toHaveLength(30);await expect(page.getByRole('heading',{name:'Resultado',exact:true})).toBeVisible();
  await page.getByRole('button',{name:'Nova avaliação'}).click();await page.goto(`/#/learn/${l==='en'?'ru':'en'}`);await expect(page.locator('.learn-summary dl div').first().locator('dd')).toHaveText('0');
 });

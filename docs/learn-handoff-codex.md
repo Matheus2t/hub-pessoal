@@ -2,6 +2,34 @@
 
 # 2T Learn — Preparação técnica para o Codex (handoff, não é um prompt)
 
+## Última continuação da revisão A1–B1 (10/12/2026)
+
+Branch codex/learn-foundation-20261210. A V12 inclui resposta-modelo bilíngue em cada uma das 30 etapas e um modo de demonstração restrito à prévia/localhost para inspecionar a trilha quando o endpoint de login está indisponível. O acesso padrão matheus/matheus só ativa a demonstração sintética; não cria conta, não chama Supabase e não sincroniza progresso. Checkpoint antes desta mudança: checkpoint/learn-preview-login-before-20261210 em 9d6aeec. Typecheck/build Preview passaram; Playwright V12 passou 11/11 e regressão de login/cadastro 5/5; build público de controle confirmou flag desabilitada. Preview READY, target null: dpl_FTRN7DgozewTWbho8EXzarGJdgGR, commit 3370204985a61e1bd5255fcfd89b909d400d3f7f. A jornada entrou na trilha com o acesso padrão. Nenhuma alteração em main ou produção.
+
+Checkpoint anterior ao incremento: checkpoint/learn-worked-examples-before-20261210 (58019aed0b8b7dca5e3c8650be9d6b76dbd9ebac). Ver limitações linguísticas e o histórico detalhado em learn-foundation-review-2026-12-10.md.
+
+## Revisão da fundação A1–B1 em branch (10/12/2026)
+
+Branch codex/learn-foundation-20261210, rebaseada sobre main d5989f5; checkpoint anterior
+checkpoint/learn-before-foundation-20261210 e checkpoint/learn-foundation-pre-rebase-20261210. A revisão padroniza visual interno,
+marcadores de resposta (verde ✓, vermelho ×, neutro ·), explicação de progresso e
+remove o atalho de backup da home sem excluir rota ou dados. A avaliação não
+chama um resultado isolado de domínio. Listening, catálogo, vozes e experiência
+publicada não foram alterados intencionalmente.
+
+Build completo e validações pedagógicas/estruturais passaram; Playwright focado
+passou 27/27. learn:check-catalogs permanece indisponível neste ambiente porque
+Python não está instalado. Cobertura de objetivos ainda é 37/491 EN e 36/491 RU,
+com problemas de pareamento documentados; não considerar A1–B1 concluído ou
+certificado. Não houve revisão linguística humana nem teste com estudantes.
+
+Detalhes, achados EN/RU, limites e checklist da próxima fase:
+[learn-foundation-review-2026-12-10.md](learn-foundation-review-2026-12-10.md).
+
+PR #321 permanece em rascunho. Preview Vercel READY (target:null), deployment dpl_ELGSqPS39G7winLMWY7xFhAfJ451, baseado em c35c45f sobre main d5989f5. A raiz e os assets Learn responderam HTTP 200; o URL temporário foi compartilhado nesta conversa. Nenhum merge ou deploy de produção ocorreu.
+
+
+
 ## Listening EN/RU A1–B1 publicado (04/12/2026)
 
 O PR [#313](https://github.com/Matheus2t/hub-pessoal/pull/313) foi integrado ao
@@ -275,4 +303,27 @@ A apresentação do resultado dos exercícios de escrita foi ajustada para descr
 
 O documento autoritativo do **próximo incremento Codex** é `docs/learn-codex-kickoff-v1.md`. Use `frontend/public/learn/pedagogy-v1/readiness-manifest.json` para identificar o piloto EN, as fontes de dados, IDs, versão de conteúdo e portões de aprovação; `evidence-contract.json` define como registrar ajuda, resultados e incerteza. A revisão editorial interna está em `docs/learn-pilotos-fechamento-editorial.md`.
 
-**Decisão já tomada:** iniciar C1 (motor declarativo + persistência/backup em prévia fechada); não gastar o primeiro ciclo do Codex em nova ideação, nem ativar o curso publicamente. A validação linguística independente e com estudantes **continua pendente**, mas não bloqueia criar o protótipo desativado. Executar `npm run learn:validate-readiness` e as regressões existentes.
+**Decisão então tomada, agora superada:** iniciar o piloto técnico C1 (motor declarativo + persistência/backup em prévia fechada). Em 10/12/2026, o usuário redirecionou a prioridade para revisar a experiência A1–B1 primeiro e manter listening/vozes em pausa. Não iniciar esse piloto nem os níveis CEFR B2, C1 e C2 até fechar esse ciclo e confirmar o próximo escopo.
+
+## Handoff atual — fundação A1–B1 (10/12/2026)
+
+- Branch: `codex/learn-foundation-20261210`; PR #321 continua em rascunho. Não fazer merge nem deploy de produção.
+- Checkpoint remoto imediatamente anterior ao incremento: `checkpoint/learn-selfcheck-before-20261210` em `167e9c3e30c8002794a62815e709fc21da8450b8`; checkpoints anteriores permanecem.
+- Último Preview Vercel de código: `READY`, deployment `dpl_u9Pt3y8Q7eTZFrFUJK4BNeUVZnq4`, commit `2071c88c7da115bb6c0c8d6489fbca7c2ba5a3f0`, `target:null`. URL base: https://matheus2t-9b33d972m-matheus2ts-projects.vercel.app; a V12 usa `?learn-preview=progression-v12` e o token temporário está na conversa.
+- Uma tarefa de prática de 5–10 minutos agora aparece em cada uma das 30 etapas. Os textos são sugestões editoriais sem nota ou registro próprio; progresso continua vindo das questões de apoio e não significa domínio.
+- Verificações passaram: build Preview e build de controle sem V12, auditoria dos 474 exercícios e 180 vínculos, typecheck e Playwright V12 (9/9). Ver detalhes e limitações em `docs/learn-foundation-review-2026-12-10.md`.
+- Limitação central: a cobertura `learn:coverage` continua em 37/491 IDs EN e 36/491 RU para o mapa pedagógico V1; ela não representa todo o curso. Leitura/gramática ainda têm pareamentos com ressalvas, e revisão linguística independente, atualidade lexical e piloto com alunos não foram feitos.
+- Próximo incremento: trabalhar as lacunas A1–B1 por idioma, sem misturar regras, completar rastreabilidade objetivo → conteúdo → tarefa → critério de resposta e resolver os pareamentos anotados em `docs/learn-a1-b1-curricular-audit-2026-11-13.md`. Preservar IDs/histórico. Listening e vozes seguem fora do escopo.
+
+
+## Continuação atual — tarefas A1–B1 com auto-revisão (10/12/2026)
+
+- Trabalhar na branch codex/learn-foundation-20261210; PR #321 é rascunho. main e produção não foram alteradas.
+- Checkpoint remoto antes do incremento: checkpoint/learn-selfcheck-before-20261210 → 167e9c3e30c8002794a62815e709fc21da8450b8.
+- Fonte V10 e manifesto V12 receberam dois critérios de auto-revisão para cada etapa, respeitando regras próprias de inglês e russo. O painel é acessível por teclado e recolhido por padrão. Gerador/validador verificam os dados. IDs e histórico foram preservados.
+- Limite explícito: é uma guia de revisão, sem captura de resposta, feedback automático, pontuação, registro de tarefa ou sincronização. A barra só conta as seis questões de apoio existentes.
+- Revisões EN/RU confirmaram problemas de alinhamento registrados em docs/learn-foundation-review-2026-12-10.md. Antes de expor as tarefas como evidência, completar resposta-modelo, alternativas válidas, feedback, persistência por usuário e revisão independente. Não usar V17 no estudante: os rascunhos seguem public:false.
+- Sincronização: learn_daily_preferences guarda apenas metas por conta/idioma; plano do dia e histórico ficam no IndexedDB global 2t-learn. Não associar tentativas locais antigas à conta atual. A conta local ainda precisa de isolamento por usuário e uma estratégia de conflito antes de sincronização de evidências. Nenhuma alteração de esquema Supabase foi feita nesta etapa.
+- Testes concluídos: typecheck, build de branch Preview, validador V12, auditorias estruturais e de qualidade; Playwright V12 9/9.
+- Próximo: alinhar as leituras EN das etapas 01/03/06/10/11/15 e fechar o escopo/ensino de movimento russo na 15; depois tratar a falta de preposicional russo e tarefas V17 01/03/04 sem alterar histórico. Iniciar leitura de frequência/registro contemporâneo com fontes datadas.
+- Preview entregue e conferido no navegador até o gate de login. A API de configuração retorna HTTP 503 porque a autenticação Learn está desativada neste ambiente Preview; a tela mostra “Não foi possível conectar ao serviço de contas do Learn”. Não habilitar a flag apontando para o Supabase compartilhado: não existe branch de desenvolvimento isolada disponível. A revisão autenticada da tarefa segue pendente até configurar um ambiente de contas isolado. Produção permanece sem publicação.
