@@ -17,8 +17,8 @@ no projeto consultado; não houve chamada paga à xAI. O teste de integração u
 resposta de áudio simulada, não uma voz Grok real. Build, backend, regressão do
 teclado fonético, auditoria mobile/acessibilidade e homologação integrada do Learn
 passaram; a integrada reportou 236 testes aprovados e 1 skip opcional. A
-comparação ampla de Playwright do Desencurtador ainda estava em execução na última
-consulta e é separada do Learn. Não houve escuta humana nem teste com alunos.
+comparação ampla de Playwright do Desencurtador foi cancelada sem resultado;
+essa validação é separada do Learn. Não houve escuta humana nem teste com alunos.
 
 Leia a seção “TTS Grok no Learn” em
 [`docs/learn-audio-public.md`](learn-audio-public.md) para arquitetura,
