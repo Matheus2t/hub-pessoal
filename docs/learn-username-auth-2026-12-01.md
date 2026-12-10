@@ -185,9 +185,8 @@ real separado. A suíte cobre os fluxos normais de cadastro/login, entrada
 demo, armazenamento isolado, plano diário sem identidade de conta, recarga,
 saída e falha segura sem `sessionStorage`. Nenhuma conta real foi criada.
 
-**Estado de publicação nesta revisão:** a branch foi rebaseada sobre `main`
-(`7ac57639b74ffed08657e9d48002a2d3c3f56626`). O checkpoint remoto anterior à
-publicação é `checkpoint/learn-demo-login-before-publish-20261210`, nesse mesmo
-commit. O Preview antigo (`dpl_3nDsgYTtXgNUajhV9eY9xvibXCX8`) antecede a liberação
-da opção demo para produção e não serve como validação desta revisão. A publicação
-e a confirmação do novo deployment ainda estão pendentes.
+**Estado de publicação:** o PR [#325](https://github.com/Matheus2t/hub-pessoal/pull/325) foi mesclado em 10/12/2026 no commit `9483774560d9144afdc2159cfbb245761b38b347`. O deployment de produção [`dpl_4GDJe2YcjEhFr1fXwy6wASC5GMcK`](https://vercel.com/matheus2ts-projects/matheus2t/4GDJe2YcjEhFr1fXwy6wASC5GMcK) está `READY`, associado ao mesmo SHA, com alias `matheus2t.com.br`. No site real, a tela oferece `Usar demonstração local`; ao entrar, mostra `Demonstração`, permite selecionar Inglês/Russo e avisa que o progresso é local. Esse acesso público não cria conta nem sessão Supabase e não sincroniza dados.
+
+O checkpoint anterior à publicação é `checkpoint/learn-demo-login-before-publish-20261210`, no commit `7ac57639b74ffed08657e9d48002a2d3c3f56626`. O deployment anterior `dpl_4K2m2Waki1uDY4K7zFanVY3LCNGT` (commit `cd6d3996f9cbb75ce974aff8d7a0950b835ffd0c`) é a referência de reversão em produção.
+
+**Validações e pendência:** build de produção, `Verificar 2T Learn em produção`, auditoria mobile/acessibilidade e os 8 testes de autenticação passaram. O comparador amplo contou 132 falhas na base e 139 na candidata, identificando 7 falhas novas apenas em `learn-c4.spec.ts`/`learn-c5.spec.ts`. A causa observada é que esses harnesses compilavam `page.ts` sem definir as macros do demo, fazendo o bundle interromper antes dos testes. O PR [#326](https://github.com/Matheus2t/hub-pessoal/pull/326) adiciona `__2T_LEARN_DEMO_ENABLED__=false` e credenciais de demo vazias aos bundles de teste. Os testes Playwright direcionados C4/C5 passaram localmente em 9/9; no GitHub, build e homologação integrada do Learn passaram. A comparação Playwright ampla entre base e candidata segue em execução e ainda não tem contagem diferencial final. Esta auditoria não é homologação pedagógica nem teste com alunos.
