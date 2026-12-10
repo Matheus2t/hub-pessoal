@@ -1,8 +1,8 @@
 # Fundação do 2T Learn: revisão A1–B1 — 10/12/2026
 
-**Estado:** revisão implementada em codex/learn-foundation-20261210, baseada em a206273.
+**Estado:** revisão em codex/learn-foundation-20261210, rebaseada sobre a main atual d5989f5.
 **Publicação:** somente preview de branch após o push; nada desta branch deve ser promovido à main ou produção sem autorização explícita.
-**Checkpoint:** checkpoint/learn-before-foundation-20261210 aponta para o mesmo estado-base.
+**Checkpoints:** checkpoint/learn-before-foundation-20261210 preserva a base anterior a206273; checkpoint/learn-foundation-pre-rebase-20261210 preserva a branch anterior ao rebase (e7ad1ae).
 
 ## Escopo implementado
 
@@ -61,10 +61,7 @@ frontend/src/learn/assessment.ts, home.ts, path-page.ts, session.ts, frontend/st
 ## Preview da branch e estado de publicação
 
 - PR de revisão em modo rascunho: https://github.com/Matheus2t/hub-pessoal/pull/321
-- Branch e checkpoint foram enviados ao GitHub; a main não foi alterada.
-- Preview Vercel READY, destino Preview (target:null), deployment dpl_2mLKdryjJ45dERPQoPK59XXCd7C8, criado para o commit de código 94804d4717a1248a06863ab25b7ba078140a9eaa.
-- A página raiz e os assets bundle.js, learn.js e styles.css responderam HTTP 200; o CSS publicado contém a marca visual nova.
-- A proteção de preview foi liberada por um link temporário compartilhado nesta conversa. O link expira em 11/12/2026, por volta de 12h58 (horário exibido pelo Vercel).
+- A branch foi rebaseada sobre a main atual d5989f5. Os quatro commits entre a base antiga a206273 e a nova base alteraram somente Mind, sem arquivos do Learn.
+- checkpoint/learn-foundation-pre-rebase-20261210 permite recuperar a branch anterior ao rebase; checkpoint/learn-before-foundation-20261210 preserva a base original.
+- Os previews Vercel ligados aos commits anteriores ao rebase são snapshots antigos e não devem ser usados como revisão final. O preview válido é o novo deploy da branch atual, compartilhado nesta conversa e registrado no PR.
 - Não houve merge, promoção nem deploy de produção.
-
-A publicação automática da branch não iniciou deployment; o preview acima foi disparado diretamente no Vercel e associado ao SHA da branch.

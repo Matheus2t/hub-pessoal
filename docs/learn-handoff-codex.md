@@ -4,8 +4,8 @@
 
 ## Revisão da fundação A1–B1 em branch (10/12/2026)
 
-Branch codex/learn-foundation-20261210, base a206273; checkpoint anterior
-checkpoint/learn-before-foundation-20261210. A revisão padroniza visual interno,
+Branch codex/learn-foundation-20261210, rebaseada sobre main d5989f5; checkpoint anterior
+checkpoint/learn-before-foundation-20261210 e checkpoint/learn-foundation-pre-rebase-20261210. A revisão padroniza visual interno,
 marcadores de resposta (verde ✓, vermelho ×, neutro ·), explicação de progresso e
 remove o atalho de backup da home sem excluir rota ou dados. A avaliação não
 chama um resultado isolado de domínio. Listening, catálogo, vozes e experiência
@@ -20,7 +20,7 @@ certificado. Não houve revisão linguística humana nem teste com estudantes.
 Detalhes, achados EN/RU, limites e checklist da próxima fase:
 [learn-foundation-review-2026-12-10.md](learn-foundation-review-2026-12-10.md).
 
-PR #321 permanece em rascunho. Preview Vercel READY para o commit 94804d4 (target:null), deployment dpl_2mLKdryjJ45dERPQoPK59XXCd7C8. A raiz e os assets do Learn responderam HTTP 200. Nenhum merge ou deploy de produção ocorreu.
+PR #321 permanece em rascunho. Os previews Vercel anteriores ao rebase são snapshots antigos; usar o novo deployment desta branch sobre d5989f5, com URL atual compartilhada no PR/conversa. Nenhum merge ou deploy de produção ocorreu.
 
 
 
