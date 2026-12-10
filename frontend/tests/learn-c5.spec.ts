@@ -16,7 +16,7 @@ function pilotEvents(daysAgo=10){
  });
 }
 function installHarness(page:Page){
- const pageCode=buildSync({entryPoints:['frontend/src/learn/page.ts'],bundle:true,format:'iife',globalName:'LearnC5Page',write:false,platform:'browser'}).outputFiles[0].text;
+ const pageCode=buildSync({entryPoints:['frontend/src/learn/page.ts'],bundle:true,format:'iife',globalName:'LearnC5Page',write:false,platform:'browser',define:{__2T_LEARN_DEMO_ENABLED__:'false',__2T_LEARN_DEMO_USERNAME__:'""',__2T_LEARN_DEMO_PASSWORD__:'""'}}).outputFiles[0].text;
  const catalogCode=buildSync({entryPoints:['frontend/src/catalog.ts'],bundle:true,format:'iife',globalName:'LearnC5Catalog',write:false,platform:'browser'}).outputFiles[0].text;
  const assets:Record<string,{body:string|Buffer;contentType:string}>={
   '/':{body:'<!doctype html><html lang="pt-BR" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/styles.css"></head><body><learn-page language="en" activity="integration"></learn-page><script src="/learn-c5-page.js"></script><script src="/learn-c5-catalog.js"></script></body></html>',contentType:'text/html'},
