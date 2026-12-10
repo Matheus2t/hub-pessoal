@@ -3,7 +3,10 @@
 O trabalho está na branch isolada `codex/learn-grok-tts-20261209`, PR
 [#318](https://github.com/Matheus2t/hub-pessoal/pull/318), em rascunho contra
 `main` `a2062739e9a7db0ba51a855b6b087a6631a77d8d`. Nem `main` nem produção foram
-alteradas. O nome histórico do branch ainda menciona Grok.
+alteradas. O nome histórico do branch ainda menciona Grok. O checkpoint anterior à mudança Azure
+está preservado na branch `codex/checkpoint-learn-before-azure-20261210`, SHA
+`7de3e432055534900badc87be4d67d2daa823ab6`; ele contém o estado Grok anterior e
+serve como referência direta de reversão.
 
 A integração usa Aria Dragon HD Latest em inglês
 (`en-US-Aria:DragonHDLatestNeural`) e Dariya em russo (`ru-RU-DariyaNeural`).
