@@ -297,4 +297,14 @@ A apresentação do resultado dos exercícios de escrita foi ajustada para descr
 
 O documento autoritativo do **próximo incremento Codex** é `docs/learn-codex-kickoff-v1.md`. Use `frontend/public/learn/pedagogy-v1/readiness-manifest.json` para identificar o piloto EN, as fontes de dados, IDs, versão de conteúdo e portões de aprovação; `evidence-contract.json` define como registrar ajuda, resultados e incerteza. A revisão editorial interna está em `docs/learn-pilotos-fechamento-editorial.md`.
 
-**Decisão já tomada:** iniciar C1 (motor declarativo + persistência/backup em prévia fechada); não gastar o primeiro ciclo do Codex em nova ideação, nem ativar o curso publicamente. A validação linguística independente e com estudantes **continua pendente**, mas não bloqueia criar o protótipo desativado. Executar `npm run learn:validate-readiness` e as regressões existentes.
+**Decisão então tomada, agora superada:** iniciar o piloto técnico C1 (motor declarativo + persistência/backup em prévia fechada). Em 10/12/2026, o usuário redirecionou a prioridade para revisar a experiência A1–B1 primeiro e manter listening/vozes em pausa. Não iniciar esse piloto nem os níveis CEFR B2, C1 e C2 até fechar esse ciclo e confirmar o próximo escopo.
+
+## Handoff atual — fundação A1–B1 (10/12/2026)
+
+- Branch: `codex/learn-foundation-20261210`; PR #321 continua em rascunho. Não fazer merge nem deploy de produção.
+- Checkpoint remoto antes do último incremento: `checkpoint/learn-practice-primary-20261210` em `71412e35fa235bf6af6597fb1774a048be659e05`.
+- Preview Vercel `READY`, deployment `dpl_8pLhdiSgrHhywNf4XTxmYJF8DeWr`, commit `d2b3b6f44dc41bff264c9a39054450e8653a75f9`, `target:null`. A V12 abre no preview somente com `?learn-preview=progression-v12`; o link compartilhável temporário está na conversa, não neste arquivo.
+- Uma tarefa de prática de 5–10 minutos agora aparece em cada uma das 30 etapas. Os textos são sugestões editoriais sem nota ou registro próprio; progresso continua vindo das questões de apoio e não significa domínio.
+- Verificações passaram: build Preview e build de controle sem V12, auditoria dos 474 exercícios e 180 vínculos, typecheck e Playwright V12 (9/9). Ver detalhes e limitações em `docs/learn-foundation-review-2026-12-10.md`.
+- Limitação central: a cobertura `learn:coverage` continua em 37/491 IDs EN e 36/491 RU para o mapa pedagógico V1; ela não representa todo o curso. Leitura/gramática ainda têm pareamentos com ressalvas, e revisão linguística independente, atualidade lexical e piloto com alunos não foram feitos.
+- Próximo incremento: trabalhar as lacunas A1–B1 por idioma, sem misturar regras, completar rastreabilidade objetivo → conteúdo → tarefa → critério de resposta e resolver os pareamentos anotados em `docs/learn-a1-b1-curricular-audit-2026-11-13.md`. Preservar IDs/histórico. Listening e vozes seguem fora do escopo.

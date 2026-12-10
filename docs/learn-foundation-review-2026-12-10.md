@@ -61,10 +61,27 @@ frontend/src/learn/assessment.ts, home.ts, path-page.ts, session.ts, frontend/st
 ## Preview da branch e estado de publicação
 
 - PR de revisão em modo rascunho: https://github.com/Matheus2t/hub-pessoal/pull/321
-- A branch foi rebaseada sobre a main atual d5989f5. Os quatro commits entre a base antiga a206273 e a nova base alteraram somente Mind, sem arquivos do Learn.
-- checkpoint/learn-foundation-pre-rebase-20261210 permite recuperar a branch anterior ao rebase; checkpoint/learn-before-foundation-20261210 preserva a base original.
-- Preview final Vercel READY, target:null, deployment dpl_ELGSqPS39G7winLMWY7xFhAfJ451, buildado do SHA c35c45f5754c45292162002b2d10879bc5a70523 sobre a main atual.
-- URL do deployment: https://matheus2t-421oqcw7y-matheus2ts-projects.vercel.app. Raiz, learn.js e styles.css responderam HTTP 200; os dois assets Learn contêm o marcador visual.
-- A URL protegida temporária foi compartilhada nesta conversa; ela expira conforme a validade informada pelo Vercel. O token não foi copiado para a documentação.
+- Branch de revisão: `codex/learn-foundation-20261210`, baseada na main `d5989f5`; commit atual do incremento: `d2b3b6f44dc41bff264c9a39054450e8653a75f9`.
+- `checkpoint/learn-practice-primary-20261210` foi enviado ao GitHub e preserva `71412e35fa235bf6af6597fb1774a048be659e05`, antes deste incremento. Os checkpoints anteriores também permanecem.
+- Preview Vercel `READY`, `target:null`, deployment `dpl_8pLhdiSgrHhywNf4XTxmYJF8DeWr`, construído do commit acima. URL: https://matheus2t-fn2w826xn-matheus2ts-projects.vercel.app.
+- Raiz, `/learn.js`, `/styles.css` e `/learn/progression-v12.json` responderam HTTP 200. O bundle `learn.js` contém a tarefa da etapa e a folha de estilo contém o cartão novo. O link compartilhável temporário foi enviado nesta conversa; o token não fica neste documento.
 - Os previews de commits anteriores ao rebase são snapshots antigos. O commit de documentação que registra esse estado não altera o código do site.
 - Não houve merge, promoção nem deploy de produção.
+
+## Continuação — tarefa curta como ponto de entrada (10/12/2026)
+
+- A tela V12 agora apresenta a tarefa sugerida no início de cada etapa. Há 15 tarefas de inglês e 15 de russo, revisadas separadamente e mantidas como rascunhos; cada cartão mostra uma estimativa de 5–10 minutos.
+- A tarefa é uma proposta de prática, sem nota e sem persistência própria. A barra e o status continuam contando somente as seis questões de apoio respondidas; não convertem a tarefa em domínio nem reclassificam tentativas antigas.
+- A V12 fica acessível no host Vercel apenas no build Preview da branch exata e com `?learn-preview=progression-v12`. O build de produção não inclui `progression-v12.json`; a checagem de assets passou com `learnFoundationBranchPreview:false`.
+- Arquivos deste incremento: `docs/learn-progressao-a1-b1-v10.json`, `frontend/public/learn/progression-v12.json`, `frontend/src/learn/{page,pilot-preview,progression-page}.ts`, `frontend/styles/_learn-workspace-v20.scss`, `frontend/tests/learn-progression-v12.spec.ts` e os scripts de build/auditoria em `scripts/learn/` e `scripts/`.
+- O controle automatizado continua estrutural: 30 etapas, 180 IDs de questões únicos e 474 exercícios legados preservados. `learn:coverage` mapeia 37/491 IDs EN e 36/491 RU ao mapa pedagógico V1; isso não é percentual de conclusão do curso.
+- Naturalidade, frequência contemporânea, adequação CEFR, alinhamento integral de leituras e tarefas e resposta de alunos continuam sem validação independente. As tarefas não foram homologadas. O tempo de 5–10 minutos é uma estimativa, não uma medida com estudantes.
+- Próximo: revisar cada etapa de inglês e russo com fontes próprias, completar o mapa de objetivos com justificativa e evidências, resolver os pareamentos de leitura documentados na auditoria de 13/11 e criar critérios de resposta para as tarefas antes de registrá-las como progresso. Listening e vozes não receberam conteúdo novo neste incremento.
+
+### Validações desta continuação
+
+- `npm run build` com `VERCEL=1`, `VERCEL_ENV=preview` e a branch exata: passou; `node scripts/learn/audit-learn-public-build.mjs` confirmou `learnFoundationBranchPreview:true` e incluiu a V12.
+- Build de controle com `LEARN_PUBLIC_BUILD=1` e sem variáveis Vercel: passou; a auditoria confirmou `learnFoundationBranchPreview:false` e ausência da V12.
+- `npm run typecheck`, `npm run learn:audit`, `npm run learn:quality-audit`, `npm run learn:coverage`, `npm run learn:validate-progression`, `node scripts/learn/validate-curriculum-a1-b1-v20.mjs` e `node --test scripts/learn/foundation-preview-env.test.mjs`: passaram.
+- `npx playwright test frontend/tests/learn-progression-v12.spec.ts`: 9/9. Inclui viewport 320/390/768/1366, temas claro/escuro, separação de idiomas, persistência das respostas antigas e tarefa sem pontuação própria.
+- Prévia remota: HTML, manifesto, `learn.js` e `styles.css` responderam HTTP 200; a implantação Vercel está `READY` e `target:null`.
