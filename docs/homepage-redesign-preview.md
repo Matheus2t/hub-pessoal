@@ -23,18 +23,22 @@ Preparar uma proposta visual da home para revisão do Matheus em uma branch de p
 
 ## Validação
 
-Typecheck, build dos bundles JS/Sass e `git diff --check` passaram. `npm run build` também passou antes do último ajuste de tipografia; após esse ajuste, typecheck e os dois builds de bundle foram repetidos. A suíte Playwright não foi executada. A inspeção visual do preview será registrada após a publicação.
+Typecheck, build dos bundles JS/Sass e `git diff --check` passaram. `npm run build` também passou antes do último ajuste de tipografia; após esse ajuste, typecheck e os dois builds de bundle foram repetidos. A suíte Playwright não foi executada.
+
+O preview publicado foi inspecionado visualmente em desktop (viewport padrão) e celular (390 × 844). Em ambos, os quatro destinos principais e os acessos compactos aparecem; no celular, os painéis empilham sem cortar os textos ou ações. O tablet não foi inspecionado manualmente.
 
 ## Checkpoint e publicação
 
 - Checkpoint remoto anterior: `checkpoint/homepage-before-redesign-20261210`.
 - Base da implementação: `origin/main` em `7ac57639b74ffed08657e9d48002a2d3c3f56626`.
 - Branch de trabalho: `codex/homepage-redesign-20261210`.
+- Commit da implementação visual: `f4782f591a41c00a30b5598673d478662cc61859`.
 - Produção: não alterada por esta proposta.
-- Preview da Vercel: pendente.
+- Preview Vercel: [abrir a home de revisão](https://matheus2t-git-codex-homepage-redesig-6d27ee-matheus2ts-projects.vercel.app/), estado `READY`, criado com a branch de preview (sem destino de produção).
+- Deploy do preview: `dpl_6N8756mFy56E79SFtaHkJw7hHkp6`.
 
 ## Limitações e próximos passos
 
-- A disposição foi desenhada para desktop, tablet e celular; a conferência visual real desses tamanhos será registrada antes de pedir feedback.
+- A disposição foi desenhada para desktop, tablet e celular; a inspeção manual cobriu desktop e celular, mas não tablet.
 - A composição segue aberta a ajustes de conteúdo, cor e proporção após o feedback do usuário.
 - O merge e a publicação em produção ficam para depois da revisão e aprovação da proposta.
