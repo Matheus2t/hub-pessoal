@@ -125,6 +125,52 @@ Publicação e confirmação:
 - A leitura HTTP da página pública e de `/bundle.js` respondeu 200; o bundle servido contém os rótulos de Livros e Livro. A verificação interativa da interface em produção **não foi concluída**: o navegador do desktop foi bloqueado pelo Windows e o navegador local não resolveu o domínio. Nenhum upload ou alteração de conteúdo foi feito durante o smoke check.
 
 A publicação foi manual porque o deploy automático continua desativado. Não houve reintrodução de vídeos, serviços ou integrações removidos. Pendências: concluir uma verificação interativa em navegador acessível e obter uma comparação ampla de regressão com baseline completo; melhorias de apresentação da coleção ficam para uma etapa posterior.
+## Envio em lote de livros — 2026-12-10
+
+Na coleção **Livros**, o controle agora informa **Adicionar livros em PDF** e aceita vários
+arquivos PDF na mesma seleção. O input já permitia seleção múltipla; esta etapa tornou o fluxo
+visível e adicionou acompanhamento e recuperação por arquivo. Os PDFs são processados em
+sequência, cada arquivo válido recebe o marcador reservado `Livro` e cria seu próprio registro.
+A interface mostra o progresso e resume os itens importados, inválidos ou com falha. Um item
+inválido ou uma falha individual não interrompe os arquivos seguintes. Quando o resultado de
+um registro na nuvem é incerto, a lista é recarregada antes de sugerir uma nova tentativa; se
+um objeto puder permanecer no Storage sem vínculo confirmado, a interface informa a pendência
+em vez de presumir que foi removido.
+
+Os limites e o acesso existentes permanecem: somente PDF, até 25 MiB por arquivo, leitura
+pública e escrita reservada ao administrador autenticado em produção. Não houve mudança de
+schema, políticas, Storage ou dados; a coleção **Documentos** e o filtro `Livro` seguem iguais.
+
+Arquivos: `frontend/src/mind/page.ts`, `frontend/tests/mind.spec.ts`,
+`frontend/tests/mind-cloud.spec.ts` e esta documentação.
+
+Checkpoint: `checkpoint/2t-obsidian-before-batch-books-20261210`, criado sobre o commit
+`a2062739e9a7db0ba51a855b6b087a6631a77d8d` antes da implementação.
+
+Validações:
+
+- `npm run build` e `git diff --check` passaram localmente. O Playwright local não iniciou:
+  o Chromium gerenciado pelo projeto não estava instalado neste ambiente.
+- CI focado [48463882142](https://github.com/Matheus2t/hub-pessoal/actions/runs/48463882142)
+  passou: build, typecheck e smoke tests; 22 testes da suíte local da Mente passaram, com 3
+  skips esperados; 16 testes da Mente com API simulada passaram, incluindo importação parcial.
+- A comparação completa [48463882154](https://github.com/Matheus2t/hub-pessoal/actions/runs/48463882154)
+  ainda estava em execução na última consulta e não é contabilizada como aprovada.
+
+Publicação e confirmação:
+
+- PR [#319](https://github.com/Matheus2t/hub-pessoal/pull/319) mesclado por squash em `main`
+  no commit `ec1a5c9c74606d43810bfe5aa6d9d24f7b615574`.
+- Checkpoint preservado em `checkpoint/2t-obsidian-before-batch-books-20261210`.
+- Deployment Vercel `dpl_L9asNjMNazqyXd8fFUPoQj2iyKX9`: **READY**, target `production`, no
+  commit `ec1a5c9`; o alias `matheus2t.com.br` aponta para esse deployment.
+- `GET /` e `/bundle.js` responderam HTTP 200. A interface publicada mostrou **Adicionar
+  livros em PDF** na coleção Livros e o input confirmou o atributo `multiple`. Nenhum arquivo
+  foi enviado para produção nem conteúdo do acervo foi alterado durante a conferência.
+
+Estado: lote implementado, CI focado aprovado e publicado; seleção múltipla e CTA confirmados
+na interface de produção. A comparação ampla permanece pendente.
+
 ## Leitor de livros em duas páginas — 2026-12-03
 
 A aba **Livros** abre PDFs em um leitor próprio de duas páginas lado a lado. A primeira página aparece como capa; as seguintes avançam em pares, com animação de virada. Botões, setas do teclado, numeração e texto acessível acompanham a leitura. O leitor abre ampliado e permite voltar à biblioteca. Em **Documentos**, PDFs sem o marcador `Livro` mantêm a prévia nativa no iframe; livros ficam somente na coleção Livros.
