@@ -224,7 +224,7 @@ export class MindPage extends LightElement {
     const selectedFiles = [...(input.files ?? [])];
     const folderUpload = input.id === "mind-book-folder-input";
     const files = folderUpload
-      ? selectedFiles.filter(file => file.type === "application/pdf" || /\\.pdf$/i.test(file.name))
+      ? selectedFiles.filter(file => file.type === "application/pdf" || /\.pdf$/i.test(file.name))
       : selectedFiles;
     const ignoredNonPdf = selectedFiles.length - files.length;
     input.value = "";
