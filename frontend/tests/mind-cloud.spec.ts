@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
-import { readFile } from "node:fs/promises";
+import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { serveBuiltSite } from "./helpers/serve-built-site";
 
 test.skip(!/^(true|1|yes)$/i.test(process.env.MIND_CLOUD_ENABLED ?? ""), "Requer build de teste Mente Cloud");
@@ -333,6 +335,41 @@ test("envio em lote publica cada livro e continua se um registro falhar", async 
   expect(api.requests.filter(request =>
     request.method === "POST" && request.path.startsWith("/storage/v1/object/mind-pdfs/"),
   )).toHaveLength(2);
+});
+
+test("selecionar uma pasta importa PDFs de subpastas após o login administrativo", async ({ page }) => {
+  await serveBuiltSite(page);
+  const api = mockApi(page); await api.install();
+  await page.goto("/#/mente");
+  await page.getByRole("button", { name: "Livros" }).click();
+  await page.getByRole("button", { name: "Adicionar pasta de livros" }).click();
+  await expect(page.getByLabel("E-mail")).toBeVisible();
+
+  const folder = await mkdtemp(join(tmpdir(), "2t-obsidian-books-"));
+  try {
+    await mkdir(join(folder, "subpasta"), { recursive: true });
+    await writeFile(join(folder, "Livro da raiz.pdf"), pdfBytes);
+    await writeFile(join(folder, "subpasta", "Livro aninhado.pdf"), pdfBytes);
+
+    await page.getByLabel("E-mail").fill("admin@example.com");
+    await page.getByLabel("Senha").fill("not-a-real-password");
+    const chooserPromise = page.waitForEvent("filechooser");
+    await page.getByRole("button", { name: "Entrar", exact: true }).click();
+    const chooser = await chooserPromise;
+    expect(chooser.isMultiple()).toBe(true);
+    await chooser.setFiles(folder);
+
+    await expect(page.locator(".mind-item")).toHaveCount(2);
+    await expect(page.locator(".mind-item").filter({ hasText: "Livro da raiz" })).toHaveCount(1);
+    await expect(page.locator(".mind-item").filter({ hasText: "Livro aninhado" })).toHaveCount(1);
+    await expect(page.locator(".mind-notice")).toContainText("2 livros publicados na biblioteca 2T.");
+    expect(api.items.filter(item => item.kind === "pdf" && item.tags.includes("Livro"))).toHaveLength(2);
+    expect(api.requests.filter(request =>
+      request.method === "POST" && request.path.startsWith("/storage/v1/object/mind-pdfs/"),
+    )).toHaveLength(2);
+  } finally {
+    await rm(folder, { recursive: true, force: true });
+  }
 });
 
 test("Livros fica separado de Documentos e PDFs comuns continuam na coleção pública", async ({ page }) => {
