@@ -43,7 +43,7 @@ restrições pedagógicas de C1–C5 não mudaram. Consulte
 [`learn-username-auth-2026-12-01.md`](learn-username-auth-2026-12-01.md) para
 checkpoint, modelo de segurança, validações de produção, limitações e próximos passos.
 
-Em 10/12/2026, a branch `codex/learn-demo-login-20261210` foi ampliada para
+Em 10/12/2026, a branch de publicação `codex/learn-demo-login-publish-20261210` foi criada para
 oferecer uma demonstração local pública sem criar sessão Supabase nem sincronizar
 progresso. Ela usa IndexedDB separado; o login/cadastro de contas continua
 normal. Build de produção e Playwright focado passaram 8/8. O release ainda

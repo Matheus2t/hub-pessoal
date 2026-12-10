@@ -167,8 +167,8 @@ validação de recuperação de conta.
 
 ## Acesso de demonstração local (10/12/2026)
 
-A branch `codex/learn-demo-login-20261210`, baseada em `d5989f5`, inclui uma
-opção explícita de demonstração local na tela pública do Learn. Quando o serviço
+A branch de publicação `codex/learn-demo-login-publish-20261210`, baseada em
+`7ac5763`, inclui uma opção explícita de demonstração local na tela pública do Learn. Quando o serviço
 de contas está indisponível, o formulário também oferece essa opção diretamente.
 O acesso de demonstração é público e não deve ser tratado como credencial
 segura: não cria sessão nem usuário Supabase, usa `userId` vazio para impedir
