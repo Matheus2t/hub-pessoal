@@ -183,9 +183,15 @@ de conta, persistência ao recarregar e saída da demonstração. Um build JavaS
 com `VERCEL=1` e `VERCEL_ENV=production` também passou; o bundle compilou os
 valores de demonstração como strings vazias. Nenhuma conta real foi criada.
 
-**Estado de publicação:** ainda não publicado em produção. O Preview de branch e
-seu comportamento remoto permanecem **não confirmados** até a criação e inspeção
-do deployment Vercel. Checkpoint criado e enviado ao GitHub antes do envio do
+**Estado de publicação:** Preview remoto verificado em 10/12/2026; não publicado
+em produção. O deployment `dpl_3nDsgYTtXgNUajhV9eY9xvibXCX8` ficou `READY`, com
+`target:null`, no endereço
+`https://matheus2t-bhwuxrvtv-matheus2ts-projects.vercel.app/`, fonte no commit
+`2e97ce0a22f6e8b668d3823099d6f0752d16302b`. No navegador, a tela de login
+mostrou os campos de demonstração preenchidos e o envio abriu a seleção de
+idioma com o aviso de progresso local. O link temporário de acesso ao Preview
+expira em 11/12/2026; seu token não é registrado aqui. Checkpoint criado e
+enviado ao GitHub antes do envio do
 feature branch: `checkpoint/learn-demo-login-before-20261210`, baseada no commit
 `d5989f51764012118d868e434503cf1fb7cdba5e`. A `main` e o deployment de produção
 não foram alterados.
