@@ -249,3 +249,9 @@ O controle de “Taxa informada”/“Período em” deixou de usar o `<select>`
 **Prévia local:** frontend no worktree isolado em `http://localhost:3000/#/calculadora`, com a API local em `localhost:8000`. A mudança está **não publicada** e não foi integrada à `main`; a branch `codex/calculators-minimalist-preview` serve para revisão do usuário.
 
 **Próximo passo:** revisão do usuário pela prévia local antes de decidir novos ajustes ou publicação.
+
+### Ajuste inicial de Juros Compostos — 10/12/2026
+
+Campos de capital inicial, aporte mensal, retirada e taxa vazios são enviados como `0`. O prazo continua exigindo no mínimo um ano ou um mês. Em anos, aceita apenas valores inteiros de 1 a 50; o limite só aparece como aviso quando ultrapassado. Valores fracionários convertidos ao alternar de meses para anos não são arredondados: a tela pede anos inteiros ou o retorno para meses. A opção de taxa passa a se chamar **Anual**; a conversão efetiva da taxa permanece igual.
+
+**Validação local:** `npm run typecheck`, `npm run build:js`, `git diff --check` e `npm run test:e2e -- frontend/tests/finance.spec.ts` passaram; a suíte de formulários concluiu em 11/11. A prévia e o código continuam sem publicação.

@@ -77,8 +77,14 @@ export class CompoundCalculator extends LightElement {
     this.controller?.abort();
   }
   private change(event: CustomEvent<{ name: Field; value: string }>) {
-    this.values = { ...this.values, [event.detail.name]: event.detail.value };
-    this.errors = { ...this.errors, [event.detail.name]: "" };
+    const { name, value } = event.detail;
+    this.values = { ...this.values, [name]: value };
+    this.errors = {
+      ...this.errors,
+      [name]: name === "months" && this.periodUnit === "years"
+        ? this.yearPeriodError(parseBrazilian(value))
+        : "",
+    };
     if (this.result) this.stale = true;
   }
   private changeUnit(event: CustomEvent<{ name: string; value: string }>) {
@@ -98,8 +104,19 @@ export class CompoundCalculator extends LightElement {
         months: formatUnitNumber(convertPeriod(current, this.periodUnit as 'months' | 'years', next), 4),
       };
       this.periodUnit = next;
+      this.errors = {
+        ...this.errors,
+        months: next === 'years' ? this.yearPeriodError(parseBrazilian(this.values.months)) : "",
+      };
     }
     if (this.result) this.stale = true;
+  }
+  private yearPeriodError(years: number): string {
+    if (!Number.isFinite(years)) return "";
+    if (years > 50) return "O máximo é 50 anos.";
+    if (years >= 1 && !Number.isInteger(years)) return "Informe anos inteiros ou escolha meses.";
+    if (years >= 0 && years < 1) return "Informe um prazo de pelo menos 1 ano.";
+    return "";
   }
   private format(event: CustomEvent<Field>) {
     const name = event.detail;
@@ -129,7 +146,7 @@ export class CompoundCalculator extends LightElement {
     const body = Object.fromEntries(
       Object.entries(this.values).map(([key, value]) => [
         key,
-        parseBrazilian(value),
+        value.trim() === "" ? 0 : parseBrazilian(value),
       ]),
     ) as unknown as CalculationInput;
     for (const { name } of fieldDefinitions) {
@@ -138,8 +155,13 @@ export class CompoundCalculator extends LightElement {
         this.errors[name] = "Informe um número válido, maior ou igual a zero.";
     }
     const months = periodAsMonths(body.months, this.periodUnit as 'months' | 'years');
-    if (!Number.isInteger(months) || months < 1 || months > 600)
-      this.errors.months = this.periodUnit === 'years' ? 'Informe um prazo de até 50 anos; frações representam meses.' : "Informe um prazo inteiro entre 1 e 600 meses.";
+    if (Number.isFinite(body.months)) {
+      if (this.periodUnit === 'years') {
+        const periodError = this.yearPeriodError(body.months);
+        if (periodError) this.errors.months = periodError;
+      } else if (!Number.isInteger(body.months) || body.months < 1 || body.months > 600)
+        this.errors.months = "Informe um prazo inteiro entre 1 e 600 meses.";
+    }
     if (Object.keys(this.errors).length) {
       this.errors = { ...this.errors };
       await this.updateComplete;
@@ -220,7 +242,7 @@ export class CompoundCalculator extends LightElement {
           @field-blur=${this.format}
         >
           <div class="unit-controls" @unit-change=${this.changeUnit}>
-            <unit-select label="Taxa informada" name="rate" .value=${this.rateUnit} .disabled=${this.loading} .options=${[['monthly', 'Mensal'], ['annual', 'Anual efetiva']]}></unit-select>
+            <unit-select label="Taxa informada" name="rate" .value=${this.rateUnit} .disabled=${this.loading} .options=${[['monthly', 'Mensal'], ['annual', 'Anual']]}></unit-select>
             <unit-select label="Período em" name="period" .value=${this.periodUnit} .disabled=${this.loading} .options=${[['months', 'Meses'], ['years', 'Anos']]}></unit-select>
           </div>
           <div class="form-grid">
@@ -230,10 +252,10 @@ export class CompoundCalculator extends LightElement {
                   .name=${f.name}
                   .label=${f.name === 'monthly_rate' && this.rateUnit === 'annual' ? 'Taxa de juros anual' : f.label}
                   .unit=${f.name === 'monthly_rate' && this.rateUnit === 'annual' ? '% a.a.' : f.name === 'months' && this.periodUnit === 'years' ? 'anos' : f.unit}
-                  .hint=${f.name === 'months' && this.periodUnit === 'years' ? 'Até 50 anos; frações são aceitas.' : f.hint}
+                  .hint=${f.name === 'months' && this.periodUnit === 'years' ? '' : f.hint}
                   .value=${this.values[f.name]}
                   .error=${this.errors[f.name] || ""}
-                  .integer=${f.name === "months" && this.periodUnit === 'months'}
+                  .integer=${f.name === "months"}
                   .disabled=${this.loading}
                 ></form-field>`,
             )}

@@ -58,11 +58,11 @@ test('catalog search also matches the tool description',async({page})=>{
   await expect(page.locator('tool-card')).toContainText('Aposentadoria');
 });
 
-test('compound accepts effective annual rate and years', async ({ page }) => {
+test('compound accepts annual rate and whole years', async ({ page }) => {
   await page.goto('/#/calculadora');
   const tool = page.locator('compound-calculator');
   await tool.getByLabel('Taxa informada').getByRole('button', { name: 'Mensal', exact: true }).click();
-  await tool.getByLabel('Taxa informada').getByRole('button', { name: 'Anual efetiva', exact: true }).click();
+  await tool.getByLabel('Taxa informada').getByRole('button', { name: 'Anual', exact: true }).click();
   await tool.getByLabel('Período em').getByRole('button', { name: 'Meses', exact: true }).click();
   await tool.getByLabel('Período em').getByRole('button', { name: 'Anos', exact: true }).click();
   await tool.getByLabel('Taxa de juros anual', { exact: true }).fill('12,682503013196972');
@@ -70,4 +70,69 @@ test('compound accepts effective annual rate and years', async ({ page }) => {
   await tool.getByLabel('Prazo da simulação', { exact: true }).fill('1');
   await tool.getByRole('button', { name: 'Simular investimento' }).click();
   await expect(tool.locator('metric-card').first()).toContainText('1.126,84');
+});
+
+test('empty compound amount and rate fields are sent as zero', async ({ page }) => {
+  let submitted: Record<string, unknown> | undefined;
+  await page.route('**/api/calculations', async route => {
+    submitted = route.request().postDataJSON() as Record<string, unknown>;
+    const months = Number(submitted.months);
+    await route.fulfill({
+      status: 200,
+      json: {
+        final_amount: '0.00',
+        total_invested: '0.00',
+        total_interest: '0.00',
+        monthly_withdrawal: '0.00',
+        total_withdrawn: '0.00',
+        withdrawal_shortfall: '0.00',
+        evolution: Array.from({ length: months }, (_, index) => ({
+          month: index + 1,
+          interest: '0.00',
+          deposit: '0.00',
+          withdrawal: '0.00',
+          balance: '0.00',
+          invested: '0.00',
+        })),
+      },
+    });
+  });
+
+  await page.goto('/#/calculadora');
+  const tool = page.locator('compound-calculator');
+  await tool.getByLabel('Capital inicial', { exact: true }).fill('');
+  await tool.getByLabel('Aporte mensal', { exact: true }).fill('');
+  await tool.getByLabel('Retirada mensal (opcional)', { exact: true }).fill('');
+  await tool.getByLabel('Taxa de juros anual', { exact: true }).fill('');
+  const response = page.waitForResponse(r => r.url().endsWith('/api/calculations') && r.request().method() === 'POST');
+  await tool.getByRole('button', { name: 'Simular investimento' }).click();
+  expect((await response).status()).toBe(200);
+  expect(submitted).toMatchObject({
+    initial_capital: 0,
+    monthly_contribution: 0,
+    monthly_withdrawal: 0,
+    monthly_rate: 0,
+    months: 24,
+    rate_unit: 'annual',
+    period_unit: 'months',
+  });
+  await expect(tool.locator('metric-card').first()).toContainText('0,00');
+});
+
+test('compound years hide the maximum until exceeded and reject fractions', async ({ page }) => {
+  await page.goto('/#/calculadora');
+  const tool = page.locator('compound-calculator');
+  const term = tool.getByLabel('Prazo da simulação', { exact: true });
+  const maxNotice = tool.getByText('O máximo é 50 anos.', { exact: true });
+
+  await expect(tool.getByRole('button', { name: 'Anual', exact: true })).toBeVisible();
+  await expect(tool.getByRole('button', { name: 'Anual efetiva', exact: true })).toHaveCount(0);
+  await expect(tool.getByText('Até 50 anos; frações são aceitas.', { exact: true })).toHaveCount(0);
+  await expect(maxNotice).toHaveCount(0);
+  await term.fill('50');
+  await expect(maxNotice).toHaveCount(0);
+  await term.fill('51');
+  await expect(maxNotice).toBeVisible();
+  await term.fill('1,5');
+  await expect(tool.getByText('Informe anos inteiros ou escolha meses.', { exact: true })).toBeVisible();
 });
