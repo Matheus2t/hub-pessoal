@@ -30,7 +30,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
-      - run: npm run build
+      - name: Build local with Learn demo enabled for auth tests
+        run: LEARN_DEMO_LOGIN=1 npm run build
       - name: Check private V19 preview gates
         run: node --test scripts/learn-audio-v19/local-study-preview.test.mjs
       - run: npx playwright install chromium

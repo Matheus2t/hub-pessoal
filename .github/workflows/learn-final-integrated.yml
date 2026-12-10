@@ -86,7 +86,7 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Build local mantendo fontes e prévias restritas
-        run: npm run build
+        run: LEARN_DEMO_LOGIN=1 npm run build
       - name: Servidores, revisão V13 e V14, importações e áudio privado simulado
         run: |
           node --test scripts/learn-audio-v19/local-study-preview.test.mjs scripts/learn-audio-v19/pipeline.test.mjs scripts/learn/listening-v13-preview.test.mjs scripts/learn/dictation-v14-core.test.mjs scripts/learn-audio-v19/dictation-v14-preview.test.mjs scripts/learn-audio-v19/dictation-v14-preview.integration.test.mjs

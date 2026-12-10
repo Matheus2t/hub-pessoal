@@ -179,7 +179,9 @@ continuam disponíveis separadamente.
 
 Validação local: `npm run typecheck`, build completo via `npm run dev` e
 `frontend/tests/learn-auth.spec.ts` (8/8) passaram usando flags equivalentes ao
-build de produção. A suíte cobre os fluxos normais de cadastro/login, entrada
+build de produção. Os builds de teste local usam a flag `LEARN_DEMO_LOGIN=1`
+ou `VERCEL_ENV=preview`; builds públicos de segurança mantêm o caminho de conta
+real separado. A suíte cobre os fluxos normais de cadastro/login, entrada
 demo, armazenamento isolado, plano diário sem identidade de conta, recarga,
 saída e falha segura sem `sessionStorage`. Nenhuma conta real foi criada.
 
