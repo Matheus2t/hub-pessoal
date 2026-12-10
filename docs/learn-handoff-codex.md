@@ -47,7 +47,8 @@ Em 10/12/2026, o commit `2c482e9` na branch `codex/learn-demo-login-20261210` ad
 local de demonstração somente para Vercel Preview quando a configuração de
 contas falha. Ela não cria sessão Supabase e mantém progresso em IndexedDB
 separado; produção não a habilita. Builds locais e Playwright focado passaram
-6/6. O deployment remoto ainda não foi verificado. Detalhes e limitações estão em
+7/7. O deployment `dpl_3nDsgYTtXgNUajhV9eY9xvibXCX8` ficou `READY` (`target:null`)
+e foi conferido no navegador; produção não foi alterada. Detalhes e limitações estão em
 [`learn-username-auth-2026-12-01.md`](learn-username-auth-2026-12-01.md).
 
 ## Atualização do plano diário (02/12/2026)
