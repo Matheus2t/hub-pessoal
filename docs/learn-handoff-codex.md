@@ -308,3 +308,16 @@ O documento autoritativo do **próximo incremento Codex** é `docs/learn-codex-k
 - Verificações passaram: build Preview e build de controle sem V12, auditoria dos 474 exercícios e 180 vínculos, typecheck e Playwright V12 (9/9). Ver detalhes e limitações em `docs/learn-foundation-review-2026-12-10.md`.
 - Limitação central: a cobertura `learn:coverage` continua em 37/491 IDs EN e 36/491 RU para o mapa pedagógico V1; ela não representa todo o curso. Leitura/gramática ainda têm pareamentos com ressalvas, e revisão linguística independente, atualidade lexical e piloto com alunos não foram feitos.
 - Próximo incremento: trabalhar as lacunas A1–B1 por idioma, sem misturar regras, completar rastreabilidade objetivo → conteúdo → tarefa → critério de resposta e resolver os pareamentos anotados em `docs/learn-a1-b1-curricular-audit-2026-11-13.md`. Preservar IDs/histórico. Listening e vozes seguem fora do escopo.
+
+
+## Continuação atual — tarefas A1–B1 com auto-revisão (10/12/2026)
+
+- Trabalhar na branch codex/learn-foundation-20261210; PR #321 é rascunho. main e produção não foram alteradas.
+- Checkpoint remoto antes do incremento: checkpoint/learn-selfcheck-before-20261210 → 167e9c3e30c8002794a62815e709fc21da8450b8.
+- Fonte V10 e manifesto V12 receberam dois critérios de auto-revisão para cada etapa, respeitando regras próprias de inglês e russo. O painel é acessível por teclado e recolhido por padrão. Gerador/validador verificam os dados. IDs e histórico foram preservados.
+- Limite explícito: é uma guia de revisão, sem captura de resposta, feedback automático, pontuação, registro de tarefa ou sincronização. A barra só conta as seis questões de apoio existentes.
+- Revisões EN/RU confirmaram problemas de alinhamento registrados em docs/learn-foundation-review-2026-12-10.md. Antes de expor as tarefas como evidência, completar resposta-modelo, alternativas válidas, feedback, persistência por usuário e revisão independente. Não usar V17 no estudante: os rascunhos seguem public:false.
+- Sincronização: learn_daily_preferences guarda apenas metas por conta/idioma; plano do dia e histórico ficam no IndexedDB global 2t-learn. Não associar tentativas locais antigas à conta atual. A conta local ainda precisa de isolamento por usuário e uma estratégia de conflito antes de sincronização de evidências. Nenhuma alteração de esquema Supabase foi feita nesta etapa.
+- Testes concluídos: typecheck, build de branch Preview, validador V12, auditorias estruturais e de qualidade; Playwright V12 9/9.
+- Próximo: alinhar as leituras EN das etapas 01/03/06/10/11/15 e fechar o escopo/ensino de movimento russo na 15; depois tratar a falta de preposicional russo e tarefas V17 01/03/04 sem alterar histórico. Iniciar leitura de frequência/registro contemporâneo com fontes datadas.
+- Deploy Vercel desta atualização: aguardando push e confirmação do preview. Produção permanece sem publicação.

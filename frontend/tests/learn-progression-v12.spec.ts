@@ -34,7 +34,7 @@ test('V12 declares 30 ordered stages and keeps all 474 catalog exercises untouch
     expect(stages).toHaveLength(15);
     expect(stages.map(stage => stage.sequence)).toEqual(Array.from({ length: 15 }, (_, i) => i + 1));
     expect(['A1', 'A2', 'B1'].map(level => stages.filter(stage => stage.level === level).length)).toEqual([4, 6, 5]);
-    expect(stages.every(stage => stage.checkpointDraft.trim().length > 0 && stage.canDoTarget.trim().length > 0)).toBe(true);
+    expect(stages.every(stage => stage.checkpointDraft.trim().length > 0 && stage.canDoTarget.trim().length > 0 && stage.selfCheckPt.length >= 2 && stage.selfCheckPt.every(item => item.trim().length > 0))).toBe(true);
     expect(new Set((language === 'en' ? en : ru).exercises.map(exercise => exercise.id)).size).toBe(237);
   }
   expect(en.exercises.length + ru.exercises.length).toBe(474);
@@ -122,7 +122,10 @@ test('suggested communicative task is visible and does not get counted as questi
   await page.goto('/?learn-preview=progression-v12#/learn/en/progression');
   const card = page.locator('.learn-progression-stage').first();
   await expect(card.locator('.learn-progression-practice')).toContainText('Escreva uma apresentação de três frases');
-  await expect(card.locator('.learn-progression-practice')).toContainText('Esta sugestão não tem nota e não altera o progresso registrado.');
+  await expect(card.locator('.learn-progression-practice')).toContainText('A auto-revisão não tem nota e não altera o progresso registrado.');
+  const selfCheck = card.locator('.learn-progression-self-check');
+  await selfCheck.locator('summary').click();
+  await expect(selfCheck.locator('li')).toHaveCount(2);
   await expect(card.getByText('0/6 questões de apoio respondidas')).toBeVisible();
 });
 

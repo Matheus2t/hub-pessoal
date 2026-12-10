@@ -71,7 +71,11 @@
             "en-grammar-01-q3"
           ],
           "linkingCaveat": "Leitura 01 trata de rotina e já usa works/starts, while e is raining (presente contínuo formalmente apresentado só na etapa 09). Ofereça glossário; não considere a leitura prova de domínio de be.",
-          "status": "draft_mapping_not_published"
+          "status": "draft_mapping_not_published",
+          "selfCheckPt": [
+            "Inclua nome, origem e estado atual em três frases curtas.",
+            "Confira se am/is/are corresponde a cada sujeito."
+          ]
         },
         {
           "nodeId": "en-path-02",
@@ -97,7 +101,11 @@
             "en-grammar-02-q3"
           ],
           "linkingCaveat": "Leitura 02 aborda compras e recibo, não constitui exercício específico de pronomes. Retome he/she/they com referentes identificados no texto e explique receipt e instead.",
-          "status": "draft_mapping_not_published"
+          "status": "draft_mapping_not_published",
+          "selfCheckPt": [
+            "Apresente duas pessoas e um objeto antes de retomá-los.",
+            "Confira se he, she, it ou they aponta para o referente certo."
+          ]
         },
         {
           "nodeId": "en-path-03",
@@ -123,7 +131,11 @@
             "en-grammar-03-q3"
           ],
           "linkingCaveat": "Leitura 03 contém do not e verbos de ação antes de perguntas e negativas serem ensinadas na etapa 05. Apoie a leitura; avalie artigos a/an/the em frases próprias e claras.",
-          "status": "draft_mapping_not_published"
+          "status": "draft_mapping_not_published",
+          "selfCheckPt": [
+            "Apresente o objeto com a/an conforme o som inicial da palavra.",
+            "Use the ao mencionar de novo o mesmo objeto."
+          ]
         },
         {
           "nodeId": "en-path-04",
@@ -149,7 +161,11 @@
             "en-grammar-04-q3"
           ],
           "linkingCaveat": "Leitura 04 contém cannot e so she can, não apenas presente simples. Trabalhe a rotina em trechos acessíveis e apresente modais como vocabulário contextual, não requisito de saída A1.",
-          "status": "draft_mapping_not_published"
+          "status": "draft_mapping_not_published",
+          "selfCheckPt": [
+            "Separe sua rotina da rotina da outra pessoa.",
+            "Confira o -s do verbo na frase sobre he/she/it."
+          ]
         },
         {
           "nodeId": "en-path-05",
@@ -175,7 +191,11 @@
             "en-grammar-05-q3"
           ],
           "linkingCaveat": "Leitura 05 descreve remarcação com cannot e decisões da equipe; não modela suficientemente do/does. Use perguntas e negativas adicionais em um contexto familiar.",
-          "status": "draft_mapping_not_published"
+          "status": "draft_mapping_not_published",
+          "selfCheckPt": [
+            "Faça duas perguntas com do/does e verbo na forma base.",
+            "Confira se cada resposta combina com a pergunta e se a negativa está clara."
+          ]
         },
         {
           "nodeId": "en-path-06",
@@ -201,7 +221,11 @@
             "en-grammar-06-q3"
           ],
           "linkingCaveat": "Leitura 06 antecipa is writing, when e conectores de sequência, embora Present Continuous seja etapa 09. Use glossário e pratique possessivos em frases próprias, sem inferir domínio pela leitura.",
-          "status": "draft_mapping_not_published"
+          "status": "draft_mapping_not_published",
+          "selfCheckPt": [
+            "Deixe claro quem possui cada um dos três objetos.",
+            "Confira se cada forma possessiva combina com a pessoa e a construção escolhida."
+          ]
         },
         {
           "nodeId": "en-path-07",
@@ -227,7 +251,11 @@
             "en-grammar-07-q3"
           ],
           "linkingCaveat": "Leitura 07 inclui will leave e justificativas de mudança de plataforma. Apresente futuro will como informação contextual; avalie lugar, dia e hora em mensagens simples independentes.",
-          "status": "draft_mapping_not_published"
+          "status": "draft_mapping_not_published",
+          "selfCheckPt": [
+            "Inclua lugar, dia e horário com as preposições praticadas na lição.",
+            "Confira se a outra pessoa entende o encontro ou a mudança proposta."
+          ]
         },
         {
           "nodeId": "en-path-08",
@@ -253,7 +281,11 @@
             "en-grammar-08-q3"
           ],
           "linkingCaveat": "Leitura 08 traz quieter room e has already finished, mas quase não pratica there is/there are. Acrescente descrição controlada de objetos e quantidades no ambiente.",
-          "status": "draft_mapping_not_published"
+          "status": "draft_mapping_not_published",
+          "selfCheckPt": [
+            "Use there is para um item e there are para mais de um.",
+            "Confira se as quantidades descrevem o cômodo escolhido."
+          ]
         },
         {
           "nodeId": "en-path-09",
@@ -279,7 +311,11 @@
             "en-grammar-09-q3"
           ],
           "linkingCaveat": "Leitura 09 apresenta are preparing e opções alimentares; bom contexto para distinguir ação atual de rotina. Apoie vocabulário de dieta e não confunda interpretação com produção independente.",
-          "status": "draft_mapping_not_published"
+          "status": "draft_mapping_not_published",
+          "selfCheckPt": [
+            "Use presente simples para a rotina e present continuous para agora.",
+            "Confira os marcadores de tempo e be + verbo em -ing na ação atual."
+          ]
         },
         {
           "nodeId": "en-path-10",
@@ -305,7 +341,11 @@
             "en-grammar-10-q3"
           ],
           "linkingCaveat": "Leitura 10 narra Amir notices/asks no presente, não no passado simples da lição. Acrescente narrativa curta de ontem para demonstrar did not, regular e irregular; mantenha leitura como compreensão.",
-          "status": "draft_mapping_not_published"
+          "status": "draft_mapping_not_published",
+          "selfCheckPt": [
+            "Relate uma ação encerrada usando um verbo irregular estudado.",
+            "Depois de did not, confira se o verbo voltou à forma base."
+          ]
         },
         {
           "nodeId": "en-path-11",
@@ -331,7 +371,11 @@
             "en-v2-grammar-001-q3"
           ],
           "linkingCaveat": "Leitura B1 001 relata projeto em passado e had become, mas não exemplifica diretamente present perfect. Contraste experiência até hoje com evento datado em exemplos adicionais.",
-          "status": "draft_mapping_not_published"
+          "status": "draft_mapping_not_published",
+          "selfCheckPt": [
+            "Conte uma experiência sem data com present perfect.",
+            "Conte o evento datado com past simple e mantenha os marcadores de tempo coerentes."
+          ]
         },
         {
           "nodeId": "en-path-12",
@@ -357,7 +401,11 @@
             "en-v2-grammar-002-q3"
           ],
           "linkingCaveat": "Leitura B1 002 discute verificação de fontes sem if + present / will. Crie cenário futuro condicional relacionado a decisões de compartilhar informação.",
-          "status": "draft_mapping_not_published"
+          "status": "draft_mapping_not_published",
+          "selfCheckPt": [
+            "Na condição plausível, use if + presente simples.",
+            "No resultado esperado, use will + forma base do verbo."
+          ]
         },
         {
           "nodeId": "en-path-13",
@@ -383,7 +431,11 @@
             "en-v2-grammar-003-q3"
           ],
           "linkingCaveat": "Leitura B1 003 contém was cancelled (passiva), mas também had planned e relações avançadas. Separe a identificação da passiva das demais estruturas antes de avaliar.",
-          "status": "draft_mapping_not_published"
+          "status": "draft_mapping_not_published",
+          "selfCheckPt": [
+            "Destaque primeiro o resultado ou serviço alterado.",
+            "Confira be + particípio passado; informe o agente só quando ajudar."
+          ]
         },
         {
           "nodeId": "en-path-14",
@@ -409,7 +461,11 @@
             "en-v2-grammar-004-q3"
           ],
           "linkingCaveat": "Leitura B1 004 contém present perfect e used to, sem foco em orações relativas. Acrescente referentes who/which/that com exemplos claros de pessoas e coisas.",
-          "status": "draft_mapping_not_published"
+          "status": "draft_mapping_not_published",
+          "selfCheckPt": [
+            "Use who para acrescentar informação sobre uma pessoa.",
+            "Use which ou that para ligar uma informação ao objeto ou lugar citado."
+          ]
         },
         {
           "nodeId": "en-path-15",
@@ -435,7 +491,11 @@
             "en-v2-grammar-005-q3"
           ],
           "linkingCaveat": "Leitura B1 005 aborda lâmpadas e hábitos com that switch off, não uma narrativa de past continuous. Acrescente situação de interrupção no passado para comparar was/were + -ing e past simple.",
-          "status": "draft_mapping_not_published"
+          "status": "draft_mapping_not_published",
+          "selfCheckPt": [
+            "Mostre a ação que já estava acontecendo com was/were + -ing.",
+            "Use past simple para a interrupção e deixe clara a ordem dos fatos."
+          ]
         }
       ],
       "identifiedGaps": [
@@ -519,7 +579,11 @@
             "ru-grammar-01-q3"
           ],
           "linkingCaveat": "Leitura 01 vai além do reconhecimento cirílico: trabalha verbos no presente, movimento идёт/едет e finalidade чтобы ... не промокли. Mostre texto com apoio e não exija domínio dessas estruturas na entrada A1.",
-          "status": "draft_mapping_not_published"
+          "status": "draft_mapping_not_published",
+          "selfCheckPt": [
+            "Copie cinco palavras que aparecem no material desta etapa.",
+            "Mantenha ё onde aparece e compare sua forma visual com е; não precisa traduzir a leitura."
+          ]
         },
         {
           "nodeId": "ru-path-02",
@@ -545,7 +609,11 @@
             "ru-grammar-02-q3"
           ],
           "linkingCaveat": "Leitura 02 contém У Педро e В магазине, construções de caso ainda não ensinadas. Use palavras selecionadas para pronomes; não trate a compreensão integral como diagnóstico da etapa.",
-          "status": "draft_mapping_not_published"
+          "status": "draft_mapping_not_published",
+          "selfCheckPt": [
+            "Escreva três frases nominais simples sobre você e inclua os pronomes estudados.",
+            "No presente, confira a regra ensinada para a omissão de быть."
+          ]
         },
         {
           "nodeId": "ru-path-03",
@@ -571,7 +639,11 @@
             "ru-grammar-03-q3"
           ],
           "linkingCaveat": "Leitura 03 traz muitos verbos e orações além de gênero de substantivos. Separe palavras de gênero para classificação e ofereça glossário ao trabalhar o texto completo.",
-          "status": "draft_mapping_not_published"
+          "status": "draft_mapping_not_published",
+          "selfCheckPt": [
+            "Classifique substantivos familiares do material, incluindo um terminado em ь.",
+            "Confira o gênero de cada palavra no exemplo ou na lição; ь sozinho não determina o gênero."
+          ]
         },
         {
           "nodeId": "ru-path-04",
@@ -597,7 +669,11 @@
             "ru-grammar-04-q3"
           ],
           "linkingCaveat": "Leitura 04 contém к бабушке, приезжают e чтобы ... могла, anteriores à explicação de dativo/movimento. Destaque apenas plurais conhecidos; não cobre os casos avançados como requisito A1.",
-          "status": "draft_mapping_not_published"
+          "status": "draft_mapping_not_published",
+          "selfCheckPt": [
+            "Escolha três substantivos familiares apresentados nesta etapa.",
+            "Compare cada plural com os padrões ensinados; não suponha que todos sigam uma única terminação."
+          ]
         },
         {
           "nodeId": "ru-path-05",
@@ -623,7 +699,11 @@
             "ru-grammar-05-q3"
           ],
           "linkingCaveat": "Leitura 05 depende de horários e сможет, além de possessivos. Pratique мой/моя/моё/мои em objetos familiares antes de usar a leitura como contexto.",
-          "status": "draft_mapping_not_published"
+          "status": "draft_mapping_not_published",
+          "selfCheckPt": [
+            "Faça etiquetas com substantivos no nominativo e os possessivos da etapa.",
+            "Confira a concordância do possessivo com o gênero e o número do substantivo."
+          ]
         },
         {
           "nodeId": "ru-path-06",
@@ -649,7 +729,11 @@
             "ru-grammar-06-q3"
           ],
           "linkingCaveat": "Leitura 06 inclui quando/вместо того чтобы, estruturas complexas para uma primeira conjugação no presente. Extraia sujeitos e formas verbais curtas, com apoio para os conectores.",
-          "status": "draft_mapping_not_published"
+          "status": "draft_mapping_not_published",
+          "selfCheckPt": [
+            "Use sujeitos diferentes nas três frases sobre estudar ou ler.",
+            "Confira se a forma do verbo no presente corresponde a cada sujeito."
+          ]
         },
         {
           "nodeId": "ru-path-07",
@@ -675,7 +759,11 @@
             "ru-grammar-07-q3"
           ],
           "linkingCaveat": "Leitura 07 contém movimento e genitivo em с четвёртой платформы, enquanto a etapa ensina не/нет como resposta. A forma нет + genitivo exige ponte antes da etapa 12; não penalize desconhecimento desses casos aqui.",
-          "status": "draft_mapping_not_published"
+          "status": "draft_mapping_not_published",
+          "selfCheckPt": [
+            "Em uma resposta, negue uma ação com не antes do verbo.",
+            "Na outra, use нет como resposta; não precisa demonstrar o genitivo nesta etapa."
+          ]
         },
         {
           "nodeId": "ru-path-08",
@@ -701,7 +789,11 @@
             "ru-grammar-08-q3"
           ],
           "linkingCaveat": "Leitura 08 antecipa comparação более тихий e genitivo без письменного стола; o genitivo é tratado formalmente na etapa 12. Para a etapa 08, foque кто/где/когда com exemplos controlados.",
-          "status": "draft_mapping_not_published"
+          "status": "draft_mapping_not_published",
+          "selfCheckPt": [
+            "Faça perguntas com кто, где e когда, uma para cada informação.",
+            "Responda cada uma de forma breve e diretamente ligada ao que foi perguntado."
+          ]
         },
         {
           "nodeId": "ru-path-09",
@@ -727,7 +819,11 @@
             "ru-grammar-09-q3"
           ],
           "linkingCaveat": "Leitura 09 permite localizar objetos em Они выбирают рис, овощи и рыбу; conectores e outras flexões exigem glossário. Separe acusativo inicial de compreensão global da história.",
-          "status": "draft_mapping_not_published"
+          "status": "draft_mapping_not_published",
+          "selfCheckPt": [
+            "Monte frases simples usando книгу e машину como objetos diretos.",
+            "Confira as formas de acusativo ensinadas sem acrescentar construções ainda não estudadas."
+          ]
         },
         {
           "nodeId": "ru-path-10",
@@ -753,7 +849,11 @@
             "ru-grammar-10-q3"
           ],
           "linkingCaveat": "Leitura 10 contém десять минут, mas também pergunta indireta хочет ли e relações com infinitivo. Trabalhe um/duas/cinco e quantidades em exemplos breves antes da interpretação integral.",
-          "status": "draft_mapping_not_published"
+          "status": "draft_mapping_not_published",
+          "selfCheckPt": [
+            "Use один/одна, две e пять com substantivos dos exemplos da etapa.",
+            "Confira cada combinação na lição; a tarefa não pede que generalize para todo substantivo."
+          ]
         },
         {
           "nodeId": "ru-path-11",
@@ -779,7 +879,11 @@
             "ru-v2-grammar-001-q3"
           ],
           "linkingCaveat": "Leitura B1 001 mostra contraste de processo e resultado em реши́ли/ухаживала e встречались; trabalhe pares aspectuais explicitamente e não deduza domínio apenas de perguntas factuais.",
-          "status": "draft_mapping_not_published"
+          "status": "draft_mapping_not_published",
+          "selfCheckPt": [
+            "Use um par aspectual ensinado para mostrar processo e resultado.",
+            "Confira se o contexto deixa claro qual ação está em curso e qual chegou ao resultado."
+          ]
         },
         {
           "nodeId": "ru-path-12",
@@ -805,7 +909,11 @@
             "ru-v2-grammar-002-q3"
           ],
           "linkingCaveat": "Leitura B1 002 traz genitivo de ausência em не было ни имени автора, ни даты. Destaque o vínculo com нет/не было e não cobre produção de toda a construção sem prática guiada.",
-          "status": "draft_mapping_not_published"
+          "status": "draft_mapping_not_published",
+          "selfCheckPt": [
+            "Diga o que não existe ou não possui usando нет com o genitivo praticado.",
+            "Indique a quem pertence um objeto com uma forma de genitivo estudada."
+          ]
         },
         {
           "nodeId": "ru-path-13",
@@ -831,7 +939,11 @@
             "ru-v2-grammar-003-q3"
           ],
           "linkingCaveat": "Leitura B1 003 é narrativa de viagem centrada em verbos e decisões, não pratica suficientemente o dativo. Acrescente мне/тебе/сестре em situações de ajuda e destinatário.",
-          "status": "draft_mapping_not_published"
+          "status": "draft_mapping_not_published",
+          "selfCheckPt": [
+            "Use мне para expressar a sensação ou necessidade praticada.",
+            "Indique o destinatário de algo com o dativo e confira a forma nos exemplos da lição."
+          ]
         },
         {
           "nodeId": "ru-path-14",
@@ -857,7 +969,11 @@
             "ru-v2-grammar-004-q3"
           ],
           "linkingCaveat": "Leitura B1 004 trata de participação em grupo, mas não modela claramente o instrumental com с + substantivo ou profissão. Use frases específicas работаю врачом / говорю с другом.",
-          "status": "draft_mapping_not_published"
+          "status": "draft_mapping_not_published",
+          "selfCheckPt": [
+            "Use с + instrumental para dizer com quem alguém está.",
+            "Use работать + instrumental para uma profissão, conforme os modelos da etapa."
+          ]
         },
         {
           "nodeId": "ru-path-15",
@@ -883,7 +999,11 @@
             "ru-v2-grammar-005-q3"
           ],
           "linkingCaveat": "Leitura B1 005 usa eventos de iluminação, não verbos de movimento. Acrescente situação de ida atual/habitual com идти/ходить e ехать/ездить, sem considerar este texto avaliação de movimento.",
-          "status": "draft_mapping_not_published"
+          "status": "draft_mapping_not_published",
+          "selfCheckPt": [
+            "Separe o deslocamento a pé do deslocamento por transporte.",
+            "Confira se as formas escolhidas distinguem uma ida atual de um trajeto habitual, conforme os exemplos estudados."
+          ]
         }
       ],
       "identifiedGaps": [

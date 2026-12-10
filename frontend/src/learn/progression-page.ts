@@ -30,6 +30,8 @@ export class LearnProgression extends LightElement {
       if (!response.ok) throw new Error('Progressão indisponível.');
       const manifest = await response.json() as ProgressionManifest;
       if (manifest.schemaVersion !== 1 || manifest.publicRelease !== false || manifest.cefrCertified !== false || manifest.languageTracks?.en?.stages.length !== 15 || manifest.languageTracks?.ru?.stages.length !== 15) throw new Error('Contrato inválido.');
+      const completeSelfChecks = (['en', 'ru'] as const).every(language => manifest.languageTracks[language].stages.every(stage => Array.isArray(stage.selfCheckPt) && stage.selfCheckPt.length >= 2 && stage.selfCheckPt.every(line => typeof line === 'string' && line.trim().length > 0)));
+      if (!completeSelfChecks) throw new Error('Critérios de auto-revisão inválidos.');
       if (generation === this.generation && this.isConnected) this.manifest = manifest;
     } catch {
       if (generation === this.generation && this.isConnected) this.loadError = true;
@@ -82,7 +84,11 @@ export class LearnProgression extends LightElement {
             <div class="learn-progression-practice__top"><span>TAREFA SUGERIDA</span><span>5–10 min · estimativa</span></div>
             <h4>Desafio da etapa</h4>
             <p>${stage.checkpointDraft}</p>
-            <p class="learn-progression-practice__note">Faça no seu ritmo e confira os exemplos do conteúdo. Esta sugestão não tem nota e não altera o progresso registrado.</p>
+            <details class="learn-progression-self-check">
+              <summary>Critérios para conferir sua resposta</summary>
+              <ul>${stage.selfCheckPt.map(item => html`<li>${item}</li>`)}</ul>
+            </details>
+            <p class="learn-progression-practice__note">Use o conteúdo como apoio. A auto-revisão não tem nota e não altera o progresso registrado.</p>
           </section>
           <div class="learn-progression-contents"><span>Gramática: ${lesson?.title || stage.existingLessonTitle}</span><span>Leitura: ${reading?.title || stage.pairedReadingId}</span></div>
           <div class="learn-progression-bar" role="progressbar" aria-label=${`Etapa ${stage.sequence}: questões de apoio respondidas`} aria-valuemin="0" aria-valuemax=${state.total} aria-valuenow=${state.answered}><span style=${`width:${state.total ? state.answered / state.total * 100 : 0}%`}></span></div><p class="learn-progression-progress">${state.answered}/${state.total} questões de apoio respondidas</p>

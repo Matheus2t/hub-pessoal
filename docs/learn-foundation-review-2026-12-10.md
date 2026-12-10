@@ -85,3 +85,23 @@ frontend/src/learn/assessment.ts, home.ts, path-page.ts, session.ts, frontend/st
 - `npm run typecheck`, `npm run learn:audit`, `npm run learn:quality-audit`, `npm run learn:coverage`, `npm run learn:validate-progression`, `node scripts/learn/validate-curriculum-a1-b1-v20.mjs` e `node --test scripts/learn/foundation-preview-env.test.mjs`: passaram.
 - `npx playwright test frontend/tests/learn-progression-v12.spec.ts`: 9/9. Inclui viewport 320/390/768/1366, temas claro/escuro, separação de idiomas, persistência das respostas antigas e tarefa sem pontuação própria.
 - Prévia remota: HTML, manifesto, `learn.js` e `styles.css` responderam HTTP 200; a implantação Vercel está `READY` e `target:null`.
+
+
+## Continuação — auto-revisão e auditoria por idioma (10/12/2026)
+
+- Cada uma das 30 tarefas V12 ganhou dois critérios de auto-revisão, próprios ao objetivo de cada etapa. Inglês e russo continuam com critérios separados. O painel é recolhido por padrão para preservar o layout compacto; ele pode ser aberto por teclado.
+- O gerador e o validador da V12 agora preservam e exigem esses critérios. Nenhum ID de exercício, tentativa antiga ou contagem de progresso foi alterado. A auto-revisão continua sem nota, resposta coletada, persistência ou sincronização. Não é correção automática nem homologação.
+- A auditoria independente de leitura confirmou seis desalinhamentos EN entre leitura e alvo gramatical: etapas 01, 03, 06, 10, 11 e 15. As ressalvas continuam visíveis; as leituras podem servir como compreensão apoiada, mas não como evidência do alvo gramatical.
+- A auditoria RU confirmou: (1) os rascunhos V17 01, 03 e 04 pedem significados/formas que precisam de glossário ou ensino prévio; (2) a rota A1–B1 não tem objetivo explícito para o preposicional apesar de formas de localização nas leituras; (3) a tarefa V12 da etapa 15 pede contrastes de movimento que os três exercícios ligados não cobrem por completo. Os rascunhos V17 seguem privados e aguardando validação independente.
+- A checagem Supabase confirmou que learn_daily_preferences sincroniza somente as metas por conta e idioma. O plano montado, as tentativas e o histórico Learn continuam no IndexedDB 2t-learn. Nenhuma migração ou escrita no banco foi feita: a conta local e o histórico legado ainda não têm isolamento de proprietário que permita associar os registros antigos com segurança. A lista do projeto não contém branch de desenvolvimento; a prévia de aplicação não recebeu conexão a banco isolado.
+- Revisões de frequência e registro lexical em 2026, avaliação linguística humana, piloto com estudantes e certificação CEFR não foram executados.
+
+### Validação desta continuação
+
+- npm run typecheck: passou.
+- npm run build com as variáveis Vercel Preview da branch: passou.
+- npm run learn:validate-progression: passou; 30 etapas e 474 exercícios legados preservados.
+- npm run learn:audit e npm run learn:quality-audit: passaram; lacunas editoriais permanecem registradas.
+- npx playwright test frontend/tests/learn-progression-v12.spec.ts: 9/9; conferiu os critérios em EN/RU, expansão por teclado, responsividade e contagem de progresso inalterada.
+- Checkpoint anterior ao código deste incremento: branch checkpoint/learn-selfcheck-before-20261210, no commit 167e9c3e30c8002794a62815e709fc21da8450b8.
+- O commit de código e a nova implantação Preview ainda serão registrados após push; nenhuma publicação em produção foi feita.
