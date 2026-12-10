@@ -227,6 +227,7 @@ export class MindPage extends LightElement {
     this.clearMessages();
     let imported = 0;
     let cleanupPending = false;
+    let cleanupReviewPending = false;
     const rejected: string[] = [];
     const failed: string[] = [];
     const summarizeNames = (names: string[]) =>
@@ -255,11 +256,14 @@ export class MindPage extends LightElement {
           else await saveMindItem(item);
           this.selectedId = item.id;
           imported += 1;
-        } catch {
+        } catch (error) {
+          if (this.message(error).includes("O upload foi preservado porque não foi possível confirmar com segurança")) {
+            cleanupReviewPending = true;
+          }
           failed.push(file.name);
         }
       }
-      if (imported) await this.reload();
+      if (imported || failed.length) await this.reload();
       if (imported) {
         const itemLabel = this.filter === "book"
           ? imported === 1 ? "livro" : "livros"
@@ -276,10 +280,18 @@ export class MindPage extends LightElement {
         "Arquivos ignorados (PDF inválido ou acima de 25 MB): " + summarizeNames(rejected) + ".",
       );
       if (failed.length) issues.push(
-        "Falha ao enviar: " + summarizeNames(failed) + ". Selecione esses arquivos novamente para tentar outra vez.",
+        "Não foi possível confirmar o envio de: " + summarizeNames(failed) +
+          ". Confira a biblioteca antes de reenviar.",
+      );
+      if (cleanupReviewPending) issues.push(
+        "Um upload foi preservado no Storage porque não foi possível confirmar o vínculo; revise a biblioteca antes de tentar novamente.",
       );
       if (issues.length) this.error = issues.join(" ");
-    } catch (e) { this.error = this.message(e) + " Verifique o espaço livre e exporte um backup."; }
+    } catch (e) {
+      this.error = this.message(e) + (mindCloudEnabled()
+        ? " Confira a biblioteca antes de reenviar arquivos."
+        : " Verifique o espaço livre e exporte um backup.");
+    }
     finally { this.busy = false; }
   }
   private async toggleFavorite() {
