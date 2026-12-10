@@ -165,33 +165,28 @@ validação de recuperação de conta.
 - Revisar separadamente a proteção global contra senhas vazadas com impacto na
   Mente antes de alterar a configuração compartilhada do Supabase.
 
-## Acesso de demonstração no Preview (10/12/2026)
+## Acesso de demonstração local (10/12/2026)
 
-No commit `2c482e9` da branch `codex/learn-demo-login-20261210`, baseada em
-`d5989f5`, foi preparado um acesso de demonstração para que o proprietário
-consiga revisar a interface quando a API de configuração de contas não estiver disponível no Preview. A
-flag é compilada somente em deploys Vercel Preview (`VERCEL_ENV=preview`); em
-produção ela fica desativada. A demonstração não cria usuário no Supabase, não
-autentica contra o serviço, usa identidade sem `userId` para impedir sincronização
-das metas do plano e grava em `2t-learn-demo`, separado do banco normal
-`2t-learn`. O modo da sessão permanece na aba para recarga e é removido ao sair.
+A branch `codex/learn-demo-login-20261210`, baseada em `d5989f5`, inclui uma
+opção explícita de demonstração local na tela pública do Learn. Quando o serviço
+de contas está indisponível, o formulário também oferece essa opção diretamente.
+O acesso de demonstração é público e não deve ser tratado como credencial
+segura: não cria sessão nem usuário Supabase, usa `userId` vazio para impedir
+sincronização de metas e grava em `2t-learn-demo`, separado do banco de contas
+`2t-learn`. O estado de demo fica na aba para recarga, é removido ao sair e não
+acessa dados de contas autenticadas. O login Supabase normal e o cadastro
+continuam disponíveis separadamente.
 
-Validação local: `npm run typecheck`, build completo via `npm run dev`, builds JS
-e CSS e `frontend/tests/learn-auth.spec.ts` (7/7) passaram. A suíte inclui erro de
-senha, ausência de tráfego Supabase, banco separado, plano diário sem identidade
-de conta, persistência ao recarregar e saída da demonstração. Um build JavaScript
-com `VERCEL=1` e `VERCEL_ENV=production` também passou; o bundle compilou os
-valores de demonstração como strings vazias. Nenhuma conta real foi criada.
+Validação local: `npm run typecheck`, build completo via `npm run dev` e
+`frontend/tests/learn-auth.spec.ts` (8/8) passaram usando flags equivalentes ao
+build de produção. A suíte cobre os fluxos normais de cadastro/login, entrada
+demo, armazenamento isolado, plano diário sem identidade de conta, recarga,
+saída e falha segura sem `sessionStorage`. Nenhuma conta real foi criada.
 
-**Estado de publicação:** Preview remoto verificado em 10/12/2026; não publicado
-em produção. O deployment `dpl_3nDsgYTtXgNUajhV9eY9xvibXCX8` ficou `READY`, com
-`target:null`, no endereço
-`https://matheus2t-bhwuxrvtv-matheus2ts-projects.vercel.app/`, fonte no commit
-`2e97ce0a22f6e8b668d3823099d6f0752d16302b`. No navegador, a tela de login
-mostrou os campos de demonstração preenchidos e o envio abriu a seleção de
-idioma com o aviso de progresso local. O link temporário de acesso ao Preview
-expira em 11/12/2026; seu token não é registrado aqui. Checkpoint criado e
-enviado ao GitHub antes do envio do
-feature branch: `checkpoint/learn-demo-login-before-20261210`, baseada no commit
-`d5989f51764012118d868e434503cf1fb7cdba5e`. A `main` e o deployment de produção
-não foram alterados.
+**Estado de publicação:** código em revisão para publicação; a produção ainda
+não recebeu esta mudança. O Preview anterior (`dpl_3nDsgYTtXgNUajhV9eY9xvibXCX8`,
+`READY`, `target:null`) foi criado a partir do commit `2e97ce0` antes de a opção
+demo ser liberada para produção. Checkpoint remoto anterior à mudança:
+`checkpoint/learn-demo-login-before-20261210`, commit
+`d5989f51764012118d868e434503cf1fb7cdba5e`. Antes da publicação, será criada uma
+nova revisão Preview e confirmado o deployment de produção anterior.

@@ -1612,6 +1612,7 @@ learn-open-response-review { display:block; min-width:0; }
   .learn-auth-retry { margin-top:8px; padding:0; border:0; background:transparent; color:var(--text); font:inherit; font-weight:600; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
   .learn-auth-preview { display:grid; gap:6px; padding:10px 12px; border-left:2px solid var(--border-highlight); background:var(--panel); color:var(--secondary); font-size:13px; line-height:1.5; }
   .learn-auth-preview p { margin:0; }
+  .learn-auth-demo-button { justify-self:start; min-height:34px; padding:6px 0; border:0; background:transparent; color:var(--text); font:inherit; font-weight:600; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
   :is(input,button):focus-visible { outline:2px solid var(--text); outline-offset:3px; }
 }
 .learn-account {

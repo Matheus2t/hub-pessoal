@@ -92,14 +92,14 @@ test('login maps username to the private Supabase identity and keeps the Learn s
  expect(requests.find((request:any)=>request.url.includes('/auth/v1/token'))?.body).toMatchObject({email:'matheus@learn.matheus2t.com.br',password:'senha-segura-123'});
 });
 
-test('preview demo credentials open isolated local progress without a Supabase session',async({page})=>{
+test('demo credentials open isolated local progress without a Supabase session when auth is unavailable',async({page})=>{
  await page.route('**/api/learn/auth-config',route=>route.fulfill({status:503,contentType:'application/json',body:JSON.stringify({detail:'Login indisponível no preview.'})}));
  let supabaseRequests=0;
  await page.route(`${supabase}/**`,route=>{supabaseRequests++;return route.abort()});
  await page.goto('/#/learn');
  await expect(page.getByLabel('Username')).toHaveValue('matheus');
  await expect(page.getByLabel('Senha')).toHaveValue('matheus');
- await expect(page.locator('.learn-auth-preview')).toContainText('nenhuma conta é criada ou sincronizada');
+ await expect(page.locator('.learn-auth-preview')).toContainText('Não é uma conta, não sincroniza');
  await page.getByLabel('Senha').fill('senha-errada');
  await page.getByRole('button',{name:'Entrar'}).click();
  await expect(page.locator('.learn-auth-error')).toContainText('username matheus e senha matheus');
@@ -122,6 +122,24 @@ test('preview demo credentials open isolated local progress without a Supabase s
  await page.getByRole('button',{name:'Sair'}).click();
  await expect(page.getByRole('heading',{name:'Entrar'})).toBeVisible();
  await expect(page.getByLabel('Username')).toHaveValue('matheus');
+});
+
+test('public login offers a local demo while keeping normal account login available',async({page})=>{
+ await config(page);
+ let supabaseRequests=0;
+ await page.route(`${supabase}/**`,route=>{supabaseRequests++;return route.abort()});
+ await page.goto('/#/learn');
+ await expect(page.getByRole('button',{name:'Usar demonstração local'})).toBeVisible();
+ await expect(page.getByRole('button',{name:'Criar conta'})).toBeVisible();
+ await page.getByRole('button',{name:'Usar demonstração local'}).click();
+ await expect(page.getByLabel('Username')).toHaveValue('matheus');
+ await expect(page.getByLabel('Senha')).toHaveValue('matheus');
+ await page.getByRole('button',{name:'Entrar'}).click();
+ await expect(page.locator('.learn-account')).toContainText('Demonstração');
+ const databases=await page.evaluate(async()=>(await indexedDB.databases()).map(db=>db.name));
+ expect(databases).toContain('2t-learn-demo');
+ expect(databases).not.toContain('2t-learn');
+ expect(supabaseRequests).toBe(0);
 });
 
 test('preview demo refuses to fall back to account storage when sessionStorage is blocked',async({page})=>{
