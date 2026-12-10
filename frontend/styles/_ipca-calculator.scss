@@ -1,7 +1,6 @@
 /* IPCA + inflação: mesma identidade sóbria das calculadoras 2T. */
 ipca-inflation-calculator {display:block;min-width:0;max-width:100%;}
 .ipca-calculator .simulation-panel {padding:24px;}
-.ipca-calculator .ipca-intro {margin:5px 0 0;color:var(--secondary);font-size:13px;line-height:1.6;}
 .ipca-calculator .ipca-switch {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;border:1px solid var(--line);background:var(--raised);padding:4px;border-radius:8px;margin:0 0 18px;}
 .ipca-calculator .ipca-switch button {font:600 12px var(--font-body);border:1px solid transparent;border-radius:5px;background:transparent;color:var(--secondary);padding:11px 7px;cursor:pointer;min-height:44px;}
 .ipca-calculator .ipca-switch button[aria-pressed=true] {background:var(--panel);color:var(--text);border-color:var(--line);}
@@ -13,7 +12,6 @@ ipca-inflation-calculator {display:block;min-width:0;max-width:100%;}
 .ipca-calculator .ipca-data-state button {background:none;border:0;padding:0;color:var(--text);text-decoration:underline;font:600 12px var(--font-body);cursor:pointer;}
 .ipca-calculator .form-bottom {display:flex;margin-top:12px;justify-content:stretch;}
 .ipca-calculator .form-bottom button {width:100%;min-height:46px;justify-content:center;}
-.ipca-calculator .ipca-note {font-size:11px;line-height:1.65;color:var(--muted);margin:15px 0 0;}
 .ipca-calculator .ipca-stale {margin:10px 0 13px;padding:10px 13px;background:var(--raised);border:1px solid var(--line);border-radius:6px;color:var(--secondary);font-size:12px;line-height:1.6;}
 .ipca-calculator .ipca-hero {padding:22px 0 18px;border-bottom:1px solid var(--line-soft);}
 .ipca-calculator .ipca-hero span {display:block;font-size:12px;color:var(--secondary);margin-bottom:7px;}

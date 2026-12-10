@@ -1,7 +1,6 @@
 /* CDI x Dólar: progressive disclosure, compact financial layout consistent with 2T. */
 cdi-dollar-calculator {display:block;max-width:100%;min-width:0;}
 .cdi-dollar-calculator .simulation-panel {padding:23px;}
-.cdi-dollar-calculator .cdi-dollar-intro {margin:5px 0 0;color:var(--secondary);font-size:13px;line-height:1.6;}
 .cdi-dollar-calculator .cdi-dollar-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;}
 .cdi-dollar-calculator .cdi-dollar-fields form-field {min-width:0;}
 .cdi-dollar-calculator .cdi-dollar-tax-label {display:block;color:var(--secondary);font-size:13px;font-weight:650;}

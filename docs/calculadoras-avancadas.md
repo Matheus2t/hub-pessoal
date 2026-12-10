@@ -53,6 +53,10 @@ Fontes oficiais consultadas para o texto explicativo: Receita Federal, [contribu
 
 **Próximos passos:** esclarecer se o gráfico de custo CLT deve voltar; revisar o layout de Aluguel x Financiamento; fazer a revisão visual manual e continuar a revisão das calculadoras pelo uso real.
 
+## Textos mais enxutos — 10/12/2026
+
+Na branch local `codex/calculators-minimalist-preview`, os textos auxiliares longos de Aposentadoria, Aluguel x Financiamento, Amortização e Custo CLT começam recolhidos em **Premissas** ou nos detalhes do resultado. A comparação de moradia conserva a decomposição dos dois patrimônios e a trilha de parcelas; a explicação fiscal do CLT permanece em **Regras e encargos**. A mensagem de resultado desatualizado continua visível. Esta revisão só altera apresentação e texto; fórmulas, valores padrão e controles permanecem iguais. Ainda não publicada; disponível para revisão local.
+
 ## Seletor de prazo da Amortização — 29/11/2026
 
 O seletor de prazo em “Meses/Anos” passou a usar o mesmo controle segmentado dos juros e financiamentos. A caixa nativa com lista do navegador foi removida; a borda sutil envolve apenas as opções clicáveis, sem borda no contêiner do rótulo. A conversão de prazo e os cálculos permanecem iguais.

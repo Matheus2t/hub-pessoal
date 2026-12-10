@@ -58,6 +58,10 @@ test('catalog has twelve calculators and IPCA form shows verified source period'
  await tool.getByRole('button',{name:'Calcular'}).click();
  await expect(tool.locator('.ipca-hero')).toContainText('Valor corrigido pelo IPCA');
  await expect(tool.locator('.ipca-hero')).toContainText('367 meses');
+ const method=tool.locator('.ipca-details');
+ await expect(method).not.toHaveAttribute('open','');
+ await method.locator('summary').click();
+ await expect(method.getByRole('link',{name:/Fonte: IBGE/})).toHaveAttribute('href','https://sidra.ibge.gov.br/tabela/1737');
  await expect(tool.locator('.ipca-history')).not.toHaveAttribute('open','');
 });
 test('inflation mode and year jump reveal month 01/2026',async({page})=>{

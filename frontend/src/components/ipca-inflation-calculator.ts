@@ -47,8 +47,8 @@ export class IpcaInflationCalculator extends LightElement {
   private summary(r:IpcaResult){
     const inflation=this.mode==='inflation';
     return html`<div class="section-heading result-heading"><h2>${inflation?'Inflação e poder de compra':'Correção pelo IPCA'}</h2>
-      ${this.stale?html`<span class="result-status stale">Simule novamente</span>`:nothing}</div>
-      ${this.stale?html`<p class="ipca-stale">Valores da simulação anterior. Clique em Calcular para atualizar.</p>`:nothing}
+      </div>
+      ${this.stale?html`<p class="ipca-stale">Valores anteriores. Calcule novamente.</p>`:nothing}
       <div class="ipca-hero"><span>${inflation?'Inflação acumulada':'Valor corrigido pelo IPCA'}</span>
         <strong>${inflation?pct(r.accumulatedPercent):money(r.finalValue)}</strong>
         <small>${ym(r.startMonth)} até ${ym(r.endMonth)} · ${r.totalMonths} meses</small></div>
@@ -58,13 +58,13 @@ export class IpcaInflationCalculator extends LightElement {
         <div><span>${inflation?'Valor necessário para acompanhar a inflação':'Inflação no período'}</span>
           <strong>${inflation?money(r.finalValue):pct(r.accumulatedPercent)}</strong></div>
       </div>
-      <p class="ipca-message">${inflation?
-        html`Se o valor ${money(r.initialValue)} não fosse reajustado, o poder de compra no mês final equivaleria a <strong>${money(r.purchasingPower)}</strong> no mês inicial.`:
-        html`O valor de ${money(r.initialValue)} no mês inicial equivale a <strong>${money(r.finalValue)}</strong> no mês final para comprar a mesma cesta de produtos e serviços.`}</p>
-      <details class="ipca-details"><summary>Como o IPCA é calculado?</summary>
-        <p>IPCA mede a inflação: as duas visualizações usam a mesma série de dados do IBGE.</p>
-        <p>O número-índice do mês final é dividido pelo número-índice do mês anterior ao inicial, incluindo os dois meses escolhidos.</p>
+        <p class="ipca-message">${inflation?
+        html`Sem reajuste, ${money(r.initialValue)} teria no mês final o poder de compra de <strong>${money(r.purchasingPower)}</strong> no mês inicial.`:
+        html`${money(r.initialValue)} no mês inicial equivale a <strong>${money(r.finalValue)}</strong> no mês final.`}</p>
+      <details class="ipca-details"><summary>Metodologia e fonte</summary>
+        <p>O fator é o índice do mês final dividido pelo índice do mês anterior ao inicial. Os dois meses escolhidos entram no cálculo.</p>
         <p>Fator acumulado: <strong>${r.factor.toLocaleString('pt-BR',{minimumFractionDigits:4,maximumFractionDigits:6})}</strong>.</p>
+        <p>IPCA/IBGE desde 07/1994. Mede inflação passada, não é previsão nem rentabilidade. <a href="https://sidra.ibge.gov.br/tabela/1737" target="_blank" rel="noopener noreferrer">Fonte: IBGE/SIDRA · tabela 1737, variável 2266</a>.</p>
       </details>`;
   }
   render(){
@@ -72,8 +72,7 @@ export class IpcaInflationCalculator extends LightElement {
     const years=r?[...new Set(r.rows.map(p=>p.month.slice(0,4)))]:[];
     const active=years.includes(this.year)?this.year:(years[0]??'');
     const rows=r?.rows.filter(p=>p.month.startsWith(active))??[];
-    return html`<div class="ws-page-heading"><h1>IPCA e Inflação</h1>
-      <p class="ipca-intro">Corrija um valor entre dois meses ou entenda a perda do poder de compra.</p></div>
+    return html`<div class="ws-page-heading"><h1>IPCA e Inflação</h1></div>
       <panel-workspace fixed-layout area="calculator-ipca" .panels=${[
         {id:'form',title:'Período',required:true,essential:true,size:'small',resizable:false,role:'form'},
         {id:'empty',title:'Resultado',required:true,available:!r,size:'medium',resizable:false},
@@ -107,9 +106,8 @@ export class IpcaInflationCalculator extends LightElement {
             <div class="form-bottom"><button type="submit" class="button primary" ?disabled=${this.loading||!!this.loadError}>Calcular</button></div>
             ${this.error?html`<p role="alert" class="message error">${this.error}</p>`:nothing}
           </form>
-          <p class="ipca-note">Série oficial desde o Plano Real (07/1994). Não representa previsão ou rentabilidade.</p>
         </section>
-        <section slot="empty" class="workspace-panel calculator-empty"><div><h2>Resultado</h2><p>Escolha as datas e o valor para calcular.</p></div></section>
+        <section slot="empty" class="workspace-panel calculator-empty"><div><h2>Resultado</h2><p>Calcule para ver os resultados.</p></div></section>
         <section slot="summary" class="workspace-panel">${r?this.summary(r):nothing}</section>
         <section slot="table" class="workspace-panel">
           ${r?html`<div class="ipca-table-shell"><details class="ipca-history">
@@ -129,7 +127,6 @@ export class IpcaInflationCalculator extends LightElement {
                   <td>${pct(p.accumulatedPercent)}</td><td>${money(p.updatedValue)}</td></tr>`)}</tbody></table>
             </div>
           </details>
-          <p class="ipca-credit">Fonte: <a href="https://sidra.ibge.gov.br/tabela/1737" target="_blank" rel="noopener noreferrer">IBGE/SIDRA · tabela 1737, variável 2266</a>.</p>
           </div>`:nothing}
         </section>
       </panel-workspace>`;

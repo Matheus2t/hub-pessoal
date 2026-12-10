@@ -46,7 +46,7 @@ async function serveBuild(page: Page) {
   } }));
 }
 
-test('calculator field labels align paired inputs across states, viewports and themes', async ({ page }) => {
+test('calculator field labels align paired inputs across states, viewports and themes', async ({ page }, testInfo) => {
   await serveBuild(page);
   const violations: unknown[] = [];
 
@@ -96,15 +96,17 @@ test('calculator field labels align paired inputs across states, viewports and t
               violations.push({ route: calculator.route, state, width, theme, formBox, summaryBox, panelAlignment: false });
             } else {
               const resultBottom = chartBox ? chartBox.y + chartBox.height : summaryBox.y + summaryBox.height;
-              if (Math.abs(formBox.y - summaryBox.y) > 2 || Math.abs(formBox.y + formBox.height - resultBottom) > 3) {
+              const stackedResults = ['calculadora', 'juros-simples'].includes(calculator.route) && !chartBox;
+              const panelsOverlap = summaryBox.y < formBox.y + formBox.height - 2;
+              const horizontalMismatch = Math.abs(formBox.y - summaryBox.y) > 2
+                || Math.abs(formBox.y + formBox.height - resultBottom) > 3;
+              if (stackedResults ? panelsOverlap : horizontalMismatch) {
                 violations.push({ route: calculator.route, state, width, theme, formBox, summaryBox, chartBox, resultBottom, panelAlignment: false });
               }
             }
           }
           if (state === 'results' && theme === 'dark' && [1366, 390].includes(width)) {
-            const folder = path.resolve('test-results/calculator-field-alignment');
-            fs.mkdirSync(folder, { recursive: true });
-            await host.screenshot({ path: path.join(folder, `${calculator.route}-${width}-${state}-after.png`) });
+            await host.screenshot({ path: testInfo.outputPath(`${calculator.route}-${width}-${state}-after.png`) });
           }
         }
       }

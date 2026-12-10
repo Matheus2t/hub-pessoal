@@ -52,14 +52,14 @@ async function assertEmptyLayout(page: Page, tool: ReturnType<Page['locator']>) 
 }
 
 const calculators = [
-  { route: 'calculadora', selector: 'compound-calculator', button: 'Simular investimento', resultState: 'results-chart', tableTitle: 'Evolução do investimento' },
-  { route: 'juros-simples', selector: 'finance-calculator', button: 'Calcular', resultState: 'results-chart', tableTitle: 'Evolução do investimento' },
+  { route: 'calculadora', selector: 'compound-calculator', button: 'Simular investimento', resultState: 'results-summary', tableTitle: 'Evolução do investimento' },
+  { route: 'juros-simples', selector: 'finance-calculator', button: 'Calcular', resultState: 'results-summary', tableTitle: 'Evolução do investimento' },
   { route: 'price', selector: 'finance-calculator', button: 'Calcular', resultState: 'results-summary', tableTitle: 'Evolução do financiamento' },
   { route: 'sac', selector: 'finance-calculator', button: 'Calcular', resultState: 'results-summary', tableTitle: 'Evolução do financiamento' },
-  { route: 'aposentadoria', selector: 'extended-finance-calculator', button: 'Projetar aposentadoria', resultState: 'results-chart', tableTitle: 'Evolução da aposentadoria' },
+  { route: 'aposentadoria', selector: 'extended-finance-calculator', button: 'Projetar aposentadoria', resultState: 'results-summary', tableTitle: 'Evolução da aposentadoria' },
   { route: 'aluguel-vs-financiamento', selector: 'extended-finance-calculator', button: 'Comparar cenários', resultState: 'results-chart', tableTitle: 'Como os valores evoluem mês a mês' },
-  { route: 'amortizacao', selector: 'extended-finance-calculator', button: 'Simular amortização', resultState: 'results-chart', tableTitle: 'Evolução da amortização' },
-  { route: 'custo-clt', selector: 'extended-finance-calculator', button: 'Calcular custo CLT', resultState: 'results-chart', tableTitle: 'Evolução do custo CLT' },
+  { route: 'amortizacao', selector: 'extended-finance-calculator', button: 'Simular amortização', resultState: 'results-summary', tableTitle: 'Saldo devedor mês a mês' },
+  { route: 'custo-clt', selector: 'extended-finance-calculator', button: 'Calcular custo CLT', resultState: 'results-summary', tableTitle: 'Evolução do custo CLT' },
 ] as const;
 
 for (const calculator of calculators) {
@@ -87,7 +87,7 @@ for (const calculator of calculators) {
     if (calculator.route === 'calculadora' || calculator.route === 'juros-simples') {
       const summary = tool.locator('results-table summary');
       await summary.click();
-      await expect(summary).toContainText(calculator.tableTitle);
+      await expect(tool.locator('.investment-ledger-header h2')).toHaveText(calculator.tableTitle);
       await expect(tool.locator('results-table summary small')).toHaveCount(0);
       monthlyTable = tool.locator('results-table table');
     } else if (calculator.route === 'price' || calculator.route === 'sac') {
@@ -133,8 +133,12 @@ for (const calculator of calculators) {
         expect(form && summary && table && grid).toBeTruthy();
         const resultBottom = chart ? chart.y + chart.height : summary!.y + summary!.height;
         if (width > 900) {
-          expect(Math.abs(form!.y - summary!.y), JSON.stringify({ route: calculator.route, width, theme, form, summary, chart, scrollY: await page.evaluate(() => scrollY) })).toBeLessThan(3);
-          expect(Math.abs(form!.y + form!.height - resultBottom), JSON.stringify({ width, form, summary, chart, resultBottom, debug })).toBeLessThan(3);
+          if (calculator.route === 'calculadora' || calculator.route === 'juros-simples') {
+            expect(summary!.y).toBeGreaterThanOrEqual(form!.y + form!.height - 1);
+          } else {
+            expect(Math.abs(form!.y - summary!.y), JSON.stringify({ route: calculator.route, width, theme, form, summary, chart, scrollY: await page.evaluate(() => scrollY) })).toBeLessThan(3);
+            expect(Math.abs(form!.y + form!.height - resultBottom), JSON.stringify({ width, form, summary, chart, resultBottom, debug })).toBeLessThan(3);
+          }
           expect(Math.abs(table!.x - grid!.x)).toBeLessThan(3);
           expect(Math.abs(table!.width - grid!.width)).toBeLessThan(3);
           expect(table!.y).toBeGreaterThanOrEqual(resultBottom - 1);

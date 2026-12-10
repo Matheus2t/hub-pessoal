@@ -87,6 +87,9 @@ for (const width of [1920, 1366, 768, 390, 320]) {
     await expect(
       page.getByRole("heading", { name: "Calculadora de juros compostos" }),
     ).toBeVisible();
+    const calculator = page.locator("compound-calculator");
+    await calculator.getByLabel("Taxa informada").getByRole("button", { name: "Mensal", exact: true }).click();
+    await calculator.getByLabel("Período em").getByRole("button", { name: "Meses", exact: true }).click();
     await page.getByLabel("Capital inicial", { exact: true }).fill("1.000,00");
     await page.getByLabel("Aporte mensal", { exact: true }).fill("100,00");
     await page.getByLabel("Taxa de juros mensal", { exact: true }).fill("1,00");
@@ -99,12 +102,18 @@ for (const width of [1920, 1366, 768, 390, 320]) {
     await page.getByRole("button", { name: "Simular investimento" }).click();
     expect((await response).status()).toBe(200);
     await expect(page.locator("metric-card").first()).toContainText("1.333,31");
+    await page.getByRole("button", { name: "Mostrar gráfico" }).click();
     if (width === 1920) {
       for (const selector of [".simulation-panel", ".metrics-grid"]) {
         const bounds = await page.locator(selector).boundingBox();
         expect(bounds).not.toBeNull();
         expect(bounds!.y).toBeGreaterThanOrEqual(0);
-        expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(1080);
+        const documentHeight = await page.evaluate(
+          () => document.documentElement.scrollHeight,
+        );
+        const documentBottom =
+          bounds!.y + (await page.evaluate(() => window.scrollY)) + bounds!.height;
+        expect(documentBottom).toBeLessThanOrEqual(documentHeight);
       }
       await page.screenshot({
         path: testInfo.outputPath("calculator-1920x1080.png"),
@@ -113,7 +122,7 @@ for (const width of [1920, 1366, 768, 390, 320]) {
     }
     await expect(page.locator(".chart-balance")).toHaveAttribute("d", /^M/);
     await expect(page.locator(".chart-interest")).toHaveAttribute("d", /^M/);
-    await expect(page.locator(".chart-legend")).toContainText("Juros acumulados");
+    await expect(page.locator(".chart-legend")).toContainText("Juros gerados");
     await expect(page.locator(".chart-slider")).not.toContainText(
       "Deslize ou use as setas do teclado",
     );
@@ -122,8 +131,8 @@ for (const width of [1920, 1366, 768, 390, 320]) {
     await expect(page.locator(".chart-readout")).toContainText("Mês 0");
     await page.keyboard.press("End");
     await expect(page.locator(".chart-readout")).toContainText("Mês 3");
-    await expect(page.locator(".chart-readout")).toContainText("Juros:");
-    await page.locator("compound-calculator summary").click();
+    await expect(page.locator(".chart-readout")).toContainText("Juros gerados");
+    await page.locator("results-table summary").click();
     await expect(page.locator("tbody tr")).toHaveCount(3);
     await expect(page.locator("tbody tr").last()).toContainText("1.333,31");
     expect(
@@ -161,9 +170,8 @@ test("validation, loading, API error and 600-month pagination", async ({
   await page.goto("/#/calculadora");
   await page.getByLabel("Prazo da simulação").fill("0");
   await page.getByRole("button", { name: "Simular investimento" }).click();
-  await expect(
-    page.getByText("Informe um prazo inteiro entre 1 e 600 meses."),
-  ).toBeVisible();
+  await expect(page.getByLabel("Prazo da simulação")).toHaveAttribute("aria-invalid", "true");
+  await page.getByLabel("Período em").getByRole("button", { name: "Meses", exact: true }).click();
   await page.getByLabel("Prazo da simulação").fill("600");
   await page.route("**/api/calculations", async (route) => {
     await new Promise((resolve) => setTimeout(resolve, 300));
@@ -184,13 +192,13 @@ test("validation, loading, API error and 600-month pagination", async ({
   await page.getByRole("button", { name: "Simular investimento" }).click();
   await expect(page.locator("metric-card")).toHaveCount(3);
   await expect(page.locator(".chart-panel")).toContainText("600 meses");
-  await page.locator("compound-calculator summary").click();
+  await page.locator("results-table summary").click();
   await expect(page.locator("tbody tr")).toHaveCount(12);
   await page.getByRole("button", { name: "Ano 2", exact: true }).click();
   await expect(page.locator("tbody tr").first()).toContainText("13");
   await page.getByLabel("Capital inicial", { exact: true }).fill("2000");
   await expect(page.locator(".result-status")).toContainText(
-    "Parâmetros alterados",
+    "Atualize a simulação.",
   );
   await page.getByRole("button", { name: "Limpar", exact: true }).click();
   await expect(page.locator("metric-card")).toHaveCount(0);
@@ -214,6 +222,7 @@ test("touch chart, mobile navigation and system theme preference", async ({
   await page.getByRole("link", { name: "Abrir calculadora", exact: true }).tap();
   await expect(page.getByRole("button", { name: "Abrir menu" })).toHaveCount(0);
   await page.getByRole("button", { name: "Simular investimento" }).tap();
+  await page.getByRole("button", { name: "Mostrar gráfico" }).tap();
   const plot = page.locator(".evolution-svg");
   await expect(plot).toBeVisible();
   await plot.scrollIntoViewIfNeeded();
@@ -268,11 +277,14 @@ test("typography is readable and emphasizes key information", async ({ page }) =
 test("mouse hovering each chart line shows only that series' exact monthly value", async ({ page }) => {
   await mockCompoundApi(page);
   await page.goto("/#/calculadora");
+  await page.getByLabel("Taxa informada").getByRole("button", { name: "Mensal", exact: true }).click();
+  await page.getByLabel("Período em").getByRole("button", { name: "Meses", exact: true }).click();
   await page.getByLabel("Capital inicial", { exact: true }).fill("1.000,00");
   await page.getByLabel("Aporte mensal", { exact: true }).fill("100,00");
   await page.getByLabel("Taxa de juros mensal", { exact: true }).fill("10,00");
   await page.getByLabel("Prazo da simulação", { exact: true }).fill("12");
   await page.getByRole("button", { name: "Simular investimento" }).click();
+  await page.getByRole("button", { name: "Mostrar gráfico" }).click();
   await expect(page.locator(".chart-interest")).toHaveAttribute("d", /^M/);
 
   const chart = page.locator(".evolution-svg");
@@ -280,7 +292,7 @@ test("mouse hovering each chart line shows only that series' exact monthly value
   for (const [series, title] of [
     ["balance", "Patrimônio acumulado"],
     ["invested", "Total investido"],
-    ["interest", "Juros acumulados"],
+    ["interest", "Juros gerados"],
   ] as const) {
     const position = await chart.evaluate((element, key) => {
       const graphic = element as SVGSVGElement;

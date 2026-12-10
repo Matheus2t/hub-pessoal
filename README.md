@@ -1,6 +1,6 @@
 # 2T
 
-2T — Ferramentas. Plataforma de utilidades digitais com calculadora de juros compostos, gráfico interativo e detalhamento mensal. Site oficial: `matheus2t.com.br`.
+2T — Ferramentas. Plataforma de utilidades digitais com um catálogo de 12 calculadoras financeiras. Site oficial: `matheus2t.com.br`.
 
 ## Mercado de Ações V1.1
 
@@ -8,11 +8,11 @@
 
 ## Calculadoras financeiras
 
-As quatro ferramentas pertencem à categoria `Calculadoras`, selecionada inicialmente. As categorias dos filtros são derivadas do catálogo e ordenadas automaticamente; `Todas` é sempre o último filtro e não restringe a categoria. A área das calculadoras usa cores acromáticas nos dois temas. No Mercado de Ações, os widgets oficiais preservam a marca e as cores financeiras do provedor. Os tokens da 2T estão centralizados em `_tokens.scss`.
+As 12 ferramentas pertencem à categoria `Calculadoras`, selecionada inicialmente. As categorias dos filtros são derivadas do catálogo e ordenadas automaticamente; `Todas` é sempre o último filtro e não restringe a categoria. A área das calculadoras usa cores acromáticas nos dois temas. No Mercado de Ações, os widgets oficiais preservam a marca e as cores financeiras do provedor. Os tokens da 2T estão centralizados em `_tokens.scss`.
 
-A página inicial `#/` apresenta as quatro calculadoras e o acesso ao Mercado de Ações. O cabeçalho oferece Início, Calculadoras e Ações, além do tema. `#/calculadoras` abre o catálogo exclusivo e `#/ferramentas` redireciona ao início. As rotas individuais incluem navegação de retorno. Layout (`app-shell`), início (`home-page`), catálogo reutilizável (`calculator-catalog`) e ferramentas continuam separados. Os estilos de início estão em `_home.scss`, os de layout em `_layout.scss`, os financeiros em `_finance.scss` e o refinamento de tabelas/gráficos em `_compact.scss`.
+A página inicial `#/` apresenta quatro calculadoras em destaque e o acesso ao Mercado de Ações. O cabeçalho oferece Início, Calculadoras e Ações, além do tema. `#/calculadoras` abre o catálogo completo e `#/ferramentas` redireciona ao início. As rotas individuais incluem navegação de retorno. Layout (`app-shell`), início (`home-page`), catálogo reutilizável (`calculator-catalog`) e ferramentas continuam separados. Os estilos de início estão em `_home.scss`, os de layout em `_layout.scss`, os financeiros em `_finance.scss` e o refinamento de tabelas/gráficos em `_compact.scss`.
 
-Catálogo com busca: juros compostos (`#/calculadora`), juros simples (`#/juros-simples`), financiamento PRICE (`#/price`) e SAC (`#/sac`). Taxas são sempre informadas pelo usuário. As ferramentas aceitam meses/anos e taxas mensais/anuais; em juros simples a conversão é proporcional, nas demais é efetiva. Os novos endpoints `/api/finance/simple`, `/api/finance/price` e `/api/finance/sac` não usam banco. O endpoint existente preserva a persistência opcional.
+Catálogo com busca: juros compostos (`#/calculadora`), juros simples (`#/juros-simples`), Meta de investimento (`#/meta-investimento`), financiamentos PRICE (`#/price`) e SAC (`#/sac`), Aposentadoria (`#/aposentadoria`), Aluguel x Financiamento (`#/aluguel-vs-financiamento`), Amortização (`#/amortizacao`), Custo CLT (`#/custo-clt`), CDI x Dólar (`#/cdi-vs-dolar`), IPCA e Inflação (`#/ipca`) e Empréstimo privado (`#/emprestimo-privado`). Regras financeiras e limitações estão documentadas em [docs/finance.md](docs/finance.md). Os endpoints de cálculo não exigem banco; o endpoint de juros compostos preserva a persistência opcional.
 
 Pesquisa, diagnóstico, prioridades, fórmulas, convenções de arredondamento e limitações estão em [docs/finance.md](docs/finance.md). A fonte IBM Plex Sans é carregada pelo Google Fonts com `display=swap` e fallback local; não bloqueia o uso das ferramentas caso o serviço de fontes esteja indisponível.
 

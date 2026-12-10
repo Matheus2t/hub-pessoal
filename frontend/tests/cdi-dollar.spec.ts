@@ -78,8 +78,7 @@ test('catalog, reduced form and concise summary match 2T layout',async({page})=>
  await expect(tool.locator('.cdi-dollar-advanced')).not.toHaveAttribute('open','');
  await tool.getByRole('button',{name:'Comparar'}).click();
  await expect(tool.locator('.cdi-dollar-hero')).toContainText('Cotação de equilíbrio');
- await expect(tool.locator('.cdi-dollar-verdict')).toContainText('CDI líquido ficou à frente');
- await expect(tool.locator('.cdi-dollar-verdict')).toContainText('Vantagem do CDI');
+ await expect(tool.locator('.cdi-dollar-verdict')).toContainText('CDI líquido à frente por');
  await expect(tool.locator('.cdi-dollar-compare')).toContainText('Saldo final no CDI líquido');
  await expect(tool.locator('.cdi-dollar-compare')).toContainText('Ganho vs. valor inicial');
  await expect(tool.locator('.cdi-dollar-compare')).toContainText('Saldo final dos dólares em reais');
@@ -138,10 +137,10 @@ test('advanced IR and CDI percentage remain editable, technical content stays av
  await expect(details).toContainText('IR estimado (0,00%)');
  await expect(details).toContainText('Retorno do CDI medido em dólares');
  await tool.getByLabel('Dólar ao final').fill('5,05');
- await expect(tool.locator('.cdi-dollar-stale')).toContainText('resultados abaixo são anteriores');
+ await expect(tool.locator('.cdi-dollar-stale')).toContainText('Resultados anteriores');
  await tool.getByRole('button',{name:'Comparar'}).click();
  await expect(tool.locator('.cdi-dollar-stale')).toHaveCount(0);
- await expect(tool.locator('.cdi-dollar-verdict')).toContainText('CDI líquido ficou à frente');
+ await expect(tool.locator('.cdi-dollar-verdict')).toContainText('CDI líquido à frente por');
 });
 
 for(const width of [390,768,1366]){

@@ -144,23 +144,17 @@ export class CdiDollarCalculator extends LightElement {
     const difference = Math.abs(out.cdiDifferenceBRL);
     const cdiGain = out.netBRL - out.principal;
     const dollarGain = out.dollarHoldBRL - out.principal;
-    const winner = out.cdiDifferenceBRL > 0.005 ? 'CDI líquido ficou à frente.' :
-      out.cdiDifferenceBRL < -0.005 ? 'Dólar ficou à frente.' :
-      'CDI e dólar terminaram empatados.';
-    const advantage = out.cdiDifferenceBRL > 0.005 ? `Vantagem do CDI: ${money(difference)}.` :
-      out.cdiDifferenceBRL < -0.005 ? `Vantagem do dólar: ${money(difference)}.` :
-      'Diferença entre os saldos: R$ 0,00.';
+    const verdict = out.cdiDifferenceBRL > 0.005 ? `CDI líquido à frente por ${money(difference)}.` :
+      out.cdiDifferenceBRL < -0.005 ? `Dólar à frente por ${money(difference)}.` :
+      'CDI e dólar empatados.';
     return html`<div class="section-heading result-heading">
         <h2>Resultado da comparação</h2>
-        <span class="result-status ${this.stale ? 'stale' : ''}">
-          ${this.stale ? 'Simulação desatualizada' : 'Simulação concluída'}</span>
       </div>
       ${this.stale ? html`<p class="cdi-dollar-stale" role="status">
-        Os resultados abaixo são anteriores à mudança. Clique em <strong>Comparar</strong> para atualizar.
+        Resultados anteriores. Clique em <strong>Comparar</strong> para atualizar.
       </p>` : nothing}
       <div class="cdi-dollar-verdict">
-        <strong>${winner}</strong>
-        <span>${advantage}</span>
+        <strong>${verdict}</strong>
       </div>
       <div class="cdi-dollar-compare">
         <section><span>Saldo final no CDI líquido</span><strong>${money(out.netBRL)}</strong>
@@ -171,10 +165,10 @@ export class CdiDollarCalculator extends LightElement {
       <div class="cdi-dollar-hero">
         <span>Cotação de equilíbrio no fim do prazo</span>
         <strong>${fxQuote(out.fxBreakeven)}</strong>
-        <p>por US$ 1. Nessa cotação, os saldos empatam; acima dela o dólar fica à frente, abaixo dela o CDI líquido.</p>
+        <p>Os saldos empatam nesta cotação; acima, o dólar fica à frente; abaixo, o CDI líquido.</p>
       </div>
       <details class="cdi-dollar-details">
-        <summary>Ver cálculo e impostos</summary>
+        <summary>Ver cálculo e premissas</summary>
         <dl>
           <div><dt>Valor inicial</dt><dd>${money(out.principal)}</dd></div>
           <div><dt>Rendimento bruto no CDI</dt><dd>${money(out.gainBRL)}</dd></div>
@@ -185,6 +179,7 @@ export class CdiDollarCalculator extends LightElement {
           <div><dt>Dólares que poderiam ser comprados no início</dt><dd>${moneyUsd(out.initialDollars)}</dd></div>
         </dl>
         <p>O dólar de equilíbrio é a cotação futura que deixa os dois cenários com o mesmo valor em reais. Não é uma proteção cambial contratada.</p>
+        <p>Taxas e câmbio são hipóteses editáveis. Custos de câmbio não estão incluídos e o resultado não garante proteção contra a alta do dólar.</p>
       </details>
       <details class="cdi-dollar-evolution"><summary>Explorar evolução no gráfico</summary>
         ${this.chart(out)}
@@ -196,7 +191,7 @@ export class CdiDollarCalculator extends LightElement {
     const rows = out?.rows.slice(this.yearPage * 12 + 1, this.yearPage * 12 + 13) ?? [];
     const mainFields = fields.filter(f => f.name !== 'cdiParticipation');
     return html`<div class="ws-page-heading">
-      <h1>CDI x Dólar</h1><p class="cdi-dollar-intro">Compare o rendimento líquido com a valorização da moeda, sem excesso de informações.</p>
+      <h1>CDI x Dólar</h1>
     </div>
     <panel-workspace fixed-layout area="calculator-cdi-dollar" .panels=${[
       { id: 'form', title: 'Simulação', required: true, essential: true, size: 'small', resizable: false, role: 'form' },
@@ -226,7 +221,7 @@ export class CdiDollarCalculator extends LightElement {
         </form>
       </section>
       <section slot="empty" class="workspace-panel calculator-empty">
-        <div><h2>Resultado</h2><p>Escolha os valores e compare.</p></div>
+        <div><h2>Resultado</h2><p>Compare para ver os resultados.</p></div>
       </section>
       <section slot="summary" class="workspace-panel">${out ? this.summary(out) : nothing}</section>
       <section slot="table" class="workspace-panel">
@@ -245,7 +240,6 @@ export class CdiDollarCalculator extends LightElement {
             <year-navigation .year=${this.yearPage + 1} .years=${pages}
               @year-change=${(e: CustomEvent<number>) => this.yearPage = e.detail - 1}></year-navigation>
           </details>
-          <p class="cdi-dollar-disclosure">Taxas e câmbio são hipóteses editáveis, não cotações ao vivo. A simulação não inclui custos de câmbio nem garante proteção contra a alta do dólar.</p>
         </div>` : nothing}
       </section>
     </panel-workspace>`;
