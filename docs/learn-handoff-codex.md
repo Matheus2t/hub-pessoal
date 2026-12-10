@@ -4,7 +4,7 @@
 
 ## Última continuação da revisão A1–B1 (10/12/2026)
 
-Branch codex/learn-foundation-20261210. A V12 inclui resposta-modelo bilíngue em cada uma das 30 etapas e um modo de demonstração restrito à prévia/localhost para inspecionar a trilha quando o endpoint de login está indisponível. O acesso padrão matheus/matheus só ativa a demonstração sintética; não cria conta, não chama Supabase e não sincroniza progresso. Checkpoint antes desta mudança: checkpoint/learn-preview-login-before-20261210 em 9d6aeec. Typecheck/build Preview passaram; Playwright V12 passou 11/11 e regressão de login/cadastro 5/5; build público de controle confirmou flag desabilitada. A nova revisão ainda precisa de deployment Preview. Nenhuma alteração em main ou produção.
+Branch codex/learn-foundation-20261210. A V12 inclui resposta-modelo bilíngue em cada uma das 30 etapas e um modo de demonstração restrito à prévia/localhost para inspecionar a trilha quando o endpoint de login está indisponível. O acesso padrão matheus/matheus só ativa a demonstração sintética; não cria conta, não chama Supabase e não sincroniza progresso. Checkpoint antes desta mudança: checkpoint/learn-preview-login-before-20261210 em 9d6aeec. Typecheck/build Preview passaram; Playwright V12 passou 11/11 e regressão de login/cadastro 5/5; build público de controle confirmou flag desabilitada. Preview READY, target null: dpl_FTRN7DgozewTWbho8EXzarGJdgGR, commit 3370204985a61e1bd5255fcfd89b909d400d3f7f. A jornada entrou na trilha com o acesso padrão. Nenhuma alteração em main ou produção.
 
 Checkpoint anterior ao incremento: checkpoint/learn-worked-examples-before-20261210 (58019aed0b8b7dca5e3c8650be9d6b76dbd9ebac). Ver limitações linguísticas e o histórico detalhado em learn-foundation-review-2026-12-10.md.
 
