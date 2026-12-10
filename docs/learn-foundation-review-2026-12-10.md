@@ -61,10 +61,10 @@ frontend/src/learn/assessment.ts, home.ts, path-page.ts, session.ts, frontend/st
 ## Preview da branch e estado de publicação
 
 - PR de revisão em modo rascunho: https://github.com/Matheus2t/hub-pessoal/pull/321
-- Branch de revisão: `codex/learn-foundation-20261210`, baseada na main `d5989f5`; commit atual do incremento: `d2b3b6f44dc41bff264c9a39054450e8653a75f9`.
-- `checkpoint/learn-practice-primary-20261210` foi enviado ao GitHub e preserva `71412e35fa235bf6af6597fb1774a048be659e05`, antes deste incremento. Os checkpoints anteriores também permanecem.
-- Preview Vercel `READY`, `target:null`, deployment `dpl_8pLhdiSgrHhywNf4XTxmYJF8DeWr`, construído do commit acima. URL: https://matheus2t-fn2w826xn-matheus2ts-projects.vercel.app.
-- Raiz, `/learn.js`, `/styles.css` e `/learn/progression-v12.json` responderam HTTP 200. O bundle `learn.js` contém a tarefa da etapa e a folha de estilo contém o cartão novo. O link compartilhável temporário foi enviado nesta conversa; o token não fica neste documento.
+- Branch de revisão: `codex/learn-foundation-20261210`, baseada na main `d5989f5`; commit de código mais recente: `2071c88c7da115bb6c0c8d6489fbca7c2ba5a3f0`.
+- Checkpoint remoto imediatamente anterior ao incremento: `checkpoint/learn-selfcheck-before-20261210` → `167e9c3e30c8002794a62815e709fc21da8450b8`. Os checkpoints anteriores permanecem.
+- Preview Vercel `READY`, `target:null`, deployment `dpl_u9Pt3y8Q7eTZFrFUJK4BNeUVZnq4`, construído do commit de código `2071c88c7da115bb6c0c8d6489fbca7c2ba5a3f0`. URL: https://matheus2t-9b33d972m-matheus2ts-projects.vercel.app.
+- Raiz, bundle, estilos e manifesto V12 responderam HTTP 200; a rota do Learn também carrega no navegador. `/api/learn/auth-config` retorna HTTP 503 (`Login do Learn indisponível neste ambiente`), então o acesso para na tela de login e a tarefa não pôde ser inspecionada autenticada. O link compartilhável temporário foi enviado nesta conversa; o token não fica neste documento.
 - Os previews de commits anteriores ao rebase são snapshots antigos. O commit de documentação que registra esse estado não altera o código do site.
 - Não houve merge, promoção nem deploy de produção.
 
