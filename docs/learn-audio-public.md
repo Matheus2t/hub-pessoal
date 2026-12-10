@@ -104,12 +104,18 @@ serviço remoto estiver desativado ou indisponível. TTS permanece registrado co
 áudio sintético (`validated: false`); não pontua Listening nem substitui os MP3
 públicos, gravações ou critérios de avaliação.
 
-**Validação:** testes do backend e do frontend simulam resposta MP3; não chamam
-Azure. A conferência da voz real exige uma chave e uma região compatível, e a
-avaliação de pronúncia/naturalidade exige escuta humana. O preview anterior
-respondia HTTP 503 em `/api/learn/auth-config`, então não permite login ou
-audição autenticada; a prévia deste commit e o estado do CI serão registrados no
-handoff após a execução.
+**Validação do commit de código** `9153befb4e1a4d0aa00dcccd6176826f8a3fa911`:
+build do site, testes Python, teclado fonético russo, auditoria mobile/acessibilidade,
+regressão V17 e validação estendida passaram. A homologação integrada do Learn
+reportou 236 testes aprovados e 1 skip opcional. Os testes TTS usam respostas MP3
+simuladas; não fazem chamadas ao Azure.
+
+O preview Vercel `dpl_B2ZRzoqeKCWq8L7aPvMS3TkVbRLx` está READY em
+[URL de preview](https://matheus2t-npvbdvp23-matheus2ts-projects.vercel.app),
+na branch de revisão. A raiz e `/api/health` responderam HTTP 200.
+`/api/learn/auth-config` respondeu 503; portanto login e audição autenticada não
+podem ser verificados neste preview. Não houve escuta humana das vozes nem teste
+com estudantes. Nenhuma chave Azure foi configurada ou chamada real executada.
 
 Fontes oficiais: [REST Text to Speech](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/rest-text-to-speech),
 [lista de vozes e idiomas](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support),

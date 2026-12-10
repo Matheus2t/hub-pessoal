@@ -1,23 +1,33 @@
 ## Continuidade atual — vozes Azure Speech no TTS (10/12/2026)
 
-O trabalho está isolado na branch `codex/learn-grok-tts-20261209` e no PR
-[#318](https://github.com/Matheus2t/hub-pessoal/pull/318), ainda em rascunho e
-baseado no `main` `a2062739e9a7db0ba51a855b6b087a6631a77d8d`. A branch e o nome
-histórico do PR não alteram `main` nem produção.
+O trabalho está na branch isolada `codex/learn-grok-tts-20261209`, PR
+[#318](https://github.com/Matheus2t/hub-pessoal/pull/318), em rascunho contra
+`main` `a2062739e9a7db0ba51a855b6b087a6631a77d8d`. Nem `main` nem produção foram
+alteradas. O nome histórico do branch ainda menciona Grok.
 
-O provedor experimental usa Azure Speech com Aria Dragon HD Latest para inglês
-(`en-US-Aria:DragonHDLatestNeural`) e Dariya para russo
-(`ru-RU-DariyaNeural`). As flags global, Aria HD e Dariya estão desligadas por
-padrão; não há chave/configuração Azure neste projeto e nenhuma chamada paga foi
-feita. O teste usa MP3 simulado. O TTS segue não homologado e não pontua Listening.
-Veja “Vozes Azure Speech no Learn” em
-[`docs/learn-audio-public.md`](learn-audio-public.md) para custo, segredo,
-privacidade e limitações.
+A integração usa Aria Dragon HD Latest em inglês
+(`en-US-Aria:DragonHDLatestNeural`) e Dariya em russo (`ru-RU-DariyaNeural`).
+As flags global e de cada voz estão desligadas; não existe chave Azure neste
+projeto. TTS continua sintético, sem homologação e inelegível para nota.
+Nenhuma chamada real ao Azure foi feita.
 
-Estado de preview e resultados da validação deste commit: pendentes. Não houve
-escuta real das vozes, piloto com alunos nem publicação. O login no preview
-anterior estava indisponível em `/api/learn/auth-config` (503); verificar se
-continua assim após o próximo deploy de preview.
+**Validações no commit de código** `9153befb4e1a4d0aa00dcccd6176826f8a3fa911`:
+backend Python, build 2T, teclado fonético russo, auditoria mobile/acessibilidade,
+regressão V17 e calculadoras estendidas passaram. A homologação integrada Learn
+reportou 236 aprovados e 1 skip opcional. Os testes simulam áudio e não chamam
+Azure.
+
+O preview Vercel `dpl_B2ZRzoqeKCWq8L7aPvMS3TkVbRLx` está READY:
+[abrir preview da branch](https://matheus2t-npvbdvp23-matheus2ts-projects.vercel.app).
+A raiz e `/api/health` retornam 200; `/api/learn/auth-config` retorna 503, então
+não é possível fazer login nem ouvir a voz autenticada no preview. Também não
+houve escuta humana ou teste com estudantes. Consulte
+[`docs/learn-audio-public.md`](learn-audio-public.md) para custo, configuração,
+privacidade e fontes.
+
+Pendências: confirmar o custo/região do Aria HD antes de habilitar, configurar
+segredos e allowlist somente depois dessa decisão, e testar a voz real com revisão
+auditiva. Não habilitar produção nem integrar o PR sem revisão do usuário.
 
 # 2T Learn — Preparação técnica para o Codex (handoff, não é um prompt)
 
