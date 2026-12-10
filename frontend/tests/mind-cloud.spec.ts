@@ -62,11 +62,13 @@ async function loginAsMockAdmin(page: import("@playwright/test").Page) {
   await page.getByRole("button", { name: "Cancelar" }).click();
 }
 function mockApi(page: import("@playwright/test").Page, admin = true, options: {
-  pdfStatus?: number; pdfContentType?: string; failRecordWrite?: boolean; failObjectDelete?: boolean;
+  pdfStatus?: number; pdfContentType?: string; failRecordWrite?: boolean;
+  failFirstRecordWrite?: boolean; failObjectDelete?: boolean;
 } = {}) {
   const requests: { path: string; method: string; auth: string | null }[] = [];
   const items = [note, pdf];
   const objects = new Set([pdf.storage_path]);
+  let failedFirstRecordWrite = false;
   return {
     requests, objects,
     items,
@@ -83,7 +85,12 @@ function mockApi(page: import("@playwright/test").Page, admin = true, options: {
           return route.fulfill({ status: 200, headers: cors, json: rows });
         }
         if (url.pathname === "/rest/v1/mind_items" && ["POST", "PATCH", "DELETE"].includes(request.method())) {
-          if (options.failRecordWrite) return route.fulfill({ status: 500, headers: cors, json: { message: "simulated write failure" } });
+          const failThisWrite = options.failRecordWrite ||
+            (options.failFirstRecordWrite && request.method() === "POST" && !failedFirstRecordWrite);
+          if (failThisWrite) {
+            if (options.failFirstRecordWrite && request.method() === "POST") failedFirstRecordWrite = true;
+            return route.fulfill({ status: 500, headers: cors, json: { message: "simulated write failure" } });
+          }
           const id = url.searchParams.get("id")?.replace(/^eq\./, "");
           if (request.method() === "POST") {
             const row = { ...JSON.parse(request.postData() || "{}"), owner_id: owner };
@@ -302,6 +309,32 @@ test("login iniciado por Adicionar PDF retoma a seleção do arquivo", async ({ 
   expect(api.requests.some(request => request.method === "POST" && request.path.startsWith("/storage/v1/object/mind-pdfs/"))).toBe(true);
 });
 
+test("envio em lote publica cada livro e continua se um registro falhar", async ({ page }) => {
+  await serveBuiltSite(page);
+  const api = mockApi(page, true, { failFirstRecordWrite: true }); await api.install();
+  await page.goto("/#/mente");
+  await loginAsMockAdmin(page);
+  await page.getByRole("button", { name: "Livros" }).click();
+
+  const chooserPromise = page.waitForEvent("filechooser");
+  await page.getByRole("button", { name: "Adicionar livros em PDF" }).click();
+  const chooser = await chooserPromise;
+  await chooser.setFiles([
+    { name: "Livro que falhou.pdf", mimeType: "application/pdf", buffer: pdfBytes },
+    { name: "Livro publicado.pdf", mimeType: "application/pdf", buffer: pdfBytes },
+  ]);
+
+  await expect(page.locator(".mind-item")).toHaveCount(1);
+  await expect(page.locator(".mind-item")).toContainText("Livro publicado");
+  await expect(page.locator(".mind-notice")).toHaveText("1 livro publicado na biblioteca 2T.");
+  await expect(page.getByRole("alert")).toContainText("Livro que falhou.pdf");
+  const uploaded = api.items.filter(item => item.kind === "pdf" && item.tags.includes("Livro"));
+  expect(uploaded.map(item => item.title)).toEqual(["Livro publicado"]);
+  expect(api.requests.filter(request =>
+    request.method === "POST" && request.path.startsWith("/storage/v1/object/mind-pdfs/"),
+  )).toHaveLength(2);
+});
+
 test("Livros fica separado de Documentos e PDFs comuns continuam na coleção pública", async ({ page }) => {
   await serveBuiltSite(page);
   const api = mockApi(page); await api.install();
@@ -311,7 +344,7 @@ test("Livros fica separado de Documentos e PDFs comuns continuam na coleção p�
   await expect(page.locator(".mind-list-empty")).toContainText("Nenhum livro ainda");
 
   const chooserPromise = page.waitForEvent("filechooser");
-  await page.getByRole("button", { name: "Adicionar livro em PDF" }).click();
+  await page.getByRole("button", { name: "Adicionar livros em PDF" }).click();
   await (await chooserPromise).setFiles({ name: "Leitura pública.pdf", mimeType: "application/pdf", buffer: pdfBytes });
   await expect(page.locator(".mind-item")).toHaveCount(1);
   await expect(page.locator(".mind-detail small")).toContainText("LIVRO · PDF");

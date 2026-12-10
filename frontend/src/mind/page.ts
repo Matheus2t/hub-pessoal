@@ -227,10 +227,20 @@ export class MindPage extends LightElement {
     this.clearMessages();
     let imported = 0;
     let cleanupPending = false;
+    let cleanupReviewPending = false;
     const rejected: string[] = [];
+    const failed: string[] = [];
+    const summarizeNames = (names: string[]) =>
+      names.slice(0, 3).join(", ") + (names.length > 3 ? " e mais " + (names.length - 3) : "");
     try {
-      for (const file of files) {
-        if (!(await checkedPdf(file))) {
+      for (let index = 0; index < files.length; index += 1) {
+        const file = files[index];
+        this.notice = (this.filter === "book" ? "Processando livros " : "Processando PDFs ") +
+          (index + 1) + " de " + files.length + ": " + file.name;
+        await this.updateComplete;
+        let validPdf = false;
+        try { validPdf = await checkedPdf(file); } catch { validPdf = false; }
+        if (!validPdf) {
           rejected.push(file.name);
           continue;
         }
@@ -241,20 +251,49 @@ export class MindPage extends LightElement {
           createdAt: now, updatedAt: now, favorite: false,
           fileName: file.name.slice(0, 180), fileSize: file.size, file,
         };
-        if (mindCloudEnabled()) cleanupPending = (await saveCloudMindItem(item)) || cleanupPending;
-        else await saveMindItem(item);
-        this.selectedId = item.id;
-        imported += 1;
+        try {
+          if (mindCloudEnabled()) cleanupPending = (await saveCloudMindItem(item)) || cleanupPending;
+          else await saveMindItem(item);
+          this.selectedId = item.id;
+          imported += 1;
+        } catch (error) {
+          if (this.message(error).includes("O upload foi preservado porque não foi possível confirmar com segurança")) {
+            cleanupReviewPending = true;
+          }
+          failed.push(file.name);
+        }
       }
-      await this.reload();
-      if (imported) this.notice = imported + (mindCloudEnabled()
-        ? (cleanupPending ? " PDF publicado; um arquivo anterior ainda precisa de limpeza." : imported === 1 ? " PDF publicado na biblioteca 2T." : " PDFs publicados na biblioteca 2T.")
-        : (imported === 1 ? " PDF armazenado localmente." : " PDFs armazenados localmente."));
-      if (rejected.length) this.error = "Arquivos ignorados (PDF inválido ou acima de 25 MB): " + rejected.slice(0, 3).join(", ");
-    } catch (e) { this.error = this.message(e) + " Verifique o espaço livre e exporte um backup."; }
+      if (imported || failed.length) await this.reload();
+      if (imported) {
+        const itemLabel = this.filter === "book"
+          ? imported === 1 ? "livro" : "livros"
+          : imported === 1 ? "PDF" : "PDFs";
+        const verb = imported === 1
+          ? mindCloudEnabled() ? "publicado" : "armazenado"
+          : mindCloudEnabled() ? "publicados" : "armazenados";
+        this.notice = imported + " " + itemLabel + " " + verb + " " +
+          (mindCloudEnabled() ? "na biblioteca 2T." : "localmente.");
+        if (cleanupPending) this.notice += " Um arquivo anterior ainda precisa de limpeza.";
+      } else this.notice = "";
+      const issues: string[] = [];
+      if (rejected.length) issues.push(
+        "Arquivos ignorados (PDF inválido ou acima de 25 MB): " + summarizeNames(rejected) + ".",
+      );
+      if (failed.length) issues.push(
+        "Não foi possível confirmar o envio de: " + summarizeNames(failed) +
+          ". Confira a biblioteca antes de reenviar.",
+      );
+      if (cleanupReviewPending) issues.push(
+        "Um upload foi preservado no Storage porque não foi possível confirmar o vínculo; revise a biblioteca antes de tentar novamente.",
+      );
+      if (issues.length) this.error = issues.join(" ");
+    } catch (e) {
+      this.error = this.message(e) + (mindCloudEnabled()
+        ? " Confira a biblioteca antes de reenviar arquivos."
+        : " Verifique o espaço livre e exporte um backup.");
+    }
     finally { this.busy = false; }
   }
-
   private async toggleFavorite() {
     if (!this.libraryAvailable || !this.selected || this.busy || (mindCloudEnabled() && !this.authenticated)) return;
     this.busy = true;
@@ -556,7 +595,7 @@ export class MindPage extends LightElement {
         ? documentCount ? "Nenhum resultado" : "Nenhum documento ainda"
         : this.items.length ? "Nenhum resultado" : "Acervo vazio";
     const emptyDescription = this.filter === "book" && bookCount === 0
-      ? "Adicione um PDF aqui; ele será identificado como livro automaticamente."
+      ? "Adicione um ou vários PDFs; cada arquivo será identificado como um livro automaticamente."
       : this.filter === "pdf" && documentCount === 0
         ? bookCount ? "Os livros aparecem somente na coleção Livros." : "Adicione um PDF para começar."
         : this.items.length ? "Experimente outro filtro ou pesquisa." : "Os documentos publicados aparecerão aqui.";
@@ -565,7 +604,7 @@ export class MindPage extends LightElement {
         <div class="mind-heading"><span class="mind-mark">${obsidianMark}</span><div><p class="mind-eyebrow">2T / BIBLIOTECA PESSOAL</p><h1 id="mind-title">2T Obsidian</h1><p class="mind-tagline">Notas e documentos, organizados para leitura.</p></div></div>
         ${this.libraryAvailable ? html`<div class="mind-header-actions">
           ${this.filter !== "book" ? html`<button class="mind-primary" type="button" @click=${this.startNote} ?disabled=${this.busy}>+ Nova nota</button>` : nothing}
-          <button type="button" @click=${() => { if (this.requireAdmin("pdf")) this.querySelector<HTMLInputElement>("#mind-pdf-input")?.click(); }} ?disabled=${this.busy}>${this.filter === "book" ? "Adicionar livro em PDF" : "Adicionar PDF"}</button>
+          <button type="button" @click=${() => { if (this.requireAdmin("pdf")) this.querySelector<HTMLInputElement>("#mind-pdf-input")?.click(); }} ?disabled=${this.busy}>${this.filter === "book" ? "Adicionar livros em PDF" : "Adicionar PDF"}</button>
           ${mindCloudEnabled() ? (this.authenticated ? html`<button class="mind-logout-button" type="button" @click=${this.logout} ?disabled=${this.busy || this.authBusy} title="Encerrar sessão do 2T Obsidian">Sair da conta</button>` : html`<button type="button" @click=${() => { this.pendingAdminAction = null; this.loginVisible = !this.loginVisible; }}>Login do administrador</button>`) : nothing}
           <input id="mind-pdf-input" type="file" accept=".pdf,application/pdf" multiple hidden @change=${this.uploadPdfs} />
         </div>` : nothing}
