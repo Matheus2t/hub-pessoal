@@ -93,9 +93,17 @@ pronúncia ainda precisam de escuta humana; essa integração não é homologaç
 linguística. Todo TTS permanece `validated: false` e não pode pontuar Listening.
 Os MP3 públicos e os artefatos privados V19 permanecem fora da mudança.
 
-**Estado desta revisão:** chave `XAI_API_KEY` não encontrada na configuração de
-variáveis do projeto Vercel consultada em 09/12/2026. Assim, a prévia sem
-configuração usa o fallback do navegador e não prova o som Grok. `main` e a
-produção não foram alteradas. O deploy de staging, os testes e o PR devem ser
-registrados aqui após confirmação.
+**Estado verificado (10/12/2026):** o PR
+[#318](https://github.com/Matheus2t/hub-pessoal/pull/318) segue aberto em
+rascunho na branch `codex/learn-grok-tts-20261209`, commit `ef83baf3e5bcc7e897d10aa42578db38cc3386a1`. A prévia Vercel está
+[READY](https://matheus2t-i8ifd34gw-matheus2ts-projects.vercel.app). A raiz e
+`/api/health` responderam HTTP 200; `/api/learn/auth-config` respondeu 503,
+portanto login e teste autenticado da voz não estão disponíveis nessa prévia.
+`XAI_API_KEY` não está configurada e a flag permanece desligada por padrão.
+Nenhuma chamada paga à xAI foi feita; o teste de integração simula o retorno de
+MP3. Build, backend, regressões de teclado, acessibilidade/mobile e integração
+Learn passaram (236 aprovados, 1 skip opcional). Não houve revisão auditiva
+humana nem teste com estudantes. `main` e produção permanecem inalteradas.
 
+Fontes oficiais da implementação: [TTS xAI](https://docs.grok.com/developers/model-capabilities/audio/text-to-speech)
+e [preço xAI](https://docs.grok.com/developers/models/text-to-speech).
