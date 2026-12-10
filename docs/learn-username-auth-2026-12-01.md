@@ -167,9 +167,9 @@ validação de recuperação de conta.
 
 ## Acesso de demonstração no Preview (10/12/2026)
 
-Na branch `codex/learn-demo-login-20261210`, baseada em `d5989f5`, foi preparado
-um acesso de demonstração para que o proprietário consiga revisar a interface
-quando a API de configuração de contas não estiver disponível no Preview. A
+No commit `2c482e9` da branch `codex/learn-demo-login-20261210`, baseada em
+`d5989f5`, foi preparado um acesso de demonstração para que o proprietário
+consiga revisar a interface quando a API de configuração de contas não estiver disponível no Preview. A
 flag é compilada somente em deploys Vercel Preview (`VERCEL_ENV=preview`); em
 produção ela fica desativada. A demonstração não cria usuário no Supabase, não
 autentica contra o serviço, usa identidade sem `userId` para impedir sincronização
