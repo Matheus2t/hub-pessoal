@@ -57,7 +57,7 @@
           "existingLessonTitle": "Verb to be",
           "existingObjective": "Relacionar sujeito e am/is/are.",
           "canDoTarget": "Apresentar-se com am/is/are.",
-          "checkpointDraft": "Criar três frases: identidade, localização e estado.",
+          "checkpointDraft": "Escreva uma apresentação de três frases: seu nome, de onde você é e como está hoje. Use am/is/are.",
           "prerequisiteNodeIds": [],
           "pairedReadingId": "en-reading-01",
           "readingQuestionIds": [
@@ -81,7 +81,7 @@
           "existingLessonTitle": "Pronomes pessoais",
           "existingObjective": "Substituir sujeitos por pronomes.",
           "canDoTarget": "Retomar pessoas e objetos com pronomes de sujeito.",
-          "checkpointDraft": "Substituir três referentes em um diálogo simples.",
+          "checkpointDraft": "Escreva um mini diálogo que apresente duas pessoas e um objeto; depois retome cada referente com he, she, it ou they.",
           "prerequisiteNodeIds": [
             "en-path-01"
           ],
@@ -107,7 +107,7 @@
           "existingLessonTitle": "Artigos a, an e the",
           "existingObjective": "Distinguir introdução e referência definida.",
           "canDoTarget": "Usar a/an e the com referência clara.",
-          "checkpointDraft": "Apresentar objeto e retomá-lo em duas frases.",
+          "checkpointDraft": "Escolha um objeto do seu espaço: apresente-o com a/an e mencione o mesmo objeto de novo com the.",
           "prerequisiteNodeIds": [
             "en-path-02"
           ],
@@ -133,7 +133,7 @@
           "existingLessonTitle": "Presente simples",
           "existingObjective": "Descrever rotinas e fatos.",
           "canDoTarget": "Falar sobre rotina e terceiro sujeito no presente simples.",
-          "checkpointDraft": "Descrever duas rotinas sem e com -s de terceira pessoa.",
+          "checkpointDraft": "Escreva duas frases sobre sua rotina matinal e a de outra pessoa; use o -s de terceira pessoa na segunda descrição.",
           "prerequisiteNodeIds": [
             "en-path-03"
           ],
@@ -159,7 +159,7 @@
           "existingLessonTitle": "Perguntas e negativas",
           "existingObjective": "Usar do/does com verbos de ação.",
           "canDoTarget": "Perguntar e negar hábitos com do/does.",
-          "checkpointDraft": "Perguntar sobre horários e responder afirmando/negando.",
+          "checkpointDraft": "Monte um mini diálogo para combinar um horário: faça duas perguntas com do/does e responda afirmando ou negando, com um detalhe.",
           "prerequisiteNodeIds": [
             "en-path-04"
           ],
@@ -185,7 +185,7 @@
           "existingLessonTitle": "Possessivos",
           "existingObjective": "Indicar a quem algo pertence.",
           "canDoTarget": "Expressar posse em contexto familiar.",
-          "checkpointDraft": "Escrever de quem são três objetos.",
+          "checkpointDraft": "Escreva três linhas de um chat de família identificando de quem são três objetos; use formas possessivas adequadas a cada pessoa.",
           "prerequisiteNodeIds": [
             "en-path-05"
           ],
@@ -211,7 +211,7 @@
           "existingLessonTitle": "Preposições de lugar e tempo",
           "existingObjective": "Usar relações espaciais e horários básicos.",
           "canDoTarget": "Informar localização, dia e horário de encontro.",
-          "checkpointDraft": "Escrever mensagem com lugar e hora específicos.",
+          "checkpointDraft": "Envie uma mensagem para marcar um encontro com local, dia e horário; inclua uma confirmação ou proposta de mudança.",
           "prerequisiteNodeIds": [
             "en-path-06"
           ],
@@ -237,7 +237,7 @@
           "existingLessonTitle": "There is e there are",
           "existingObjective": "Expressar existência.",
           "canDoTarget": "Descrever existência e quantidade de itens.",
-          "checkpointDraft": "Descrever ambiente com there is/there are.",
+          "checkpointDraft": "Descreva para alguém um cômodo que você conhece: diga o que há e quantos itens existem usando there is/there are.",
           "prerequisiteNodeIds": [
             "en-path-07"
           ],
@@ -263,7 +263,7 @@
           "existingLessonTitle": "Present Continuous",
           "existingObjective": "Descrever ações em andamento.",
           "canDoTarget": "Distinguir rotina e ação em andamento.",
-          "checkpointDraft": "Comparar every day e now em duas frases.",
+          "checkpointDraft": "Escreva duas linhas de chat: uma sobre algo que faz todo dia e outra sobre o que está fazendo agora. Inclua um marcador de tempo em cada frase.",
           "prerequisiteNodeIds": [
             "en-path-08"
           ],
@@ -289,7 +289,7 @@
           "existingLessonTitle": "Passado simples inicial",
           "existingObjective": "Relatar acontecimentos encerrados.",
           "canDoTarget": "Relatar uma ação encerrada e negativa no passado.",
-          "checkpointDraft": "Contar ontem em três frases usando did not e um irregular.",
+          "checkpointDraft": "Escreva uma mensagem de três frases sobre ontem: inclua um fato concluído, um verbo irregular e algo que você não fez com did not.",
           "prerequisiteNodeIds": [
             "en-path-09"
           ],
@@ -315,7 +315,7 @@
           "existingLessonTitle": "Present Perfect",
           "existingObjective": "Relacionar uma experiência passada ao presente.",
           "canDoTarget": "Distinguir experiência de evento datado.",
-          "checkpointDraft": "Contrastar present perfect e past simple com exemplos.",
+          "checkpointDraft": "Escreva a um colega: conte uma experiência sem dizer quando e um evento ocorrido em um momento passado específico. Use present perfect para a experiência e past simple para o evento datado.",
           "prerequisiteNodeIds": [
             "en-path-10"
           ],
@@ -341,7 +341,7 @@
           "existingLessonTitle": "First conditional",
           "existingObjective": "Expressar uma condição futura possível.",
           "canDoTarget": "Expressar condição futura plausível.",
-          "checkpointDraft": "Propor plano com if + present e will.",
+          "checkpointDraft": "Ajude alguém a planejar o fim de semana: escreva uma condição possível com if + present e o resultado esperado com will.",
           "prerequisiteNodeIds": [
             "en-path-11"
           ],
@@ -367,7 +367,7 @@
           "existingLessonTitle": "Passive voice",
           "existingObjective": "Destacar a ação ou seu resultado.",
           "canDoTarget": "Focalizar resultado por voz passiva.",
-          "checkpointDraft": "Reescrever frase ativa em passiva no tempo adequado.",
+          "checkpointDraft": "Escreva uma atualização curta sobre um serviço que mudou: destaque o resultado usando voz passiva e diga quem realizou a mudança somente se for relevante.",
           "prerequisiteNodeIds": [
             "en-path-12"
           ],
@@ -393,7 +393,7 @@
           "existingLessonTitle": "Relative clauses",
           "existingObjective": "Identificar pessoas e coisas em uma frase.",
           "canDoTarget": "Conectar informações usando relativas.",
-          "checkpointDraft": "Identificar pessoa e coisa com who/which/that.",
+          "checkpointDraft": "Recomende por mensagem uma pessoa e um objeto ou lugar; inclua uma oração relativa com who e outra com which ou that.",
           "prerequisiteNodeIds": [
             "en-path-13"
           ],
@@ -419,7 +419,7 @@
           "existingLessonTitle": "Past Continuous",
           "existingObjective": "Descrever uma ação em andamento no passado.",
           "canDoTarget": "Relatar evento no passado com ação de fundo.",
-          "checkpointDraft": "Contar interrupção com was/were + -ing e past simple.",
+          "checkpointDraft": "Conte em três frases uma interrupção: diga o que estava acontecendo com was/were + -ing quando um evento pontual aconteceu em past simple.",
           "prerequisiteNodeIds": [
             "en-path-14"
           ],
@@ -505,7 +505,7 @@
           "existingLessonTitle": "Cirílico e leitura",
           "existingObjective": "Reconhecer letras russas e preservar ё.",
           "canDoTarget": "Ler cirílico, incluindo pares visuais e ё.",
-          "checkpointDraft": "Ler e copiar cinco palavras com grafia distinta ё/е.",
+          "checkpointDraft": "Copie cinco palavras apresentadas na etapa, mantendo ё onde aparece; depois confira visualmente a diferença entre ё e е.",
           "prerequisiteNodeIds": [],
           "pairedReadingId": "ru-reading-01",
           "readingQuestionIds": [
@@ -529,7 +529,7 @@
           "existingLessonTitle": "Pronomes pessoais russos",
           "existingObjective": "Escolher o sujeito adequado.",
           "canDoTarget": "Apresentar-se com pronomes em frases simples.",
-          "checkpointDraft": "Produzir três frases nominais sem verbo ser no presente.",
+          "checkpointDraft": "Escreva uma pequena ficha sobre si com três frases nominais e pronomes pessoais; no presente, deixe быть subentendido.",
           "prerequisiteNodeIds": [
             "ru-path-01"
           ],
@@ -555,7 +555,7 @@
           "existingLessonTitle": "Gênero dos substantivos",
           "existingObjective": "Identificar padrões e exceções de gênero.",
           "canDoTarget": "Reconhecer gênero de substantivos e exceções.",
-          "checkpointDraft": "Classificar palavras incluindo nome em -ь.",
+          "checkpointDraft": "Separe cinco substantivos familiares do material por gênero gramatical; inclua pelo menos um terminado em ь e confira a exceção indicada na lição.",
           "prerequisiteNodeIds": [
             "ru-path-02"
           ],
@@ -581,7 +581,7 @@
           "existingLessonTitle": "Singular e plural",
           "existingObjective": "Reconhecer plurais frequentes.",
           "canDoTarget": "Formar plurais frequentes.",
-          "checkpointDraft": "Transformar três substantivos em plural, considerando regras.",
+          "checkpointDraft": "Escolha três substantivos familiares da etapa e escreva o plural de cada um, observando as terminações apresentadas.",
           "prerequisiteNodeIds": [
             "ru-path-03"
           ],
@@ -607,7 +607,7 @@
           "existingLessonTitle": "Possessivos russos",
           "existingObjective": "Concordar possessivos com o objeto.",
           "canDoTarget": "Concordar possessivos com o objeto.",
-          "checkpointDraft": "Usar мой/моя/моё/мои em quatro contextos.",
+          "checkpointDraft": "Monte quatro etiquetas para objetos familiares; escolha мой/моя/моё/мои de acordo com o gênero e o número do substantivo.",
           "prerequisiteNodeIds": [
             "ru-path-04"
           ],
@@ -633,7 +633,7 @@
           "existingLessonTitle": "Verbos no presente",
           "existingObjective": "Escolher formas verbais frequentes.",
           "canDoTarget": "Conjugar verbo de ação no presente.",
-          "checkpointDraft": "Descrever estudo/leitura com três sujeitos.",
+          "checkpointDraft": "Escreva três frases curtas sobre quem estuda ou lê; mude o sujeito a cada frase e ajuste a forma do verbo no presente.",
           "prerequisiteNodeIds": [
             "ru-path-05"
           ],
@@ -659,7 +659,7 @@
           "existingLessonTitle": "Negação com не e нет",
           "existingObjective": "Negar ações e existência.",
           "canDoTarget": "Negar ação e responder não.",
-          "checkpointDraft": "Usar не com verbo e нет como resposta isolada.",
+          "checkpointDraft": "Responda a duas perguntas simples: em uma, negue uma ação com не + verbo; na outra, responda apenas нет.",
           "prerequisiteNodeIds": [
             "ru-path-06"
           ],
@@ -685,7 +685,7 @@
           "existingLessonTitle": "Perguntas em russo",
           "existingObjective": "Reconhecer palavras interrogativas.",
           "canDoTarget": "Fazer perguntas simples de pessoas, lugar e tempo.",
-          "checkpointDraft": "Formular três perguntas com кто/где/когда.",
+          "checkpointDraft": "Escreva um mini diálogo com três perguntas: quem, onde e quando. Use кто/где/когда e responda cada pergunta com uma informação breve.",
           "prerequisiteNodeIds": [
             "ru-path-07"
           ],
@@ -711,7 +711,7 @@
           "existingLessonTitle": "Nominativo e acusativo inicial",
           "existingObjective": "Distinguir sujeito e objeto direto simples.",
           "canDoTarget": "Distinguir sujeito de objeto no acusativo inicial.",
-          "checkpointDraft": "Usar книгу/машину como objetos diretos.",
+          "checkpointDraft": "Escreva duas frases sobre o que vê: use книгу e машину como objetos diretos e confira a terminação do acusativo.",
           "prerequisiteNodeIds": [
             "ru-path-08"
           ],
@@ -737,7 +737,7 @@
           "existingLessonTitle": "Números e concordância básica",
           "existingObjective": "Usar um, dois e cinco com nomes simples.",
           "canDoTarget": "Concordar números um, dois e cinco com nomes.",
-          "checkpointDraft": "Pedir quantidades com один/одна/две/пять.",
+          "checkpointDraft": "Monte uma pequena lista de compras com один/одна, две e пять, usando substantivos da etapa e conferindo a forma pedida por cada numeral.",
           "prerequisiteNodeIds": [
             "ru-path-09"
           ],
@@ -763,7 +763,7 @@
           "existingLessonTitle": "Вид глагола",
           "existingObjective": "Distinguir processo e resultado.",
           "canDoTarget": "Contrastar processo e resultado por aspecto.",
-          "checkpointDraft": "Contar hábito, processo e ação concluída.",
+          "checkpointDraft": "Conte uma situação cotidiana em três linhas: um hábito, uma ação em andamento e um resultado concluído. Use pares aspectuais ensinados nesta etapa.",
           "prerequisiteNodeIds": [
             "ru-path-10"
           ],
@@ -789,7 +789,7 @@
           "existingLessonTitle": "Родительный падеж",
           "existingObjective": "Expressar ausência e posse.",
           "canDoTarget": "Usar genitivo após нет e para indicar posse.",
-          "checkpointDraft": "Dizer o que não tenho e de quem é um objeto.",
+          "checkpointDraft": "Escreva um recado dizendo o que você não tem e a quem pertence um objeto; use o genitivo nas duas situações praticadas.",
           "prerequisiteNodeIds": [
             "ru-path-11"
           ],
@@ -815,7 +815,7 @@
           "existingLessonTitle": "Дательный падеж",
           "existingObjective": "Indicar destinatário e experienciador.",
           "canDoTarget": "Marcar destinatário e sensação no dativo.",
-          "checkpointDraft": "Expressar sensação com мне e receptor de ação.",
+          "checkpointDraft": "Escreva duas mensagens curtas: diga como você se sente usando мне e indique a quem algo é destinado com o dativo estudado.",
           "prerequisiteNodeIds": [
             "ru-path-12"
           ],
@@ -841,7 +841,7 @@
           "existingLessonTitle": "Творительный падеж",
           "existingObjective": "Expressar companhia e função.",
           "canDoTarget": "Usar instrumental para companhia e função.",
-          "checkpointDraft": "Descrever companhia com с e profissão com работает.",
+          "checkpointDraft": "Apresente com quem alguém está e diga a profissão de uma pessoa; use с + instrumental para companhia e работать + instrumental para a profissão.",
           "prerequisiteNodeIds": [
             "ru-path-13"
           ],
@@ -867,7 +867,7 @@
           "existingLessonTitle": "Глаголы движения",
           "existingObjective": "Distinguir direção única e movimento habitual.",
           "canDoTarget": "Contrastar caminho atual, habitual e por transporte.",
-          "checkpointDraft": "Explicar viagem agora versus deslocamento rotineiro.",
+          "checkpointDraft": "Explique como alguém se desloca a pé agora, como costuma fazê-lo e quando vai de transporte; diferencie идти/ходить e ехать/ездить.",
           "prerequisiteNodeIds": [
             "ru-path-14"
           ],

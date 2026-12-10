@@ -58,30 +58,35 @@ export class LearnProgression extends LightElement {
 
     return html`<header class="learn-progression-head">
       <div><p class="learn-progression-kicker">${this.language === 'en' ? 'INGLÊS' : 'РУССКИЙ'} · ESTUDO GUIADO</p><h2>Progressão de estudo</h2></div>
-      <div class="learn-progression-count"><strong>${summary.completed}/15</strong><span>etapas com atividades respondidas</span></div>
+      <div class="learn-progression-count"><strong>${summary.completed}/15</strong><span>etapas com questões respondidas</span></div>
     </header>
     <p class="learn-progression-note">A sequência é uma recomendação. Todas as etapas e o conteúdo legado permanecem disponíveis. Respostas registradas indicam estudo, não domínio nem certificação CEFR.</p>
     ${summary.next ? html`<section class="learn-progression-next" aria-label="Próxima etapa sugerida"><span>PRÓXIMA SUGERIDA</span><strong>${summary.next.level} · ${summary.next.sequence}. ${summary.next.existingLessonTitle}</strong><p>${summary.next.canDoTarget}</p></section>` : html`<p class="learn-message" role="status">As atividades mapeadas para estas etapas já foram respondidas. Você pode revisá-las quando quiser.</p>`}
     <div class="learn-progression-levels">${(['A1', 'A2', 'B1'] as const).map(level => {
       const stages = summary.stages.filter(stage => stage.level === level);
       const guide = track.stageGuides[level];
-      return html`<details class="learn-progression-level" .open=${level === (summary.next?.level || 'A1')}><summary><span>${level}</span><small>${guide.label} · ${stages.filter(stage => summary.progress.get(stage.nodeId)!.complete).length}/${stages.length} etapas respondidas</small></summary><p>${guide.exit}</p><div class="learn-progression-stages">${stages.map(stage => {
+      return html`<details class="learn-progression-level" .open=${level === (summary.next?.level || 'A1')}><summary><span>${level}</span><small>${guide.label} · ${stages.filter(stage => summary.progress.get(stage.nodeId)!.complete).length}/${stages.length} etapas com questões respondidas</small></summary><p>${guide.exit}</p><div class="learn-progression-stages">${stages.map(stage => {
         const state = summary.progress.get(stage.nodeId)!;
         const isNext = summary.next?.nodeId === stage.nodeId;
         const lesson = this.catalog.lessons?.find(item => item.id === stage.existingLessonId);
         const reading = this.catalog.readings?.find(item => item.id === stage.pairedReadingId);
         const prerequisite = stage.prerequisiteNodeIds.map(id => summary.stages.find(item => item.nodeId === id)).filter((item): item is ProgressionStage => !!item);
-        const status = state.complete ? 'Estudo registrado' : state.inProgress ? 'Em andamento' : isNext ? 'Próxima sugerida' : 'Disponível para estudo';
+        const status = state.complete ? 'Questões respondidas' : state.inProgress ? 'Em andamento' : isNext ? 'Próxima sugerida' : 'Disponível para estudo';
         return html`<article class="learn-progression-stage" data-status=${state.complete ? 'studied' : isNext ? 'next' : 'available'} aria-labelledby=${`${stage.nodeId}-title`}>
           <div class="learn-progression-stage__top"><span>${stage.level} · ETAPA ${String(stage.sequence).padStart(2, '0')}</span><strong>${status}</strong></div>
           <h3 id=${`${stage.nodeId}-title`}>${stage.existingLessonTitle}</h3>
           <p>${stage.existingObjective}</p>
           <p class="learn-progression-target"><strong>Você vai praticar</strong> ${stage.canDoTarget}</p>
           ${prerequisite.length ? html`<p class="learn-progression-prerequisite">Sequência sugerida após: ${prerequisite.map(item => `${item.level} · ${item.existingLessonTitle}`).join(', ')}. Esta etapa continua disponível.</p>` : nothing}
+          <section class="learn-progression-practice" aria-label="Prática sugerida da etapa">
+            <div class="learn-progression-practice__top"><span>TAREFA SUGERIDA</span><span>5–10 min · estimativa</span></div>
+            <h4>Desafio da etapa</h4>
+            <p>${stage.checkpointDraft}</p>
+            <p class="learn-progression-practice__note">Faça no seu ritmo e confira os exemplos do conteúdo. Esta sugestão não tem nota e não altera o progresso registrado.</p>
+          </section>
           <div class="learn-progression-contents"><span>Gramática: ${lesson?.title || stage.existingLessonTitle}</span><span>Leitura: ${reading?.title || stage.pairedReadingId}</span></div>
-          <div class="learn-progression-bar" role="progressbar" aria-label=${`Etapa ${stage.sequence}: atividades respondidas`} aria-valuemin="0" aria-valuemax=${state.total} aria-valuenow=${state.answered}><span style=${`width:${state.total ? state.answered / state.total * 100 : 0}%`}></span></div><p class="learn-progression-progress">${state.answered}/${state.total} atividades respondidas</p>
+          <div class="learn-progression-bar" role="progressbar" aria-label=${`Etapa ${stage.sequence}: questões de apoio respondidas`} aria-valuemin="0" aria-valuemax=${state.total} aria-valuenow=${state.answered}><span style=${`width:${state.total ? state.answered / state.total * 100 : 0}%`}></span></div><p class="learn-progression-progress">${state.answered}/${state.total} questões de apoio respondidas</p>
           <div class="learn-progression-actions"><button class="button" @click=${() => this.start(stage, 'grammar')}>${this.actionLabel(stage, 'grammar', state.answered > 0)}</button><button class="button" @click=${() => this.start(stage, 'reading')}>${this.actionLabel(stage, 'reading', state.answered > 0)}</button><a href=${`#/learn/${this.language}/grammar`}>Conteúdo</a><a href=${`#/learn/${this.language}/reading`}>Leitura</a></div>
-          <details class="learn-progression-details"><summary>Verificação sugerida</summary><p>${stage.checkpointDraft}</p><p class="learn-muted">Sugestão de prática; não é uma avaliação de nível.</p></details>
           <details class="learn-progression-details learn-progression-caveat"><summary>Sobre o pareamento desta etapa</summary><p>${stage.linkingCaveat}</p></details>
         </article>`;
       })}</div></details>`;

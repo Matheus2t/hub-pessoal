@@ -247,6 +247,16 @@ learn-home { display:block; min-width:0; width:100%; }
 .learn-page .learn-progression-stage h3 { font-size:clamp(18px,1.8vw,24px); margin:15px 0 6px; }
 .learn-page .learn-progression-stage > p { font-size:13px; }
 .learn-page .learn-progression-target { color:var(--secondary); }
+.learn-page .learn-progression-practice {
+  margin:14px 0 2px; padding:15px 16px 13px;
+  border:1px solid var(--line-soft); border-radius:10px; background:var(--panel);
+}
+.learn-page .learn-progression-practice__top { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+.learn-page .learn-progression-practice__top > span:first-child { color:var(--secondary); font:600 10px/1.4 var(--font-mono); letter-spacing:.09em; }
+.learn-page .learn-progression-practice__top > span:last-child { color:var(--muted); font-size:11px; }
+.learn-page .learn-progression-practice h4 { margin:12px 0 5px; font-size:14px; font-weight:600; }
+.learn-page .learn-progression-practice > p { margin:0; font-size:13px; line-height:1.55; }
+.learn-page .learn-progression-practice .learn-progression-practice__note { margin-top:9px; color:var(--secondary); font-size:11px; }
 .learn-page .learn-progression-bar {
   height:5px; width:100%; margin:14px 0 5px; overflow:hidden;
   border-radius:5px; background:var(--line-soft);

@@ -34,6 +34,7 @@ test('V12 declares 30 ordered stages and keeps all 474 catalog exercises untouch
     expect(stages).toHaveLength(15);
     expect(stages.map(stage => stage.sequence)).toEqual(Array.from({ length: 15 }, (_, i) => i + 1));
     expect(['A1', 'A2', 'B1'].map(level => stages.filter(stage => stage.level === level).length)).toEqual([4, 6, 5]);
+    expect(stages.every(stage => stage.checkpointDraft.trim().length > 0 && stage.canDoTarget.trim().length > 0)).toBe(true);
     expect(new Set((language === 'en' ? en : ru).exercises.map(exercise => exercise.id)).size).toBe(237);
   }
   expect(en.exercises.length + ru.exercises.length).toBe(474);
@@ -68,6 +69,8 @@ test('local route displays the guided progression and keeps bridge activities un
       await page.goto('/?learn-preview=progression-v12#/learn/en/progression');
       await expect(page.getByRole('heading', { name: 'Progressão de estudo' })).toBeVisible();
       await expect(page.locator('.learn-progression-stage')).toHaveCount(15);
+      await expect(page.locator('.learn-progression-practice')).toHaveCount(15);
+      await expect(page.locator('.learn-progression-practice').first()).toContainText('5–10 min');
       await expect(page.getByText('Atividades-ponte V11 disponíveis para prática')).toBeVisible();
   await expect(page.getByRole('link',{name:'Abrir atividades-ponte'})).toHaveAttribute('href', /#\/learn\/(en|ru)\/bridges/);
       await expect(page.getByText(/en-bridge-v10/)).toHaveCount(0);
@@ -80,6 +83,7 @@ test('Russian stage data remains isolated in the interface', async ({ page }) =>
   await page.goto('/?learn-preview=progression-v12#/learn/ru/progression');
   await expect(page.locator('.learn-progression-kicker')).toContainText('РУССКИЙ');
   await expect(page.locator('.learn-progression-stage')).toHaveCount(15);
+  await expect(page.locator('.learn-progression-practice').first()).toContainText('Copie cinco palavras apresentadas na etapa');
   await expect(page.getByRole('heading', { name: 'Грамматика', exact: true })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Cirílico e leitura' })).toBeVisible();
 });
@@ -106,10 +110,30 @@ test('submitted activity IDs persist and resume once after reload; wrong answers
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Progressão de estudo' })).toBeVisible();
   const card = page.locator('.learn-progression-stage').first();
-  await expect(card.getByText('1/6 atividades respondidas')).toBeVisible();
+  await expect(card.getByText('1/6 questões de apoio respondidas')).toBeVisible();
   await expect(card.getByText('Em andamento')).toBeVisible();
   await page.getByRole('button', { name: 'Continuar Gramática' }).first().click();
   await expect(page.locator('learn-session')).toBeVisible();
   await page.getByRole('button', { name: 'Voltar à progressão' }).click();
-  await expect(page.locator('.learn-progression-stage').first().getByText('1/6 atividades respondidas')).toBeVisible();
+  await expect(page.locator('.learn-progression-stage').first().getByText('1/6 questões de apoio respondidas')).toBeVisible();
+});
+
+test('suggested communicative task is visible and does not get counted as question progress', async ({ page }) => {
+  await page.goto('/?learn-preview=progression-v12#/learn/en/progression');
+  const card = page.locator('.learn-progression-stage').first();
+  await expect(card.locator('.learn-progression-practice')).toContainText('Escreva uma apresentação de três frases');
+  await expect(card.locator('.learn-progression-practice')).toContainText('Esta sugestão não tem nota e não altera o progresso registrado.');
+  await expect(card.getByText('0/6 questões de apoio respondidas')).toBeVisible();
+});
+
+test('foundation branch preview exposes V12 only on a Vercel host and never on the production domain', () => {
+  const previous = globalThis.__2T_LEARN_FOUNDATION_PREVIEW__;
+  globalThis.__2T_LEARN_FOUNDATION_PREVIEW__ = true;
+  try {
+    expect(isLearnProgressionPreviewEnabled('matheus2t-git-codex-learn-foundation-d4fcfe-matheus2ts-projects.vercel.app', '?learn-preview=progression-v12')).toBe(true);
+    expect(isLearnProgressionPreviewEnabled('matheus2t.com.br', '?learn-preview=progression-v12')).toBe(false);
+    expect(isLearnProgressionPreviewEnabled('matheus2t.vercel.app', '')).toBe(false);
+  } finally {
+    globalThis.__2T_LEARN_FOUNDATION_PREVIEW__ = previous;
+  }
 });
