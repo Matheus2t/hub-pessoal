@@ -63,5 +63,8 @@ frontend/src/learn/assessment.ts, home.ts, path-page.ts, session.ts, frontend/st
 - PR de revisão em modo rascunho: https://github.com/Matheus2t/hub-pessoal/pull/321
 - A branch foi rebaseada sobre a main atual d5989f5. Os quatro commits entre a base antiga a206273 e a nova base alteraram somente Mind, sem arquivos do Learn.
 - checkpoint/learn-foundation-pre-rebase-20261210 permite recuperar a branch anterior ao rebase; checkpoint/learn-before-foundation-20261210 preserva a base original.
-- Os previews Vercel ligados aos commits anteriores ao rebase são snapshots antigos e não devem ser usados como revisão final. O preview válido é o novo deploy da branch atual, compartilhado nesta conversa e registrado no PR.
+- Preview final Vercel READY, target:null, deployment dpl_ELGSqPS39G7winLMWY7xFhAfJ451, buildado do SHA c35c45f5754c45292162002b2d10879bc5a70523 sobre a main atual.
+- URL do deployment: https://matheus2t-421oqcw7y-matheus2ts-projects.vercel.app. Raiz, learn.js e styles.css responderam HTTP 200; os dois assets Learn contêm o marcador visual.
+- A URL protegida temporária foi compartilhada nesta conversa; ela expira conforme a validade informada pelo Vercel. O token não foi copiado para a documentação.
+- Os previews de commits anteriores ao rebase são snapshots antigos. O commit de documentação que registra esse estado não altera o código do site.
 - Não houve merge, promoção nem deploy de produção.

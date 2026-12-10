@@ -20,7 +20,7 @@ certificado. Não houve revisão linguística humana nem teste com estudantes.
 Detalhes, achados EN/RU, limites e checklist da próxima fase:
 [learn-foundation-review-2026-12-10.md](learn-foundation-review-2026-12-10.md).
 
-PR #321 permanece em rascunho. Os previews Vercel anteriores ao rebase são snapshots antigos; usar o novo deployment desta branch sobre d5989f5, com URL atual compartilhada no PR/conversa. Nenhum merge ou deploy de produção ocorreu.
+PR #321 permanece em rascunho. Preview Vercel READY (target:null), deployment dpl_ELGSqPS39G7winLMWY7xFhAfJ451, baseado em c35c45f sobre main d5989f5. A raiz e os assets Learn responderam HTTP 200; o URL temporário foi compartilhado nesta conversa. Nenhum merge ou deploy de produção ocorreu.
 
 
 
