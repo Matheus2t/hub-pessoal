@@ -255,3 +255,13 @@ O controle de “Taxa informada”/“Período em” deixou de usar o `<select>`
 Campos de capital inicial, aporte mensal, retirada e taxa vazios são enviados como `0`. O prazo continua exigindo no mínimo um ano ou um mês. Em anos, aceita apenas valores inteiros de 1 a 50; o limite só aparece como aviso quando ultrapassado. Valores fracionários convertidos ao alternar de meses para anos não são arredondados: a tela pede anos inteiros ou o retorno para meses. A opção de taxa passa a se chamar **Anual**; a conversão efetiva da taxa permanece igual.
 
 **Validação local:** `npm run typecheck`, `npm run build:js`, `git diff --check` e `npm run test:e2e -- frontend/tests/finance.spec.ts` passaram; a suíte de formulários concluiu em 11/11. A prévia e o código continuam sem publicação.
+
+### Campos e gráfico de Aluguel x Financiamento — 10/12/2026
+
+**Pedido confirmado:** exibir `0` nos campos de valor e taxa vazios de Juros Compostos, limitar a duas casas decimais os defaults de taxa com precisão excessiva, permitir recolher o gráfico de Aluguel x Financiamento e iniciar o rendimento anual dos investimentos em 12%.
+
+**Implementação:** Juros Compostos mostra `0` como placeholder nos campos em que vazio já é calculado como zero; o prazo continua sem esse placeholder porque exige pelo menos um período. Os defaults anuais de Juros Compostos e PRICE/SAC passam de `10,0339` para `10,03` e de `12,68250301` para `12,68`; taxas digitadas e conversões de unidade não foram arredondadas. Aluguel x Financiamento começa com rendimento dos investimentos em `12% a.a.`. Depois da comparação, o gráfico continua visível inicialmente e pode ser ocultado ou reexibido pelo botão no resumo; ocultá-lo não altera a simulação.
+
+**Validação local:** `npm run typecheck`, `git diff --check` e `BASE_URL=http://localhost:3000 npm run test:e2e -- frontend/tests/finance.spec.ts frontend/tests/extended-finance.spec.ts` passaram. A suíte Playwright concluiu em **24/24 testes**, incluindo placeholder de zero, defaults de taxa e alternância do gráfico. Como a prévia foi iniciada sem banco local, o endpoint opcional de histórico respondeu 503; os endpoints de cálculo usados responderam 200.
+
+**Publicação:** permanece apenas na branch local `codex/calculators-minimalist-preview`, na prévia `http://localhost:3000/#/calculadora`; não foi integrada à `main` nem publicada.

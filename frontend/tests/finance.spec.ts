@@ -61,6 +61,7 @@ test('catalog search also matches the tool description',async({page})=>{
 test('compound accepts annual rate and whole years', async ({ page }) => {
   await page.goto('/#/calculadora');
   const tool = page.locator('compound-calculator');
+  await expect(tool.getByLabel('Taxa de juros anual', { exact: true })).toHaveValue('10,03');
   await tool.getByLabel('Taxa informada').getByRole('button', { name: 'Mensal', exact: true }).click();
   await tool.getByLabel('Taxa informada').getByRole('button', { name: 'Anual', exact: true }).click();
   await tool.getByLabel('Período em').getByRole('button', { name: 'Meses', exact: true }).click();
@@ -70,6 +71,12 @@ test('compound accepts annual rate and whole years', async ({ page }) => {
   await tool.getByLabel('Prazo da simulação', { exact: true }).fill('1');
   await tool.getByRole('button', { name: 'Simular investimento' }).click();
   await expect(tool.locator('metric-card').first()).toContainText('1.126,84');
+});
+
+test('fixed annual loan rate default uses at most two decimal places', async ({ page }) => {
+  await page.goto('/#/price');
+  const tool = page.locator('finance-calculator');
+  await expect(tool.getByLabel('Taxa anual', { exact: true })).toHaveValue('12,68');
 });
 
 test('empty compound amount and rate fields are sent as zero', async ({ page }) => {
@@ -104,6 +111,10 @@ test('empty compound amount and rate fields are sent as zero', async ({ page }) 
   await tool.getByLabel('Aporte mensal', { exact: true }).fill('');
   await tool.getByLabel('Retirada mensal (opcional)', { exact: true }).fill('');
   await tool.getByLabel('Taxa de juros anual', { exact: true }).fill('');
+  for (const label of ['Capital inicial', 'Aporte mensal', 'Retirada mensal (opcional)', 'Taxa de juros anual']) {
+    await expect(tool.getByLabel(label, { exact: true })).toHaveAttribute('placeholder', '0');
+  }
+  await expect(tool.getByLabel('Prazo da simulação', { exact: true })).not.toHaveAttribute('placeholder', '0');
   const response = page.waitForResponse(r => r.url().endsWith('/api/calculations') && r.request().method() === 'POST');
   await tool.getByRole('button', { name: 'Simular investimento' }).click();
   expect((await response).status()).toBe(200);

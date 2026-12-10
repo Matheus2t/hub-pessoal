@@ -1,4 +1,4 @@
-import { html } from "lit";
+import { html, nothing } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import { LightElement } from "../ui";
 @customElement("form-field")
@@ -7,6 +7,7 @@ export class FormField extends LightElement {
   @property() idPrefix = "field";
   @property() label = "";
   @property() value = "";
+  @property() placeholder = "";
   @property() unit = "";
   @property() hint = "";
   @property() error = "";
@@ -24,6 +25,7 @@ export class FormField extends LightElement {
           type="text"
           inputmode=${this.integer ? "numeric" : "decimal"}
           autocomplete="off"
+          placeholder=${this.placeholder || nothing}
           .value=${this.value}
           ?disabled=${this.disabled}
           aria-invalid=${Boolean(this.error)}

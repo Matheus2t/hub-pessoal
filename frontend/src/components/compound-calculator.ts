@@ -60,7 +60,7 @@ export class CompoundCalculator extends LightElement {
     initial_capital: "1.000,00",
     monthly_contribution: "300,00",
     monthly_withdrawal: "0,00",
-    monthly_rate: "10,0339",
+    monthly_rate: "10,03",
     months: "2",
   };
   @state() private errors: Partial<Record<Field, string>> = {};
@@ -254,6 +254,7 @@ export class CompoundCalculator extends LightElement {
                   .unit=${f.name === 'monthly_rate' && this.rateUnit === 'annual' ? '% a.a.' : f.name === 'months' && this.periodUnit === 'years' ? 'anos' : f.unit}
                   .hint=${f.name === 'months' && this.periodUnit === 'years' ? '' : f.hint}
                   .value=${this.values[f.name]}
+                  .placeholder=${f.name === 'months' ? '' : '0'}
                   .error=${this.errors[f.name] || ""}
                   .integer=${f.name === "months"}
                   .disabled=${this.loading}

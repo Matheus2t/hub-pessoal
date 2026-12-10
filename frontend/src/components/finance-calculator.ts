@@ -31,7 +31,7 @@ export class FinanceCalculator extends LightElement {
   protected willUpdate(changes: Map<PropertyKey, unknown>) {
     if (changes.has('kind')) {
       this.controller?.abort(); this.result = undefined; this.error = ''; this.stale = false; this.showChart = false; this.tablePage = 0;
-      this.values = { capital: '1.000,00', rate: this.kind === 'simple' ? '12' : '12,68250301', periods: '1', monthly_withdrawal: '0,00' };
+      this.values = { capital: '1.000,00', rate: this.kind === 'simple' ? '12' : '12,68', periods: '1', monthly_withdrawal: '0,00' };
       this.periodUnit = 'years'; this.rateUnit = 'annual';
     }
   }

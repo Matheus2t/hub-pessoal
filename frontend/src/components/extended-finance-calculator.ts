@@ -49,7 +49,7 @@ const configurations: Record<Kind, { title: string; button: string; note: string
       field('closingPercent','Documentação e taxas da compra','% do imóvel','4',20,true,false,0,'ITBI, escritura, registro e despesas iniciais'),
       field('rentGrowth','Aumento do aluguel por ano','% a.a.','4',30,true),
       field('propertyGrowth','Valorização do imóvel por ano','% a.a.','4',30,true),
-      field('investmentReturn','Rendimento dos investimentos por ano','% a.a.','8',40,true),
+      field('investmentReturn','Rendimento dos investimentos por ano','% a.a.','12',40,true),
       field('ownerMonthlyCosts','Despesas extras de quem compra, por mês','R$','300,00',1e8,true,false,0,'Gastos adicionais que não existiriam ao alugar'),
     ]
   },
@@ -102,6 +102,7 @@ export class ExtendedFinanceCalculator extends LightElement {
   @state() private stale = false;
   @state() private tablePage = 0;
   @state() private chartIndex = -1;
+  @state() private showHousingChart = true;
   @state() private graphWidth = 790;
   private chartResize?: ResizeObserver;
   private observedChart?: HTMLElement;
@@ -134,7 +135,7 @@ export class ExtendedFinanceCalculator extends LightElement {
   protected willUpdate(changes: Map<PropertyKey, unknown>) {
     if (changes.has('kind') || !Object.keys(this.values).length) {
       this.values = Object.fromEntries(configurations[this.kind].fields.map(f => [f.key, f.value]));
-      this.output = null; this.errors = {}; this.error = ''; this.stale = false; this.tablePage = 0; this.chartIndex = -1; this.advancedOpen = false; this.retirementMode = 'goal';
+      this.output = null; this.errors = {}; this.error = ''; this.stale = false; this.tablePage = 0; this.chartIndex = -1; this.showHousingChart = true; this.advancedOpen = false; this.retirementMode = 'goal';
       this.amortizationPeriodUnit = 'years';
     }
   }
@@ -438,7 +439,7 @@ export class ExtendedFinanceCalculator extends LightElement {
   }
   render() {
     const config = configurations[this.kind];
-    const chart = this.chartData();
+    const chart = this.kind === 'housing' && !this.showHousingChart ? null : this.chartData();
     const table = this.tableData();
     const rows = table.rows.slice(this.tablePage * 12, this.tablePage * 12 + 12);
     const goal = this.goalPreview();
@@ -516,7 +517,7 @@ export class ExtendedFinanceCalculator extends LightElement {
         </section>
       <section slot="empty" class="workspace-panel calculator-empty" aria-live="polite"><div><h2>Resultados</h2><p>Calcule para ver os resultados.</p></div></section>
         <section slot="summary" class="workspace-panel" aria-live="polite">
-          ${this.output ? html`<div class="section-heading result-heading"><h2>Resultados</h2>${this.stale && this.kind !== 'housing' ? html`<span class="result-status stale">Atualize.</span>` : nothing}</div>
+          ${this.output ? html`<div class="section-heading result-heading"><h2>Resultados</h2><div class="result-actions">${this.stale && this.kind !== 'housing' ? html`<span class="result-status stale">Atualize.</span>` : nothing}${this.kind === 'housing' ? html`<button type="button" class="button secondary chart-toggle" aria-controls="housing-evolution-chart" aria-expanded=${this.showHousingChart} @click=${() => this.showHousingChart = !this.showHousingChart}>${this.showHousingChart ? 'Ocultar gráfico' : 'Mostrar gráfico'}</button>` : nothing}</div></div>
             ${this.kind === 'housing' && this.stale ? html`<p class="housing-stale-warning" role="status">Você mudou os valores. Os resultados abaixo ainda são da simulação anterior. Clique em <strong>Comparar cenários</strong> para atualizá-los.</p>` : nothing}
             <div class="metrics-grid">${this.summary().map((m,i) => html`<article class="metric-card ${i === 0 ? 'accent':''}"><div class="metric-label">${m.label}</div><strong>${m.unit === 'meses' ? `${m.amount} meses` : money(m.amount)}</strong>${m.detail ? html`<p>${m.detail}</p>` : nothing}</article>`)}</div>
             ${this.kind === 'amortization' ? this.details() : html`<details class="extended-result-details">
@@ -524,7 +525,7 @@ export class ExtendedFinanceCalculator extends LightElement {
               ${this.details()}
             </details>`}` : nothing}
         </section>
-        <section slot="chart" class="workspace-panel">${chart ? this.renderChart(chart.points, chart.a, chart.b) : nothing}</section>
+        <section id="housing-evolution-chart" slot="chart" class="workspace-panel">${chart ? this.renderChart(chart.points, chart.a, chart.b) : nothing}</section>
         <section slot="table" class="workspace-panel">
           ${this.output ? html`<details class="results-details extended-schedule-details">
             <summary><span class="summary-title">Ver evolução mês a mês</span><span>${table.rows.length} meses</span><span class="details-chevron">${icon('chevron')}</span></summary>
