@@ -38,6 +38,34 @@ Os cards principais agora têm `border-radius: 0`, com ângulos retos. Grade, di
 - Destacar “Agenda dos times” no dropdown Times com ícone de calendário, contorno retangular e seta; preservar o destino `#/times`.
 - O azul moderado permanece restrito aos realces; o sombreado dos cards principais não foi alterado.
 
+## Ajuste solicitado em 11/12/2026 — ilustração do Mercado de Ações
+
+- Refinar a ilustração decorativa da home como um mini gráfico de candles, com grade discreta, pavios, candles positivos e negativos e volume na base.
+- A alteração fica limitada ao SVG e aos estilos do card da home. Os gráficos e dados funcionais da área Mercado de Ações não mudam.
+- A identidade mantém o azul moderado existente como acento e usa os tokens atuais de tema para se adaptar aos temas disponíveis.
+
+## Arquivos alterados nesta revisão
+
+- `frontend/src/components/home-page.ts`
+- `frontend/styles/_home.scss`
+- `docs/homepage-redesign-preview.md`
+
+## Validação desta revisão
+
+`npm run typecheck`, `npm run build:js`, `npm run build:css` e `git diff --check` passaram. A suíte Playwright não foi executada.
+
+## Checkpoint e publicação desta revisão
+
+- Checkpoint imediatamente anterior ao ajuste: `checkpoint/homepage-before-market-illustration-20261211`, no commit `86163578511c064c05dde930e75aec922470c62b`.
+- Branch de trabalho: `codex/homepage-redesign-20261210`.
+- Produção: não alterada.
+- O preview Vercel será atualizado após o envio desta revisão à branch e verificado visualmente em desktop e celular.
+
+## Limitações e próximos passos desta revisão
+
+- A ilustração é decorativa e não representa cotações nem dados de mercado em tempo real.
+- Conferir o preview em desktop e celular e compartilhar para receber feedback antes de qualquer merge ou publicação em produção.
+
 ## Validação
 
 `npm run typecheck`, `npm run build:js`, `npm run build:css` e `git diff --check` passaram para esta revisão. O deploy Vercel chegou a `READY`. A suíte Playwright não foi executada.

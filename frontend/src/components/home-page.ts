@@ -66,10 +66,19 @@ export class HomePage extends LightElement {
             <div class="area-copy"><h2>Mercado de Ações</h2><p>Empresas, indicadores e gráficos em uma visão organizada.</p></div>
             <div class="area-access"><span>Explore empresas e dados</span><span class="area-action">Abrir mercado</span></div>
           </div>
-          <svg class="area-preview market-preview" viewBox="0 0 400 118" aria-hidden="true" focusable="false">
-            <path class="preview-grid" d="M4 18H396M4 58H396M4 98H396" />
-            <path class="preview-wicks" d="M32 22V87M88 12V73M144 31V105M200 19V80M256 8V68M312 25V92M368 14V76" />
-            <path class="preview-candles" d="M32 43V65M88 23V48M144 57V81M200 36V59M256 20V45M312 48V70M368 28V53" />
+          <svg class="area-preview market-preview" viewBox="0 0 400 140" aria-hidden="true" focusable="false">
+            <path class="preview-grid" d="M4 18H396M4 46H396M4 74H396M4 102H396M4 130H396" />
+            <path class="preview-grid-vertical" d="M62 14V130M108 14V130M154 14V130M200 14V130M246 14V130M292 14V130M338 14V130" />
+            <path class="preview-volume" d="M32 130V116M78 130V108M124 130V120M170 130V104M216 130V113M262 130V109M308 130V118M354 130V106" />
+            <path class="preview-wicks" d="M32 26V82M78 20V68M124 38V91M170 24V76M216 15V64M262 20V58M308 10V61M354 7V45" />
+            <rect class="preview-candle-positive" x="27" y="39" width="10" height="25" />
+            <rect class="preview-candle-negative" x="73" y="30" width="10" height="20" />
+            <rect class="preview-candle-positive" x="119" y="52" width="10" height="24" />
+            <rect class="preview-candle-positive" x="165" y="36" width="10" height="23" />
+            <rect class="preview-candle-negative" x="211" y="24" width="10" height="20" />
+            <rect class="preview-candle-positive" x="257" y="29" width="10" height="17" />
+            <rect class="preview-candle-positive" x="303" y="19" width="10" height="23" />
+            <rect class="preview-candle-positive" x="349" y="15" width="10" height="16" />
           </svg>
         </a>
       </section>
