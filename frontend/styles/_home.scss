@@ -13,7 +13,7 @@ home-page .platform-areas {
   width:100%; max-width:1440px; margin:0 auto; gap:12px; align-items:stretch;
 }
 home-page .area-card {
-  position:relative; isolation:isolate; overflow:hidden; display:grid; grid-template-rows:auto 1fr auto; align-items:stretch; min-width:0; min-height:0; height:auto;
+  position:relative; isolation:isolate; overflow:hidden; display:grid; grid-template-rows:auto 1fr auto; align-items:stretch; justify-content:stretch; min-width:0; min-height:0; height:auto;
   padding:20px; gap:13px; border:1px solid var(--line-soft); border-radius:0; background:var(--panel); color:var(--text);
   text-decoration:none; transition:background var(--duration) var(--ease),border-color var(--duration) var(--ease),transform var(--duration) var(--ease);
 }
