@@ -16,7 +16,7 @@ test('published Learn offers legacy content and ungraded V13 study while private
  });
  for(const language of ['en','ru'] as const){
   await page.goto(`https://matheus2t.com.br/#/learn/${language}`);
-  await expect(page.locator('.learn-hero__title')).toHaveText(language==='en'?'Inglês':'Russo');
+  await expect(page.locator('.learn-hero__title')).toHaveText(language==='en'?'English':'Русский');
   await page.goto(`https://matheus2t.com.br/#/learn/${language}/bridges`);
   await expect(page.locator('learn-bridge-v11').getByRole('heading',{name:'Atividades-ponte'})).toBeVisible();
  }
