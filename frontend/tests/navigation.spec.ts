@@ -40,7 +40,11 @@ for(const width of [1920,1366,768,390,320]) test(`platform areas at ${width}`,as
  const catalog=page.locator('calculator-catalog');
  await expect(catalog.locator('tool-card')).toHaveCount(12);await expect(catalog.locator('.category-filters')).toHaveCount(0);
  const calculatorCards=catalog.locator('.tool-collection .tool-card');
- await expect(calculatorCards.locator('.tool-card-top')).toHaveCount(12);
+ await expect(calculatorCards.locator('.tool-card-icon')).toHaveCount(12);
+ await expect(calculatorCards.locator('.tool-card p, .tool-card-category, .tool-card-footer')).toHaveCount(0);
+ const cardCorners=await calculatorCards.first().evaluate(el=>({card:getComputedStyle(el).borderRadius,icon:getComputedStyle(el.querySelector('.tool-card-icon')!).borderRadius}));
+ expect(cardCorners).toEqual({card:'0px',icon:'0px'});
+ expect(await calculatorCards.first().locator('.tool-card-icon').evaluate(el=>getComputedStyle(el).color)).toBe('rgb(53, 104, 159)');
  const cardNames=await calculatorCards.allTextContents();
  expect(cardNames.findIndex(name=>name.includes('Meta de investimento'))).toBe(cardNames.findIndex(name=>name.includes('Juros simples'))+1);
  const calculatorBoxes=await calculatorCards.evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return{x:r.x,y:r.y,w:r.width,h:r.height}}));
@@ -48,7 +52,7 @@ for(const width of [1920,1366,768,390,320]) test(`platform areas at ${width}`,as
  expect(Math.abs(calculatorBoxes[0].y-calculatorBoxes[cols-1].y)).toBeLessThan(2);
  for(let i=0;i<calculatorBoxes.length;i++){
    expect(calculatorBoxes[i].w).toBeGreaterThan(0);
-   expect(calculatorBoxes[i].h).toBeGreaterThanOrEqual(width<=700?196:230);
+   expect(calculatorBoxes[i].h).toBeGreaterThanOrEqual(width<=700?82:88);
    if(i%cols>0)expect(calculatorBoxes[i].x).toBeGreaterThan(calculatorBoxes[i-1].x);
  }
  if(width===1366||width===390)await page.screenshot({path:info.outputPath(`calculators-${width}.png`),fullPage:true,animations:'disabled'});

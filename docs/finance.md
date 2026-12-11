@@ -283,3 +283,16 @@ Campos de capital inicial, aporte mensal, retirada e taxa vazios são enviados c
 **Validação anterior à publicação:** npm run typecheck, npm run build e git diff --check passaram; com o servidor local ativo, a suíte frontend/tests/extended-finance.spec.ts passou em 14/14 testes. A nova branch será validada pelo build do Vercel.
 
 **Publicação:** branch codex/aluguel-financiamento-preview-20261211 publicada no GitHub. Preview Vercel da branch em [Abrir Aluguel x Financiamento](https://matheus2t-git-codex-aluguel-financia-cbab3b-matheus2ts-projects.vercel.app/#/aluguel-vs-financiamento). O endereço acompanha a versão mais recente da branch; main e produção permanecem intactas.
+
+
+### Catálogo de Calculadoras — cards compactos e acento azul — 11/12/2026
+
+**Pedido:** reduzir os cantos arredondados da área de Calculadoras, usar o azul da proposta da home e retirar as descrições secundárias exibidas nos cards.
+
+**Implementação:** os cards agora são horizontais e compactos, com ícone, nome e seta de acesso; descrições e a categoria repetida foram removidas da apresentação. Os cards e os ícones usam cantos retos. O azul segue os valores do preview da home: #8db7ef no tema escuro e #35689f no claro, com fundos e contornos correspondentes. A busca, os 12 destinos e os dados de descrição usados pela busca foram preservados; cálculos e formulários não foram alterados.
+
+**Arquivos:** frontend/src/components/calculator-catalog.ts, frontend/styles/_home.scss, frontend/tests/navigation.spec.ts e frontend/tests/monochrome.spec.ts.
+
+**Validação:** npm run typecheck e npm run build passaram. As suítes frontend/tests/navigation.spec.ts e frontend/tests/monochrome.spec.ts passaram em 9/9 testes; a navegação foi conferida em 1920, 1366, 768, 390 e 320 px, nos dois temas. git diff --check também passou.
+
+**Preview:** a alteração fica na branch codex/aluguel-financiamento-preview-20261211. O alias [Abrir Calculadoras](https://matheus2t-git-codex-aluguel-financia-cbab3b-matheus2ts-projects.vercel.app/#/calculadoras) acompanha a versão mais recente da branch. A main e a produção não foram alteradas.
