@@ -14,7 +14,7 @@ home-page .platform-areas {
 }
 home-page .area-card {
   display:grid; grid-template-rows:auto 1fr auto; align-items:stretch; min-width:0; min-height:0; height:auto;
-  padding:20px; gap:13px; border:1px solid var(--line-soft); border-radius:5px; background:var(--panel); color:var(--text);
+  padding:20px; gap:13px; border:1px solid var(--line-soft); border-radius:0; background:var(--panel); color:var(--text);
   text-decoration:none; transition:background var(--duration) var(--ease),border-color var(--duration) var(--ease),transform var(--duration) var(--ease);
 }
 home-page .area-calculators { grid-column:span 7; grid-row:span 2; padding:25px; border-color:var(--home-accent-line); background:linear-gradient(135deg,var(--home-accent-soft),var(--panel) 68%); }
