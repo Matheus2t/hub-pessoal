@@ -1428,3 +1428,17 @@ learn-home { display:block; min-width:0; width:100%; }
   .learn-page .learn-summary dt { overflow-wrap:anywhere; }
   .learn-page .learn-more nav { grid-template-columns:minmax(0,1fr); }
 }
+
+
+/* Internal editor previews remain reachable only while their loopback flags are active. */
+.learn-page .learn-preview-tools {
+  display:flex; flex-wrap:wrap; gap:8px 18px; margin:8px 0 16px;
+}
+.learn-page .learn-preview-tools a {
+  display:inline-flex; align-items:center; min-height:40px;
+  color:var(--secondary); font-size:12px; text-decoration:none;
+  border-bottom:1px solid var(--line-soft);
+}
+.learn-page .learn-preview-tools a:hover {
+  color:var(--text); border-bottom-color:var(--text);
+}
