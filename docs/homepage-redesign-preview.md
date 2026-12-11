@@ -218,3 +218,25 @@ O preview atual foi inspecionado visualmente em desktop e celular (390 px), incl
 - Preview Vercel: [abrir a home da branch](https://matheus2t-git-codex-homepage-redesig-6d27ee-matheus2ts-projects.vercel.app/), deploy `dpl_AWHCm4QaS3u9SRiskm6LsMxoLHPQ`, estado `READY`, destino `preview` (`target: null`).
 - Checkpoint criado antes desta solicitação: `checkpoint/homepage-before-card-art-and-actions-20261211`, no commit `5cc1769b83c5f9481111e17a888f684785b5a51f`.
 - `main` e produção não foram alteradas. O próximo passo é receber o feedback visual desta versão antes de qualquer merge.
+
+## Estado vigente em 11/12/2026 — refino de Renda Fixa, Learn e Mercado
+
+- Manter a ilustração de Calculadoras como aprovada.
+- Tornar a curva de Renda Fixa mais suave, menos inclinada e mais compacta, alinhada à direita.
+- Reduzir o livro do Learn e reposicioná-lo à direita, com espaço em torno da ação inferior.
+- Colocar o ícone do Mercado numa superfície sólida para separá-lo do traçado do gráfico. A linha reta do gráfico segue de ponta a ponta.
+- Revisão visual concluída em desktop e celular (390 px); ícones e ações permanecem visíveis.
+
+### Arquivos desta revisão
+
+- `frontend/src/components/home-page.ts`
+- `frontend/styles/_home.scss`
+- `docs/homepage-redesign-preview.md`
+
+### Validação, checkpoint e publicação
+
+- `npm run typecheck`, `npm run build:js`, `npm run build:css` e `git diff --check` passaram. Playwright não foi executado.
+- Branch: `codex/homepage-redesign-20261210`; commit do código: `cac112a07d34dc3329194c1b8b0279303431abb6`.
+- Preview Vercel: [abrir a home da branch](https://matheus2t-git-codex-homepage-redesig-6d27ee-matheus2ts-projects.vercel.app/), deploy `dpl_AVLPe4diwBd4K2xoqsfzF8navbWQ`, estado `READY`, destino `preview` (`target: null`).
+- Checkpoint anterior à solicitação: `checkpoint/homepage-before-investments-learn-market-art-20261211`, no commit `7f0511e9dc3f2b0a865d5977293604144d62e5fc`.
+- `main` e produção não foram alteradas. A proposta continua na branch para feedback.
