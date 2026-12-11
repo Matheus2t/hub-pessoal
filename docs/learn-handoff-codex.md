@@ -279,3 +279,19 @@ A apresentação do resultado dos exercícios de escrita foi ajustada para descr
 O documento autoritativo do **próximo incremento Codex** é `docs/learn-codex-kickoff-v1.md`. Use `frontend/public/learn/pedagogy-v1/readiness-manifest.json` para identificar o piloto EN, as fontes de dados, IDs, versão de conteúdo e portões de aprovação; `evidence-contract.json` define como registrar ajuda, resultados e incerteza. A revisão editorial interna está em `docs/learn-pilotos-fechamento-editorial.md`.
 
 **Decisão já tomada:** iniciar C1 (motor declarativo + persistência/backup em prévia fechada); não gastar o primeiro ciclo do Codex em nova ideação, nem ativar o curso publicamente. A validação linguística independente e com estudantes **continua pendente**, mas não bloqueia criar o protótipo desativado. Executar `npm run learn:validate-readiness` e as regressões existentes.
+
+
+## Simplificação do hub por idioma — V21 (11/12/2026)
+
+A branch `codex/learn-home-layout-v21-20261211`, criada a partir de `main`
+em `86093f6cd523c732580bda7f11be1c2a349c3ef5`, reestrutura apenas a página
+inicial de cada idioma. O título do espaço de estudo usa `English` ou
+`Русский`; as oito modalidades continuam em destaque como linhas simples;
+o plano diário fica como atalho curto no topo; e o resumo de respostas,
+revisões e palavras continua em uma faixa compacta. Níveis e links de trilha e
+Atividades-ponte saem da primeira tela; a trilha permanece em Mais ferramentas,
+e a rota/conteúdo V11 ficam preservados.
+
+Arquivos, validações, limitações e estado de publicação estão em
+[`learn-layout-v21.md`](learn-layout-v21.md). A branch ainda aguarda CI e
+prévia visual; não foi integrada nem publicada.
