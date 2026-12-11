@@ -306,4 +306,6 @@ Campos de capital inicial, aporte mensal, retirada e taxa vazios são enviados c
 
 **Arquivos:** frontend/src/components/calculator-catalog.ts, frontend/styles/_home.scss, frontend/tests/navigation.spec.ts e frontend/tests/monochrome.spec.ts.
 
-**Validação e publicação:** pendentes nesta revisão.
+**Validação:** npm run typecheck, npm run build e git diff --check passaram. As suítes frontend/tests/navigation.spec.ts e frontend/tests/monochrome.spec.ts passaram em 9/9 testes, com navegação conferida em 1920, 1366, 768, 390 e 320 px, nos temas claro e escuro.
+
+**Publicação:** preview Vercel da branch codex/aluguel-financiamento-preview-20261211 em READY; alias [Abrir Calculadoras](https://matheus2t-git-codex-aluguel-financia-cbab3b-matheus2ts-projects.vercel.app/#/calculadoras). Main e produção não foram alteradas.
