@@ -124,7 +124,7 @@ test('Learn V21 language hub keeps one clear title, direct practice and quiet se
         await expect(home.locator('a[href$="/bridges"]')).toHaveCount(0);
         await expect(home.locator('details.learn-more a[href$="/path"]')).toBeHidden();
         await expect(home.locator('.learn-summary dl div')).toHaveCount(3);
-        await expect(home.getByRole('link',{name:/Plano diário/})).toHaveAttribute('href','/');
+        await expect(home.getByRole('link',{name:/Plano diário/})).toHaveAttribute('href','#/learn/'+language+'/daily');
         const layout=await page.evaluate(()=>({
           documentWidth:document.documentElement.scrollWidth,viewportWidth:innerWidth,
           columns:getComputedStyle(document.querySelector<HTMLElement>('.learn-study__grid')!).gridTemplateColumns.split(' ').length,
