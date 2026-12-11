@@ -18,14 +18,7 @@ export class HomePage extends LightElement {
         </span>`;
 
     return html`
-      <header class="platform-intro home-hero" aria-labelledby="home-title">
-        <div class="home-hero-copy">
-          <p class="home-eyebrow"><span aria-hidden="true"></span>2T · FERRAMENTAS E CONHECIMENTO</p>
-          <h1 id="home-title">Planeje. Analise.<br /><span>Aprenda.</span></h1>
-          <p class="home-hero-description">Simulações financeiras, leitura de mercado e estudo no seu ritmo.</p>
-        </div>
-        <p class="home-hero-aside">Um espaço para transformar perguntas em próximos passos.</p>
-      </header>
+      <h1 class="sr-only">Página inicial da 2T</h1>
 
       <section class="platform-areas" aria-label="Áreas principais">
         <a class="tool-card area-card area-calculators" href="#/calculadoras">

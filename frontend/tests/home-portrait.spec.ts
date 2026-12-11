@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test';
 
-for(const width of [1920,1366,1024,768,600,390,320])test(`editorial home, theme and calendar at ${width}px`,async({page},info)=>{
+for(const width of [1920,1366,1024,768,600,390,320])test(`home dashboard, theme and calendar at ${width}px`,async({page},info)=>{
  await page.setViewportSize({width,height:1080});await page.goto('/#/');
  for(const theme of ['dark','light']){
   await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);

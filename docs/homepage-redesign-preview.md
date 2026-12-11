@@ -6,7 +6,7 @@ Preparar uma proposta visual da home para revisão do Matheus em uma branch de p
 
 ## Decisões de design
 
-- Substituir o título genérico “Início” por uma abertura editorial: “Planeje. Analise. Aprenda.”
+- Após feedback, remover o bloco editorial superior inteiro: selo da 2T, título, descrição e texto lateral. Manter apenas um H1 acessível a leitores de tela, sem texto visível, para preservar a estrutura semântica.
 - Dar às Calculadoras o maior painel da composição, com contagem derivada do catálogo atual e uma visualização gráfica discreta.
 - Agrupar Renda Fixa e Learn como acessos principais; manter Mercado de Ações visível em faixa horizontal com gráfico inspirado no terminal de mercado existente.
 - Reduzir Call, Games e Desencurtador a uma linha de links compacta, preservando a indicação de preparação quando a ferramenta não estiver liberada.
@@ -20,6 +20,10 @@ Preparar uma proposta visual da home para revisão do Matheus em uma branch de p
 - `frontend/styles/_home.scss`
 - `frontend/tests/home-portrait.spec.ts` — expectativas de geometria responsiva atualizadas para a nova composição.
 - `docs/homepage-redesign-preview.md`
+
+## Ajuste solicitado depois do primeiro preview
+
+O bloco de abertura foi removido para deixar as áreas principais começarem logo abaixo da navegação. Não houve mudança nos cards, links, funcionalidades ou na navegação global. O novo preview desta revisão será registrado após o deploy.
 
 ## Validação
 
