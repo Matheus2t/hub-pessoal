@@ -176,3 +176,24 @@ O preview atual foi inspecionado visualmente em desktop e celular (390 px), incl
 ### Próximos passos
 
 - Revisar este preview e indicar novos ajustes visuais. A proposta permanece na branch até a decisão de merge; nada foi publicado em produção.
+
+## Estado vigente em 11/12/2026 — ilustrações ocupando os cards
+
+- Ampliar os SVGs de Calculadoras, Renda Fixa e Learn para preencherem toda a largura e altura dos respectivos cards, como fundos decorativos.
+- Manter o gráfico do Mercado de Ações ocupando o card inteiro, com segmentos retos.
+- Sobrepor os textos e ações aos SVGs e aplicar degradês discretos para preservar contraste. A inspeção visual confirmou a leitura em desktop e celular (390 px).
+- As ilustrações são conceituais e não mostram dados ao vivo. Os módulos e destinos não foram alterados.
+
+### Arquivos desta revisão
+
+- `frontend/src/components/home-page.ts`
+- `frontend/styles/_home.scss`
+- `docs/homepage-redesign-preview.md`
+
+### Validação, checkpoint e publicação
+
+- `npm run typecheck`, `npm run build:js`, `npm run build:css` e `git diff --check` passaram. Playwright não foi executado.
+- Branch: `codex/homepage-redesign-20261210`; commit do código: `0d96a28edb4fc7a970343e3b295ff16800496f3a`.
+- Preview Vercel: [abrir a home da branch](https://matheus2t-git-codex-homepage-redesig-6d27ee-matheus2ts-projects.vercel.app/), deploy `dpl_53XcAhoAMs9U32NaJxpqzcrT98HU`, estado `READY`, destino `preview` (`target: null`).
+- Checkpoint criado antes desta alteração: `checkpoint/homepage-before-full-card-illustrations-20261211`, no commit `505518eb16f8890a16e1197c8cb6e44bb55a10c9`.
+- `main` e produção não foram alteradas. A revisão e eventual merge continuam pendentes do feedback do usuário.
