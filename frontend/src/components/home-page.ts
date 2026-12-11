@@ -63,15 +63,14 @@ export class HomePage extends LightElement {
             <div class="area-copy"><h2>Mercado de Ações</h2></div>
             <div class="area-access"><span class="area-action">Abrir mercado</span></div>
           </div>
-          <svg class="area-preview market-preview" viewBox="0 0 480 170" aria-hidden="true" focusable="false">
-            <rect class="market-chart-surface" x="0.5" y="0.5" width="479" height="169" />
-            <path class="market-chart-grid" d="M36 25H464M36 52H464M36 79H464M36 106H464M36 133H464" />
-            <path class="market-chart-grid-vertical" d="M36 20V133M143 20V133M250 20V133M357 20V133M464 20V133" />
-            <path class="market-chart-volume" d="M58 160V145M88 160V138M118 160V150M148 160V132M178 160V143M208 160V136M238 160V147M268 160V130M298 160V141M328 160V134M358 160V145M388 160V128M418 160V137M448 160V124" />
-            <path class="market-chart-area" d="M38 100C54 99 62 87 78 89S102 99 118 78S142 64 158 73S182 83 198 65S222 52 238 58S262 71 278 50S302 39 318 46S342 58 358 39S382 30 398 37S430 43 462 23V133H38Z" />
-            <path class="market-chart-line" d="M38 100C54 99 62 87 78 89S102 99 118 78S142 64 158 73S182 83 198 65S222 52 238 58S262 71 278 50S302 39 318 46S342 58 358 39S382 30 398 37S430 43 462 23" />
-            <path class="market-chart-guide" d="M462 20V133" />
-            <circle class="market-chart-point" cx="462" cy="23" r="4" />
+          <svg class="area-preview market-preview" viewBox="0 0 1000 240" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path class="market-chart-grid" d="M12 24H988M12 56H988M12 88H988M12 120H988M12 152H988M12 184H988M12 216H988" />
+            <path class="market-chart-grid-vertical" d="M12 16V232M175 16V232M338 16V232M501 16V232M664 16V232M827 16V232M988 16V232" />
+            <path class="market-chart-volume" d="M40 232V212M96 232V204M152 232V218M208 232V196M264 232V211M320 232V201M376 232V219M432 232V194M488 232V208M544 232V198M600 232V215M656 232V189M712 232V206M768 232V196M824 232V212M880 232V184M936 232V200" />
+            <path class="market-chart-area" d="M16 154L72 146L128 151L184 124L240 134L296 102L352 116L408 84L464 100L520 70L576 82L632 50L688 68L744 42L800 60L856 36L912 48L984 20L984 184L16 184Z" />
+            <path class="market-chart-line" d="M16 154L72 146L128 151L184 124L240 134L296 102L352 116L408 84L464 100L520 70L576 82L632 50L688 68L744 42L800 60L856 36L912 48L984 20" />
+            <path class="market-chart-guide" d="M984 16V232" />
+            <circle class="market-chart-point" cx="984" cy="20" r="5" />
           </svg>
         </a>
       </section>

@@ -105,6 +105,28 @@ Os cards principais agora têm `border-radius: 0`, com ângulos retos. Grade, di
 - O cartão Links continua em preparação e só se torna clicável quando o sinalizador existente liberar o desencurtador.
 - Revisar o preview em desktop e celular antes de considerar qualquer merge ou publicação em produção.
 
+## Correção solicitada em 11/12/2026 — gráfico ocupando o card
+
+- Trocar a linha ondulada por segmentos retos, mantendo uma curva de mercado ilustrativa e as barras de volume.
+- Estender o gráfico de ponta a ponta e por toda a altura do card Mercado de Ações; retirar a moldura estreita que o limitava à metade direita.
+- Manter o título e a ação sobre um degradê escuro para preservar o contraste. O gráfico continua decorativo, sem valores ou cotações reais.
+
+## Arquivos desta correção
+
+- `frontend/src/components/home-page.ts`
+- `frontend/styles/_home.scss`
+- `docs/homepage-redesign-preview.md`
+
+## Validação desta correção
+
+`npm run typecheck`, `npm run build:js`, `npm run build:css` e `git diff --check` passaram. A suíte Playwright não foi executada.
+
+## Checkpoint e publicação desta correção
+
+- Checkpoint remoto anterior: `checkpoint/homepage-before-fullwidth-market-chart-20261211`, baseado no commit `bc8a4ce5e1f40d4dc6a790d597af9649681507ee`.
+- Branch de implementação: `codex/homepage-redesign-20261210`.
+- O preview será atualizado e inspecionado visualmente após o commit. Produção não foi alterada.
+
 ## Validação
 
 `npm run typecheck`, `npm run build:js`, `npm run build:css` e `git diff --check` passaram para esta revisão. O deploy Vercel chegou a `READY`. A suíte Playwright não foi executada.
