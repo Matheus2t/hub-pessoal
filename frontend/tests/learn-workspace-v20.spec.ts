@@ -7,8 +7,8 @@ for(const language of ['en','ru'] as const){
     await page.goto(`/#/learn/${language}`);
     const home=page.locator('learn-home');
     await expect(home).toBeVisible();
-    await expect(home.getByRole('heading',{name:'O que estudar'})).toBeVisible();
-    await expect(home.locator('.learn-course__level')).toHaveCount(3);
+    await expect(home.getByRole('heading',{name:'Estudar'})).toBeVisible();
+    await expect(home.locator('.learn-course__level')).toHaveCount(0);
     await expect(home.locator('.learn-study__tile')).toHaveCount(8);
     await expect(home.locator('.learn-more nav')).toBeHidden();
     await expect(home.locator('.learn-summary')).toContainText('Respostas');
@@ -86,7 +86,7 @@ test('Learn V20.1 keeps landing, eight activities and local-language isolation',
   await page.getByRole('link',{name:'Trocar idioma'}).click();
   await page.locator('.learn-language[href="#/learn/ru"]').click();
   await expect(page.locator('learn-home .learn-study__tile')).toHaveCount(8);
-  await expect(page.locator('.learn-hero__title')).toHaveText('Russo');
+  await expect(page.locator('.learn-hero__title')).toHaveText('Русский');
 });
 
 test('Learn V20.1 keeps extra tools collapsed and opens every existing route',async({page})=>{
@@ -97,52 +97,54 @@ test('Learn V20.1 keeps extra tools collapsed and opens every existing route',as
  await extra.locator('summary').click();
  await expect(extra).toHaveAttribute('open','');
  await expect(extra.locator('nav a')).toHaveCount(5);
- for(const route of ['daily','dashboard','errors','targeted','backup']){
+ for(const route of ['path','dashboard','errors','targeted','backup']){
    await expect(extra.locator(`a[href="#/learn/ru/${route}"]`)).toHaveCount(1);
  }
  await extra.locator('summary').click();
  await expect(extra.locator('nav')).toBeHidden();
  await expect(page.locator('learn-home .learn-study__tile')).toHaveCount(8);
- await expect(page.locator('.learn-hero__title')).toHaveText('Russo');
+ await expect(page.locator('.learn-hero__title')).toHaveText('Русский');
  await expect(page.locator('.learn-hero')).toHaveCount(1);
 });
 
-test('Learn V20.2 polish: levels compactos, chevron consistente e indicadores alinhados',async({page})=>{
-  const errors:string[]=[];
-  page.on('pageerror',e=>errors.push(e.message));
-  for(const width of [320,390,768,1366]){
-    await page.setViewportSize({width,height:920});
-    for(const theme of ['dark','light'] as const){
-      await page.goto('/#/learn/ru');
-      await page.evaluate(value=>document.documentElement.dataset.theme=value,theme);
-      await expect(page.locator('learn-home .learn-study__tile')).toHaveCount(8);
-      const metrics=await page.evaluate(()=>{
-        const root=document.querySelector<HTMLElement>('.learn-page')!;
-        const summary=[...document.querySelectorAll<HTMLElement>('.learn-summary dl div')];
-        const levels=[...document.querySelectorAll<HTMLElement>('.learn-course__level')];
-        const arrow=document.querySelector<HTMLElement>('.learn-more__chevron')!;
-        const row=document.querySelector<HTMLElement>('.learn-course__levels')!;
-        return {
-          scrollWidth:document.documentElement.scrollWidth,
-          viewport:window.innerWidth,
-          levelCount:levels.length,
-          groupBorder:getComputedStyle(row).borderTopWidth,
-          levelInteriorBorder:getComputedStyle(levels[1]).borderLeftWidth,
-          compactGap:getComputedStyle(root).getPropertyValue('--learn-v20-gap').trim(),
-          reviewLabel:summary[1].querySelector('dt')?.textContent?.trim(),
-          valueTops:summary.map(item=>Math.round(item.querySelector('dd')!.getBoundingClientRect().top)),
-          chevronBorder:getComputedStyle(arrow).borderRightWidth
-        };
-      });
-      expect(metrics.scrollWidth<=metrics.viewport,JSON.stringify({width,theme,metrics})).toBe(true);
-      expect(metrics.levelCount).toBe(3);
-      expect(metrics.groupBorder).toBe('1px');
-      expect(metrics.levelInteriorBorder).toBe('1px');
-      expect(metrics.compactGap.length).toBeGreaterThan(0);
-      expect(metrics.reviewLabel).toBe('Revisões pendentes');
-      expect(metrics.chevronBorder).not.toBe('0px');
-      if(width<=390)expect(Math.max(...metrics.valueTops)-Math.min(...metrics.valueTops),JSON.stringify({width,theme,metrics})).toBeLessThanOrEqual(2);
+test('Learn V21 language hub keeps one clear title, direct practice and quiet secondary details',async({page})=>{
+  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+  for(const [language,title] of [['en','English'],['ru','Русский']] as const){
+    for(const width of [320,390,768,1366]){
+      await page.setViewportSize({width,height:920});
+      for(const theme of ['dark','light'] as const){
+        await page.goto('/#/learn/'+language);
+        await page.evaluate(value=>document.documentElement.dataset.theme=value,theme);
+        const home=page.locator('learn-home');
+        await expect(page.locator('.learn-hero__title')).toHaveText(title);
+        await expect(page.locator('.learn-hero__topline,.learn-hero__native')).toHaveCount(0);
+        await expect(home.getByRole('heading',{name:'Estudar'})).toBeVisible();
+        await expect(home.locator('.learn-study__tile')).toHaveCount(8);
+        await expect(home.locator('.learn-course')).toHaveCount(0);
+        await expect(home.locator('a[href$="/bridges"]')).toHaveCount(0);
+        await expect(home.locator('details.learn-more a[href$="/path"]')).toBeHidden();
+        await expect(home.locator('.learn-summary dl div')).toHaveCount(3);
+        await expect(home.getByRole('link',{name:/Plano diário/})).toHaveAttribute('href','/');
+        const layout=await page.evaluate(()=>({
+          documentWidth:document.documentElement.scrollWidth,viewportWidth:innerWidth,
+          columns:getComputedStyle(document.querySelector<HTMLElement>('.learn-study__grid')!).gridTemplateColumns.split(' ').length,
+          tileRadius:parseFloat(getComputedStyle(document.querySelector<HTMLElement>('.learn-study__tile')!).borderTopLeftRadius),
+          tileHeight:document.querySelector<HTMLElement>('.learn-study__tile')!.getBoundingClientRect().height,
+        }));
+        expect(layout.documentWidth,JSON.stringify({width,theme,layout})).toBeLessThanOrEqual(layout.viewportWidth);
+        expect(layout.columns).toBe(width<=620?1:2);
+        expect(layout.tileRadius).toBeLessThanOrEqual(4);
+        expect(layout.tileHeight).toBeGreaterThanOrEqual(70);
+      }
     }
+    await page.goto('/#/learn/'+language);
+    const home=page.locator('learn-home');
+    const more=home.locator('details.learn-more');
+    await more.locator('summary').click();
+    await expect(more.getByRole('link',{name:'Trilha de estudo'})).toBeVisible();
+    await expect(home.locator('a[href$="/bridges"]')).toHaveCount(0);
+    await home.getByRole('link',{name:/Plano diário/}).click();
+    await expect(page).toHaveURL(new RegExp('#/learn/'+language+'/daily$'));
   }
   expect(errors).toEqual([]);
 });
@@ -168,7 +170,7 @@ test('Learn V20.3: cards retos e links com alvo confortável em mobile e desktop
       await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);
       await expect(page.locator('learn-home .learn-study__tile')).toHaveCount(8);
       const measured=await page.evaluate(()=>{
-        const sel=['.learn-study__tile','.learn-course__levels','.learn-more','.learn-hero__switch','.learn-study__heading a','.learn-summary > a','.learn-more > summary'];
+        const sel=['.learn-study__tile','.learn-summary','.learn-more','.learn-hero__switch','.learn-study__heading a','.learn-more > summary'];
         return {
           width:document.documentElement.scrollWidth,
           viewport:window.innerWidth,
@@ -201,7 +203,7 @@ test('Learn V20.3: ações explícitas continuam navegando para destinos existen
   await activity.click();
   await expect(page).toHaveURL(/#\/learn\/en\/vocabulary$/);
   await page.goto('/#/learn/en');
-  await area.getByRole('link',{name:/Ver trilha/}).click();
+  const more=area.locator('details.learn-more');await more.locator('summary').click();await more.getByRole('link',{name:'Trilha de estudo'}).click();
   await expect(page).toHaveURL(/#\/learn\/en\/path$/);
   await page.goto('/#/learn/en');
   await area.getByRole('link',{name:/Plano diário/}).click();
