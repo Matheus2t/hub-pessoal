@@ -27,14 +27,23 @@ Reduzir ruído na página inicial de Inglês e Russo sem mudar conteúdo, regras
 
 ## Validação e limitações
 
-**Validação automatizada:** pendente de CI nesta branch.  
-**Prévia Vercel:** não confirmada ainda.  
-**Publicação:** não publicada; a `main` e o deployment de produção não foram alterados por esta branch.
+**CI do commit de código `76dd4f07dc1a23b90c26b9e9edd0e825fde76698`:**
 
-Os testes automatizados não substituem inspeção visual em dispositivos reais nem avaliação com alunos. A mudança é de navegação e apresentação; não valida conteúdo pedagógico. O caminho V11 continua disponível por acesso direto, embora não seja destacado no hub.
+- Homologação integrada final do 2T Learn: **passou**.
+- Auditoria Learn mobile/acessibilidade: **passou**.
+- Segurança do Learn público: **passou**.
+- Teclado fonético do Learn: **passou**.
+- Build/typecheck executados antes dos testes: **passaram**. O workflow geral `Validar build 2T` terminou falhando em um teste não relacionado ao Learn: `frontend/tests/mind-cloud.spec.ts:501`, que esperava um diálogo de confirmação que não apareceu e depois encontrou 2 itens em vez de 1. A falha é na área Mente/Storage e não foi atribuída a esta mudança.
+- Comparador Playwright completo baseline/candidate: **ainda em execução na última consulta**; não há contagem diferencial final confirmada.
+
+**Prévia Vercel:** deployment `dpl_Gfo4e9XzUwCBSzvMoWgS4L7WtvgL` em estado `READY`: [abrir Learn na branch](https://matheus2t-7l1m9zkk1-matheus2ts-projects.vercel.app/#/learn). A página serviu HTTP 200. A revisão visual confirmou o modo de demonstração, as oito modalidades com navegação ativa, os títulos `English`/`Русский`, o atalho do plano diário e o resumo compacto. No Russian, viewport mobile de 390 × 844 px, não apareceu rolagem horizontal.
+
+**Publicação:** PR #329 continua como rascunho, sem merge. Nenhuma alteração foi feita em `main` ou no deployment de produção.
+
+Os testes automatizados e a inspeção visual não substituem avaliação pedagógica com aprendizes. Esta mudança só revisa navegação e apresentação; não valida conteúdo. A rota e os dados V11 permanecem preservados.
 
 ## Próximos passos
 
-1. Aguardar build, suíte Learn, regressões públicas, teclado e acessibilidade na PR de prévia.
-2. Abrir a prévia da branch em desktop e mobile, nos temas claro/escuro.
-3. Revisar o resultado visual com o usuário; só depois decidir sobre merge/publicação.
+1. Aguardar o comparador Playwright completo e registrar seu resultado final, se concluir.
+2. Revisar a prévia nos dispositivos/temas de interesse e indicar ajustes.
+3. Manter a publicação condicionada à revisão do usuário; não fazer merge ou deploy de produção nesta etapa.
