@@ -58,8 +58,10 @@ Os cards principais agora têm `border-radius: 0`, com ângulos retos. Grade, di
 
 - Checkpoint imediatamente anterior ao ajuste: `checkpoint/homepage-before-market-illustration-20261211`, no commit `86163578511c064c05dde930e75aec922470c62b`.
 - Branch de trabalho: `codex/homepage-redesign-20261210`.
+- Commit do código no preview: `a5bab643819e72ce4cd384387dc5393ccd9d8795`.
+- Preview Vercel: [abrir a home de revisão](https://matheus2t-git-codex-homepage-redesig-6d27ee-matheus2ts-projects.vercel.app/), deploy `dpl_DhtD3sMNzHZxZhZHxPy8fMN78QSh`, estado `READY`.
+- Inspeção visual concluída em desktop e celular (390 px); candles, grade e barras de volume aparecem bem no card e cabem na largura móvel.
 - Produção: não alterada.
-- O preview Vercel será atualizado após o envio desta revisão à branch e verificado visualmente em desktop e celular.
 
 ## Limitações e próximos passos desta revisão
 
