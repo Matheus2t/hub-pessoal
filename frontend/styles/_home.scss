@@ -54,6 +54,7 @@ home-page .area-access { display:flex; justify-content:flex-end; align-items:cen
 home-page .area-action { color:var(--text); font-size:12px; font-weight:560; white-space:nowrap; }
 home-page .area-market-copy { position:relative; z-index:2; display:grid; grid-template-rows:auto 1fr auto; width:min(52%,650px); min-width:0; min-height:220px; padding:20px; }
 home-page .area-market .area-copy { align-self:center; }
+home-page .area-market .area-access { background:var(--panel); }
 
 /* Compact shortcuts keep secondary destinations visible without competing with the main areas. */
 home-page .home-utilities { width:100%; max-width:1440px; margin:0 auto; }

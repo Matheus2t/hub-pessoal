@@ -109,7 +109,7 @@ Os cards principais agora têm `border-radius: 0`, com ângulos retos. Grade, di
 
 - Trocar a linha ondulada por segmentos retos, mantendo uma curva de mercado ilustrativa e as barras de volume.
 - Estender o gráfico de ponta a ponta e por toda a altura do card Mercado de Ações; retirar a moldura estreita que o limitava à metade direita.
-- Manter o título e a ação sobre um degradê escuro para preservar o contraste. O gráfico continua decorativo, sem valores ou cotações reais.
+- Manter o título sobre um degradê escuro e a ação numa faixa sólida do card para preservar contraste sem colidir com o volume. O gráfico continua decorativo, sem valores ou cotações reais.
 
 ## Arquivos desta correção
 
