@@ -23,23 +23,24 @@ Preparar uma proposta visual da home para revisão do Matheus em uma branch de p
 
 ## Ajuste solicitado depois do primeiro preview
 
-O bloco de abertura foi removido para deixar as áreas principais começarem logo abaixo da navegação. Não houve mudança nos cards, links, funcionalidades ou na navegação global. O novo preview desta revisão será registrado após o deploy.
+O bloco de abertura foi removido para deixar as áreas principais começarem logo abaixo da navegação. Não houve mudança nos cards, links, funcionalidades ou na navegação global.
 
 ## Validação
 
-Typecheck, build dos bundles JS/Sass e `git diff --check` passaram. `npm run build` também passou antes do último ajuste de tipografia; após esse ajuste, typecheck e os dois builds de bundle foram repetidos. A suíte Playwright não foi executada.
+Typecheck, build dos bundles JS/Sass e `git diff --check` passaram nesta revisão. O build de produção do Vercel (`npm run build`, incluindo geradores do Learn, typecheck e bundles) também foi concluído com sucesso. A suíte Playwright não foi executada.
 
-O preview publicado foi inspecionado visualmente em desktop (viewport padrão) e celular (390 × 844). Em ambos, os quatro destinos principais e os acessos compactos aparecem; no celular, os painéis empilham sem cortar os textos ou ações. O tablet não foi inspecionado manualmente.
+O preview desta revisão foi inspecionado visualmente em desktop e celular (390 × 844). O bloco de abertura não aparece; os cards começam logo após a navegação e empilham corretamente no celular. O tablet não foi inspecionado manualmente.
 
 ## Checkpoint e publicação
 
 - Checkpoint remoto anterior: `checkpoint/homepage-before-redesign-20261210`.
+- Checkpoint do layout anterior à remoção do texto: `checkpoint/homepage-before-copy-removal-20261210`, no commit `4b4d638b0882dc4125946f7de3e0e8cdc9c7e225`.
 - Base da implementação: `origin/main` em `7ac57639b74ffed08657e9d48002a2d3c3f56626`.
 - Branch de trabalho: `codex/homepage-redesign-20261210`.
-- Commit da implementação visual: `f4782f591a41c00a30b5598673d478662cc61859`.
+- Commit da implementação desta revisão: `a08fe1ac613a6c0e3d7e00cbe1ead767d46ae0f8`.
 - Produção: não alterada por esta proposta.
 - Preview Vercel: [abrir a home de revisão](https://matheus2t-git-codex-homepage-redesig-6d27ee-matheus2ts-projects.vercel.app/), estado `READY`, criado com a branch de preview (sem destino de produção).
-- Deploy do preview: `dpl_6N8756mFy56E79SFtaHkJw7hHkp6`.
+- Deploy do preview: `dpl_HpRnc7X5wVE7TR9irV1GcFdhqz5G`.
 
 ## Limitações e próximos passos
 
