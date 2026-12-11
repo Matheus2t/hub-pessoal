@@ -94,7 +94,10 @@ Os cards principais agora têm `border-radius: 0`, com ângulos retos. Grade, di
 
 - Checkpoint remoto: `checkpoint/homepage-before-compact-home-20261211`, criado antes das alterações a partir do estado da branch de preview.
 - Branch de implementação: `codex/homepage-redesign-20261210`.
-- A atualização do preview está pendente para este commit. Produção não foi alterada.
+- Commit com a implementação visual: `06285d30985ce2e3b1b55ce86ca891e225f45182`.
+- Preview Vercel: [abrir a home atualizada](https://matheus2t-git-codex-homepage-redesig-6d27ee-matheus2ts-projects.vercel.app/), deploy `dpl_GRfk8ixLXXDgkxUcVrXC3UBJvU9W`, estado `READY`.
+- Inspeção visual concluída no preview em desktop e celular (390 px): o gráfico e os três atalhos ficam alinhados; o atalho Links segue sem clique enquanto estiver em preparação.
+- Produção: não alterada.
 
 ## Limitações e próximos passos desta revisão
 
