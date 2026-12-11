@@ -12,7 +12,7 @@ export class HomePage extends LightElement {
           <span class="home-utility-icon" aria-hidden="true">🔗</span><strong>Links</strong>
         </a>`
       : html`<span class="home-call home-utility-card home-resolver-entry home-resolver-entry--pending" aria-label="Links, em preparação">
-          <span class="home-utility-icon" aria-hidden="true">🔗</span><strong>Links</strong><span class="home-utility-status">Em breve</span>
+          <span class="home-utility-icon" aria-hidden="true">🔗</span><strong>Links</strong>
         </span>`;
 
     return html`
@@ -35,7 +35,7 @@ export class HomePage extends LightElement {
         <a class="tool-card area-card area-fixed-income" href="#/renda-fixa">
           <div class="area-card-top"><span class="area-category">Investimentos</span><span class="area-icon">${icon("wallet")}</span></div>
           <div class="area-content">
-            <div class="area-copy"><h2>Renda Fixa</h2><p>Compare CDB, LCI, LCA e Tesouro em cenários claros.</p></div>
+            <div class="area-copy"><h2>Renda Fixa</h2></div>
             <svg class="area-preview compact-preview" viewBox="0 0 200 92" aria-hidden="true" focusable="false">
               <path class="preview-grid" d="M4 20H196M4 48H196M4 76H196" />
               <path class="preview-line" d="M4 72C42 68 56 62 84 58S130 44 196 16" />
@@ -54,7 +54,7 @@ export class HomePage extends LightElement {
               <path class="preview-grid" d="M24 34H70M24 47H70M24 60H58M130 34H176M130 47H176M130 60H164" />
             </svg>
           </div>
-          <div class="area-access"><span>Inglês e russo</span><span class="area-action">Continuar aprendendo</span></div>
+          <div class="area-access"><span class="area-action">Continuar aprendendo</span></div>
         </a>
 
         <a class="tool-card area-card area-market" href="#/acoes">

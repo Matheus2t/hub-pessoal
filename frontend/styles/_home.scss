@@ -69,7 +69,6 @@ home-page .home-utility-icon { flex:0 0 auto; font-size:16px; line-height:1; }
 home-page a.home-call.home-utility-card:hover { border-color:var(--home-accent-line); background:var(--home-accent-soft); transform:translateY(-1px); }
 home-page a.home-call.home-utility-card:focus-visible { outline:2px solid var(--home-accent); outline-offset:3px; }
 home-page .home-resolver-entry--pending { cursor:default; opacity:.68; border-style:dashed; }
-home-page .home-utility-status { color:var(--muted); font-size:9px; letter-spacing:.035em; text-transform:uppercase; }
 .main-content:has(home-page) .footer-mind-link { color:var(--muted); opacity:.7; transition:color var(--duration),opacity var(--duration); }
 .main-content:has(home-page) .footer-mind-link:hover { color:var(--home-accent); opacity:1; background:transparent; }
 .main-content:has(home-page) .footer-mind-link:focus-visible { color:var(--home-accent); opacity:1; }
