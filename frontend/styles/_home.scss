@@ -13,29 +13,32 @@ home-page .platform-areas {
   width:100%; max-width:1440px; margin:0 auto; gap:12px; align-items:stretch;
 }
 home-page .area-card {
-  display:grid; grid-template-rows:auto 1fr auto; align-items:stretch; min-width:0; min-height:0; height:auto;
+  position:relative; isolation:isolate; overflow:hidden; display:grid; grid-template-rows:auto 1fr auto; align-items:stretch; min-width:0; min-height:0; height:auto;
   padding:20px; gap:13px; border:1px solid var(--line-soft); border-radius:0; background:var(--panel); color:var(--text);
   text-decoration:none; transition:background var(--duration) var(--ease),border-color var(--duration) var(--ease),transform var(--duration) var(--ease);
 }
+home-page .area-card:not(.area-market)::before { content:""; position:absolute; z-index:1; inset:0; background:linear-gradient(90deg,color-mix(in srgb,var(--panel) 78%,transparent) 0%,color-mix(in srgb,var(--panel) 62%,transparent) 31%,transparent 83%); pointer-events:none; }
 home-page .area-calculators { grid-column:span 7; grid-row:span 2; padding:25px; border-color:var(--home-accent-line); background:linear-gradient(135deg,var(--home-accent-soft),var(--panel) 68%); }
+home-page .area-calculators::before { background:linear-gradient(90deg,color-mix(in srgb,var(--home-accent-soft) 82%,transparent) 0%,color-mix(in srgb,var(--home-accent-soft) 60%,transparent) 34%,transparent 84%); }
 home-page .area-fixed-income,home-page .area-learn { grid-column:span 5; }
 home-page .area-market { position:relative; display:block; grid-column:1/-1; min-height:220px; padding:0; overflow:hidden; isolation:isolate; }
 home-page .area-market::after { content:""; position:absolute; z-index:1; inset:0; background:linear-gradient(90deg,var(--panel) 0%,var(--panel) 27%,transparent 70%); pointer-events:none; }
 home-page .area-card:hover { border-color:var(--home-accent-line); background-color:var(--raised); transform:translateY(-2px); }
 home-page .area-card:focus-visible { outline:2px solid var(--home-accent); outline-offset:3px; }
-home-page .area-card-top { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+home-page .area-card-top { position:relative; z-index:2; display:flex; justify-content:space-between; align-items:center; gap:12px; }
 home-page .area-category { color:var(--muted); font-size:12px; font-weight:620; letter-spacing:.08em; text-transform:uppercase; }
 home-page .area-icon { display:grid; place-items:center; width:28px; height:28px; color:var(--secondary); }
 home-page .area-icon .icon { width:20px; height:20px; }
 home-page .area-calculators .area-icon,home-page .area-calculators .area-action,home-page .area-fixed-income .area-icon,home-page .area-learn .area-icon { color:var(--home-accent); }
 home-page .area-content { display:flex; align-items:end; justify-content:space-between; gap:18px; min-width:0; }
-home-page .area-copy { align-self:center; min-width:0; }
+home-page .area-copy { position:relative; z-index:2; align-self:center; min-width:0; }
 home-page .area-copy h2 { margin:0 0 7px; font-size:clamp(18px,1.55vw,22px); font-weight:580; letter-spacing:-.035em; line-height:1.2; }
 home-page .area-calculators .area-copy h2 { font-size:clamp(24px,2.3vw,32px); }
 home-page .area-copy p { max-width:36ch; color:var(--secondary); font-size:13px; line-height:1.55; }
 home-page .area-preview { display:block; flex:0 1 46%; width:46%; max-height:118px; margin:0; fill:none; color:var(--home-accent); opacity:.78; transition:opacity var(--duration),transform var(--duration); }
 home-page .area-calculators .area-preview { flex-basis:48%; width:48%; max-height:184px; }
 home-page .compact-preview { flex-basis:39%; width:39%; max-height:78px; }
+home-page .area-card:not(.area-market) .area-preview { position:absolute; z-index:0; inset:0; width:100%; height:100%; max-height:none; opacity:.48; pointer-events:none; }
 home-page .area-market .area-preview { position:absolute; z-index:0; inset:0; width:100%; height:100%; max-height:none; opacity:.76; pointer-events:none; }
 home-page .area-preview .preview-grid { stroke:var(--line); stroke-width:1; }
 home-page .area-preview .preview-bars { stroke:var(--home-accent); stroke-width:10; opacity:.16; }
@@ -49,8 +52,9 @@ home-page .market-chart-line { fill:none; stroke:var(--home-accent); stroke-widt
 home-page .market-chart-guide { stroke:var(--home-accent); stroke-width:1; stroke-dasharray:4 5; opacity:.42; }
 home-page .market-chart-point { fill:var(--home-accent); stroke:var(--panel); stroke-width:2; }
 home-page .area-card:hover .area-preview { opacity:1; transform:translateY(-2px); }
+home-page .area-card:not(.area-market):hover .area-preview { transform:none; }
 home-page .area-market:hover .area-preview { transform:none; }
-home-page .area-access { display:flex; justify-content:flex-end; align-items:center; gap:12px; min-height:32px; padding-top:9px; border-top:1px solid var(--line-soft); color:var(--muted); font-size:12px; }
+home-page .area-access { position:relative; z-index:2; display:flex; justify-content:flex-end; align-items:center; gap:12px; min-height:32px; padding-top:9px; border-top:1px solid var(--line-soft); color:var(--muted); font-size:12px; }
 home-page .area-action { color:var(--text); font-size:12px; font-weight:560; white-space:nowrap; }
 home-page .area-market-copy { position:relative; z-index:2; display:grid; grid-template-rows:auto 1fr auto; width:min(52%,650px); min-width:0; min-height:220px; padding:20px; }
 home-page .area-market .area-copy { align-self:center; }

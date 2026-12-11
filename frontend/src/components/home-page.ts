@@ -23,7 +23,7 @@ export class HomePage extends LightElement {
           <div class="area-card-top"><span class="area-category">Planejamento financeiro</span><span class="area-icon">${icon("calculator")}</span></div>
           <div class="area-content">
             <div class="area-copy"><h2>Calculadoras</h2></div>
-            <svg class="area-preview calculator-preview" viewBox="0 0 240 150" aria-hidden="true" focusable="false">
+            <svg class="area-preview calculator-preview" viewBox="0 0 240 150" preserveAspectRatio="none" aria-hidden="true" focusable="false">
               <path class="preview-grid" d="M8 25H232M8 65H232M8 105H232M8 145H232" />
               <path class="preview-bars" d="M32 145V118M70 145V99M108 145V77M146 145V57M184 145V36M222 145V13" />
               <path class="preview-line" d="M8 131C58 128 72 111 112 96S173 54 232 18" />
@@ -36,7 +36,7 @@ export class HomePage extends LightElement {
           <div class="area-card-top"><span class="area-category">Investimentos</span><span class="area-icon">${icon("wallet")}</span></div>
           <div class="area-content">
             <div class="area-copy"><h2>Renda Fixa</h2></div>
-            <svg class="area-preview compact-preview" viewBox="0 0 200 92" aria-hidden="true" focusable="false">
+            <svg class="area-preview compact-preview" viewBox="0 0 200 92" preserveAspectRatio="none" aria-hidden="true" focusable="false">
               <path class="preview-grid" d="M4 20H196M4 48H196M4 76H196" />
               <path class="preview-line" d="M4 72C42 68 56 62 84 58S130 44 196 16" />
               <path class="preview-line preview-line-muted" d="M4 76C48 72 68 67 96 64S143 53 196 37" />
@@ -49,7 +49,7 @@ export class HomePage extends LightElement {
           <div class="area-card-top"><span class="area-category">Idiomas · EN / RU</span><span class="area-icon">${icon("layers")}</span></div>
           <div class="area-content">
             <div class="area-copy"><h2>Learn</h2></div>
-            <svg class="area-preview compact-preview learn-preview" viewBox="0 0 200 92" aria-hidden="true" focusable="false">
+            <svg class="area-preview compact-preview learn-preview" viewBox="0 0 200 92" preserveAspectRatio="none" aria-hidden="true" focusable="false">
               <path class="preview-line" d="M12 16H78Q96 16 96 34V82Q82 71 65 71H12ZM188 16H122Q104 16 104 34V82Q118 71 135 71H188Z" />
               <path class="preview-grid" d="M24 34H70M24 47H70M24 60H58M130 34H176M130 47H176M130 60H164" />
             </svg>
