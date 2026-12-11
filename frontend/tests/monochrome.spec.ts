@@ -44,10 +44,10 @@ for (const theme of ['dark', 'light']) {
       if (route === 'calculadoras') {
         await expect(page.locator('.category-filters')).toHaveCount(0);
         await expect(page.locator('calculator-catalog tool-card')).toHaveCount(12);
-        await expect(page.locator('calculator-catalog .tool-card p, calculator-catalog .tool-card-category')).toHaveCount(0);
-        const iconColor = await page.locator('calculator-catalog .tool-card-icon').first().evaluate(el => getComputedStyle(el).color);
-        expect(iconColor).toBe(theme === 'dark' ? 'rgb(141, 183, 239)' : 'rgb(53, 104, 159)');
-        await check(theme === 'dark' ? ['141,183,239','20,34,56','52,82,116'] : ['53,104,159','237,244,252','183,205,229','242,247,253','194,210,227']);
+        await expect(page.locator('calculator-catalog .tool-card p')).toHaveCount(0);
+        await expect(page.locator('calculator-catalog .tool-card-category')).toHaveCount(12);
+        await expect(page.locator('calculator-catalog .tool-card-footer')).toHaveCount(12);
+        await check();
         await page.screenshot({ path: `test-results/catalog-${theme}.png` });
       } else if (route === 'acoes/comparar') {
         await expect(page.locator('financial-comparison table').first()).toBeVisible();

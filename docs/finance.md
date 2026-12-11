@@ -296,3 +296,14 @@ Campos de capital inicial, aporte mensal, retirada e taxa vazios são enviados c
 **Validação:** npm run typecheck e npm run build passaram. As suítes frontend/tests/navigation.spec.ts e frontend/tests/monochrome.spec.ts passaram em 9/9 testes; a navegação foi conferida em 1920, 1366, 768, 390 e 320 px, nos dois temas. git diff --check também passou.
 
 **Preview:** a alteração fica na branch codex/aluguel-financiamento-preview-20261211. O alias [Abrir Calculadoras](https://matheus2t-git-codex-aluguel-financia-cbab3b-matheus2ts-projects.vercel.app/#/calculadoras) acompanha a versão mais recente da branch. A main e a produção não foram alteradas.
+
+
+### Revisão do Catálogo — identidade monocromática e hierarquia — 11/12/2026
+
+**Pedido:** revisar o catálogo após a primeira proposta de cards compactos com acento azul.
+
+**Implementação:** removido o azul específico do catálogo; os cards voltam a usar a paleta monocromática do projeto, com contornos discretamente arredondados. Foram mantidos compactos, agora exibindo a categoria “Calculadoras”, o nome da ferramenta e a ação “Abrir calculadora”. A subdescrição não aparece nos cards; permanece disponível à busca. Busca, ordem, destinos e cálculos continuam iguais.
+
+**Arquivos:** frontend/src/components/calculator-catalog.ts, frontend/styles/_home.scss, frontend/tests/navigation.spec.ts e frontend/tests/monochrome.spec.ts.
+
+**Validação e publicação:** pendentes nesta revisão.
