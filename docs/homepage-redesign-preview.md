@@ -68,6 +68,40 @@ Os cards principais agora têm `border-radius: 0`, com ângulos retos. Grade, di
 - A ilustração é decorativa e não representa cotações nem dados de mercado em tempo real.
 - Conferir o preview em desktop e celular e compartilhar para receber feedback antes de qualquer merge ou publicação em produção.
 
+## Ajuste solicitado em 11/12/2026 — textos e atalhos da home
+
+- Remover as frases descritivas de Calculadoras, Renda Fixa, Learn e Mercado de Ações; preservar títulos, categorias e ações de navegação.
+- Substituir “Mais da 2T” por “Atalhos”. Call, Games e Links passam a usar emoji e rótulo em cartões compactos, sem subtítulos nem setas.
+- Manter Links sem clique enquanto o desencurtador estiver em preparação, com estado acessível e indicação visual discreta.
+
+## Ajuste solicitado em 11/12/2026 — gráfico da home
+
+- Trocar os candles anteriores por um gráfico de linha com preenchimento suave, grade e barras de volume, dentro de uma moldura mais parecida com um painel de mercado.
+- Redimensionar o card para acomodar o gráfico e usar a largura total no tablet e no celular.
+- O gráfico é ilustrativo: não contém valores nem cotações ao vivo. O módulo funcional `#/acoes` não foi alterado.
+
+## Arquivos desta revisão
+
+- `frontend/src/components/home-page.ts`
+- `frontend/styles/_home.scss`
+- `docs/homepage-redesign-preview.md`
+
+## Validação desta revisão
+
+`npm run typecheck`, `npm run build:js`, `npm run build:css` e `git diff --check` passaram. A suíte Playwright não foi executada.
+
+## Checkpoint e publicação desta revisão
+
+- Checkpoint remoto: `checkpoint/homepage-before-compact-home-20261211`, criado antes das alterações a partir do estado da branch de preview.
+- Branch de implementação: `codex/homepage-redesign-20261210`.
+- A atualização do preview está pendente para este commit. Produção não foi alterada.
+
+## Limitações e próximos passos desta revisão
+
+- A aparência dos emojis pode variar um pouco entre sistemas e fontes.
+- O cartão Links continua em preparação e só se torna clicável quando o sinalizador existente liberar o desencurtador.
+- Revisar o preview em desktop e celular antes de considerar qualquer merge ou publicação em produção.
+
 ## Validação
 
 `npm run typecheck`, `npm run build:js`, `npm run build:css` e `git diff --check` passaram para esta revisão. O deploy Vercel chegou a `READY`. A suíte Playwright não foi executada.
