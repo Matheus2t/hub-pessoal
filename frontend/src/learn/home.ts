@@ -53,6 +53,14 @@ export class LearnHome extends LightElement {
         </div>
       </section>
 
+      ${isLearnProgressionPreviewEnabled()||(!__2T_PUBLIC_BUILD__&&(isLearnReadingV16PreviewEnabled()||isLearnAssessmentV17PreviewEnabled()))||isLearnDictationV14PreviewEnabled()?html`
+        <nav class="learn-preview-tools" aria-label="Prévia interna">
+          ${isLearnProgressionPreviewEnabled()?html`<a href=${'#/learn/'+lang+'/progression'}>Progressão guiada A1–B1</a>`:nothing}
+          ${!__2T_PUBLIC_BUILD__&&isLearnReadingV16PreviewEnabled()?html`<a href=${'#/learn/'+lang+'/reading-b1'}>Leitura B1 V16 · prévia</a>`:nothing}
+          ${!__2T_PUBLIC_BUILD__&&isLearnAssessmentV17PreviewEnabled()?html`<a href=${'#/learn/'+lang+'/progress-v17'}>Progressão V17 · revisão</a>`:nothing}
+          ${isLearnDictationV14PreviewEnabled()?html`<a href=${'#/learn/'+lang+'/dictation-v14'}>Ditados A2/B1 V14 · prévia local</a>`:nothing}
+        </nav>`:nothing}
+
       <section class="learn-summary" aria-label="Resumo do estudo">
         <dl>
           <div><dt>Respostas</dt><dd>${stats?stats.attempts:'—'}</dd></div>
@@ -65,10 +73,6 @@ export class LearnHome extends LightElement {
         <summary>Mais ferramentas <span class="learn-more__chevron" aria-hidden="true"></span></summary>
         <nav aria-label="Ferramentas adicionais de estudo">
           ${tools.map(tool=>html`<a href=${'#/learn/'+lang+'/'+tool.route}>${tool.name}<span aria-hidden="true">↗</span></a>`)}
-          ${isLearnProgressionPreviewEnabled()?html`<a href=${'#/learn/'+lang+'/progression'}>Progressão A1–B1 · prévia<span aria-hidden="true">↗</span></a>`:nothing}
-          ${!__2T_PUBLIC_BUILD__&&isLearnReadingV16PreviewEnabled()?html`<a href=${'#/learn/'+lang+'/reading-b1'}>Leitura B1 V16 · prévia<span aria-hidden="true">↗</span></a>`:nothing}
-          ${!__2T_PUBLIC_BUILD__&&isLearnAssessmentV17PreviewEnabled()?html`<a href=${'#/learn/'+lang+'/progress-v17'}>Progressão V17 · revisão<span aria-hidden="true">↗</span></a>`:nothing}
-          ${isLearnDictationV14PreviewEnabled()?html`<a href=${'#/learn/'+lang+'/dictation-v14'}>Ditados A2/B1 V14 · prévia<span aria-hidden="true">↗</span></a>`:nothing}
         </nav>
       </details>
     `;
