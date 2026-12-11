@@ -10,7 +10,7 @@ for(const width of [1920,1366,768,390,320])test(`Learn routes and themes ${width
   await page.goto('/#/learn'+(route?'/'+route:''));await expect(page.locator('.learn-page')).toBeVisible();await expect(page.locator('.learn-page [role="status"]')).toHaveCount(0);
   if(route){await expect(page.locator('learn-area-card')).toHaveCount(0);await expect(page.locator('learn-area-card a, learn-area-card button')).toHaveCount(0);await expect(page.locator('.learn-study__tile')).toHaveCount(8);await expect(page.locator('.learn-summary dl div').first().locator('dd')).toHaveText('0');await expect(page).toHaveTitle(new RegExp(route==='en'?'Inglês':'Russo'));}
   for(const theme of ['dark','light']){await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await page.screenshot({path:info.outputPath(`${route||'select'}-${theme}.png`),fullPage:true,animations:'disabled'});}
-  await page.reload();await expect(page.locator(route?'.learn-hero__title':'#learn-select-title')).toHaveText(route==='en'?'Inglês':route==='ru'?'Russo':'Escolha o idioma');
+  await page.reload();await expect(page.locator(route?'.learn-hero__title':'#learn-select-title')).toHaveText(route==='en'?'English':route==='ru'?'Русский':'Escolha o idioma');
  }
  expect(errors).toEqual([]);
 });
@@ -20,7 +20,7 @@ test('history, breadcrumbs, isolated persisted progress and no destructive write
  await page.evaluate(async()=>{await new Promise<void>((resolve,reject)=>{const r=indexedDB.open('2t-learn');r.onsuccess=()=>{const db=r.result,tx=db.transaction('attempts','readwrite');tx.objectStore('attempts').put({id:'real-saved-fixture',language:'en',itemId:'word-1',skill:'vocabulary',topic:'Teste de persistência',answer:'answer',expected:'answer',correct:true,at:Date.now(),seconds:42});tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>reject(tx.error)}})});
  await page.reload();await expect(page.locator('.learn-summary dl div').first().locator('dd')).toHaveText('1');await expect(page.locator('.learn-summary dl div').nth(2).locator('dd')).toHaveText('1');
  await page.getByRole('link',{name:'Trocar idioma'}).click();await expect(page.locator('.learn-language-detail').first()).toContainText('1 palavras estudadas');await page.locator('.learn-language[href="#/learn/ru"]').click();await expect(page.locator('.learn-summary dl div').first().locator('dd')).toHaveText('0');await expect(page.locator('.learn-summary dl div').nth(2).locator('dd')).toHaveText('0');
- const crumbs=page.getByRole('navigation',{name:'Caminho da página'});await expect(crumbs.getByRole('link',{name:'Learn / Изучать'})).toBeVisible();await page.goBack();await expect(page.locator('.learn-languages')).toBeVisible();await page.goForward();await expect(page.locator('.learn-hero__title')).toHaveText('Russo');
+ const crumbs=page.getByRole('navigation',{name:'Caminho da página'});await expect(crumbs.getByRole('link',{name:'Learn / Изучать'})).toBeVisible();await page.goBack();await expect(page.locator('.learn-languages')).toBeVisible();await page.goForward();await expect(page.locator('.learn-hero__title')).toHaveText('Русский');
  await page.goto('/#/learn/en');await expect(page.locator('.learn-summary dl div').first().locator('dd')).toHaveText('1');
  const count=await page.evaluate(async()=>await new Promise<number>(resolve=>{const r=indexedDB.open('2t-learn');r.onsuccess=()=>{const db=r.result,tx=db.transaction('attempts');const c=tx.objectStore('attempts').count();c.onsuccess=()=>resolve(c.result);tx.oncomplete=()=>db.close()}}));expect(count).toBe(1);
  const savedSeconds=await page.evaluate(async()=>await new Promise<number>(resolve=>{
@@ -43,5 +43,5 @@ test('storage failure, recovery and catalogue failure stay independent',async({p
 });
 
 test('language links support keyboard navigation and visible focus',async({page})=>{
- await page.goto('/#/learn');const link=page.locator('.learn-language[href="#/learn/en"]');await link.focus();await expect(link).toBeFocused();expect(await link.evaluate(e=>getComputedStyle(e).outlineStyle)).not.toBe('none');await page.keyboard.press('Enter');await expect(page.locator('.learn-hero__title')).toHaveText('Inglês');const back=page.getByRole('link',{name:'Trocar idioma'});await back.focus();await page.keyboard.press('Enter');await expect(page.locator('.learn-languages')).toBeVisible();
+ await page.goto('/#/learn');const link=page.locator('.learn-language[href="#/learn/en"]');await link.focus();await expect(link).toBeFocused();expect(await link.evaluate(e=>getComputedStyle(e).outlineStyle)).not.toBe('none');await page.keyboard.press('Enter');await expect(page.locator('.learn-hero__title')).toHaveText('English');const back=page.getByRole('link',{name:'Trocar idioma'});await back.focus();await page.keyboard.press('Enter');await expect(page.locator('.learn-languages')).toBeVisible();
 });

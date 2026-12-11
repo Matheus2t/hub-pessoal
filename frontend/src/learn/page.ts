@@ -32,7 +32,7 @@ import {learnSupabase} from './supabase-client';
 import type {Subscription} from '@supabase/supabase-js';
 declare const __2T_PUBLIC_BUILD__: boolean;
 declare const __2T_LEARN_DEMO_ENABLED__: boolean;
-const labels={en:{name:'Inglês',native:'English'},ru:{name:'Russo',native:'Русский'}};
+const labels={en:{name:'Inglês',native:'English',studyName:'English'},ru:{name:'Russo',native:'Русский',studyName:'Русский'}};
 @customElement('learn-page')
 export class LearnPage extends LightElement {
   @property() language='';@property() activity='';
@@ -125,10 +125,8 @@ export class LearnPage extends LightElement {
       <div class="learn-account" role="group" aria-label="Conta do Learn"><span>Conectado como <strong>${this.user.username}</strong></span><button class="button button-ghost" type="button" @click=${()=>this.signOut()}>Sair</button></div>
       ${label?html`<header class="learn-hero learn-hero--minimal">
         <div class="learn-hero__copy">
-          <span class="learn-hero__topline">LEARN / ${language.toUpperCase()}</span>
           <div class="learn-hero__identity">
-            <h1 class="learn-hero__title">${label.name}</h1>
-            <span class="learn-hero__native" lang=${language}>${label.native}</span>
+            <h1 class="learn-hero__title">${label.studyName}</h1>
           </div>
         </div>
         <a class="learn-hero__switch" href="#/learn">Trocar idioma <span aria-hidden="true">↗</span></a>

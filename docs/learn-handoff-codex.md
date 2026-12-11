@@ -279,3 +279,31 @@ A apresentação do resultado dos exercícios de escrita foi ajustada para descr
 O documento autoritativo do **próximo incremento Codex** é `docs/learn-codex-kickoff-v1.md`. Use `frontend/public/learn/pedagogy-v1/readiness-manifest.json` para identificar o piloto EN, as fontes de dados, IDs, versão de conteúdo e portões de aprovação; `evidence-contract.json` define como registrar ajuda, resultados e incerteza. A revisão editorial interna está em `docs/learn-pilotos-fechamento-editorial.md`.
 
 **Decisão já tomada:** iniciar C1 (motor declarativo + persistência/backup em prévia fechada); não gastar o primeiro ciclo do Codex em nova ideação, nem ativar o curso publicamente. A validação linguística independente e com estudantes **continua pendente**, mas não bloqueia criar o protótipo desativado. Executar `npm run learn:validate-readiness` e as regressões existentes.
+
+
+## Simplificação do hub por idioma — V21 (11/12/2026)
+
+A branch `codex/learn-home-layout-v21-20261211`, criada a partir de
+`main` em `86093f6cd523c732580bda7f11be1c2a349c3ef5`, simplifica as páginas
+de Inglês e Russo, preservando rotas, conteúdos e dados. As oito modalidades
+continuam em destaque, o plano diário fica no cabeçalho e as métricas ficam
+compactas; trilha e ferramentas adicionais ficam recolhidas. O atalho V11 saiu
+do hub, mas sua rota e seus dados permanecem.
+
+A UI foi verificada na prévia Vercel do commit de código
+`76dd4f07dc1a23b90c26b9e9edd0e825fde76698`:
+https://matheus2t-7l1m9zkk1-matheus2ts-projects.vercel.app/#/learn
+(deployment `dpl_Gfo4e9XzUwCBSzvMoWgS4L7WtvgL`, `READY`). Foram conferidos
+English e Русский, acesso de demonstração, oito destinos, plano diário e resumo;
+em mobile 390 × 844 px não houve rolagem horizontal.
+
+No commit de estabilização do teste `f2f3bba9071773bf7759566c86440ec7717d9128),
+passaram build, homologação integrada do Learn, mobile/acessibilidade, segurança
+pública e teclado fonético. O comparador Playwright completo ainda não tinha
+resultado diferencial confirmado na última consulta. Uma falha isolada anterior
+do build na área Mente/Storage não se reproduziu. O teste de layout fecha o
+disclosure antes de trocar de idioma.
+
+O PR #329 permanece em rascunho, sem merge ou publicação. Nenhuma alteração foi
+feita em `main` ou produção. Detalhes e limitações estão em
+[`learn-layout-v21.md`](learn-layout-v21.md).
