@@ -282,4 +282,4 @@ Campos de capital inicial, aporte mensal, retirada e taxa vazios são enviados c
 
 **Validação anterior à publicação:** npm run typecheck, npm run build e git diff --check passaram; com o servidor local ativo, a suíte frontend/tests/extended-finance.spec.ts passou em 14/14 testes. A nova branch será validada pelo build do Vercel.
 
-**Publicação:** branch codex/aluguel-financiamento-preview-20261211; preview Vercel pendente. Sem alteração ou deploy em produção.
+**Publicação:** branch codex/aluguel-financiamento-preview-20261211 publicada no GitHub. Preview Vercel da branch em [Abrir Aluguel x Financiamento](https://matheus2t-git-codex-aluguel-financia-cbab3b-matheus2ts-projects.vercel.app/#/aluguel-vs-financiamento). O endereço acompanha a versão mais recente da branch; main e produção permanecem intactas.
