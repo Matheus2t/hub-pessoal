@@ -29,6 +29,7 @@ home-page .area-card-top { position:relative; z-index:2; display:flex; justify-c
 home-page .area-category { color:var(--muted); font-size:12px; font-weight:620; letter-spacing:.08em; text-transform:uppercase; }
 home-page .area-icon { display:grid; place-items:center; width:28px; height:28px; margin-left:auto; color:var(--secondary); }
 home-page .area-icon .icon { width:20px; height:20px; }
+home-page .area-market .area-icon { border:1px solid var(--line-soft); background:var(--panel); }
 home-page .area-calculators .area-icon,home-page .area-calculators .area-action,home-page .area-fixed-income .area-icon,home-page .area-learn .area-icon { color:var(--home-accent); }
 home-page .area-content { display:flex; align-items:end; justify-content:space-between; gap:18px; min-width:0; }
 home-page .area-copy { position:relative; z-index:2; align-self:center; min-width:0; }

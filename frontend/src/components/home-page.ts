@@ -39,10 +39,10 @@ export class HomePage extends LightElement {
           <div class="area-content">
             <div class="area-copy"><h2>Renda Fixa</h2></div>
             <svg class="area-preview compact-preview" viewBox="0 0 200 92" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-              <g transform="translate(68 15) scale(.65)">
+              <g transform="translate(84 20) scale(.58)">
               <path class="preview-grid" d="M4 20H196M4 48H196M4 76H196" />
-              <path class="preview-line" d="M4 72C42 68 56 62 84 58S130 44 196 16" />
-              <path class="preview-line preview-line-muted" d="M4 76C48 72 68 67 96 64S143 53 196 37" />
+              <path class="preview-line" d="M4 68C42 66 62 60 90 55S140 44 196 30" />
+              <path class="preview-line preview-line-muted" d="M4 76C48 73 70 68 104 63S152 54 196 43" />
               </g>
             </svg>
           </div>
@@ -54,7 +54,7 @@ export class HomePage extends LightElement {
           <div class="area-content">
             <div class="area-copy"><h2>Learn</h2></div>
             <svg class="area-preview compact-preview learn-preview" viewBox="0 0 200 92" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-              <g transform="translate(82 18) scale(.62)">
+              <g transform="translate(94 18) scale(.52)">
               <path class="preview-line" d="M12 16H78Q96 16 96 34V82Q82 71 65 71H12ZM188 16H122Q104 16 104 34V82Q118 71 135 71H188Z" />
               <path class="preview-grid" d="M24 34H70M24 47H70M24 60H58M130 34H176M130 47H176M130 60H164" />
               </g>
