@@ -10,11 +10,12 @@ export class HomePage extends LightElement {
     const resolverAvailable = linkResolverPreviewEnabled();
     const calculatorCount = tools.filter((tool) => tool.category === "Calculadoras").length;
     const resolver = resolverAvailable
-      ? html`<a class="home-call home-resolver-entry" href="#/utilitarios/desencurtador">
-          <strong>Desencurtador de Links</strong><span>Ver destino de um link</span>
+      ? html`<a class="home-call home-utility-card home-resolver-entry" href="#/utilitarios/desencurtador">
+          <span class="home-utility-copy"><strong>Desencurtador de Links</strong><span>Acessar ferramenta de links</span></span>
+          <span class="home-utility-arrow">${icon("arrow")}</span>
         </a>`
-      : html`<span class="home-call home-resolver-entry home-resolver-entry--pending" aria-label="Desencurtador de Links em preparação">
-          <strong>Desencurtador de Links</strong><span>Em preparação</span>
+      : html`<span class="home-call home-utility-card home-resolver-entry home-resolver-entry--pending" aria-label="Desencurtador de Links em preparação">
+          <span class="home-utility-copy"><strong>Desencurtador de Links</strong><span>Em preparação</span></span>
         </span>`;
 
     return html`
@@ -76,8 +77,14 @@ export class HomePage extends LightElement {
       <section class="home-utilities" aria-label="Outras ferramentas da 2T">
         <h2>Mais da 2T</h2>
         <nav class="home-utility-links" aria-label="Acessos rápidos">
-          <a class="home-call" href="#/call"><strong>Call</strong><span>Salas e chamadas</span></a>
-          <a class="home-call home-games-entry" href="#/games"><strong>Games</strong><span>Jogos e desafios</span></a>
+          <a class="home-call home-utility-card" href="#/call">
+            <span class="home-utility-copy"><strong>Call</strong><span>Salas e chamadas</span></span>
+            <span class="home-utility-arrow">${icon("arrow")}</span>
+          </a>
+          <a class="home-call home-utility-card home-games-entry" href="#/games">
+            <span class="home-utility-copy"><strong>Games</strong><span>Jogos e desafios</span></span>
+            <span class="home-utility-arrow">${icon("arrow")}</span>
+          </a>
           ${resolver}
         </nav>
       </section>`;

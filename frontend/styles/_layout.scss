@@ -33,6 +33,16 @@ app-sidebar nav { display:flex; align-items:center; gap:clamp(8px,1.4vw,19px); m
 .teams-menu team-shortcuts { left:50%; right:auto; min-width:260px; transform:translateX(-50%); }
 .teams-menu .team-shortcuts { display:grid; gap:3px; border:0; padding:0; }
 .teams-menu .team-shortcuts a { width:auto; justify-content:flex-start; }
+.teams-menu .team-shortcuts a.team-agenda-link {
+  display:grid; grid-template-columns:30px minmax(0,1fr) 28px; justify-content:stretch; gap:10px; min-height:54px; margin-bottom:4px;
+  padding:8px; border:1px solid var(--border-highlight); border-radius:0; background:var(--raised); color:var(--text); font-weight:580;
+}
+.teams-menu .team-shortcuts a.team-agenda-link:hover { border-color:var(--border-highlight); background:var(--hover); color:var(--text); }
+.teams-menu .team-shortcuts a.team-agenda-link[aria-current="page"] { border-color:var(--border-highlight); background:var(--hover); }
+.team-agenda-icon,.team-agenda-arrow { display:grid; place-items:center; width:30px; height:30px; border:1px solid var(--line-soft); color:var(--secondary); }
+.team-agenda-arrow { width:28px; color:var(--text); transition:transform var(--duration); }
+.team-agenda-icon .icon,.team-agenda-arrow .icon { width:16px; height:16px; }
+.teams-menu .team-shortcuts a.team-agenda-link:hover .team-agenda-arrow { transform:translateX(2px); }
 .topbar,.topbar-actions { display:flex; align-items:center; }
 .topbar { flex:0 0 auto; }
 .main-content { width:min(100%,var(--content-width)); min-width:0; margin:0 auto; padding:clamp(28px,4vw,52px) clamp(22px,3vw,42px) 24px; }

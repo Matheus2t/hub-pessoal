@@ -5,7 +5,7 @@ home-page {
   --home-accent:#8db7ef;
   --home-accent-soft:#142238;
   --home-accent-line:#345274;
-  display:flex; flex:1; flex-direction:column; gap:18px; padding-block:4px 24px;
+  display:flex; flex:1; flex-direction:column; justify-content:center; gap:18px; padding-block:4px 24px;
 }
 :root[data-theme="light"] home-page { --home-accent:#35689f; --home-accent-soft:#edf4fc; --home-accent-line:#b7cde5; }
 home-page .platform-areas {
@@ -47,22 +47,26 @@ home-page .area-action { color:var(--text); font-size:12px; font-weight:560; whi
 home-page .area-market-copy { display:grid; grid-template-rows:auto 1fr auto; align-self:stretch; min-width:0; }
 home-page .area-market .area-copy { align-self:center; }
 
-/* Call, Games and the link utility remain available as a quiet text row. */
-home-page .home-utilities { width:100%; max-width:1440px; margin:4px auto 0; }
-home-page .home-utilities h2 { margin:0 0 5px; color:var(--muted); font-size:12px; font-weight:620; letter-spacing:.08em; text-transform:uppercase; }
-home-page .home-utility-links { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-top:1px solid var(--line-soft); border-bottom:1px solid var(--line-soft); }
-home-page .home-call {
-  display:flex; align-items:baseline; gap:12px; min-width:0; min-height:44px; padding:12px 14px 12px 0;
-  color:var(--secondary); text-decoration:none; transition:color var(--duration),background var(--duration);
+/* Call, Games and the link utility remain secondary, clear rectangular shortcuts. */
+home-page .home-utilities { width:100%; max-width:1440px; margin:0 auto; }
+home-page .home-utilities h2 { display:flex; align-items:center; gap:9px; margin:0 0 10px; color:var(--secondary); font-size:15px; font-weight:580; letter-spacing:-.015em; }
+home-page .home-utilities h2::before { content:""; width:7px; height:7px; background:var(--home-accent); }
+home-page .home-utility-links { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+home-page .home-call.home-utility-card {
+  display:flex; align-items:center; justify-content:space-between; gap:14px; min-width:0; min-height:76px; padding:14px 15px;
+  border:1px solid var(--line-soft); border-radius:0; background:var(--panel); color:var(--secondary); text-decoration:none;
+  transition:color var(--duration),background var(--duration),border-color var(--duration),transform var(--duration);
 }
-home-page .home-call + .home-call { padding-left:14px; border-left:1px solid var(--line-soft); }
-home-page .home-call strong { color:var(--text); font-size:13px; font-weight:560; }
-home-page .home-call > span { min-width:0; color:var(--muted); font-size:12px; }
-home-page .home-call:hover strong,home-page .home-call:hover > span { color:var(--home-accent); }
-home-page .home-call:focus-visible { outline:2px solid var(--home-accent); outline-offset:2px; }
-home-page .home-resolver-entry--pending { cursor:default; }
-home-page .home-resolver-entry--pending strong { color:var(--secondary); }
-home-page .home-resolver-entry--pending > span { color:var(--muted); }
+home-page .home-utility-copy { display:grid; gap:5px; min-width:0; }
+home-page .home-utility-copy strong { color:var(--text); font-size:13px; font-weight:580; }
+home-page .home-utility-copy > span { min-width:0; color:var(--muted); font-size:12px; }
+home-page .home-utility-arrow { display:grid; flex:0 0 30px; place-items:center; width:30px; height:30px; border:1px solid var(--line-soft); color:var(--home-accent); transition:background var(--duration),border-color var(--duration),transform var(--duration); }
+home-page .home-utility-arrow .icon { width:15px; height:15px; }
+home-page a.home-call.home-utility-card:hover { border-color:var(--home-accent-line); background:var(--home-accent-soft); transform:translateY(-1px); }
+home-page a.home-call.home-utility-card:hover .home-utility-arrow { border-color:var(--home-accent-line); background:var(--panel); transform:translateX(2px); }
+home-page a.home-call.home-utility-card:focus-visible { outline:2px solid var(--home-accent); outline-offset:3px; }
+home-page .home-resolver-entry--pending { cursor:default; opacity:.82; }
+home-page .home-resolver-entry--pending .home-utility-copy > span { color:var(--muted); }
 .main-content:has(home-page) .footer-mind-link { color:var(--muted); opacity:.7; transition:color var(--duration),opacity var(--duration); }
 .main-content:has(home-page) .footer-mind-link:hover { color:var(--home-accent); opacity:1; background:transparent; }
 .main-content:has(home-page) .footer-mind-link:focus-visible { color:var(--home-accent); opacity:1; }
@@ -114,7 +118,7 @@ tool-card { height:100%; }
 @media(max-width:700px) {
   .main-content:has(home-page) { min-height:0; padding-top:20px; }
   .main-content:has(home-page) .page-footer { margin-top:16px; padding-top:12px; }
-  home-page { flex:initial; gap:14px; padding-block:2px 16px; }
+  home-page { flex:initial; justify-content:flex-start; gap:14px; padding-block:2px 16px; }
   home-page .platform-areas { grid-template-columns:minmax(0,1fr); grid-auto-rows:auto; gap:10px; }
   home-page .area-calculators,home-page .area-fixed-income,home-page .area-learn,home-page .area-market { grid-column:1/-1; grid-row:auto; }
   home-page .area-calculators { min-height:258px; padding:19px; }
@@ -127,8 +131,7 @@ tool-card { height:100%; }
   home-page .area-calculators .area-preview { max-height:108px; }
   home-page .area-market .area-preview { justify-self:start; width:min(100%,330px); max-height:82px; }
   home-page .home-utility-links { grid-template-columns:minmax(0,1fr); }
-  home-page .home-call,home-page .home-call + .home-call { min-height:42px; padding:11px 0; border-left:0; }
-  home-page .home-call + .home-call { border-top:1px solid var(--line-soft); }
+  home-page .home-call.home-utility-card { min-height:68px; padding:12px 14px; }
   .home-intro { align-items:stretch; flex-direction:column; gap:16px; }
   .catalog-search { min-width:0; }
   .tool-collection { grid-template-columns:minmax(0,1fr); gap:10px; }
@@ -145,6 +148,5 @@ tool-card { height:100%; }
   home-page .area-copy p { font-size:12px; }
   home-page .area-access { gap:8px; font-size:12px; }
   home-page .area-action { font-size:12px; }
-  home-page .home-call { align-items:flex-start; flex-direction:column; gap:2px; }
 }
 @media(prefers-reduced-motion:reduce) { home-page .area-card:hover,.tool-card:hover { transform:none; } }
