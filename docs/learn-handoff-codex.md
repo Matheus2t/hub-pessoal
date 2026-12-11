@@ -292,6 +292,14 @@ revisões e palavras continua em uma faixa compacta. Níveis e links de trilha e
 Atividades-ponte saem da primeira tela; a trilha permanece em Mais ferramentas,
 e a rota/conteúdo V11 ficam preservados.
 
-Arquivos, validações, limitações e estado de publicação estão em
-[`learn-layout-v21.md`](learn-layout-v21.md). A branch ainda aguarda CI e
-prévia visual; não foi integrada nem publicada.
+Arquivos, validações e limitações estão em
+[`learn-layout-v21.md`](learn-layout-v21.md). A PR #329 permanece em rascunho
+e sem merge. A prévia Vercel está `READY` em
+https://matheus2t-7l1m9zkk1-matheus2ts-projects.vercel.app/#/learn.
+Homologação integrada do Learn, auditoria de acessibilidade/mobile, segurança e
+teclado fonético passaram no commit de código
+`76dd4f07dc1a23b90c26b9e9edd0e825fde76698`. O workflow geral de build falhou
+em `frontend/tests/mind-cloud.spec.ts:501` (diálogo de confirmação ausente, área
+Mente/Storage; build e typecheck já haviam passado). O comparador Playwright
+completo ainda estava em execução na última consulta. Nenhuma publicação em
+`main`/produção foi feita.
