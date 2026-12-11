@@ -151,3 +151,28 @@ O preview atual foi inspecionado visualmente em desktop e celular (390 px), incl
 - A disposição foi desenhada para desktop, tablet e celular; a inspeção manual cobriu desktop e celular, mas não tablet.
 - A composição segue aberta a ajustes de conteúdo, cor e proporção após o feedback do usuário.
 - O merge e a publicação em produção ficam para depois da revisão e aprovação da proposta.
+
+## Estado vigente em 11/12/2026 — gráfico reto ocupando o card
+
+- A linha do Mercado de Ações usa segmentos retos, sem ondulações, e o SVG preenche o card inteiro como gráfico de fundo.
+- No celular, o degradê preserva o contraste do título e deixa o traçado visível à direita; a ação “Abrir mercado” fica acima do desenho numa faixa própria.
+- Revisão visual concluída no preview em desktop e em viewport móvel de 390 px. O conteúdo do card e o botão permanecem legíveis.
+- O gráfico é decorativo: não representa cotações ou dados reais. A área funcional `#/acoes` não foi alterada.
+
+### Arquivos desta correção
+
+- `frontend/src/components/home-page.ts`
+- `frontend/styles/_home.scss`
+- `docs/homepage-redesign-preview.md`
+
+### Validação e publicação
+
+- `npm run typecheck`, `npm run build:js`, `npm run build:css` e `git diff --check` passaram; Playwright não foi executado.
+- Branch: `codex/homepage-redesign-20261210`; commit do código: `5ba3e9c24605eaf625b0156cd8a7b69f9409422a`.
+- Preview Vercel: [abrir a home da branch](https://matheus2t-git-codex-homepage-redesig-6d27ee-matheus2ts-projects.vercel.app/), deploy `dpl_7aG7mippwa3cqLajiAV3MwJoLUuu`, estado `READY`, destino `preview` (`target: null`).
+- Checkpoint anterior à mudança do gráfico: `checkpoint/homepage-before-fullwidth-market-chart-20261211`, no commit `bc8a4ce5e1f40d4dc6a790d597af9649681507ee`.
+- Produção e `main` não foram alteradas.
+
+### Próximos passos
+
+- Revisar este preview e indicar novos ajustes visuais. A proposta permanece na branch até a decisão de merge; nada foi publicado em produção.
