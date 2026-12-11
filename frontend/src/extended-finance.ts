@@ -119,13 +119,13 @@ export function simulateRetirement(input: RetirementInput) {
 export type HousingInput = {
   propertyPrice: number; downPercent: number; closingPercent: number; mortgageRate: number; mortgageYears: number;
   horizonYears: number; rent: number; rentGrowth: number; propertyGrowth: number; investmentReturn: number;
-  ownerMonthlyCosts: number; system: LoanSystem;
+  ownerMonthlyCosts: number; system: LoanSystem; rentNegotiationReduction?: number; renterMonthlyCosts?: number;
 };
 export type HousingRow = { year: number; buyWealth: number; rentWealth: number; loanBalance: number; rentMonthly: number };
-export type HousingMonth = { month: number; year: number; buyWealth: number; rentWealth: number; loanBalance: number; rentMonthly: number; payment: number; ownerCost: number };
+export type HousingMonth = { month: number; year: number; buyWealth: number; rentWealth: number; loanBalance: number; rentMonthly: number; renterMonthlyCosts: number; payment: number; ownerCost: number };
 export function compareHousing(input: HousingInput) {
-  const { propertyPrice, downPercent, closingPercent, mortgageRate, mortgageYears, horizonYears, rent, rentGrowth, propertyGrowth, investmentReturn, ownerMonthlyCosts, system } = input;
-  if (!(propertyPrice > 0 && downPercent >= 0 && downPercent <= 100 && closingPercent >= 0 && closingPercent <= 20 && mortgageYears >= 1 && mortgageYears <= 50 && horizonYears >= 1 && horizonYears <= 50 && rent >= 0 && ownerMonthlyCosts >= 0)) throw new Error('Parâmetros do imóvel inválidos.');
+  const { propertyPrice, downPercent, closingPercent, mortgageRate, mortgageYears, horizonYears, rent, rentGrowth, propertyGrowth, investmentReturn, ownerMonthlyCosts, system, rentNegotiationReduction = 0, renterMonthlyCosts = 0 } = input;
+  if (!(propertyPrice > 0 && downPercent >= 0 && downPercent <= 100 && closingPercent >= 0 && closingPercent <= 20 && mortgageYears >= 1 && mortgageYears <= 50 && horizonYears >= 1 && horizonYears <= 50 && rent >= 0 && ownerMonthlyCosts >= 0 && rentNegotiationReduction >= 0 && rentNegotiationReduction <= 50 && renterMonthlyCosts >= 0)) throw new Error('Parâmetros do imóvel inválidos.');
   const down = propertyPrice * downPercent / 100;
   const fees = propertyPrice * closingPercent / 100;
   const financed = propertyPrice - down;
@@ -139,17 +139,20 @@ export function compareHousing(input: HousingInput) {
   for (let month = 1; month <= horizonYears * 12; month++) {
     const debt = loan?.rows[month - 1]?.balance ?? 0;
     const mortgagePayment = loan?.rows[month - 1]?.payment ?? 0;
-    const monthlyRent = rent * Math.pow(1 + rentGrowth / 100, Math.floor((month - 1) / 12));
+    const monthlyRent = rent
+      * Math.pow(1 + rentGrowth / 100, Math.floor((month - 1) / 12))
+      * Math.pow(1 - rentNegotiationReduction / 100, Math.floor((month - 1) / 36));
     const monthlyBuyCost = mortgagePayment + ownerMonthlyCosts;
+    const monthlyRentCost = monthlyRent + renterMonthlyCosts;
     propertyValue *= (1 + propertyMonthly);
     // Fluxo de caixa equiparado: quem gasta menos com moradia investe a diferença.
-    renterInvestments = renterInvestments * (1 + investMonthly) + Math.max(0, monthlyBuyCost - monthlyRent);
-    buyerInvestments = buyerInvestments * (1 + investMonthly) + Math.max(0, monthlyRent - monthlyBuyCost);
+    renterInvestments = renterInvestments * (1 + investMonthly) + Math.max(0, monthlyBuyCost - monthlyRentCost);
+    buyerInvestments = buyerInvestments * (1 + investMonthly) + Math.max(0, monthlyRentCost - monthlyBuyCost);
     monthlyRows.push({
       month, year: Math.ceil(month / 12),
       buyWealth: roundCurrency(propertyValue - debt + buyerInvestments),
       rentWealth: roundCurrency(renterInvestments),
-      loanBalance: roundCurrency(debt), rentMonthly: roundCurrency(monthlyRent),
+      loanBalance: roundCurrency(debt), rentMonthly: roundCurrency(monthlyRent), renterMonthlyCosts: roundCurrency(renterMonthlyCosts),
       payment: roundCurrency(mortgagePayment), ownerCost: roundCurrency(ownerMonthlyCosts)
     });
     if (month % 12 === 0) {

@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { compareHousing } from '../src/extended-finance';
 
 test('catalog lists all twelve calculators and routes stay reachable', async ({ page }) => {
   await page.goto('/#/calculadoras');
@@ -211,4 +212,49 @@ test('housing comparison never labels a negative difference as buying advantage'
   await tool.getByRole('button',{name:'Comparar cenários'}).click();
   await expect(tool.locator('.metric-card').nth(2)).toContainText('Alugar à frente');
   await expect(tool.locator('.metric-card').nth(2).locator('strong')).not.toContainText('-');
+});
+
+
+test('housing model applies the three-year rent reduction and renter-only monthly costs', () => {
+  const input = {
+    propertyPrice: 100000, downPercent: 100, closingPercent: 0, mortgageRate: 0,
+    mortgageYears: 1, horizonYears: 4, rent: 1000, rentGrowth: 0,
+    propertyGrowth: 0, investmentReturn: 0, ownerMonthlyCosts: 0,
+    renterMonthlyCosts: 100, system: 'sac' as const,
+  };
+  const renegotiated = compareHousing({ ...input, rentNegotiationReduction: 10 });
+  expect(renegotiated.monthlyRows[35].rentMonthly).toBe(1000);
+  expect(renegotiated.monthlyRows[36].rentMonthly).toBe(900);
+  expect(renegotiated.monthlyRows[36].renterMonthlyCosts).toBe(100);
+  expect(renegotiated.buyersInvestments).toBe(51600);
+  expect(compareHousing(input).buyersInvestments).toBe(52800);
+});
+
+test('housing exposes rent review and renter expenses in advanced settings and monthly details', async ({ page }) => {
+  await page.goto('/#/aluguel-vs-financiamento');
+  const tool = page.locator('extended-finance-calculator');
+  await tool.locator('details.extended-advanced summary').click();
+  await expect(tool.getByLabel('Desconto no aluguel a cada 3 anos')).toHaveValue('0');
+  await expect(tool.getByLabel('Despesas extras de quem aluga, por mês')).toHaveValue('0');
+  await tool.getByLabel('Preço do imóvel').fill('100000');
+  await tool.getByLabel('Entrada do imóvel').fill('100');
+  await tool.getByLabel('Aluguel por mês (hoje)').fill('1000');
+  await tool.getByLabel('Juros do financiamento por ano').fill('0');
+  await tool.getByLabel('Anos para quitar o financiamento').fill('1');
+  await tool.getByLabel('Por quantos anos comparar?').fill('4');
+  await tool.getByLabel('Documentação e taxas da compra').fill('0');
+  await tool.getByLabel('Aumento do aluguel por ano').fill('0');
+  await tool.getByLabel('Desconto no aluguel a cada 3 anos').fill('10');
+  await tool.getByLabel('Valorização do imóvel por ano').fill('0');
+  await tool.getByLabel('Rendimento dos investimentos por ano').fill('0');
+  await tool.getByLabel('Despesas extras de quem compra, por mês').fill('0');
+  await tool.getByLabel('Despesas extras de quem aluga, por mês').fill('100');
+  await tool.getByRole('button', { name: 'Comparar cenários' }).click();
+  await tool.locator('details.extended-schedule-details summary').click();
+  await expect(tool.locator('.extended-table thead')).toContainText('Extras ao alugar');
+  await tool.locator('year-navigation').getByRole('button', { name: 'Ano 4', exact: true }).click();
+  const firstMonthOfYear4 = tool.locator('.extended-table tbody tr').first();
+  await expect(firstMonthOfYear4).toContainText('37');
+  await expect(firstMonthOfYear4).toContainText('R$ 900,00');
+  await expect(firstMonthOfYear4).toContainText('R$ 100,00');
 });

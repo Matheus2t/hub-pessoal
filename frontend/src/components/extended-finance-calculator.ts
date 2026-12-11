@@ -48,9 +48,11 @@ const configurations: Record<Kind, { title: string; button: string; note: string
       field('horizonYears','Por quantos anos comparar?','anos','20',50,false,true,1,'Só define o período da comparação'),
       field('closingPercent','Documentação e taxas da compra','% do imóvel','4',20,true,false,0,'ITBI, escritura, registro e despesas iniciais'),
       field('rentGrowth','Aumento do aluguel por ano','% a.a.','4',30,true),
+      field('rentNegotiationReduction','Desconto no aluguel a cada 3 anos','%','0',50,true,false,0,'Aplicado no início do 4º, 7º ano etc.'),
       field('propertyGrowth','Valorização do imóvel por ano','% a.a.','4',30,true),
       field('investmentReturn','Rendimento dos investimentos por ano','% a.a.','12',40,true),
       field('ownerMonthlyCosts','Despesas extras de quem compra, por mês','R$','300,00',1e8,true,false,0,'Gastos adicionais que não existiriam ao alugar'),
+      field('renterMonthlyCosts','Despesas extras de quem aluga, por mês','R$','0',1e8,true,false,0,'Gastos exclusivos; anual ÷ 12. Móveis e eletros comuns às duas opções não entram.'),
     ]
   },
   amortization: {
@@ -361,8 +363,8 @@ export class ExtendedFinanceCalculator extends LightElement {
     };
     if (out.kind === 'housing') return {
       title: 'Como os valores evoluem mês a mês',
-      heads: ['Mês','Total se comprar','Investimentos se alugar','Parcela do imóvel','Aluguel do mês','Dívida ainda a pagar'],
-      rows: out.data.monthlyRows.map(r => [String(r.month),money(r.buyWealth),money(r.rentWealth),money(r.payment),money(r.rentMonthly),money(r.loanBalance)]),
+      heads: ['Mês','Total se comprar','Investimentos se alugar','Parcela do imóvel','Aluguel do mês','Extras ao alugar','Dívida ainda a pagar'],
+      rows: out.data.monthlyRows.map(r => [String(r.month),money(r.buyWealth),money(r.rentWealth),money(r.payment),money(r.rentMonthly),money(r.renterMonthlyCosts),money(r.loanBalance)]),
     };
     if (out.kind === 'amortization') {
       if (!this.hasAmortizationExtras(out)) return {

@@ -271,3 +271,15 @@ Campos de capital inicial, aporte mensal, retirada e taxa vazios são enviados c
 **Checkpoints remotos:** `checkpoint-calculators-main-before-20261210` preserva a `main` anterior à revisão, commit `d5989f51764012118d868e434503cf1fb7cdba5e`; `checkpoint/calculators-minimalist-ready-2026-12-10` preserva o release candidate validado, commit `d51ad0a246dd671b3020ce88110a589d64b7a3fc`.
 
 **Limitações e próximos passos:** a prévia local não tem banco configurado, então o histórico opcional responde 503; os cálculos continuam respondendo. A pendência de testes antigos de Renda Fixa deve ser revisada separadamente. As alterações de calculadoras estão publicadas e não há próximo passo pendente dentro do escopo desta revisão.
+
+### Renegociação do aluguel e despesas de quem aluga — 11/12/2026
+
+**Pedido:** representar um possível desconto negociado no aluguel a cada três anos e custos adicionais que existam apenas no cenário de aluguel.
+
+**Implementação na branch de preview:** os parâmetros avançados incluem **Desconto no aluguel a cada 3 anos** (0% por padrão) e **Despesas extras de quem aluga, por mês** (R$ 0 por padrão). O desconto é aplicado no início do 4º, 7º ano e seguintes, após os reajustes anuais configurados. As despesas extras entram no custo mensal do cenário alugado e podem receber uma média anual dividida por 12. A tabela mensal separa aluguel e extras. Móveis e eletrodomésticos comuns às duas opções não são custos exclusivos do aluguel.
+
+**Fórmula:** aluguel mensal = aluguel inicial × (1 + aumento anual) elevado aos reajustes anuais × (1 − desconto de renovação) elevado ao número de renovações de três anos. O fluxo mensal compara aluguel mais extras com parcela mais despesas de quem compra; a opção de menor custo investe a diferença à taxa mensal equivalente do rendimento anual. Ambos os parâmetros começam em zero, preservando os resultados anteriores.
+
+**Validação anterior à publicação:** npm run typecheck, npm run build e git diff --check passaram; com o servidor local ativo, a suíte frontend/tests/extended-finance.spec.ts passou em 14/14 testes. A nova branch será validada pelo build do Vercel.
+
+**Publicação:** branch codex/aluguel-financiamento-preview-20261211; preview Vercel pendente. Sem alteração ou deploy em produção.
