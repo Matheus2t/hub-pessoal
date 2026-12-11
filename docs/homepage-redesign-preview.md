@@ -9,15 +9,17 @@ Preparar uma proposta visual da home para revisão do Matheus em uma branch de p
 - Após feedback, remover o bloco editorial superior inteiro: selo da 2T, título, descrição e texto lateral. Manter apenas um H1 acessível a leitores de tela, sem texto visível, para preservar a estrutura semântica.
 - Dar às Calculadoras o maior painel da composição, com contagem derivada do catálogo atual e uma visualização gráfica discreta.
 - Agrupar Renda Fixa e Learn como acessos principais; manter Mercado de Ações visível em faixa horizontal com gráfico inspirado no terminal de mercado existente.
-- Reduzir Call, Games e Desencurtador a uma linha de links compacta, preservando a indicação de preparação quando a ferramenta não estiver liberada.
+- Apresentar Call, Games e Desencurtador em cartões retangulares de acesso rápido; manter “Em preparação” no Desencurtador enquanto não estiver liberado.
 - Manter preto, branco e cinzas como base e usar azul moderado somente como acento da home.
 - Usar cantos retos (raio zero) nos cards principais e conservar o ícone do Obsidian no rodapé como acesso visualmente reservado, mas acessível por clique e teclado.
-- Não alterar as demais páginas, dados, navegação global ou funcionalidades dos módulos.
+- Preservar o cabeçalho e o rodapé da home. No menu global Times, destacar somente o link existente “Agenda dos times”; os demais destinos e funcionalidades permanecem.
 
 ## Arquivos alterados
 
 - `frontend/src/components/home-page.ts`
+- `frontend/src/components/team-shortcuts.ts`
 - `frontend/styles/_home.scss`
+- `frontend/styles/_layout.scss`
 - `frontend/tests/home-portrait.spec.ts` — expectativas de geometria responsiva atualizadas para a nova composição.
 - `docs/homepage-redesign-preview.md`
 
@@ -29,23 +31,31 @@ O bloco de abertura foi removido para deixar as áreas principais começarem log
 
 Os cards principais agora têm `border-radius: 0`, com ângulos retos. Grade, dimensões, espaçamento, cores e conteúdo foram mantidos.
 
+## Ajuste solicitado em 11/12/2026 — centralização e acessos
+
+- Centralizar verticalmente o conjunto da home dentro da área disponível, mantendo o cabeçalho no topo e o rodapé no fim. Em telas estreitas, o conteúdo continua começando após a navegação e empilhado para rolagem.
+- Transformar Call, Games e Desencurtador em cartões de acesso rápido com contorno reto, descrição e seta nos acessos ativos. O Desencurtador em preparação continua sem aparência de link ativo.
+- Destacar “Agenda dos times” no dropdown Times com ícone de calendário, contorno retangular e seta; preservar o destino `#/times`.
+- O azul moderado permanece restrito aos realces; o sombreado dos cards principais não foi alterado.
+
 ## Validação
 
-`npm run build:css` e `git diff --check` passaram para o ajuste de cantos. O deploy Vercel chegou a `READY`. A suíte Playwright não foi executada.
+`npm run typecheck`, `npm run build:js`, `npm run build:css` e `git diff --check` passaram para esta revisão. O deploy Vercel chegou a `READY`. A suíte Playwright não foi executada.
 
-O preview do ajuste foi inspecionado visualmente em desktop e os cantos retos estão visíveis. A revisão anterior foi conferida em celular; esta mudança altera apenas o raio dos cards e o mobile não foi rechecado após ela. O tablet não foi inspecionado manualmente.
+O preview atual foi inspecionado visualmente em desktop e celular (390 px), incluindo o menu Times aberto. A home ficou visualmente centralizada; os cartões de acesso empilham no celular; “Agenda dos times” aparece como ação contornada. O tablet não foi inspecionado manualmente.
 
 ## Checkpoint e publicação
 
 - Checkpoint remoto anterior: `checkpoint/homepage-before-redesign-20261210`.
 - Checkpoint do layout anterior à remoção do texto: `checkpoint/homepage-before-copy-removal-20261210`, no commit `4b4d638b0882dc4125946f7de3e0e8cdc9c7e225`.
 - Checkpoint imediatamente anterior aos cantos retos: `checkpoint/homepage-before-square-cards-20261211`, no commit `709dd98e7a83e67653e4dceaadd90629a0714488`.
+- Checkpoint imediatamente anterior à centralização e aos acessos: `checkpoint/homepage-before-centering-quick-access-20261211`, no commit `f54599372a7ab140e6bee09b609f99d406c3464a`.
 - Base da implementação: `origin/main` em `7ac57639b74ffed08657e9d48002a2d3c3f56626`.
 - Branch de trabalho: `codex/homepage-redesign-20261210`.
-- Commit da implementação desta revisão: `4081381bab55eb3862ae6c63438aa4e9bfdd21d9`.
+- Commit do código publicado nesta revisão: `0bf9d3d909a955f08b52e7b0510b4b3fcc3d1ca7`.
 - Produção: não alterada por esta proposta.
 - Preview Vercel: [abrir a home de revisão](https://matheus2t-git-codex-homepage-redesig-6d27ee-matheus2ts-projects.vercel.app/), estado `READY`, criado com a branch de preview (sem destino de produção).
-- Deploy do preview: `dpl_DMLBD5SVdYezhDP6add3NWH9MBSx`.
+- Deploy do preview: `dpl_82P4kQgzxu4aXCyuR75yGP4BmnYR`.
 
 ## Limitações e próximos passos
 
