@@ -876,3 +876,22 @@ local como validação do domínio oficial.
   determinada. O teste completo de auth contra produção teve uma asserção de conflito
   intermitente (4/5); repetido isoladamente, o caso passou 1/1. As verificações usaram
   fixtures e não criaram contas reais.
+
+## Feedback de respostas: ícones e tolerância a um erro (09/12/2026)
+
+- O feedback da sessão exibe um símbolo circular verde para acerto avaliado e vermelho para erro avaliado, acompanhado de texto acessível. Incertezas não recebem ícone de certo/errado. Os resultados da avaliação usam os mesmos símbolos.
+- A comparação mantém prioridade para variantes exatas. Aceita uma única inserção, remoção ou substituição de caractere em exatamente uma palavra com pelo menos quatro letras, desde que exista uma única variante de referência compatível. Transposição de letras, mais de uma palavra divergente e candidatos ambíguos não passam pela tolerância.
+- A resposta de referência permanece visível. Uma formulação aberta sem correspondência continua `uncertain`; listening, ditado, a política de `ё` e o fluxo de evidência de áudio não foram alterados.
+- As novas tentativas continuam usando o modelo de dados existente. Nenhuma tentativa histórica, progresso salvo ou esquema foi reescrito.
+
+### Validação executada
+
+- Vercel staging, source commit `246310a543908088de53153f82f811351d9d0947`: build **READY**; `npm run build` concluiu com typecheck, JavaScript e Sass.
+- GitHub Actions, commit de teste `89f5aa526a8e930601d69f297f7ed6d46bc10e8d`: homologação automatizada Learn **237/237 testes Playwright aprovados**, incluindo o novo fluxo de typo e ícones em Inglês e Russo. Build 2T, auditoria dos 474 exercícios, auditoria mobile/acessibilidade, validação do teclado fonético e gates de conteúdo também passaram.
+- A página do staging e os assets CSS/JS responderam HTTP 200. Isso confirma o build e o acesso à implantação, não constitui teste com alunos ou homologação pedagógica.
+
+### Limites e publicação
+
+A regra ortográfica não consegue distinguir todos os pares de palavras reais que diferem por um único caractere; nesses casos, o gabarito de referência aparece no feedback. A mudança aguarda revisão do usuário.
+
+Branch `codex/learn-answer-feedback-20261209`, PR rascunho [#317](https://github.com/Matheus2t/hub-pessoal/pull/317). Staging não produtivo: [abrir o Learn atualizado](https://matheus2t-r68puemet-matheus2ts-projects.vercel.app). `main` não foi alterada e não houve deploy de produção.

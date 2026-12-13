@@ -7,11 +7,51 @@ export function normalizeAnswer(text:string,acceptYoAsE=false):string {
   if(acceptYoAsE)value=value.replace(/ё/g,'е');
   return value;
 }
-export function evaluateAnswer(answer:string,variants:readonly string[],acceptYoAsE=false):boolean {
-  const value=normalizeAnswer(answer,acceptYoAsE);
-  return !!value&&variants.some(v=>normalizeAnswer(v,acceptYoAsE)===value);
+export type AnswerMatch='exact'|'typo'|'none';
+function oneEditAway(a:string,b:string):boolean {
+  const left=Array.from(a),right=Array.from(b);
+  if(Math.abs(left.length-right.length)>1)return false;
+  let i=0,j=0,edits=0;
+  while(i<left.length&&j<right.length){
+    if(left[i]===right[j]){i++;j++;continue}
+    if(++edits>1)return false;
+    if(left.length===right.length){i++;j++}
+    else if(left.length>right.length)i++;
+    else j++;
+  }
+  if(i<left.length||j<right.length)edits++;
+  return edits===1;
 }
-/** Exact validated variants remain deterministic; unrecognized open writing is not called wrong. */
+function isYoSubstitution(a:string,b:string):boolean {
+  const left=Array.from(a),right=Array.from(b);
+  if(left.length!==right.length)return false;
+  const differences=left.flatMap((char,index)=>char===right[index]?[]:[[char,right[index]]]);
+  return differences.length===1&&((differences[0][0]==='ё'&&differences[0][1]==='е')||(differences[0][0]==='е'&&differences[0][1]==='ё'));
+}
+/** Exact reviewed variants win. Fuzzy acceptance is limited to one edit in one word of 4+ letters. */
+export function matchAnswer(answer:string,variants:readonly string[],acceptYoAsE=false):AnswerMatch {
+  const value=normalizeAnswer(answer,acceptYoAsE);
+  if(!value)return 'none';
+  const normalizedVariants=variants.map(variant=>normalizeAnswer(variant,acceptYoAsE)).filter(Boolean);
+  if(normalizedVariants.includes(value))return 'exact';
+  const answerWords=value.split(' ');
+  const candidates=new Set<string>();
+  for(const variant of normalizedVariants){
+    const expectedWords=variant.split(' ');
+    if(answerWords.length!==expectedWords.length)continue;
+    const changed:number[]=[];
+    for(let index=0;index<answerWords.length;index++)if(answerWords[index]!==expectedWords[index])changed.push(index);
+    if(changed.length!==1)continue;
+    const index=changed[0],typed=answerWords[index],expected=expectedWords[index];
+    if(Array.from(typed).length<4||Array.from(expected).length<4||isYoSubstitution(typed,expected))continue;
+    if(oneEditAway(typed,expected))candidates.add(variant);
+  }
+  return candidates.size===1?'typo':'none';
+}
+export function evaluateAnswer(answer:string,variants:readonly string[],acceptYoAsE=false):boolean {
+  return matchAnswer(answer,variants,acceptYoAsE)!=='none';
+}
+/** Small spelling deviations are accepted; unrecognized open writing is not called wrong. */
 export function evaluateExerciseAnswer(answer:string,exercise:Pick<Exercise,'answers'|'acceptYoAsE'|'skill'>):AttemptOutcome {
   if(evaluateAnswer(answer,exercise.answers,exercise.acceptYoAsE))return 'correct';
   return exercise.skill==='writing'?'uncertain':'incorrect';
