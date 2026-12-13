@@ -74,12 +74,13 @@ test('leaving during delayed write commits original language only, without stale
 for(const l of ['en','ru'])test(`audio completion gate, replay and speed ${l}`,async({page})=>{
  await page.addInitScript(l=>{
   const voice={lang:l==='ru'?'ru-RU':'en-US',name:'Controlled',localService:true};
-  Object.defineProperty(window,'speechSynthesis',{value:{getVoices:()=>[voice],cancel:()=>{},addEventListener:()=>{},removeEventListener:()=>{},speak:(u:any)=>{(window as any).audioUtterance=u}}});
+  Object.defineProperty(window,'speechSynthesis',{value:{getVoices:()=>[voice],cancel:()=>{},addEventListener:()=>{},removeEventListener:()=>{},speak:(u:any)=>{const utterances=((window as any).audioUtterances??=[]);utterances.push(u);(window as any).audioUtterance=u}}});
   Object.defineProperty(window,'SpeechSynthesisUtterance',{value:class {text:string;constructor(t:string){this.text=t}}});
  },l);
  await page.goto(`/#/learn/${l}/dictation`);await page.getByRole('button',{name:'Iniciar prática'}).click();await page.getByLabel('Velocidade').selectOption('0.5');await page.getByRole('button',{name:'Ouvir / repetir'}).click();
- expect(await page.evaluate(()=>(window as any).audioUtterance.rate)).toBe(.5);await expect(page.getByRole('button',{name:'Verificar resposta'})).toBeDisabled();
- await page.evaluate(()=>(window as any).audioUtterance.onerror());await expect(page.locator('learn-audio')).toContainText('Não foi possível reproduzir');await expect(page.getByRole('button',{name:'Verificar resposta'})).toBeDisabled();
- await page.getByRole('button',{name:'Ouvir / repetir'}).click();await page.evaluate(()=>(window as any).audioUtterance.onend());await expect(page.getByRole('button',{name:'Verificar resposta'})).toBeEnabled();
+ await expect.poll(()=>page.evaluate(()=>(window as any).audioUtterances?.length??0)).toBe(1);
+ expect(await page.evaluate(()=>(window as any).audioUtterances[0].rate)).toBe(.5);await expect(page.getByRole('button',{name:'Verificar resposta'})).toBeDisabled();
+ await page.evaluate(()=>(window as any).audioUtterances[0].onerror());await expect(page.locator('learn-audio')).toContainText('Não foi possível reproduzir');await expect(page.getByRole('button',{name:'Verificar resposta'})).toBeDisabled();
+ await page.getByRole('button',{name:'Ouvir / repetir'}).click();await expect.poll(()=>page.evaluate(()=>(window as any).audioUtterances?.length??0)).toBe(2);await page.evaluate(()=>(window as any).audioUtterances[1].onend());await expect(page.getByRole('button',{name:'Verificar resposta'})).toBeEnabled();
   await page.getByLabel('Sua resposta').fill(catalogs[l].exercises.find(e=>e.skill==='dictation')!.answers[0]);await page.getByRole('button',{name:'Verificar resposta'}).click();await expect(page.locator('.learn-feedback')).toContainText('não avaliada (gravação sem homologação auditiva)');await page.getByRole('button',{name:'Continuar',exact:true}).click();await expect(page.getByRole('button',{name:'Verificar resposta'})).toBeDisabled();
 });
