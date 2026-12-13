@@ -2,6 +2,17 @@
 
 Atualizado em 4 de dezembro de 2026.
 
+## Redesign visual em andamento — 4 de dezembro de 2026
+
+- A branch `codex/games-layout-redesign-20261204` parte do `main` em `acfd53af5fcc3a730a83d70943536e0f2b16b633`; o mesmo commit está preservado em `checkpoint/games-layout-before-redesign-20261204`.
+- A inspeção de produção confirmou que o release de Games segue ativo. Esta etapa reorganiza catálogo, filtros, busca, cabeçalhos e superfícies compartilhadas, preservando mecânicas, rotas de convite e proporções próprias dos jogos.
+- Arquivos alterados: `frontend/src/components/arcade-core.ts`, `frontend/styles/main.scss`, novo `frontend/styles/_games-design-system.scss`, `frontend/tests/games.spec.ts` e esta documentação.
+- `npm run build` e a validação estendida do GitHub — aprovados.
+- A comparação Playwright executou baseline e candidata, mas o gate terminou em falha: 154 testes já falhavam no baseline e 155 na candidata. A única diferença apontada foi `market-scroll.spec.ts > scroll crosses loaded chart without involuntary movement 390`, fora da área Games; não foi possível confirmar se é flake ou regressão. O CSS novo usa seletores restritos a Games, mas o resultado precisa ser triado antes da integração.
+- A inspeção visual do preview permanece pendente. O Vercel MCP no My Workspace retornou 403; a reconexão foi deixada para depois a pedido do usuário.
+- **Não integrado nem publicado.** PR [#315](https://github.com/Matheus2t/hub-pessoal/pull/315) permanece aberta; checkpoint anterior: `checkpoint/games-layout-before-redesign-20261204` em `acfd53af5fcc3a730a83d70943536e0f2b16b633`.
+
+
 ## Estado publicado
 
 - PR [#304](https://github.com/Matheus2t/hub-pessoal/pull/304) foi integrada à `main` por squash no commit `f7bc84e4e59e174e0500ad46df7e2c83801fa10c`, sobre a produção anterior `b3c766055277c169c137d78b0371d44a63a8cf47`.
