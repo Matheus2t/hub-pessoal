@@ -292,3 +292,28 @@ O preview atual foi inspecionado visualmente em desktop e celular (390 px), incl
 
 - As artes são ilustrativas e não mostram cotações ou dados reais.
 - Revisar esta versão e compartilhar os próximos ajustes visuais; não integrar à produção até concluir a revisão da proposta.
+## Estado vigente em 13/12/2026 — nova arte do Mercado e centralização de Renda Fixa
+
+- Trocar o painel em linhas da revisão anterior por uma composição central de candles isolados, volumes discretos e marca B3; não há linha de tendência nem dados de cotação.
+- Deslocar a ilustração de Renda Fixa um pouco em direção ao centro do card. Calculadoras e Learn permanecem como estavam.
+- O preview foi inspecionado visualmente em desktop. A inspeção manual em celular não foi repetida.
+- Typecheck, build de JavaScript, build de CSS e `git diff --check` passaram. Playwright não foi executado.
+
+### Arquivos alterados
+
+- `frontend/src/components/home-page.ts`
+- `frontend/styles/_home.scss`
+- `docs/homepage-redesign-preview.md`
+
+### Checkpoint, branch e publicação
+
+- Checkpoint anterior a esta solicitação: `checkpoint/homepage-before-market-art-swap-income-centering-20261213`, baseado no commit `2c4f8204a55bce5c420a58eb7f193523ce3620c5`.
+- Branch de preview: `codex/homepage-redesign-20261210`.
+- Commit do código: `dd79f8605fdf9567fe2de2aec008b7a621767b3f`.
+- Preview Vercel: [abrir a home de revisão](https://matheus2t-git-codex-homepage-redesig-6d27ee-matheus2ts-projects.vercel.app/), deploy `dpl_2z1RjBdBD1ehkHVbA3e9hkHv1W8k`, estado `READY`, destino preview (`target: null`).
+- `main` e produção não foram alteradas.
+
+### Limitações e próximos passos
+
+- As artes são ilustrativas e não exibem dados de mercado reais.
+- Revisar esta versão e indicar os próximos ajustes visuais antes de qualquer integração com produção.
