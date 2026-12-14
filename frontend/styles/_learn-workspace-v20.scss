@@ -1469,7 +1469,7 @@ learn-home { display:block; min-width:0; width:100%; }
 }
 .learn-page :is(input,select,textarea) { accent-color:var(--learn-accent); }
 
-.learn-page--language .learn-hero__title {
+.learn-page--language .learn-hero--minimal .learn-hero__title {
   color:var(--learn-accent);
 }
 .learn-page--language .learn-hero__switch {
@@ -1493,7 +1493,7 @@ learn-home { display:block; min-width:0; width:100%; }
 .learn-page .learn-study__heading a {
   padding:8px 10px;
   border:1px solid var(--learn-accent-border);
-  border-radius:6px;
+  border-radius:4px;
   background:var(--learn-accent-soft);
   color:var(--learn-accent);
   text-decoration:none;

@@ -114,8 +114,10 @@ test('Learn V21 language hub keeps one clear title, direct practice and quiet se
       await page.setViewportSize({width,height:920});
       for(const theme of ['dark','light'] as const){
         await page.goto('/#/learn/'+language);
-        await page.evaluate(value=>document.documentElement.dataset.theme=value,theme);
         const home=page.locator('learn-home');
+        await expect(home).toBeVisible();
+        await expect(page.locator('.learn-hero__title')).toHaveText(title);
+        await page.evaluate(value=>document.documentElement.dataset.theme=value,theme);
         const palette=await page.evaluate(()=>({
           accent:getComputedStyle(document.querySelector<HTMLElement>('.learn-page')!).getPropertyValue('--learn-accent').trim().toLowerCase(),
           title:getComputedStyle(document.querySelector<HTMLElement>('.learn-hero__title')!).color,
