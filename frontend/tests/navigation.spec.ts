@@ -38,6 +38,8 @@ for(const width of [1920,1366,768,390,320]) test(`platform areas at ${width}`,as
  await page.keyboard.press('Enter');
  await expect(page.getByRole('heading',{name:'Calculadoras',exact:true})).toBeVisible();
  const catalog=page.locator('calculator-catalog');
+ const searchRadius=await catalog.locator('.catalog-search input').evaluate(el=>getComputedStyle(el).borderRadius);
+ expect(searchRadius).toBe('6px');
  await expect(catalog.locator('tool-card')).toHaveCount(12);await expect(catalog.locator('.category-filters')).toHaveCount(0);
  const calculatorCards=catalog.locator('.tool-collection .tool-card');
  await expect(calculatorCards.locator('.tool-card-icon')).toHaveCount(12);

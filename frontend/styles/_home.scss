@@ -69,7 +69,7 @@ home-page .home-resolver-entry--pending .home-call-action { color:var(--muted); 
 .home-intro { display:flex; align-items:end; justify-content:space-between; gap:24px; margin-bottom:24px; }
 .home-intro h1 { font-size:clamp(28px,3vw,36px); line-height:1.2; font-weight:600; letter-spacing:-.045em; }
 .catalog-search { display:grid; gap:8px; min-width:260px; color:var(--secondary); font-size:13px; }
-.catalog-search input { width:100%; min-height:44px; padding:10px 14px; border:1px solid var(--line); border-radius:var(--radius); background:var(--input); color:var(--text); font:inherit; }
+.catalog-search input { width:100%; min-height:44px; padding:10px 14px; border:1px solid var(--line); border-radius:6px; background:var(--input); color:var(--text); font:inherit; }
 .catalog-search input:focus-visible { outline:2px solid var(--focus); outline-offset:3px; }
 .category-filters { display:flex; flex-wrap:wrap; gap:7px; margin-bottom:20px; }
 .category-filters .button { min-height:40px; padding:8px 14px; border-color:transparent; border-radius:999px; color:var(--secondary); }
