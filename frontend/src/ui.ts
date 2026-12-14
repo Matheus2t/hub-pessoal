@@ -18,6 +18,7 @@ export type IconName =
   | "moon"
   | "menu"
   | "close"
+  | "search"
   | "check"
   | "info"
   | "chevron";
@@ -34,6 +35,7 @@ const paths: Record<IconName, unknown> = {
   moon: svg`<path d="M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10Z"/>`,
   menu: svg`<path d="M4 6h16M4 12h16M4 18h16"/>`,
   close: svg`<path d="m6 6 12 12M6 18 18 6"/>`,
+  search: svg`<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/>`,
   check: svg`<path d="m5 12 4 4L19 6"/>`,
   info: svg`<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.1"/>`,
   chevron: svg`<path d="m9 5 7 7-7 7"/>`,
