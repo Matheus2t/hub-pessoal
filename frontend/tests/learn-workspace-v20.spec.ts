@@ -118,6 +118,14 @@ test('Learn V21 language hub keeps one clear title, direct practice and quiet se
         await expect(home).toBeVisible();
         await expect(page.locator('.learn-hero__title')).toHaveText(title);
         await page.evaluate(value=>document.documentElement.dataset.theme=value,theme);
+        const expectedAccent=theme==='dark'?'#8db7ef':'#35689f';
+        const expectedColor=theme==='dark'?'rgb(141, 183, 239)':'rgb(53, 104, 159)';
+        await expect.poll(()=>page.evaluate(()=>{
+          const activePage=[...document.querySelectorAll<HTMLElement>('.learn-page--language')]
+            .find(element=>element.getClientRects().length>0);
+          const action=activePage?.querySelector<HTMLElement>('.learn-study__heading a');
+          return action?getComputedStyle(action).color:null;
+        })).toBe(expectedColor);
         const palette=await page.evaluate(()=>{
           const activePage=[...document.querySelectorAll<HTMLElement>('.learn-page--language')]
             .find(element=>element.getClientRects().length>0);
@@ -128,8 +136,6 @@ test('Learn V21 language hub keeps one clear title, direct practice and quiet se
             action:getComputedStyle(activePage.querySelector<HTMLElement>('.learn-study__heading a')!).color,
           };
         });
-        const expectedAccent=theme==='dark'?'#8db7ef':'#35689f';
-        const expectedColor=theme==='dark'?'rgb(141, 183, 239)':'rgb(53, 104, 159)';
         expect(palette.accent).toBe(expectedAccent);
         expect(palette.title).toBe(expectedColor);
         expect(palette.action).toBe(expectedColor);

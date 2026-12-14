@@ -1506,9 +1506,6 @@ learn-home { display:block; min-width:0; width:100%; }
   text-decoration:none;
 }
 
-:root[data-theme="light"] .learn-page--language .learn-study__heading > a {
-  color:#35689F;
-}
 
 .learn-page .learn-study__tile:hover {
   border-color:var(--learn-accent-border);
