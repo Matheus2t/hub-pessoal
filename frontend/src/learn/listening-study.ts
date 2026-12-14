@@ -73,7 +73,7 @@ export class LearnListeningStudy extends LightElement {
  render(){
   const unit=this.active,index=this.units.findIndex(item=>item.id===unit?.id),total=this.units.length,canAnswer=this.playbackCompleted||this.transcriptConsulted;
   return html`<section class="learn-listening-study" aria-labelledby="learn-listening-study-title">
-   <header class="learn-listening-study__head"><div><span class="learn-section-intro__index">COMPREENSÃO ORAL / ${this.language.toUpperCase()}</span><h2 id="learn-listening-study-title">Listening</h2><p>Escolha um nível e pratique com uma situação curta.</p></div></header>
+   <header class="learn-listening-study__head"><div><h2 id="learn-listening-study-title">Listening</h2></div></header>
    <nav class="learn-listening-study__levels" aria-label="Nível de Listening">${(['A1','A2','B1'] as Level[]).map(level=>html`<button class="button" type="button" aria-pressed=${this.level===level} @click=${()=>this.setLevel(level)}>${level}<span>${level==='A1'?'30 atividades':level==='A2'?'8 situações':'8 situações'}</span></button>`)}</nav>
    ${this.level==='A1'?html`<p class="learn-listening-study__note">As atividades A1 usam gravações públicas de estudo e permanecem sem nota de compreensão auditiva.</p><learn-activity .language=${this.language} mode="listening" .catalog=${this.catalog} .progress=${this.progress} @progress-saved=${()=>this.dispatchEvent(new CustomEvent('progress-saved',{bubbles:true,composed:true}))}></learn-activity>`:html`
     <p class="learn-listening-study__note" role="note">A2/B1 usa voz sintetizada disponível no navegador. As respostas têm conferência para estudo; não há nota, avaliação de proficiência nem gravação de progresso nesta prática.</p>

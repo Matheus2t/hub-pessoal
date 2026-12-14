@@ -76,3 +76,7 @@ Checkpoint 06e24090. Em activity.ts, audio.ts e _learn-workspace-v20.scss, o mod
 ### Controles compactos nas atividades do Learn
 
 Em 14/12/2026, extendemos o padrão de áudio de Vocabulário a Flashcards, Listening e Ditado. Ouvir permanece acessível, pausa/parada aparecem durante a reprodução, e velocidade/volume ficam em Ajustes. O player de gravação preserva progresso, repetição, estado de validação e erros. Falta de suporte do navegador continua informada. Nas sessões, objetivo e busca ficam à vista, enquanto filtros secundários e preferências ficam recolhidos. Os filtros da avaliação permanecem visíveis porque são apenas dois. Alterações em activity.ts, audio.ts, session.ts, listening-study.ts, recording-player.ts, assessment.ts e _learn-workspace-v20.scss. Publicar somente após aprovação do usuário.
+
+### Cabeçalho e preparação das oito atividades
+
+Checkpoint bce1f6f2. Em page.ts e _learn-workspace-v20.scss, conta alinhada ao idioma e atalhos com ícones. Em activity.ts, filtros visíveis sem painel externo. Em listening-study.ts, título único e níveis em abas. Cartões de palavras preservados e mais espaço entre título e lista em Leitura e Gramática. Avaliação mantém assunto e nível visíveis. Validar nos dois temas e idiomas na prévia do PR 329. Produção pendente de aprovação.
