@@ -80,3 +80,7 @@ Em 14/12/2026, extendemos o padrão de áudio de Vocabulário a Flashcards, List
 ### Cabeçalho e preparação das oito atividades
 
 Checkpoint bce1f6f2. Em page.ts e _learn-workspace-v20.scss, conta alinhada ao idioma e atalhos com ícones. Em activity.ts, filtros visíveis sem painel externo. Em listening-study.ts, título único e níveis em abas. Cartões de palavras preservados e mais espaço entre título e lista em Leitura e Gramática. Avaliação mantém assunto e nível visíveis. Validar nos dois temas e idiomas na prévia do PR 329. Produção pendente de aprovação.
+
+### Plano diário
+
+Checkpoint cb4e47aa. Em daily.ts e _learn-workspace-v20.scss, a prática existente vem antes do editor. Começar e Continuar abrem a primeira etapa disponível sem tentativa. As quantidades têm digitação e botões de ajuste, com resumo da meta ao lado no desktop. A lista reflete o plano montado. A sincronização continua limitada às preferências. Prévia no PR 329, sem publicação em produção. Conferir build, auditoria mobile e fluxo de retomada EN/RU.
