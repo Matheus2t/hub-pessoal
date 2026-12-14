@@ -67,3 +67,7 @@ Base a6192dd0. home.ts e _learn-workspace-v20.scss apresentam quatro links com �
 ## Vocabulário e Flashcards em 14/12/2026
 
 Checkpoint 7827de51. Em activity.ts e _learn-workspace-v20.scss, cabeçalho com ícone, filtros responsivos, hierarquia de exemplos, paginação com total e foco na palavra revelada. Preservados seleção, avaliação, áudio e transliteração russa. learn-workspace-v20.spec.ts cobre os filtros e ícones. Validar na prévia do PR #329. Sem publicação em produção.
+
+### Áudio no Vocabulário
+
+Checkpoint 06e24090. Em activity.ts, audio.ts e _learn-workspace-v20.scss, o modo compacto mantém Ouvir e agrupa velocidade e volume em Ajustes. Pausa e parada aparecem durante a reprodução. Erros e indisponibilidade permanecem visíveis. Conferir em EN/RU na prévia, incluindo tela estreita. Sem alteração de produção.

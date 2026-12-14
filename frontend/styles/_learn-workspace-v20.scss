@@ -1606,3 +1606,24 @@ learn-home { display:block; min-width:0; width:100%; }
     .learn-pagination { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
   }
 }
+
+.learn-page .learn-word learn-audio[compact] .learn-audio {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:6px;
+  padding:0;
+  border:0;
+  .learn-audio__controls { display:flex; flex-wrap:wrap; gap:6px; }
+  details { margin:0; padding:0; border:none; background:none; }
+  summary { cursor:pointer; font-size:14px; color:var(--secondary); padding:12px 8px; }
+  summary:hover, summary:focus-visible { color:inherit; text-decoration:underline; }
+  details[open] { flex:1 0 100%; min-width:0; }
+  .learn-audio__setting,.learn-audio__volume {
+    display:flex; align-items:center; flex-wrap:wrap; gap:10px;
+    white-space:nowrap; width:100%; margin:4px 0; min-width:0;
+  }
+  select { width:6rem; max-width:100%; }
+  input[type=range] { flex:1 1 60px; min-width:0; width:auto; }
+}
