@@ -40,7 +40,7 @@ home-page .area-calculators .area-preview { flex-basis:48%; width:48%; max-heigh
 home-page .compact-preview { flex-basis:39%; width:39%; max-height:78px; }
 home-page .area-card:not(.area-market) .area-preview { position:absolute; z-index:0; inset:0; width:100%; height:100%; max-height:none; opacity:.58; pointer-events:none; }
 home-page .area-market .area-preview { position:absolute; z-index:0; opacity:.76; pointer-events:none; }
-home-page .area-card.area-fixed-income .area-preview { inset:auto; z-index:1; left:60%; top:50%; width:clamp(105px,16vw,150px); height:auto; max-width:42%; aspect-ratio:7 / 6; opacity:.96; transform:translate(-50%,-50%); }
+home-page .area-card.area-fixed-income .area-preview { inset:auto; z-index:1; left:56%; top:50%; width:clamp(105px,16vw,150px); height:auto; max-width:42%; aspect-ratio:7 / 6; opacity:.96; transform:translate(-50%,-50%); }
 home-page .area-card.area-market .area-preview { inset:auto; z-index:1; left:50%; top:50%; width:clamp(280px,32vw,390px); height:auto; max-width:52%; aspect-ratio:16 / 7; opacity:.98; transform:translate(-50%,-50%); }
 home-page .area-preview .preview-grid { stroke:var(--line); stroke-width:1; }
 home-page .area-preview .preview-bars { stroke:var(--home-accent); stroke-width:10; opacity:.16; }
@@ -58,17 +58,12 @@ home-page .fixed-income-timeline { fill:none; stroke:var(--line); stroke-width:1
 home-page .fixed-income-coupon-stem { fill:none; stroke:var(--line-soft); stroke-width:1; }
 home-page .fixed-income-coupon { fill:var(--panel); stroke:var(--home-accent); stroke-width:1.5; }
 home-page .fixed-income-coupon--maturity { fill:var(--home-accent); stroke:var(--panel); stroke-width:1.5; }
-home-page .market-board-frame { fill:color-mix(in srgb,var(--panel) 86%,transparent); stroke:var(--line-soft); stroke-width:1; }
-home-page .market-board-rule { fill:none; stroke:var(--line); stroke-width:1; }
-home-page .market-board-heading { fill:var(--muted); font-family:inherit; font-size:6px; font-weight:650; letter-spacing:.9px; }
-home-page .market-board-code { fill:var(--home-accent); font-family:inherit; font-size:8px; font-weight:700; letter-spacing:.6px; }
-home-page .market-board-label { fill:var(--secondary); font-family:inherit; font-size:6.5px; font-weight:600; letter-spacing:.45px; }
-home-page .market-board-marker { fill:var(--home-accent); }
-home-page .market-board-marker--soft { opacity:.58; }
-home-page .market-board-signal { fill:none; stroke:var(--home-accent); stroke-width:1.5; stroke-linecap:square; stroke-linejoin:miter; opacity:.72; }
-home-page .market-board-signal--muted { opacity:.4; }
-home-page .market-board-bars { fill:none; stroke:var(--home-accent); stroke-width:2; stroke-linecap:square; opacity:.38; }
-home-page .market-board-bars--muted { opacity:.24; }
+home-page .market-candle-grid { fill:none; stroke:var(--line); stroke-width:1; opacity:.6; }
+home-page .market-candle-wick { fill:none; stroke:var(--secondary); stroke-width:1.5; stroke-linecap:square; }
+home-page .market-candle-body { fill:var(--panel); stroke:var(--home-accent); stroke-width:1.5; }
+home-page .market-candle-body--solid { fill:var(--home-accent); stroke:var(--home-accent); stroke-width:1.2; opacity:.24; }
+home-page .market-candle-volume { fill:none; stroke:var(--home-accent); stroke-width:7; stroke-linecap:square; opacity:.2; }
+home-page .market-candle-mark { fill:var(--home-accent); font-family:inherit; font-size:10px; font-weight:700; letter-spacing:1px; }
 home-page .area-card:hover .area-preview { opacity:1; transform:translateY(-2px); }
 home-page .area-card:not(.area-market):hover .area-preview { transform:none; }
 home-page .area-market:hover .area-preview { transform:translate(-50%,-50%); }
@@ -148,7 +143,7 @@ tool-card { height:100%; }
   home-page .area-fixed-income,home-page .area-learn { min-height:185px; padding:17px; }
   home-page .area-market { min-height:230px; padding:0; }
   home-page .area-market-copy { width:100%; min-height:230px; padding:17px; }
-  home-page .area-card.area-fixed-income .area-preview { left:60%; top:50%; width:112px; max-width:44%; }
+  home-page .area-card.area-fixed-income .area-preview { left:56%; top:50%; width:112px; max-width:44%; }
   home-page .area-market::after { background:linear-gradient(90deg,var(--panel) 0%,var(--panel) 22%,transparent 48%); }
   home-page .area-copy h2 { font-size:20px; }
   home-page .area-calculators .area-copy h2 { font-size:26px; }

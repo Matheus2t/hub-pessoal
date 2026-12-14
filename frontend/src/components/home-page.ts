@@ -81,23 +81,13 @@ export class HomePage extends LightElement {
             <div class="area-access"><span class="area-action">Abrir mercado</span></div>
           </div>
           <svg class="area-preview market-preview" viewBox="0 0 320 140" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
-            <g class="market-board">
-              <path class="market-board-frame" d="M10 10H310V130H10Z" />
-              <path class="market-board-rule" d="M10 37H310M105 37V130M204 37V130" />
-              <text class="market-board-heading" x="23" y="28">PAINEL DE MERCADO</text>
-              <text class="market-board-code" x="278" y="28">B3</text>
-              <circle class="market-board-marker" cx="25" cy="57" r="2.5" />
-              <text class="market-board-label" x="34" y="60">ÍNDICE</text>
-              <path class="market-board-signal" d="M120 61H131L137 55L145 64L152 57L162 57" />
-              <path class="market-board-bars" d="M220 65V57M230 65V51M240 65V59M250 65V47M260 65V54M270 65V44M280 65V51M290 65V40" />
-              <circle class="market-board-marker market-board-marker--soft" cx="25" cy="84" r="2.5" />
-              <text class="market-board-label" x="34" y="87">AÇÕES</text>
-              <path class="market-board-signal market-board-signal--muted" d="M120 88H132L138 81L146 92L154 83L162 84" />
-              <path class="market-board-bars market-board-bars--muted" d="M220 92V84M230 92V78M240 92V86M250 92V74M260 92V81M270 92V76M280 92V82M290 92V70" />
-              <circle class="market-board-marker market-board-marker--soft" cx="25" cy="111" r="2.5" />
-              <text class="market-board-label" x="34" y="114">VOLUME</text>
-              <path class="market-board-signal" d="M120 115H132L139 109L146 116L154 106L162 108" />
-              <path class="market-board-bars" d="M220 119V111M230 119V105M240 119V113M250 119V101M260 119V108M270 119V103M280 119V109M290 119V97" />
+            <g class="market-candles">
+              <text class="market-candle-mark" x="160" y="18" text-anchor="middle">B3</text>
+              <path class="market-candle-grid" d="M28 40H292M28 74H292M28 108H292" />
+              <path class="market-candle-wick" d="M52 43V82M88 31V70M124 51V94M160 36V78M196 28V64M232 46V89M268 34V73" />
+              <path class="market-candle-body" d="M46 54H58V69H46ZM82 43H94V58H82ZM118 63H130V82H118ZM154 48H166V66H154ZM190 38H202V54H190ZM226 59H238V76H226ZM262 45H274V62H262Z" />
+              <path class="market-candle-body--solid" d="M46 54H58V69H46ZM118 63H130V82H118ZM190 38H202V54H190ZM262 45H274V62H262Z" />
+              <path class="market-candle-volume" d="M52 130V120M88 130V116M124 130V123M160 130V112M196 130V118M232 130V114M268 130V121" />
             </g>
           </svg>
         </a>
