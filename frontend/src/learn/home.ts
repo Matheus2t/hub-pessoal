@@ -4,7 +4,7 @@ import {LightElement} from '../ui';
 import {studyAreas} from './area-card';
 import type {Curriculum} from './content';
 import type {Backup,Language} from './model';
-import {summarize} from './engine';
+import {localDay,summarize} from './engine';
 import {currentPlan,planAttempts} from './planning';
 import {isLearnProgressionPreviewEnabled,isLearnReadingV16PreviewEnabled,isLearnAssessmentV17PreviewEnabled,isLearnDictationV14PreviewEnabled} from './pilot-preview';
 declare const __2T_PUBLIC_BUILD__: boolean;
@@ -47,6 +47,12 @@ export class LearnHome extends LightElement {
   render(){
     const lang=this.language;
     const stats=this.progress?summarize(lang,this.progress.attempts,this.progress.cards):undefined;
+    const days=new Set(stats?.history.map(attempt=>localDay(attempt.at)));
+    const week=Array.from({length:7},(_,i)=>{
+      const date=new Date();
+      date.setDate(date.getDate()-6+i);
+      return {date,active:days.has(localDay(+date))};
+    });
     const plan=this.progress?currentPlan(this.progress,lang):undefined;
     const planCount=plan&&this.progress?planAttempts(this.progress,plan).length:0;
     return html`
@@ -74,19 +80,28 @@ export class LearnHome extends LightElement {
         </nav>`:nothing}
 
       <section class="learn-summary" aria-label="Resumo do estudo">
-        <dl>
-          <div><dt>Respostas</dt><dd>${stats?stats.attempts:'—'}</dd></div>
-          <div><dt>Revisões pendentes</dt><dd>${stats?stats.due:'—'}</dd></div>
-          <div><dt>Palavras estudadas</dt><dd>${stats?stats.studied:'—'}</dd></div>
-        </dl>
+        <div class="learn-week">
+          <div>
+            <h2>Seu ritmo</h2>
+            <p>${!stats?'Carregando…':!stats.attempts?'Escolha uma atividade acima para começar.':'Últimos 7 dias'}</p>
+          </div>
+          ${stats?html`<ol aria-label="Últimos 7 dias">
+            ${week.map(({date,active},i)=>html`<li class=${active?'studied':''} aria-current=${i===6?'date':nothing}
+              aria-label=${date.toLocaleDateString('pt-BR')+(active?' com estudo':' sem registro')}>
+              <span>${['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'][date.getDay()]}</span>
+              <b>${active?'✓':date.getDate()}</b>
+            </li>`)}
+          </ol>`:nothing}
+        </div>
+        ${stats&&(stats.attempts||stats.due)?html`<dl>
+          <div><dt>Respostas</dt><dd>${stats.attempts}</dd></div>
+          <div><dt>Revisões pendentes</dt><dd>${stats.due}</dd></div>
+          <div><dt>Palavras estudadas</dt><dd>${stats.studied}</dd></div>
+        </dl>`:nothing}
       </section>
-
-      <details class="learn-more">
-        <summary>Mais ferramentas <span class="learn-more__chevron" aria-hidden="true"></span></summary>
-        <nav aria-label="Ferramentas adicionais de estudo">
-          ${tools.map(tool=>html`<a href=${'#/learn/'+lang+'/'+tool.route}>${tool.name}<span aria-hidden="true">↗</span></a>`)}
-        </nav>
-      </details>
+      <nav class="learn-shortcuts" aria-label="Ferramentas adicionais de estudo">
+        ${tools.map(tool=>html`<a href=${'#/learn/'+lang+'/'+tool.route}>${tool.name}<span aria-hidden="true">↗</span></a>`)}
+      </nav>
     `;
   }
 }

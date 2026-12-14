@@ -1489,7 +1489,31 @@ learn-home { display:block; min-width:0; width:100%; }
     dt { font-size:13px; }
     dd { grid-row:1; font-weight:600; line-height:1.2; font-size:22px; font-variant-numeric:tabular-nums; }
   }
-  .learn-more > summary { padding-block:16px; font-size:14px; }
+  .learn-week {
+    display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px;
+    h2 { margin:0; font-size:19px; letter-spacing:-.03em; }
+    p { margin:5px 0 0; font-size:13px; color:var(--secondary); }
+    ol { display:flex; flex:0 1 380px; justify-content:space-between; padding:0; margin:0; list-style:none; }
+    li { display:grid; justify-items:center; gap:6px; color:var(--secondary); font-size:11px; }
+    b { display:grid; place-items:center; width:30px; height:30px; border-radius:50%; font-size:13px; font-weight:500; background:var(--panel); }
+    [aria-current] b { outline:1px solid var(--text); color:var(--text); }
+    .studied b { background:var(--text); color:var(--bg); }
+  }
+  .learn-summary dl {
+    display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:16px;
+    div, div + div { display:flex; align-items:baseline; gap:6px; padding:0; border:0; }
+    dd { order:-1; margin:0; font:600 15px/1.4 system-ui; }
+  }
+  .learn-shortcuts {
+    display:flex; flex-wrap:wrap; gap:0 28px; border-top:1px solid var(--line-soft); padding-top:8px;
+    a { display:flex; align-items:center; gap:8px; min-height:44px; color:var(--secondary); font-size:14px; text-decoration:none; }
+    a:hover, a:focus-visible { color:var(--text); text-decoration:underline; text-underline-offset:4px; }
+    a:last-child { margin-left:auto; }
+    @media(max-width:760px) {
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr)); gap:0 18px;
+      a, a:last-child { margin:0; justify-content:space-between; border-bottom:1px solid var(--line-soft); }
+    }
+  }
   @media(min-width:1000px) { .learn-study__grid { grid-template-columns:repeat(4,minmax(0,1fr)); } }
   @media(max-width:760px) {
     grid-template-columns:minmax(0,1fr);

@@ -49,3 +49,7 @@ Os checks e a inspeção visual não substituem avaliação pedagógica com apre
 ## Revisão do catálogo por idioma em 13/12/2026
 
 Checkpoint 88dc1db1 do PR #329. Em frontend/src/learn/home.ts e frontend/styles/_learn-workspace-v20.scss, o catálogo monocromático passa a usar desenhos SVG decorativos e quatro colunas a partir de 1000 px, duas no tablet e uma até 620 px. Conta e idioma dividem o cabeçalho em telas largas. Plano diário em destaque e métricas abaixo. As descrições e os destinos continuam iguais. frontend/tests/learn-workspace-v20.spec.ts verifica ícones e colunas nos dois idiomas e temas. Conferir CI e prévia do PR antes de decidir sobre publicação. Apenas branch de revisão.
+
+## Ritmo e atalhos
+
+Checkpoint 0f31eab7. O componente home.ts usa localDay e o histórico do idioma para mostrar sete dias até hoje. O sinal indica tentativa, independente do resultado. Sem tentativas nem revisões, os totais ficam ocultos. Cinco links diretos substituem Mais ferramentas. Estilos em _learn-workspace-v20.scss. As especificações learn-ui e learn-workspace-v20 cobrem isolamento, estado vazio e navegação. Conferência do filtro por idioma em engine.ts concluída. Validação automática no PR #329 e revisão visual da prévia pendentes no momento do commit. Sem publicação em produção.
