@@ -271,3 +271,15 @@ Campos de capital inicial, aporte mensal, retirada e taxa vazios são enviados c
 **Checkpoints remotos:** `checkpoint-calculators-main-before-20261210` preserva a `main` anterior à revisão, commit `d5989f51764012118d868e434503cf1fb7cdba5e`; `checkpoint/calculators-minimalist-ready-2026-12-10` preserva o release candidate validado, commit `d51ad0a246dd671b3020ce88110a589d64b7a3fc`.
 
 **Limitações e próximos passos:** a prévia local não tem banco configurado, então o histórico opcional responde 503; os cálculos continuam respondendo. A pendência de testes antigos de Renda Fixa deve ser revisada separadamente. As alterações de calculadoras estão publicadas e não há próximo passo pendente dentro do escopo desta revisão.
+
+### Catálogo de calculadoras — revisão visual publicada — 13/12/2026
+
+**Escopo:** refinamento somente da listagem `#/calculadoras`. Os 12 cartões ficaram compactos e sem as descrições visíveis; nome, categoria e ação “Abrir calculadora” permanecem. A busca ainda considera nome, categoria e descrição. O campo tem ícone de busca, ação acessível para limpar e mantém o foco ao limpar. A grade responde à largura disponível, os estados de foco/hover foram reforçados e o rodapé permanece no fim da página quando há espaço. Fórmulas e comportamento das calculadoras não mudaram.
+
+**Arquivos:** `frontend/src/components/calculator-catalog.ts`, `frontend/src/ui.ts`, `frontend/styles/_home.scss`, `frontend/styles/_layout.scss`, `frontend/tests/monochrome.spec.ts` e `frontend/tests/navigation.spec.ts`.
+
+**Validação:** os checks de build, typecheck e smoke tests do GitHub passaram no PR #330 (workflow #826) e após o merge (workflow #828). No domínio público, a página exibiu os 12 cartões; a busca por “sac” reduziu a lista a Financiamento SAC, e limpar restaurou os 12 resultados e o foco no campo. O deploy Vercel foi conferido como `READY`. A comparação Playwright ampla do workflow #252 ainda estava em execução na data deste registro; não há resultado final confirmado para ela.
+
+**Publicado:** PR [#330](https://github.com/Matheus2t/hub-pessoal/pull/330), commit `a35117586be80162c53a05d2887785511513a542`, em `main`. Deploy de produção [`dpl_FXRLQUWnBWnUX2BUicGaCVwarFvz`](https://vercel.com/matheus2ts-projects/matheus2t/dpl_FXRLQUWnBWnUX2BUicGaCVwarFvz), associado ao mesmo commit, ficou `READY` com alias `matheus2t.com.br`; página conferida em 13/12/2026. O deployment público anterior verificado era `dpl_4GDJe2YcjEhFr1fXwy6wASC5GMcK`, commit `9483774560d9144afdc2159cfbb245761b38b347`.
+
+**Checkpoint de reversão:** branch `checkpoint/calculators-catalog-before-20261213` aponta para `86093f6cd523c732580bda7f11be1c2a349c3ef5`, base da PR #330 e estado anterior às mudanças do catálogo.
