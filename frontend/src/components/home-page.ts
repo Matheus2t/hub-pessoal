@@ -39,10 +39,14 @@ export class HomePage extends LightElement {
           <div class="area-content">
             <div class="area-copy"><h2>Renda Fixa</h2></div>
             <svg class="area-preview compact-preview" viewBox="0 0 200 92" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-              <g transform="translate(84 20) scale(.58)">
+              <g transform="translate(96 12) scale(.52)">
               <path class="preview-grid" d="M4 20H196M4 48H196M4 76H196" />
+              <path class="fixed-income-area" d="M4 68C42 66 62 60 90 55S140 44 196 30L196 78H4Z" />
+              <path class="fixed-income-bars" d="M24 78V68M58 78V65M92 78V58M126 78V49M160 78V39" />
               <path class="preview-line" d="M4 68C42 66 62 60 90 55S140 44 196 30" />
               <path class="preview-line preview-line-muted" d="M4 76C48 73 70 68 104 63S152 54 196 43" />
+              <circle class="fixed-income-point" cx="90" cy="55" r="2.5" />
+              <circle class="fixed-income-point" cx="196" cy="30" r="4" />
               </g>
             </svg>
           </div>
@@ -54,7 +58,7 @@ export class HomePage extends LightElement {
           <div class="area-content">
             <div class="area-copy"><h2>Learn</h2></div>
             <svg class="area-preview compact-preview learn-preview" viewBox="0 0 200 92" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-              <g transform="translate(94 18) scale(.52)">
+              <g transform="translate(78 18) scale(.44)">
               <path class="preview-line" d="M12 16H78Q96 16 96 34V82Q82 71 65 71H12ZM188 16H122Q104 16 104 34V82Q118 71 135 71H188Z" />
               <path class="preview-grid" d="M24 34H70M24 47H70M24 60H58M130 34H176M130 47H176M130 60H164" />
               </g>
@@ -70,13 +74,13 @@ export class HomePage extends LightElement {
             <div class="area-access"><span class="area-action">Abrir mercado</span></div>
           </div>
           <svg class="area-preview market-preview" viewBox="0 0 1000 240" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-            <path class="market-chart-grid" d="M12 24H988M12 56H988M12 88H988M12 120H988M12 152H988M12 184H988M12 216H988" />
-            <path class="market-chart-grid-vertical" d="M12 16V232M175 16V232M338 16V232M501 16V232M664 16V232M827 16V232M988 16V232" />
+            <path class="market-chart-grid" d="M12 24H940M12 56H940M12 88H940M12 120H940M12 152H940M12 184H940M12 216H940" />
+            <path class="market-chart-grid-vertical" d="M12 16V232M175 16V232M338 16V232M501 16V232M664 16V232M827 16V232M940 16V232" />
             <path class="market-chart-volume" d="M40 232V212M96 232V204M152 232V218M208 232V196M264 232V211M320 232V201M376 232V219M432 232V194M488 232V208M544 232V198M600 232V215M656 232V189M712 232V206M768 232V196M824 232V212M880 232V184M936 232V200" />
-            <path class="market-chart-area" d="M16 154L72 146L128 151L184 124L240 134L296 102L352 116L408 84L464 100L520 70L576 82L632 50L688 68L744 42L800 60L856 36L912 48L984 20L984 184L16 184Z" />
-            <path class="market-chart-line" d="M16 154L72 146L128 151L184 124L240 134L296 102L352 116L408 84L464 100L520 70L576 82L632 50L688 68L744 42L800 60L856 36L912 48L984 20" />
-            <path class="market-chart-guide" d="M984 16V232" />
-            <circle class="market-chart-point" cx="984" cy="20" r="5" />
+            <path class="market-chart-area" d="M16 154L72 146L128 151L184 124L240 134L296 102L352 116L408 84L464 100L520 70L576 82L632 50L688 68L744 42L800 60L856 36L890 52L930 42L930 184L16 184Z" />
+            <path class="market-chart-line" d="M16 154L72 146L128 151L184 124L240 134L296 102L352 116L408 84L464 100L520 70L576 82L632 50L688 68L744 42L800 60L856 36L890 52L930 42" />
+            <path class="market-chart-guide" d="M930 42V232" />
+            <circle class="market-chart-point" cx="930" cy="42" r="5" />
           </svg>
         </a>
       </section>

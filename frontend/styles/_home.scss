@@ -29,7 +29,6 @@ home-page .area-card-top { position:relative; z-index:2; display:flex; justify-c
 home-page .area-category { color:var(--muted); font-size:12px; font-weight:620; letter-spacing:.08em; text-transform:uppercase; }
 home-page .area-icon { display:grid; place-items:center; width:28px; height:28px; margin-left:auto; color:var(--secondary); }
 home-page .area-icon .icon { width:20px; height:20px; }
-home-page .area-market .area-icon { border:1px solid var(--line-soft); background:var(--panel); }
 home-page .area-calculators .area-icon,home-page .area-calculators .area-action,home-page .area-fixed-income .area-icon,home-page .area-learn .area-icon { color:var(--home-accent); }
 home-page .area-content { display:flex; align-items:end; justify-content:space-between; gap:18px; min-width:0; }
 home-page .area-copy { position:relative; z-index:2; align-self:center; min-width:0; }
@@ -45,6 +44,9 @@ home-page .area-preview .preview-grid { stroke:var(--line); stroke-width:1; }
 home-page .area-preview .preview-bars { stroke:var(--home-accent); stroke-width:10; opacity:.16; }
 home-page .area-preview .preview-line { stroke:currentColor; stroke-width:2; }
 home-page .area-preview .preview-line-muted { opacity:.38; stroke-dasharray:4 5; }
+home-page .fixed-income-area { fill:var(--home-accent); opacity:.09; }
+home-page .fixed-income-bars { stroke:var(--home-accent); stroke-width:4; opacity:.2; }
+home-page .fixed-income-point { fill:var(--home-accent); stroke:var(--panel); stroke-width:2; }
 home-page .market-chart-grid { stroke:var(--line-soft); stroke-width:1; opacity:.5; }
 home-page .market-chart-grid-vertical { stroke:var(--line); stroke-width:1; stroke-dasharray:3 7; opacity:.36; }
 home-page .market-chart-volume { stroke:var(--home-accent); stroke-width:10; opacity:.18; }
