@@ -40,8 +40,8 @@ home-page .area-calculators .area-preview { flex-basis:48%; width:48%; max-heigh
 home-page .compact-preview { flex-basis:39%; width:39%; max-height:78px; }
 home-page .area-card:not(.area-market) .area-preview { position:absolute; z-index:0; inset:0; width:100%; height:100%; max-height:none; opacity:.58; pointer-events:none; }
 home-page .area-market .area-preview { position:absolute; z-index:0; opacity:.76; pointer-events:none; }
-home-page .area-fixed-income .area-preview { inset:auto; left:68%; top:50%; width:clamp(105px,16vw,150px); height:auto; max-width:42%; aspect-ratio:7 / 6; opacity:.9; transform:translate(-50%,-50%); }
-home-page .area-market .area-preview { inset:auto; left:60%; top:50%; width:clamp(220px,25vw,310px); height:auto; max-width:45%; aspect-ratio:16 / 7; opacity:.94; transform:translate(-50%,-50%); }
+home-page .area-fixed-income .area-preview { inset:auto; z-index:1; left:68%; top:50%; width:clamp(105px,16vw,150px); height:auto; max-width:42%; aspect-ratio:7 / 6; opacity:.96; transform:translate(-50%,-50%); }
+home-page .area-market .area-preview { inset:auto; z-index:1; left:58%; top:50%; width:clamp(280px,32vw,390px); height:auto; max-width:52%; aspect-ratio:16 / 7; opacity:.98; transform:translate(-50%,-50%); }
 home-page .area-preview .preview-grid { stroke:var(--line); stroke-width:1; }
 home-page .area-preview .preview-bars { stroke:var(--home-accent); stroke-width:10; opacity:.16; }
 home-page .area-preview .preview-line { stroke:currentColor; stroke-width:2; }
@@ -155,7 +155,7 @@ tool-card { height:100%; }
   home-page .area-copy p { font-size:13px; }
   home-page .area-preview { max-height:78px; }
   home-page .area-calculators .area-preview { max-height:108px; }
-  home-page .area-market .area-preview { left:72%; top:50%; width:190px; height:auto; max-width:52%; max-height:none; aspect-ratio:16 / 7; transform:translate(-50%,-50%); }
+  home-page .area-market .area-preview { left:73%; top:50%; width:205px; height:auto; max-width:52%; max-height:none; aspect-ratio:16 / 7; transform:translate(-50%,-50%); }
   home-page .home-utility-links { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }
   home-page .home-call.home-utility-card { min-height:52px; padding:8px 7px; gap:6px; }
   .home-intro { align-items:stretch; flex-direction:column; gap:16px; }
