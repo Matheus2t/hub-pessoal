@@ -1442,3 +1442,105 @@ learn-home { display:block; min-width:0; width:100%; }
 .learn-page .learn-preview-tools a:hover {
   color:var(--text); border-bottom-color:var(--text);
 }
+
+
+/* Theme-aware Learn blue accents: use only for hierarchy and interaction. */
+.learn-page {
+  --learn-accent:#8DB7EF;
+  --learn-accent-soft:rgba(141,183,239,.10);
+  --learn-accent-border:rgba(141,183,239,.42);
+  --accent:var(--learn-accent);
+  --accent-strong:var(--learn-accent);
+  --accent-hover:#A8C8F4;
+  --accent-soft:var(--learn-accent-soft);
+  --on-accent:#101722;
+  --focus:var(--learn-accent);
+}
+:root[data-theme="light"] .learn-page {
+  --learn-accent:#35689F;
+  --learn-accent-soft:rgba(53,104,159,.08);
+  --learn-accent-border:rgba(53,104,159,.34);
+  --accent-hover:#2B598A;
+  --on-accent:#FFFFFF;
+}
+
+.learn-page :is(a,button,input,select,textarea,summary):focus-visible {
+  outline-color:var(--learn-accent);
+}
+.learn-page :is(input,select,textarea) { accent-color:var(--learn-accent); }
+
+.learn-page--language .learn-hero__title {
+  color:var(--learn-accent);
+}
+.learn-page--language .learn-hero__switch {
+  transition:color var(--duration),background var(--duration),border-color var(--duration);
+}
+.learn-page--language .learn-hero__switch:hover {
+  color:var(--learn-accent);
+  border-color:var(--learn-accent-border);
+  background:var(--learn-accent-soft);
+}
+
+.learn-page .learn-study__heading h2::after {
+  content:"";
+  display:block;
+  width:26px;
+  height:2px;
+  margin-top:6px;
+  border-radius:2px;
+  background:var(--learn-accent);
+}
+.learn-page .learn-study__heading a {
+  padding:8px 10px;
+  border:1px solid var(--learn-accent-border);
+  border-radius:6px;
+  background:var(--learn-accent-soft);
+  color:var(--learn-accent);
+  text-decoration:none;
+  transition:color var(--duration),background var(--duration),border-color var(--duration);
+}
+.learn-page .learn-study__heading a:hover {
+  border-color:var(--learn-accent);
+  background:var(--learn-accent-soft);
+  color:var(--learn-accent);
+  text-decoration:none;
+}
+
+.learn-page .learn-study__tile:hover {
+  border-color:var(--learn-accent-border);
+  background:var(--learn-accent-soft);
+}
+.learn-page .learn-study__tile:hover .learn-study__copy strong,
+.learn-page .learn-study__tile:hover .learn-study__arrow {
+  color:var(--learn-accent);
+}
+.learn-page .learn-study__tile:focus-visible {
+  outline-color:var(--learn-accent);
+  background:var(--learn-accent-soft);
+}
+.learn-page .learn-summary dd {
+  color:var(--learn-accent);
+  font-variant-numeric:tabular-nums;
+}
+.learn-page .learn-more > summary:hover,
+.learn-page .learn-more[open] > summary {
+  color:var(--learn-accent);
+}
+.learn-page .learn-more nav a:hover {
+  color:var(--learn-accent);
+  background:var(--learn-accent-soft);
+}
+.learn-page--index .learn-language-code {
+  border-color:var(--learn-accent-border);
+  color:var(--learn-accent);
+}
+.learn-page--index .learn-language__glyph {
+  color:var(--learn-accent);
+  background:var(--learn-accent-soft);
+}
+.learn-page--index .learn-language-access {
+  color:var(--learn-accent);
+}
+.learn-page--index .learn-language:hover {
+  border-color:var(--learn-accent-border);
+}

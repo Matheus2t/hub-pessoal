@@ -116,6 +116,16 @@ test('Learn V21 language hub keeps one clear title, direct practice and quiet se
         await page.goto('/#/learn/'+language);
         await page.evaluate(value=>document.documentElement.dataset.theme=value,theme);
         const home=page.locator('learn-home');
+        const palette=await page.evaluate(()=>({
+          accent:getComputedStyle(document.querySelector<HTMLElement>('.learn-page')!).getPropertyValue('--learn-accent').trim().toLowerCase(),
+          title:getComputedStyle(document.querySelector<HTMLElement>('.learn-hero__title')!).color,
+          action:getComputedStyle(document.querySelector<HTMLElement>('.learn-study__heading a')!).color,
+        }));
+        const expectedAccent=theme==='dark'?'#8db7ef':'#35689f';
+        const expectedColor=theme==='dark'?'rgb(141, 183, 239)':'rgb(53, 104, 159)';
+        expect(palette.accent).toBe(expectedAccent);
+        expect(palette.title).toBe(expectedColor);
+        expect(palette.action).toBe(expectedColor);
         await expect(page.locator('.learn-hero__title')).toHaveText(title);
         await expect(page.locator('.learn-hero__topline,.learn-hero__native')).toHaveCount(0);
         await expect(home.getByRole('heading',{name:'Estudar'})).toBeVisible();
