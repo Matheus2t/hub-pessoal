@@ -59,3 +59,7 @@ Checkpoint 0f31eab7. O componente home.ts usa localDay e o histórico do idioma 
 Após 70ddea2a, removido o link Backup em home.ts para os dois idiomas e o alinhamento isolado do último link em _learn-workspace-v20.scss. Rota e dados preservados. learn-workspace-v20.spec.ts verifica a ausência do link e os quatro destinos restantes. Prévia de branch, sem publicação em produção.
 
 Em 14/12, a prévia 86666dc7 passou build, segurança e mobile/acessibilidade. Ajustadas em learn-b e learn-c as verificações de isolamento para esperar a mensagem de início e ausência dos totais. Revalidar no PR. O comparador também apontou três diferenças em monochrome.spec.ts, causa não confirmada.
+
+## Ações da página de idioma em 14/12/2026
+
+Base a6192dd0. home.ts e _learn-workspace-v20.scss apresentam quatro links com ícones, mantendo as rotas, e calendário sem fundo sólido. page.ts simplifica a identificação da conta só no hub. learn-workspace-v20.spec.ts verifica Minha trilha e alvo de toque. Prévia no PR #329, validações pendentes no commit. Sem publicação em produção.

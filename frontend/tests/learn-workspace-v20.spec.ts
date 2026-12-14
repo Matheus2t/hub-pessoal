@@ -172,7 +172,7 @@ test('Learn V20.3: cards retos e links com alvo confortável em mobile e desktop
       expect(measured.width<=measured.viewport,JSON.stringify({width,theme,measured})).toBe(true);
       for(const c of measured.controls){
         expect(c.radius,JSON.stringify({width,theme,c})).toBeLessThanOrEqual(4);
-        if(/switch|heading a|summary > a|more > summary/.test(c.selector)){
+        if(/switch|heading a|shortcuts a/.test(c.selector)){
           expect(c.height,JSON.stringify({width,theme,c})).toBeGreaterThanOrEqual(43.5);
           expect(c.cursor).toBe('pointer');
         }
@@ -190,7 +190,7 @@ test('Learn V20.3: ações explícitas continuam navegando para destinos existen
   await activity.click();
   await expect(page).toHaveURL(/#\/learn\/en\/vocabulary$/);
   await page.goto('/#/learn/en');
-  await area.locator('.learn-shortcuts').getByRole('link',{name:'Trilha de estudo'}).click();
+  await area.locator('.learn-shortcuts').getByRole('link',{name:'Minha trilha'}).click();
   await expect(page).toHaveURL(/#\/learn\/en\/path$/);
   await page.goto('/#/learn/en');
   await area.getByRole('link',{name:/Plano diário/}).click();

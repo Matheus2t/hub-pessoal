@@ -26,10 +26,10 @@ const descriptions = [
   'Formar frases','Textos e perguntas','Regras e exercícios','Questões do curso',
 ] as const;
 const tools = [
-  {route:'path',name:'Trilha de estudo'},
-  {route:'dashboard',name:'Acompanhamento'},
-  {route:'errors',name:'Caderno de erros'},
-  {route:'targeted',name:'Treino direcionado'},
+  {route:'path',name:'Minha trilha',icon:'M5 6h11a3 3 0 0 1 0 6H8a3 3 0 0 0 0 6h12 M17 15l3 3-3 3 M5 4a2 2 0 1 0 0 4 2 2 0 1 0 0-4'},
+  {route:'dashboard',name:'Meu progresso',icon:'M4 20h16 M6 16v-4 M12 16V8 M18 16V4'},
+  {route:'errors',name:'Revisar erros',icon:'M4 10a8 8 0 1 1 1 7 M4 5v5h5 M10 10l5 5 M15 10l-5 5'},
+  {route:'targeted',name:'Prática focada',icon:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0 M12 12h.1'},
 ] as const;
 
 /**
@@ -58,7 +58,7 @@ export class LearnHome extends LightElement {
       <section class="learn-study" aria-labelledby="learn-study-title">
         <div class="learn-study__heading">
           <h2 id="learn-study-title">Estudar</h2>
-          <a href=${'#/learn/'+lang+'/daily'}>Plano diário${plan?html` · ${planCount}/${plan.goal}`:nothing}<span aria-hidden="true">↗</span></a>
+          <a href=${'#/learn/'+lang+'/daily'}><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 5h16v16H4z M8 3v4 M16 3v4 M4 10h16 M9 15l2 2 4-4"></path></svg>Plano diário${plan?html` · ${planCount}/${plan.goal}`:nothing}</a>
         </div>
         <div class="learn-study__grid">
           ${studyAreas.map(([heading,description],index)=>this.catalog?html`
@@ -99,7 +99,7 @@ export class LearnHome extends LightElement {
         </dl>`:nothing}
       </section>
       <nav class="learn-shortcuts" aria-label="Ferramentas adicionais de estudo">
-        ${tools.map(tool=>html`<a href=${'#/learn/'+lang+'/'+tool.route}>${tool.name}<span aria-hidden="true">↗</span></a>`)}
+        ${tools.map(tool=>html`<a href=${'#/learn/'+lang+'/'+tool.route}><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d=${tool.icon}></path></svg>${tool.name}<span aria-hidden="true">↗</span></a>`)}
       </nav>
     `;
   }
