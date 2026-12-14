@@ -46,6 +46,11 @@ for(const width of [1920,1366,768,390,320]) test(`platform areas at ${width}`,as
  await expect(calculatorCards.locator('.tool-card-footer')).toHaveCount(12);
  await expect(calculatorCards.first().locator('.tool-card-category')).toHaveText('Calculadoras');
  await expect(calculatorCards.first().locator('.tool-card-footer')).toContainText('Abrir calculadora');
+ if(width===1366){
+   const footerGap=await page.locator('.page-footer').evaluate(el=>innerHeight-el.getBoundingClientRect().bottom);
+   expect(footerGap).toBeGreaterThanOrEqual(22);
+   expect(footerGap).toBeLessThanOrEqual(26);
+ }
  const cardCorners=await calculatorCards.first().evaluate(el=>({card:getComputedStyle(el).borderRadius,icon:getComputedStyle(el.querySelector('.tool-card-icon')!).borderRadius}));
  expect(cardCorners).toEqual({card:'6px',icon:'4px'});
  const cardNames=await calculatorCards.allTextContents();

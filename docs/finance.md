@@ -309,3 +309,16 @@ Campos de capital inicial, aporte mensal, retirada e taxa vazios são enviados c
 **Validação:** npm run typecheck, npm run build e git diff --check passaram. As suítes frontend/tests/navigation.spec.ts e frontend/tests/monochrome.spec.ts passaram em 9/9 testes, com navegação conferida em 1920, 1366, 768, 390 e 320 px, nos temas claro e escuro.
 
 **Publicação:** preview Vercel da branch codex/aluguel-financiamento-preview-20261211 em READY; alias [Abrir Calculadoras](https://matheus2t-git-codex-aluguel-financia-cbab3b-matheus2ts-projects.vercel.app/#/calculadoras). Main e produção não foram alteradas.
+
+
+### Rodapé do Catálogo de Calculadoras — 13/12/2026
+
+**Pedido:** corrigir o espaço sobrando abaixo do rodapé na tela de Calculadoras.
+
+**Implementação:** somente no catálogo, a página distribui a altura livre da janela entre a lista e o rodapé. Com espaço suficiente, o rodapé termina a 24 px do fim da janela; se o conteúdo for mais alto que a janela, ele continua após os cards e a página rola normalmente. As demais áreas não mudam.
+
+**Arquivos:** `frontend/styles/_layout.scss` e `frontend/tests/navigation.spec.ts`.
+
+**Validação:** `npm run build` já havia passado com essa regra de layout; inspeção local em janela de 720 px confirmou 24 px entre o fim do rodapé e o fim da janela. A suíte Playwright foi tentada, mas o Edge headless encerrou antes de executar os casos; a primeira tentativa também esbarrou na pasta temporária padrão e foi redirecionada para a pasta de trabalho.
+
+**Preview:** atualizar o alias da branch `codex/aluguel-financiamento-preview-20261211` após o commit; conferir o deployment em READY antes de considerar a revisão publicada. Main e produção não foram alteradas.
