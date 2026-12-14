@@ -321,7 +321,7 @@ O preview atual foi inspecionado visualmente em desktop e celular (390 px), incl
 ## Ajuste solicitado em 13/12/2026 — hover da Renda Fixa e largura do Mercado
 
 - Corrigir o hover de Renda Fixa para manter a ilustração centralizada; a regra genérica de hover estava anulando o deslocamento de centralização e fazendo a arte sair do card.
-- Ampliar a arte do Mercado de Ações para acompanhar a largura do retângulo: viewBox de 640 × 140, candles distribuídos pela composição e largura desktop de até 600 px.
+- Ampliar a arte do Mercado de Ações para acompanhar melhor a largura do retângulo: viewBox de 640 × 140, candles distribuídos pela composição e largura desktop de até 800 px.
 - Calculadoras e Learn permanecem como estavam.
 
 ### Arquivos alterados
@@ -333,10 +333,10 @@ O preview atual foi inspecionado visualmente em desktop e celular (390 px), incl
 ### Validações e publicação
 
 - `npm run typecheck`, `npm run build:js`, `npm run build:css` e `git diff --check` passaram.
-- A página inicial abriu no preview e expôs as quatro áreas e seus links de navegação. A inspeção visual manual do estado de hover não foi concluída nesta revisão.
+- A inspeção visual foi concluída no preview em desktop: no hover, a ilustração da Renda Fixa permanece inteira e centralizada; o gráfico do Mercado se estende mais pelo card. A inspeção móvel manual não foi repetida.
 - Branch de preview: `codex/homepage-redesign-20261210`.
-- Commit do código: `7753f582d3f5ee3425d83f9df55d2cc008167d0d`.
-- Deploy Vercel: [abrir o preview atualizado](https://matheus2t-3tr0ypsko-matheus2ts-projects.vercel.app/), `dpl_417LgZrGsgJnq7kFiexkyZ5E5kvH`, estado `READY`, destino preview (`target: null`).
+- Commit do código: `b818c595ee8bf86b91963e4777b007ec67b5fb37`.
+- Deploy Vercel: [abrir o preview atualizado](https://matheus2t-levqm48k5-matheus2ts-projects.vercel.app/), `dpl_Afs6VbEYYrVVwxUbf5378GP1sGbG`, estado `READY`, destino preview (`target: null`).
 - Checkpoint anterior ao ajuste: `checkpoint/homepage-before-market-stretch-hover-income-20261213`, baseado em `e2eec05b5f98c979b2b56d7e49187228f0c719e1`.
 - `main` e produção não foram alteradas.
 
