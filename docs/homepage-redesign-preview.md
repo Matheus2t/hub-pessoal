@@ -266,3 +266,29 @@ O preview atual foi inspecionado visualmente em desktop e celular (390 px), incl
 
 - As ilustrações continuam decorativas; não exibem cotação real.
 - O próximo passo é receber feedback sobre o preview antes de integrar a proposta à produção.
+## Estado vigente em 13/12/2026 — redesenho das artes de Renda Fixa e Mercado
+
+- Manter as ilustrações de Calculadoras e Learn como estavam.
+- Substituir a curva genérica de Renda Fixa por um certificado de título com linha de vencimentos; a arte fica no centro visual do card, sem competir com título, categoria e ação.
+- Substituir o gráfico largo do Mercado por um painel compacto com linhas de índice, ações e volume; centralizá-lo no card e separar a arte do ícone do cabeçalho.
+- A composição desktop foi conferida no deploy de preview. Há posições específicas para celular, mas não houve inspeção manual móvel nesta revisão.
+- Typecheck, build de JavaScript, build de CSS e `git diff --check` passaram. Playwright não foi executado.
+
+### Arquivos alterados
+
+- `frontend/src/components/home-page.ts`
+- `frontend/styles/_home.scss`
+- `docs/homepage-redesign-preview.md`
+
+### Checkpoint, branch e publicação
+
+- Checkpoint anterior à implementação: `checkpoint/homepage-before-redo-fixed-income-market-art-20261213`, baseado no commit `2c596b0061951729724dce68bb508fd9fdff02c6`.
+- Branch de preview: `codex/homepage-redesign-20261210`.
+- Commit final do código: `b4030091d08f56c4c91282cc840e9d2a6fc265f4`.
+- Preview Vercel: [abrir a home de revisão](https://matheus2t-git-codex-homepage-redesig-6d27ee-matheus2ts-projects.vercel.app/), deploy `dpl_EmFfCQqxdrkwKpSzKDd3kKFNij82`, estado `READY`, destino preview (`target: null`).
+- `main` e produção não foram alteradas.
+
+### Limitações e próximos passos
+
+- As artes são ilustrativas e não mostram cotações ou dados reais.
+- Revisar esta versão e compartilhar os próximos ajustes visuais; não integrar à produção até concluir a revisão da proposta.
