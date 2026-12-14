@@ -80,14 +80,14 @@ export class HomePage extends LightElement {
             <div class="area-copy"><h2>Mercado de Ações</h2></div>
             <div class="area-access"><span class="area-action">Abrir mercado</span></div>
           </div>
-          <svg class="area-preview market-preview" viewBox="0 0 320 140" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+          <svg class="area-preview market-preview" viewBox="0 0 640 140" preserveAspectRatio="none" aria-hidden="true" focusable="false">
             <g class="market-candles">
-              <text class="market-candle-mark" x="160" y="18" text-anchor="middle">B3</text>
-              <path class="market-candle-grid" d="M28 40H292M28 74H292M28 108H292" />
-              <path class="market-candle-wick" d="M52 43V82M88 31V70M124 51V94M160 36V78M196 28V64M232 46V89M268 34V73" />
-              <path class="market-candle-body" d="M46 54H58V69H46ZM82 43H94V58H82ZM118 63H130V82H118ZM154 48H166V66H154ZM190 38H202V54H190ZM226 59H238V76H226ZM262 45H274V62H262Z" />
-              <path class="market-candle-body--solid" d="M46 54H58V69H46ZM118 63H130V82H118ZM190 38H202V54H190ZM262 45H274V62H262Z" />
-              <path class="market-candle-volume" d="M52 130V120M88 130V116M124 130V123M160 130V112M196 130V118M232 130V114M268 130V121" />
+              <text class="market-candle-mark" x="320" y="18" text-anchor="middle">B3</text>
+              <path class="market-candle-grid" d="M36 40H604M36 74H604M36 108H604" />
+              <path class="market-candle-wick" d="M72 54V88M154 33V74M236 47V94M318 38V80M400 25V66M482 50V91M564 33V77" />
+              <path class="market-candle-body" d="M65 64H79V78H65ZM147 43H161V60H147ZM229 60H243V80H229ZM311 52H325V69H311ZM393 34H407V51H393ZM475 61H489V77H475ZM557 44H571V62H557Z" />
+              <path class="market-candle-body--solid" d="M65 64H79V78H65ZM229 60H243V80H229ZM393 34H407V51H393ZM557 44H571V62H557Z" />
+              <path class="market-candle-volume" d="M72 130V120M154 130V116M236 130V123M318 130V112M400 130V118M482 130V114M564 130V121" />
             </g>
           </svg>
         </a>
