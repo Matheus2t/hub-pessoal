@@ -240,3 +240,29 @@ O preview atual foi inspecionado visualmente em desktop e celular (390 px), incl
 - Preview Vercel: [abrir a home da branch](https://matheus2t-git-codex-homepage-redesig-6d27ee-matheus2ts-projects.vercel.app/), deploy `dpl_AVLPe4diwBd4K2xoqsfzF8navbWQ`, estado `READY`, destino `preview` (`target: null`).
 - Checkpoint anterior à solicitação: `checkpoint/homepage-before-investments-learn-market-art-20261211`, no commit `7f0511e9dc3f2b0a865d5977293604144d62e5fc`.
 - `main` e produção não foram alteradas. A proposta continua na branch para feedback.
+
+## Estado vigente em 13/12/2026 — refinamento das ilustrações
+
+- Reduzir e centralizar o livro do Learn no card.
+- Refinar Renda Fixa com uma área preenchida, barras discretas e marcadores para dar mais personalidade à ilustração; manter Calculadoras sem mudanças.
+- Encerrar o traçado e a guia do gráfico do Mercado antes do ícone de categoria, evitando que a arte passe por baixo dele.
+- Conferência visual concluída no preview em desktop. A inspeção manual móvel não foi repetida nesta revisão; os builds e o typecheck da implementação passaram. Playwright não foi executado.
+
+### Arquivos alterados
+
+- `frontend/src/components/home-page.ts`
+- `frontend/styles/_home.scss`
+- `docs/homepage-redesign-preview.md`
+
+### Validação, checkpoint e publicação
+
+- Branch: `codex/homepage-redesign-20261210`.
+- Commit do código: `129913d53758783f0d80e225ef77959a3e9bae1d`.
+- Preview Vercel: [abrir a home da branch](https://matheus2t-git-codex-homepage-redesig-6d27ee-matheus2ts-projects.vercel.app/), deploy `dpl_7kxDVFsnYkUXzsLco5ifFwLZAQdE`, estado `READY`, destino preview.
+- Checkpoint criado antes desta revisão: `checkpoint/homepage-before-learn-investments-market-final-20261213`, no commit `d06655a8611889e2f776950ca19b464f348c3111`.
+- `main` e produção não foram alteradas.
+
+### Limitações e próximos passos
+
+- As ilustrações continuam decorativas; não exibem cotação real.
+- O próximo passo é receber feedback sobre o preview antes de integrar a proposta à produção.
