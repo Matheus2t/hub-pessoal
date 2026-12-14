@@ -132,7 +132,8 @@ test('Learn V21 language hub keeps one clear title, direct practice and quiet se
           tileHeight:document.querySelector<HTMLElement>('.learn-study__tile')!.getBoundingClientRect().height,
         }));
         expect(layout.documentWidth,JSON.stringify({width,theme,layout})).toBeLessThanOrEqual(layout.viewportWidth);
-        expect(layout.columns).toBe(width<=620?1:2);
+        expect(layout.columns).toBe(width<=620?1:width>=1000?4:2);
+        await expect(home.locator('.learn-study__tile svg[aria-hidden="true"]')).toHaveCount(8);
         expect(layout.tileRadius).toBeLessThanOrEqual(4);
         expect(layout.tileHeight).toBeGreaterThanOrEqual(70);
       }
