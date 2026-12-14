@@ -11,6 +11,7 @@ for(const language of ['en','ru'] as const){
     await expect(home.locator('.learn-course__level')).toHaveCount(0);
     await expect(home.locator('.learn-study__tile')).toHaveCount(8);
     await expect(home.locator('.learn-shortcuts')).toBeVisible();
+    await expect(home.locator('a[href$="/backup"]')).toHaveCount(0);
     await expect(home.locator('.learn-summary')).toContainText('Seu ritmo');
     await expect(home.locator('.learn-curriculum,.learn-level-map,.learn-workspace,.learn-home-progress')).toHaveCount(0);
     await expect(home.locator('a[href$="/progression"]')).toHaveCount(0);
@@ -89,11 +90,11 @@ test('Learn V20.1 keeps landing, eight activities and local-language isolation',
   await expect(page.locator('.learn-hero__title')).toHaveText('Русский');
 });
 
-test('Russian hub exposes five shortcuts',async({page})=>{
+test('Russian hub exposes four shortcuts',async({page})=>{
  await page.goto('/#/learn/ru');
  const extra=page.locator('learn-home .learn-shortcuts');
- await expect(extra.locator('a')).toHaveCount(5);
- for(const route of ['path','dashboard','errors','targeted','backup']){
+ await expect(extra.locator('a')).toHaveCount(4);
+ for(const route of ['path','dashboard','errors','targeted']){
    await expect(extra.locator(`a[href="#/learn/ru/${route}"]`)).toHaveCount(1);
  }
  await expect(page.locator('learn-home .learn-study__tile')).toHaveCount(8);

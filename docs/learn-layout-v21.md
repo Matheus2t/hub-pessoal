@@ -53,3 +53,7 @@ Checkpoint 88dc1db1 do PR #329. Em frontend/src/learn/home.ts e frontend/styles/
 ## Ritmo e atalhos
 
 Checkpoint 0f31eab7. O componente home.ts usa localDay e o histórico do idioma para mostrar sete dias até hoje. O sinal indica tentativa, independente do resultado. Sem tentativas nem revisões, os totais ficam ocultos. Cinco links diretos substituem Mais ferramentas. Estilos em _learn-workspace-v20.scss. As especificações learn-ui e learn-workspace-v20 cobrem isolamento, estado vazio e navegação. Conferência do filtro por idioma em engine.ts concluída. Validação automática no PR #329 e revisão visual da prévia pendentes no momento do commit. Sem publicação em produção.
+
+### Atalhos do catálogo
+
+Após 70ddea2a, removido o link Backup em home.ts para os dois idiomas e o alinhamento isolado do último link em _learn-workspace-v20.scss. Rota e dados preservados. learn-workspace-v20.spec.ts verifica a ausência do link e os quatro destinos restantes. Prévia de branch, sem publicação em produção.

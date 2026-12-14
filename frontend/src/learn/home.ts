@@ -30,7 +30,6 @@ const tools = [
   {route:'dashboard',name:'Acompanhamento'},
   {route:'errors',name:'Caderno de erros'},
   {route:'targeted',name:'Treino direcionado'},
-  {route:'backup',name:'Backup'},
 ] as const;
 
 /**

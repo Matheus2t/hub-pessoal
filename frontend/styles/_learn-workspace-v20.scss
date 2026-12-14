@@ -1508,10 +1508,9 @@ learn-home { display:block; min-width:0; width:100%; }
     display:flex; flex-wrap:wrap; gap:0 28px; border-top:1px solid var(--line-soft); padding-top:8px;
     a { display:flex; align-items:center; gap:8px; min-height:44px; color:var(--secondary); font-size:14px; text-decoration:none; }
     a:hover, a:focus-visible { color:var(--text); text-decoration:underline; text-underline-offset:4px; }
-    a:last-child { margin-left:auto; }
     @media(max-width:760px) {
       display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr)); gap:0 18px;
-      a, a:last-child { margin:0; justify-content:space-between; border-bottom:1px solid var(--line-soft); }
+      a { margin:0; justify-content:space-between; border-bottom:1px solid var(--line-soft); }
     }
   }
   @media(min-width:1000px) { .learn-study__grid { grid-template-columns:repeat(4,minmax(0,1fr)); } }
