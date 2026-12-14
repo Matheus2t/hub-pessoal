@@ -12,6 +12,7 @@ const secondsLabel=(seconds:number)=>{
 
 @customElement('learn-recording-player')
 export class LearnRecordingPlayer extends LightElement {
+  @property({type:Boolean}) compact=false;
   @property({attribute:false}) asset?:LearnAudioAsset;
   @property({attribute:false}) policy:LearnAudioPolicy={audioAssessmentEnabled:false,validatedRecordings:0,generatedAtPlaybackIsDraft:true};
   @query('audio') private media?:HTMLAudioElement;
@@ -123,26 +124,27 @@ export class LearnRecordingPlayer extends LightElement {
     if(!this.asset)return html`<p class="learn-audio-player__status" role="status">Nenhuma gravação associada.</p>`;
     if(!playable)return html`<section class="learn-audio-player" aria-label="Player de gravação"><p class="learn-audio-player__status" role="status">${this.asset.assetUrl?'Gravação ainda sem validação ou autorização para reprodução.':'Gravação aprovada indisponível para esta atividade.'} A síntese do navegador, quando oferecida, é apenas prática e não conta como evidência auditiva.</p></section>`;
     const max=this.duration||0,value=Math.min(this.currentTime,max),eligible=canAssessLearnAudio(this.asset,this.policy);
+    const settings=html`<label class="learn-audio-player__setting">Velocidade
+        <select aria-label="Velocidade da gravação" .value=${String(this.speed)} @change=${(event:Event)=>this.setSpeed(event)}><option value="1">1×</option><option value="0.9">0,9×</option><option value="0.75">0,75×</option><option value="0.5">0,5×</option></select>
+      </label>
+      <label class="learn-audio-player__volume">Volume
+        <input type="range" min="0" max="100" step="5" .value=${String(Math.round(this.volume*100))} aria-label="Volume da gravação" @input=${(event:Event)=>this.setVolume(event)} /><output aria-live="off">${Math.round(this.volume*100)}%</output>
+      </label>`;
     return html`<section class="learn-audio-player" aria-label="Player de gravação">
       ${fixture?html`<p class="learn-audio-player__fixture" role="note">Fixture técnico: tom de teste, sem fala. Não é material de estudo.</p>`:html`<p class="learn-audio-player__label">Gravação ${eligible?'validada':'disponível para estudo'}</p>`}
       <audio .src=${this.asset.assetUrl!} preload="none" playsinline @loadedmetadata=${()=>this.onMetadata()} @canplay=${()=>{this.loading=false}} @play=${()=>this.onPlay()} @pause=${()=>this.onPause()} @seeking=${()=>this.onSeek()} @seeked=${()=>this.onSeek()} @timeupdate=${()=>this.onTime()} @ended=${()=>this.onEnded()} @error=${()=>this.onMediaError()}></audio>
       <div class="learn-audio-player__controls">
         <button class="button" type="button" aria-label=${this.error?'Tentar reproduzir gravação':'Reproduzir gravação'} ?disabled=${this.playing||this.loading} @click=${()=>void this.play()}>${this.loading?'Carregando…':this.error?'Tentar novamente':'Reproduzir'}</button>
-        <button class="button" type="button" aria-label="Pausar gravação" ?disabled=${!this.playing} @click=${()=>this.pause()}>Pausar</button>
-        <button class="button" type="button" aria-label="Parar gravação" ?disabled=${!this.playing&&this.currentTime===0} @click=${()=>this.stop()}>Parar</button>
-        <button class="button" type="button" aria-label="Reiniciar gravação" ?disabled=${!this.asset.assetUrl||this.loading} @click=${()=>void this.restart()}>Reiniciar</button>
+        ${!this.compact||this.playing?html`<button class="button" type="button" aria-label="Pausar gravação" ?disabled=${!this.playing} @click=${()=>this.pause()}>Pausar</button>`:nothing}
+        ${!this.compact||this.playing?html`<button class="button" type="button" aria-label="Parar gravação" ?disabled=${!this.playing&&this.currentTime===0} @click=${()=>this.stop()}>Parar</button>`:nothing}
+        ${!this.compact||this.currentTime>0||this.completed?html`<button class="button" type="button" aria-label="Reiniciar gravação" ?disabled=${!this.asset.assetUrl||this.loading} @click=${()=>void this.restart()}>Reiniciar</button>`:nothing}
         <button class="button" type="button" aria-label="Repetir gravação" aria-pressed=${this.repeating} @click=${()=>this.repeating=!this.repeating}>${this.repeating?'Repetição ligada':'Repetir'}</button>
       </div>
       <label class="learn-audio-player__progress">Progresso
         <input type="range" min="0" max=${max} step="0.1" .value=${String(value)} aria-label="Posição da gravação" aria-valuetext=${`${secondsLabel(value)} de ${secondsLabel(max)}`} ?disabled=${!max} @input=${(event:Event)=>this.seek(event)} />
         <output aria-live="off">${secondsLabel(value)} / ${secondsLabel(max)}</output>
       </label>
-      <label class="learn-audio-player__setting">Velocidade
-        <select aria-label="Velocidade da gravação" .value=${String(this.speed)} @change=${(event:Event)=>this.setSpeed(event)}><option value="1">1×</option><option value="0.9">0,9×</option><option value="0.75">0,75×</option><option value="0.5">0,5×</option></select>
-      </label>
-      <label class="learn-audio-player__volume">Volume
-        <input type="range" min="0" max="100" step="5" .value=${String(Math.round(this.volume*100))} aria-label="Volume da gravação" @input=${(event:Event)=>this.setVolume(event)} /><output aria-live="off">${Math.round(this.volume*100)}%</output>
-      </label>
+      ${this.compact?html`<details><summary>Ajustes</summary>${settings}</details>`:settings}
       ${this.error?html`<p class="learn-audio-player__status" role="alert">${this.error}</p>`:html`<p class="learn-audio-player__status" role="status" aria-live="polite">${this.playing?'Reprodução em andamento.':this.completed?'Reprodução concluída.':eligible?'Áudio aprovado. A avaliação só é registrada após a reprodução completa.':'Áudio de estudo; não habilita avaliação.'}</p>`}
     </section>`;
   }

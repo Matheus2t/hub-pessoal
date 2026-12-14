@@ -71,3 +71,8 @@ Checkpoint 7827de51. Em activity.ts e _learn-workspace-v20.scss, cabeçalho com 
 ### Áudio no Vocabulário
 
 Checkpoint 06e24090. Em activity.ts, audio.ts e _learn-workspace-v20.scss, o modo compacto mantém Ouvir e agrupa velocidade e volume em Ajustes. Pausa e parada aparecem durante a reprodução. Erros e indisponibilidade permanecem visíveis. Conferir em EN/RU na prévia, incluindo tela estreita. Sem alteração de produção.
+
+
+### Controles compactos nas atividades do Learn
+
+Em 14/12/2026, extendemos o padrão de áudio de Vocabulário a Flashcards, Listening e Ditado. Ouvir permanece acessível, pausa/parada aparecem durante a reprodução, e velocidade/volume ficam em Ajustes. O player de gravação preserva progresso, repetição, estado de validação e erros. Nas sessões, objetivo e busca ficam à vista, enquanto filtros secundários e preferências ficam recolhidos. Personalização da avaliação também ficou recolhida. Alterações em activity.ts, session.ts, listening-study.ts, recording-player.ts, assessment.ts e _learn-workspace-v20.scss. Publicar somente após aprovação do usuário.

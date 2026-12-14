@@ -84,7 +84,7 @@ export class LearnListeningStudy extends LightElement {
      <article class="learn-listening-study__unit" aria-label="Prática de compreensão oral">
       <div class="learn-listening-study__meta"><span>${unit.level} · ${unit.genre==='announcement'?'Comunicado':'Diálogo'}</span><span>${unit.language==='ru'?'Русский':'English'}</span></div>
       <h3>${unit.title}</h3>
-      <learn-audio .text=${unit.transcript.map(line=>line.text).join(' ')} .language=${this.language} @heard=${()=>this.onHeard()}></learn-audio>
+      <learn-audio compact .text=${unit.transcript.map(line=>line.text).join(' ')} .language=${this.language} @heard=${()=>this.onHeard()}></learn-audio>
       ${!canAnswer?html`<p class="learn-listening-study__instruction" role="status">Ouça o áudio para abrir as perguntas. Se a voz do idioma não estiver disponível, consulte o roteiro para fazer uma revisão com texto.</p>`:nothing}
       ${canAnswer&&!this.resultShown?html`<div class="learn-listening-study__questions">${unit.questions.map((question,i)=>html`<fieldset ?disabled=${this.resultShown}><legend><span>${String(i+1).padStart(2,'0')}</span>${question.prompt}</legend>
        ${question.kind==='single_choice'?question.options.map(option=>html`<label><input type="radio" name=${question.id} value=${option.id} .checked=${this.answers[question.id]===option.id} @change=${()=>this.setAnswer(question.id,option.id)}><span>${option.label}</span></label>`):html`<label class="learn-listening-study__answer" for=${question.id}>Sua resposta<textarea id=${question.id} rows="2" maxlength="600" .value=${this.answers[question.id]||''} @input=${(event:Event)=>this.setAnswer(question.id,(event.target as HTMLTextAreaElement).value)}></textarea></label>`}</fieldset>`)}</div>`:nothing}
