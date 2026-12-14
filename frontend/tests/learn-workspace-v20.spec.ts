@@ -254,6 +254,9 @@ test('Learn V20.4 session preparation has spacious responsive filters without ch
       await page.goto(`/#/learn/ru/${mode}`);
       const setup=page.locator('learn-activity .learn-practice-setup');
       await expect(setup).toBeVisible();
+      if(mode==='vocabulary'||mode==='flashcards'){
+        await expect(setup.locator('.learn-practice-setup__header svg')).toBeVisible();
+      }
       await expect(setup.getByRole('button',{name:'Iniciar prática'})).toBeVisible();
       const m=await page.evaluate(()=>{
         const filters=document.querySelector<HTMLElement>('learn-activity .learn-practice-setup .learn-filters')!;

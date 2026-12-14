@@ -63,3 +63,7 @@ Em 14/12, a prévia 86666dc7 passou build, segurança e mobile/acessibilidade. A
 ## Ações da página de idioma em 14/12/2026
 
 Base a6192dd0. home.ts e _learn-workspace-v20.scss apresentam quatro links com ícones, mantendo as rotas, e calendário sem fundo sólido. page.ts simplifica a identificação da conta só no hub. learn-workspace-v20.spec.ts verifica Minha trilha e alvo de toque. Prévia no PR #329, validações pendentes no commit. Sem publicação em produção.
+
+## Vocabulário e Flashcards em 14/12/2026
+
+Checkpoint 7827de51. Em activity.ts e _learn-workspace-v20.scss, cabeçalho com ícone, filtros responsivos, hierarquia de exemplos, paginação com total e foco na palavra revelada. Preservados seleção, avaliação, áudio e transliteração russa. learn-workspace-v20.spec.ts cobre os filtros e ícones. Validar na prévia do PR #329. Sem publicação em produção.

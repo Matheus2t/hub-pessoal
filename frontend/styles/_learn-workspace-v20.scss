@@ -1540,3 +1540,69 @@ learn-home { display:block; min-width:0; width:100%; }
     }
   }
 }
+
+/* Word practice */
+.learn-page--activity learn-activity:is([mode="vocabulary"],[mode="flashcards"]) {
+  display:block;
+  max-width:1120px;
+  margin-inline:auto;
+  .learn-practice-setup {
+    background:var(--panel); border:1px solid var(--line-soft); border-radius:4px;
+    padding:clamp(16px,2.4vw,28px);
+    &__header {
+      display:flex; align-items:center; gap:12px; padding:0; border:0;
+      h2 { font-size:clamp(22px,2vw,28px); margin:0; letter-spacing:-.035em; }
+    }
+    .learn-filters {
+      padding:22px 0; margin:0; border:0; gap:18px;
+      label { font-size:13px; gap:7px; color:var(--secondary); }
+      :is(input[type="search"],select) { font-size:16px; color:var(--text); background-color:var(--bg); border-radius:4px; }
+    }
+    &__footer {
+      display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+      padding:18px 0 0; border-top:1px solid var(--line-soft); gap:12px;
+      p { color:var(--secondary); margin:0; font-size:14px; }
+      .button.primary { border-radius:4px; min-height:48px; padding:10px 22px; }
+    }
+  }
+  @media(min-width:901px) {
+    &[mode="vocabulary"] .learn-filters label:nth-child(2),
+    &[mode="flashcards"] .learn-filters label:last-child { grid-column:span 2; }
+  }
+  @media(min-width:651px) and (max-width:900px) {
+    .learn-filters label:last-child { grid-column:1/-1; }
+  }
+  .learn-word-list {
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr)); gap:12px;
+    .learn-word {
+      display:flex; flex-direction:column; align-items:stretch; gap:6px; min-width:0;
+      background:var(--panel); border:1px solid var(--line-soft); border-radius:4px;
+      padding:20px; overflow-wrap:anywhere;
+      header { display:flex; flex-wrap:wrap; gap:6px 12px; align-items:baseline; justify-content:space-between; margin:0; }
+      h3 { font-size:22px; letter-spacing:-.025em; margin:0; }
+      header span,small { font-size:12px; color:var(--secondary); }
+      p { font-size:15px; line-height:1.5; margin:0; }
+      p[lang] { margin-top:8px; border-top:1px solid var(--line-soft); padding-top:14px; }
+      .learn-muted { color:var(--secondary); font-size:14px; margin-bottom:12px; }
+      small { margin-top:auto; }
+    }
+  }
+  .learn-pagination[hidden] { display:none; }
+  > learn-session { display:block; max-width:780px; margin:12px auto; }
+  .learn-session {
+    border-radius:4px; padding:clamp(16px,3vw,32px);
+    .learn-question { line-height:1.35; overflow-wrap:anywhere; letter-spacing:-.025em; }
+  }
+  &[mode="flashcards"] .learn-session {
+    > .learn-question { text-align:center; font-size:clamp(28px,4vw,42px); margin:28px 0 16px; }
+    > .learn-question + button { display:block; margin-inline:auto; }
+    > .learn-question ~ p { text-align:center; margin:6px auto; line-height:1.55; }
+    > .learn-question + p { font-size:20px; font-weight:550; }
+    > p[lang] + p { color:var(--secondary); }
+    .learn-grade { gap:10px; }
+  }
+  @media(max-width:650px) {
+    .learn-practice-setup__footer .button.primary { width:100%; }
+    .learn-pagination { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
+  }
+}
