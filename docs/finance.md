@@ -321,4 +321,4 @@ Campos de capital inicial, aporte mensal, retirada e taxa vazios são enviados c
 
 **Validação:** `npm run build` já havia passado com essa regra de layout; inspeção local em janela de 720 px confirmou 24 px entre o fim do rodapé e o fim da janela. A suíte Playwright foi tentada, mas o Edge headless encerrou antes de executar os casos; a primeira tentativa também esbarrou na pasta temporária padrão e foi redirecionada para a pasta de trabalho.
 
-**Preview:** atualizar o alias da branch `codex/aluguel-financiamento-preview-20261211` após o commit; conferir o deployment em READY antes de considerar a revisão publicada. Main e produção não foram alteradas.
+**Preview confirmado:** deployment Vercel `dpl_5jfS2aeSxeZpzmguzPRWBBLZcTEB` ficou `READY` no commit `3966baeab26f420c106c6c5a3c426d2fc80ad130`; o alias [Abrir Calculadoras](https://matheus2t-git-codex-aluguel-financia-cbab3b-matheus2ts-projects.vercel.app/#/calculadoras) respondeu HTTP 200 e abriu o catálogo com 12 cards. Main e produção não foram alteradas.
