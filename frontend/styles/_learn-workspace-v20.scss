@@ -1710,7 +1710,7 @@ learn-home { display:block; min-width:0; width:100%; }
 }
 .learn-page--activity learn-audio[compact] details[open] select { width:6rem; }
 .learn-page--activity learn-audio[compact] details[open] input[type=range] { width:100%; min-width:0; }
-.learn-page--activity learn-audio[compact] .learn-audio__status[role="status"] { display:none; }
+.learn-page--activity learn-audio[compact] .learn-audio__status[role="status"]:not([data-important]) { display:none; }
 .learn-page--activity learn-assessment .learn-assessment-options { margin:4px 0 16px; }
 @media(max-width:650px) {
   .learn-page--activity learn-activity .learn-practice-primary {

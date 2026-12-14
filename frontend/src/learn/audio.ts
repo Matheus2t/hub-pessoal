@@ -103,7 +103,7 @@ export class LearnAudio extends LightElement {
         <button class="button" aria-label="Parar áudio" ?disabled=${!this.playing} @click=${()=>this.stop()}>Parar</button>`:null}
       </div>
       ${this.compact?html`<details><summary>Ajustes</summary>${settings}</details>`:settings}
-      ${this.error?html`<p class="learn-audio__status" role="alert">${this.error}</p>`:this.compact&&this.speech.supported()?null:html`<p class="learn-audio__status" role="status" aria-live="polite">${status}</p>`}
+      ${this.error?html`<p class="learn-audio__status" role="alert">${this.error}</p>`:this.compact&&this.speech.supported()?null:html`<p class="learn-audio__status" ?data-important=${!this.speech.supported()} role="status" aria-live="polite">${status}</p>`}
     </div>`;
   }
 }
