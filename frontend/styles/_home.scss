@@ -22,7 +22,7 @@ home-page .area-calculators { grid-column:span 7; grid-row:span 2; padding:25px;
 home-page .area-calculators::before { background:linear-gradient(90deg,color-mix(in srgb,var(--home-accent-soft) 82%,transparent) 0%,color-mix(in srgb,var(--home-accent-soft) 60%,transparent) 34%,transparent 84%); }
 home-page .area-fixed-income,home-page .area-learn { grid-column:span 5; }
 home-page .area-market { position:relative; display:block; grid-column:1/-1; min-height:220px; padding:0; overflow:hidden; isolation:isolate; }
-home-page .area-market::after { content:""; position:absolute; z-index:1; inset:0; background:linear-gradient(90deg,var(--panel) 0%,var(--panel) 27%,transparent 70%); pointer-events:none; }
+home-page .area-market::after { content:""; position:absolute; z-index:1; inset:0; background:linear-gradient(90deg,var(--panel) 0%,var(--panel) 22%,transparent 48%); pointer-events:none; }
 home-page .area-card:hover { border-color:var(--home-accent-line); background-color:var(--raised); transform:translateY(-2px); }
 home-page .area-card:focus-visible { outline:2px solid var(--home-accent); outline-offset:3px; }
 home-page .area-card-top { position:relative; z-index:2; display:flex; justify-content:space-between; align-items:center; width:100%; gap:12px; }
@@ -39,24 +39,39 @@ home-page .area-preview { display:block; flex:0 1 46%; width:46%; max-height:118
 home-page .area-calculators .area-preview { flex-basis:48%; width:48%; max-height:184px; }
 home-page .compact-preview { flex-basis:39%; width:39%; max-height:78px; }
 home-page .area-card:not(.area-market) .area-preview { position:absolute; z-index:0; inset:0; width:100%; height:100%; max-height:none; opacity:.58; pointer-events:none; }
-home-page .area-market .area-preview { position:absolute; z-index:0; inset:0; width:100%; height:100%; max-height:none; opacity:.76; pointer-events:none; }
+home-page .area-market .area-preview { position:absolute; z-index:0; opacity:.76; pointer-events:none; }
+home-page .area-fixed-income .area-preview { inset:auto; left:68%; top:50%; width:clamp(105px,16vw,150px); height:auto; max-width:42%; aspect-ratio:7 / 6; opacity:.9; transform:translate(-50%,-50%); }
+home-page .area-market .area-preview { inset:auto; left:60%; top:50%; width:clamp(220px,25vw,310px); height:auto; max-width:45%; aspect-ratio:16 / 7; opacity:.94; transform:translate(-50%,-50%); }
 home-page .area-preview .preview-grid { stroke:var(--line); stroke-width:1; }
 home-page .area-preview .preview-bars { stroke:var(--home-accent); stroke-width:10; opacity:.16; }
 home-page .area-preview .preview-line { stroke:currentColor; stroke-width:2; }
 home-page .area-preview .preview-line-muted { opacity:.38; stroke-dasharray:4 5; }
-home-page .fixed-income-area { fill:var(--home-accent); opacity:.09; }
-home-page .fixed-income-bars { stroke:var(--home-accent); stroke-width:4; opacity:.2; }
-home-page .fixed-income-point { fill:var(--home-accent); stroke:var(--panel); stroke-width:2; }
-home-page .market-chart-grid { stroke:var(--line-soft); stroke-width:1; opacity:.5; }
-home-page .market-chart-grid-vertical { stroke:var(--line); stroke-width:1; stroke-dasharray:3 7; opacity:.36; }
-home-page .market-chart-volume { stroke:var(--home-accent); stroke-width:10; opacity:.18; }
-home-page .market-chart-area { fill:var(--home-accent); opacity:.08; }
-home-page .market-chart-line { fill:none; stroke:var(--home-accent); stroke-width:3; stroke-linecap:square; stroke-linejoin:miter; opacity:.8; }
-home-page .market-chart-guide { stroke:var(--home-accent); stroke-width:1; stroke-dasharray:4 5; opacity:.42; }
-home-page .market-chart-point { fill:var(--home-accent); stroke:var(--panel); stroke-width:2; }
+home-page .fixed-income-note { fill:var(--panel); stroke:var(--home-accent); stroke-width:1.2; }
+home-page .fixed-income-note-back { fill:var(--raised); stroke:var(--line-soft); stroke-width:1; opacity:.84; }
+home-page .fixed-income-note-heading { fill:var(--home-accent); opacity:.14; stroke:none; }
+home-page .fixed-income-note-caption { fill:var(--muted); font-family:inherit; font-size:4.5px; font-weight:650; letter-spacing:.55px; }
+home-page .fixed-income-note-code { fill:var(--home-accent); font-family:inherit; font-size:10px; font-weight:700; letter-spacing:.7px; }
+home-page .fixed-income-note-rule { fill:none; stroke:var(--line-soft); stroke-width:1; }
+home-page .fixed-income-seal { fill:var(--home-accent-soft); stroke:var(--home-accent); stroke-width:1; }
+home-page .fixed-income-seal-mark { fill:none; stroke:var(--home-accent); stroke-width:1.2; stroke-linecap:square; }
+home-page .fixed-income-timeline { fill:none; stroke:var(--line); stroke-width:1.4; }
+home-page .fixed-income-coupon-stem { fill:none; stroke:var(--line-soft); stroke-width:1; }
+home-page .fixed-income-coupon { fill:var(--panel); stroke:var(--home-accent); stroke-width:1.5; }
+home-page .fixed-income-coupon--maturity { fill:var(--home-accent); stroke:var(--panel); stroke-width:1.5; }
+home-page .market-board-frame { fill:color-mix(in srgb,var(--panel) 86%,transparent); stroke:var(--line-soft); stroke-width:1; }
+home-page .market-board-rule { fill:none; stroke:var(--line); stroke-width:1; }
+home-page .market-board-heading { fill:var(--muted); font-family:inherit; font-size:6px; font-weight:650; letter-spacing:.9px; }
+home-page .market-board-code { fill:var(--home-accent); font-family:inherit; font-size:8px; font-weight:700; letter-spacing:.6px; }
+home-page .market-board-label { fill:var(--secondary); font-family:inherit; font-size:6.5px; font-weight:600; letter-spacing:.45px; }
+home-page .market-board-marker { fill:var(--home-accent); }
+home-page .market-board-marker--soft { opacity:.58; }
+home-page .market-board-signal { fill:none; stroke:var(--home-accent); stroke-width:1.5; stroke-linecap:square; stroke-linejoin:miter; opacity:.72; }
+home-page .market-board-signal--muted { opacity:.4; }
+home-page .market-board-bars { fill:none; stroke:var(--home-accent); stroke-width:2; stroke-linecap:square; opacity:.38; }
+home-page .market-board-bars--muted { opacity:.24; }
 home-page .area-card:hover .area-preview { opacity:1; transform:translateY(-2px); }
 home-page .area-card:not(.area-market):hover .area-preview { transform:none; }
-home-page .area-market:hover .area-preview { transform:none; }
+home-page .area-market:hover .area-preview { transform:translate(-50%,-50%); }
 home-page .area-access { position:relative; z-index:2; display:flex; justify-content:flex-end; align-items:center; width:100%; gap:12px; min-height:32px; padding-top:9px; border-top:1px solid var(--line-soft); color:var(--muted); font-size:12px; }
 home-page .area-action { color:var(--text); font-size:12px; font-weight:560; white-space:nowrap; }
 home-page .area-market-copy { position:relative; z-index:2; display:grid; grid-template-rows:auto 1fr auto; width:100%; min-width:0; min-height:220px; padding:20px; }
@@ -132,14 +147,15 @@ tool-card { height:100%; }
   home-page .area-calculators { min-height:258px; padding:19px; }
   home-page .area-fixed-income,home-page .area-learn { min-height:185px; padding:17px; }
   home-page .area-market { min-height:230px; padding:0; }
-  home-page .area-market::after { background:linear-gradient(90deg,var(--panel) 0%,var(--panel) 18%,transparent 74%); }
   home-page .area-market-copy { width:100%; min-height:230px; padding:17px; }
+  home-page .area-fixed-income .area-preview { left:70%; top:50%; width:112px; max-width:44%; }
+  home-page .area-market::after { background:linear-gradient(90deg,var(--panel) 0%,var(--panel) 22%,transparent 48%); }
   home-page .area-copy h2 { font-size:20px; }
   home-page .area-calculators .area-copy h2 { font-size:26px; }
   home-page .area-copy p { font-size:13px; }
   home-page .area-preview { max-height:78px; }
   home-page .area-calculators .area-preview { max-height:108px; }
-  home-page .area-market .area-preview { width:100%; height:100%; max-height:none; }
+  home-page .area-market .area-preview { left:72%; top:50%; width:190px; height:auto; max-width:52%; max-height:none; aspect-ratio:16 / 7; transform:translate(-50%,-50%); }
   home-page .home-utility-links { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }
   home-page .home-call.home-utility-card { min-height:52px; padding:8px 7px; gap:6px; }
   .home-intro { align-items:stretch; flex-direction:column; gap:16px; }
@@ -160,8 +176,10 @@ tool-card { height:100%; }
   home-page .home-utility-card strong { font-size:11px; }
   home-page .area-preview,home-page .compact-preview { flex-basis:35%; width:35%; min-width:84px; max-height:66px; }
   home-page .area-calculators .area-preview { flex-basis:38%; width:38%; max-height:92px; }
+  home-page .area-market .area-preview { left:77%; width:47%; max-width:47%; }
   home-page .area-copy p { font-size:12px; }
   home-page .area-access { gap:8px; font-size:12px; }
   home-page .area-action { font-size:12px; }
 }
 @media(prefers-reduced-motion:reduce) { home-page .area-card:hover,.tool-card:hover { transform:none; } }
+

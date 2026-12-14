@@ -38,15 +38,22 @@ export class HomePage extends LightElement {
           <div class="area-card-top"><span class="area-category">Investimentos</span><span class="area-icon">${icon("wallet")}</span></div>
           <div class="area-content">
             <div class="area-copy"><h2>Renda Fixa</h2></div>
-            <svg class="area-preview compact-preview" viewBox="0 0 200 92" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-              <g transform="translate(96 12) scale(.52)">
-              <path class="preview-grid" d="M4 20H196M4 48H196M4 76H196" />
-              <path class="fixed-income-area" d="M4 68C42 66 62 60 90 55S140 44 196 30L196 78H4Z" />
-              <path class="fixed-income-bars" d="M24 78V68M58 78V65M92 78V58M126 78V49M160 78V39" />
-              <path class="preview-line" d="M4 68C42 66 62 60 90 55S140 44 196 30" />
-              <path class="preview-line preview-line-muted" d="M4 76C48 73 70 68 104 63S152 54 196 43" />
-              <circle class="fixed-income-point" cx="90" cy="55" r="2.5" />
-              <circle class="fixed-income-point" cx="196" cy="30" r="4" />
+            <svg class="area-preview compact-preview fixed-income-preview" viewBox="0 0 140 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+              <g class="fixed-income-art" transform="translate(0 1)">
+                <path class="fixed-income-note-back" d="M44 19H106V68H44Z" />
+                <path class="fixed-income-note" d="M32 14H94V63H32Z" />
+                <path class="fixed-income-note-heading" d="M32 14H94V26H32Z" />
+                <text class="fixed-income-note-caption" x="39" y="22">TÍTULO</text>
+                <text class="fixed-income-note-code" x="40" y="41">CDB</text>
+                <path class="fixed-income-note-rule" d="M40 48H67M40 54H61" />
+                <circle class="fixed-income-seal" cx="81" cy="43" r="8" />
+                <path class="fixed-income-seal-mark" d="M78 43H84M81 40V46" />
+                <path class="fixed-income-timeline" d="M20 82H120" />
+                <path class="fixed-income-coupon-stem" d="M24 75V82M54 75V82M84 75V82M116 70V82" />
+                <circle class="fixed-income-coupon" cx="24" cy="82" r="3" />
+                <circle class="fixed-income-coupon" cx="54" cy="82" r="3" />
+                <circle class="fixed-income-coupon" cx="84" cy="82" r="3" />
+                <circle class="fixed-income-coupon fixed-income-coupon--maturity" cx="116" cy="82" r="5" />
               </g>
             </svg>
           </div>
@@ -73,14 +80,25 @@ export class HomePage extends LightElement {
             <div class="area-copy"><h2>Mercado de Ações</h2></div>
             <div class="area-access"><span class="area-action">Abrir mercado</span></div>
           </div>
-          <svg class="area-preview market-preview" viewBox="0 0 1000 240" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-            <path class="market-chart-grid" d="M12 24H940M12 56H940M12 88H940M12 120H940M12 152H940M12 184H940M12 216H940" />
-            <path class="market-chart-grid-vertical" d="M12 16V232M175 16V232M338 16V232M501 16V232M664 16V232M827 16V232M940 16V232" />
-            <path class="market-chart-volume" d="M40 232V212M96 232V204M152 232V218M208 232V196M264 232V211M320 232V201M376 232V219M432 232V194M488 232V208M544 232V198M600 232V215M656 232V189M712 232V206M768 232V196M824 232V212M880 232V184M936 232V200" />
-            <path class="market-chart-area" d="M16 154L72 146L128 151L184 124L240 134L296 102L352 116L408 84L464 100L520 70L576 82L632 50L688 68L744 42L800 60L856 36L890 52L930 42L930 184L16 184Z" />
-            <path class="market-chart-line" d="M16 154L72 146L128 151L184 124L240 134L296 102L352 116L408 84L464 100L520 70L576 82L632 50L688 68L744 42L800 60L856 36L890 52L930 42" />
-            <path class="market-chart-guide" d="M930 42V232" />
-            <circle class="market-chart-point" cx="930" cy="42" r="5" />
+          <svg class="area-preview market-preview" viewBox="0 0 320 140" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+            <g class="market-board">
+              <path class="market-board-frame" d="M10 10H310V130H10Z" />
+              <path class="market-board-rule" d="M10 37H310M105 37V130M204 37V130" />
+              <text class="market-board-heading" x="23" y="28">PAINEL DE MERCADO</text>
+              <text class="market-board-code" x="278" y="28">B3</text>
+              <circle class="market-board-marker" cx="25" cy="57" r="2.5" />
+              <text class="market-board-label" x="34" y="60">ÍNDICE</text>
+              <path class="market-board-signal" d="M120 61H131L137 55L145 64L152 57L162 57" />
+              <path class="market-board-bars" d="M220 65V57M230 65V51M240 65V59M250 65V47M260 65V54M270 65V44M280 65V51M290 65V40" />
+              <circle class="market-board-marker market-board-marker--soft" cx="25" cy="84" r="2.5" />
+              <text class="market-board-label" x="34" y="87">AÇÕES</text>
+              <path class="market-board-signal market-board-signal--muted" d="M120 88H132L138 81L146 92L154 83L162 84" />
+              <path class="market-board-bars market-board-bars--muted" d="M220 92V84M230 92V78M240 92V86M250 92V74M260 92V81M270 92V76M280 92V82M290 92V70" />
+              <circle class="market-board-marker market-board-marker--soft" cx="25" cy="111" r="2.5" />
+              <text class="market-board-label" x="34" y="114">VOLUME</text>
+              <path class="market-board-signal" d="M120 115H132L139 109L146 116L154 106L162 108" />
+              <path class="market-board-bars" d="M220 119V111M230 119V105M240 119V113M250 119V101M260 119V108M270 119V103M280 119V109M290 119V97" />
+            </g>
           </svg>
         </a>
       </section>
@@ -99,3 +117,4 @@ export class HomePage extends LightElement {
       </section>`;
   }
 }
+
