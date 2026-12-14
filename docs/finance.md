@@ -333,3 +333,16 @@ Campos de capital inicial, aporte mensal, retirada e taxa vazios são enviados c
 **Validação:** `npm run build` e `git diff --check` passaram. A inspeção do preview confirmou `border-radius: 6px` e 12 cards. O Playwright local não iniciou: o Edge headless encerrou antes dos testes; foi adicionada uma expectativa de 6 px em `frontend/tests/navigation.spec.ts` para execução futura.
 
 **Preview confirmado:** deployment Vercel `dpl_HvMsDEPaXpNcY8QYksC9Etc99VRU` ficou `READY` no commit `621cbf58452debe3cb092c712dd09f8913911bd4`. O alias [Abrir Calculadoras](https://matheus2t-git-codex-aluguel-financia-cbab3b-matheus2ts-projects.vercel.app/#/calculadoras) abriu o catálogo atualizado. Main e produção não foram alteradas.
+
+
+### Ajustes de hierarquia e busca no Catálogo — 13/12/2026
+
+**Pedido:** aplicar cinco refinamentos visuais ao catálogo sem alterar as calculadoras.
+
+**Implementação:** grade com três colunas entre 1001 e 1199 px; pesquisa alinhada ao título, com lupa e botão acessível para limpar e manter o foco; cartões com contorno mais visível no hover e foco do teclado; rótulo de categoria menor e mais leve. A busca segue filtrando pelos mesmos dados e os 12 destinos foram preservados.
+
+**Arquivos:** `frontend/src/components/calculator-catalog.ts`, `frontend/src/ui.ts`, `frontend/styles/_home.scss` e `frontend/tests/navigation.spec.ts`.
+
+**Validação:** `npm run build` passou, incluindo typecheck e geração de CSS/JS; `git diff --check` passou. No preview, foram conferidos os 12 cards, lupa, raio de 6 px, rótulo menor, filtro “sac” (1 resultado) e botão limpar (12 resultados novamente, foco devolvido à busca). A suíte Playwright local não foi executada: não há navegador instalado no runtime; `npx playwright install --list` falhou ao acessar o diretório `.links` do sandbox.
+
+**Preview confirmado:** deployment Vercel `dpl_HRKBkFWEJPu9L6SUPJbGLYW8pGbL` ficou `READY` no commit `2f0c0161980565edf29c860d23233df91d3aec1d`. O alias [Abrir Calculadoras](https://matheus2t-git-codex-aluguel-financia-cbab3b-matheus2ts-projects.vercel.app/#/calculadoras) abriu a versão atualizada. Main e produção não foram alteradas.
