@@ -40,8 +40,8 @@ home-page .area-calculators .area-preview { flex-basis:48%; width:48%; max-heigh
 home-page .compact-preview { flex-basis:39%; width:39%; max-height:78px; }
 home-page .area-card:not(.area-market) .area-preview { position:absolute; z-index:0; inset:0; width:100%; height:100%; max-height:none; opacity:.58; pointer-events:none; }
 home-page .area-market .area-preview { position:absolute; z-index:0; opacity:.76; pointer-events:none; }
-home-page .area-card.area-fixed-income .area-preview { inset:auto; z-index:1; left:68%; top:50%; width:clamp(105px,16vw,150px); height:auto; max-width:42%; aspect-ratio:7 / 6; opacity:.96; transform:translate(-50%,-50%); }
-home-page .area-card.area-market .area-preview { inset:auto; z-index:1; left:58%; top:50%; width:clamp(280px,32vw,390px); height:auto; max-width:52%; aspect-ratio:16 / 7; opacity:.98; transform:translate(-50%,-50%); }
+home-page .area-card.area-fixed-income .area-preview { inset:auto; z-index:1; left:60%; top:50%; width:clamp(105px,16vw,150px); height:auto; max-width:42%; aspect-ratio:7 / 6; opacity:.96; transform:translate(-50%,-50%); }
+home-page .area-card.area-market .area-preview { inset:auto; z-index:1; left:50%; top:50%; width:clamp(280px,32vw,390px); height:auto; max-width:52%; aspect-ratio:16 / 7; opacity:.98; transform:translate(-50%,-50%); }
 home-page .area-preview .preview-grid { stroke:var(--line); stroke-width:1; }
 home-page .area-preview .preview-bars { stroke:var(--home-accent); stroke-width:10; opacity:.16; }
 home-page .area-preview .preview-line { stroke:currentColor; stroke-width:2; }
@@ -148,7 +148,7 @@ tool-card { height:100%; }
   home-page .area-fixed-income,home-page .area-learn { min-height:185px; padding:17px; }
   home-page .area-market { min-height:230px; padding:0; }
   home-page .area-market-copy { width:100%; min-height:230px; padding:17px; }
-  home-page .area-card.area-fixed-income .area-preview { left:70%; top:50%; width:112px; max-width:44%; }
+  home-page .area-card.area-fixed-income .area-preview { left:60%; top:50%; width:112px; max-width:44%; }
   home-page .area-market::after { background:linear-gradient(90deg,var(--panel) 0%,var(--panel) 22%,transparent 48%); }
   home-page .area-copy h2 { font-size:20px; }
   home-page .area-calculators .area-copy h2 { font-size:26px; }
