@@ -7,6 +7,7 @@ import type {Language} from './model';
 
 @customElement('learn-audio')
 export class LearnAudio extends LightElement {
+  @property({type:Boolean}) compact=false;
   @property() text='';
   @property() language:Language='en';
   @state() private paused=false;
@@ -84,12 +85,7 @@ export class LearnAudio extends LightElement {
 
   render(){
     const status=!this.speech.supported()?'Síntese de voz indisponível neste navegador.':this.playing?'Síntese local em reprodução; áudio não validado como material de avaliação.':this.loadingVoices?'O navegador está carregando as vozes. Você já pode tentar ouvir.':!this.available?`O navegador não identificou uma voz de ${this.language==='ru'?'russo':'inglês'}. Use Ouvir para tentar a voz do sistema; a pronúncia pode variar.`:'Síntese de voz do navegador · material de prática, não uma gravação validada.';
-    return html`<div class="learn-audio" aria-label="Reprodução de áudio para prática">
-      <div class="learn-audio__controls">
-        <button class="button" aria-label="Ouvir / repetir" ?disabled=${!this.speech.supported()||!this.text.trim()||this.playing} @click=${()=>void this.play()}>${this.playing?'Reproduzindo…':'Ouvir / repetir'}</button>
-        <button class="button" aria-label=${this.paused?'Continuar áudio':'Pausar áudio'} aria-pressed=${this.paused} ?disabled=${!this.playing} @click=${()=>{this.paused=!this.paused;if(this.paused)this.speech.pause();else this.speech.resume()}}>${this.paused?'Continuar':'Pausar'}</button>
-        <button class="button" aria-label="Parar áudio" ?disabled=${!this.playing} @click=${()=>this.stop()}>Parar</button>
-      </div>
+    const settings=html`
       <label class="learn-audio__setting">Velocidade
         <select aria-label="Velocidade" .value=${String(this.rate)} @change=${(e:Event)=>this.rate=Number((e.target as HTMLSelectElement).value)}>
           <option value="1">1x</option><option value="0.75">0,75x</option><option value="0.5">0,5x</option>
@@ -99,7 +95,15 @@ export class LearnAudio extends LightElement {
         <input type="range" min="0" max="100" step="5" aria-label="Volume da voz sintetizada" .value=${String(Math.round(this.volume*100))} @input=${(event:Event)=>this.changeVolume(event)} />
         <output aria-live="off">${Math.round(this.volume*100)}%</output>
       </label>
-      ${this.error?html`<p class="learn-audio__status" role="alert">${this.error}</p>`:html`<p class="learn-audio__status" role="status" aria-live="polite">${status}</p>`}
+    `;
+    return html`<div class="learn-audio" aria-label="Reprodução de áudio para prática">
+      <div class="learn-audio__controls">
+        <button class="button" aria-label="Ouvir / repetir" ?disabled=${!this.speech.supported()||!this.text.trim()||this.playing} @click=${()=>void this.play()}>${this.playing?'Reproduzindo…' :this.compact?'Ouvir':'Ouvir / repetir'}</button>
+        ${!this.compact||this.playing?html`<button class="button" aria-label=${this.paused?'Continuar áudio':'Pausar áudio'} aria-pressed=${this.paused} ?disabled=${!this.playing} @click=${()=>{this.paused=!this.paused;if(this.paused)this.speech.pause();else this.speech.resume()}}>${this.paused?'Continuar':'Pausar'}</button>
+        <button class="button" aria-label="Parar áudio" ?disabled=${!this.playing} @click=${()=>this.stop()}>Parar</button>`:null}
+      </div>
+      ${this.compact?html`<details><summary>Ajustes</summary>${settings}</details>`:settings}
+      ${this.error?html`<p class="learn-audio__status" role="alert">${this.error}</p>`:this.compact&&this.speech.supported()?null:html`<p class="learn-audio__status" ?data-important=${!this.speech.supported()} role="status" aria-live="polite">${status}</p>`}
     </div>`;
   }
 }

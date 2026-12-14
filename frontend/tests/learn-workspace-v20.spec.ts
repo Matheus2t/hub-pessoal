@@ -7,11 +7,12 @@ for(const language of ['en','ru'] as const){
     await page.goto(`/#/learn/${language}`);
     const home=page.locator('learn-home');
     await expect(home).toBeVisible();
-    await expect(home.getByRole('heading',{name:'O que estudar'})).toBeVisible();
-    await expect(home.locator('.learn-course__level')).toHaveCount(3);
+    await expect(home.getByRole('heading',{name:'Estudar'})).toBeVisible();
+    await expect(home.locator('.learn-course__level')).toHaveCount(0);
     await expect(home.locator('.learn-study__tile')).toHaveCount(8);
-    await expect(home.locator('.learn-more nav')).toBeHidden();
-    await expect(home.locator('.learn-summary')).toContainText('Respostas');
+    await expect(home.locator('.learn-shortcuts')).toBeVisible();
+    await expect(home.locator('a[href$="/backup"]')).toHaveCount(0);
+    await expect(home.locator('.learn-summary')).toContainText('Seu ritmo');
     await expect(home.locator('.learn-curriculum,.learn-level-map,.learn-workspace,.learn-home-progress')).toHaveCount(0);
     await expect(home.locator('a[href$="/progression"]')).toHaveCount(0);
     await expect(home.locator('a[href$="/path"]')).toHaveCount(1);
@@ -86,78 +87,66 @@ test('Learn V20.1 keeps landing, eight activities and local-language isolation',
   await page.getByRole('link',{name:'Trocar idioma'}).click();
   await page.locator('.learn-language[href="#/learn/ru"]').click();
   await expect(page.locator('learn-home .learn-study__tile')).toHaveCount(8);
-  await expect(page.locator('.learn-hero__title')).toHaveText('Russo');
+  await expect(page.locator('.learn-hero__title')).toHaveText('Русский');
 });
 
-test('Learn V20.1 keeps extra tools collapsed and opens every existing route',async({page})=>{
+test('Russian hub exposes four shortcuts',async({page})=>{
  await page.goto('/#/learn/ru');
- const extra=page.locator('learn-home details.learn-more');
- await expect(extra).not.toHaveAttribute('open','');
- await expect(extra.locator('nav')).toBeHidden();
- await extra.locator('summary').click();
- await expect(extra).toHaveAttribute('open','');
- await expect(extra.locator('nav a')).toHaveCount(5);
- for(const route of ['daily','dashboard','errors','targeted','backup']){
+ const extra=page.locator('learn-home .learn-shortcuts');
+ await expect(extra.locator('a')).toHaveCount(4);
+ for(const route of ['path','dashboard','errors','targeted']){
    await expect(extra.locator(`a[href="#/learn/ru/${route}"]`)).toHaveCount(1);
  }
- await extra.locator('summary').click();
- await expect(extra.locator('nav')).toBeHidden();
  await expect(page.locator('learn-home .learn-study__tile')).toHaveCount(8);
- await expect(page.locator('.learn-hero__title')).toHaveText('Russo');
+ await expect(page.locator('.learn-hero__title')).toHaveText('Русский');
  await expect(page.locator('.learn-hero')).toHaveCount(1);
 });
 
-test('Learn V20.2 polish: levels compactos, chevron consistente e indicadores alinhados',async({page})=>{
-  const errors:string[]=[];
-  page.on('pageerror',e=>errors.push(e.message));
-  for(const width of [320,390,768,1366]){
-    await page.setViewportSize({width,height:920});
-    for(const theme of ['dark','light'] as const){
-      await page.goto('/#/learn/ru');
-      await page.evaluate(value=>document.documentElement.dataset.theme=value,theme);
-      await expect(page.locator('learn-home .learn-study__tile')).toHaveCount(8);
-      const metrics=await page.evaluate(()=>{
-        const root=document.querySelector<HTMLElement>('.learn-page')!;
-        const summary=[...document.querySelectorAll<HTMLElement>('.learn-summary dl div')];
-        const levels=[...document.querySelectorAll<HTMLElement>('.learn-course__level')];
-        const arrow=document.querySelector<HTMLElement>('.learn-more__chevron')!;
-        const row=document.querySelector<HTMLElement>('.learn-course__levels')!;
-        return {
-          scrollWidth:document.documentElement.scrollWidth,
-          viewport:window.innerWidth,
-          levelCount:levels.length,
-          groupBorder:getComputedStyle(row).borderTopWidth,
-          levelInteriorBorder:getComputedStyle(levels[1]).borderLeftWidth,
-          compactGap:getComputedStyle(root).getPropertyValue('--learn-v20-gap').trim(),
-          reviewLabel:summary[1].querySelector('dt')?.textContent?.trim(),
-          valueTops:summary.map(item=>Math.round(item.querySelector('dd')!.getBoundingClientRect().top)),
-          chevronBorder:getComputedStyle(arrow).borderRightWidth
-        };
-      });
-      expect(metrics.scrollWidth<=metrics.viewport,JSON.stringify({width,theme,metrics})).toBe(true);
-      expect(metrics.levelCount).toBe(3);
-      expect(metrics.groupBorder).toBe('1px');
-      expect(metrics.levelInteriorBorder).toBe('1px');
-      expect(metrics.compactGap.length).toBeGreaterThan(0);
-      expect(metrics.reviewLabel).toBe('Revisões pendentes');
-      expect(metrics.chevronBorder).not.toBe('0px');
-      if(width<=390)expect(Math.max(...metrics.valueTops)-Math.min(...metrics.valueTops),JSON.stringify({width,theme,metrics})).toBeLessThanOrEqual(2);
+test('Learn V21 language hub keeps one clear title, direct practice and quiet secondary details',async({page})=>{
+  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+  for(const [language,title] of [['en','English'],['ru','Русский']] as const){
+    for(const width of [320,390,768,1366]){
+      await page.setViewportSize({width,height:920});
+      for(const theme of ['dark','light'] as const){
+        await page.goto('/#/learn/'+language);
+        await page.evaluate(value=>document.documentElement.dataset.theme=value,theme);
+        const home=page.locator('learn-home');
+        await expect(page.locator('.learn-hero__title')).toHaveText(title);
+        await expect(page.locator('.learn-hero__topline,.learn-hero__native')).toHaveCount(0);
+        await expect(home.getByRole('heading',{name:'Estudar'})).toBeVisible();
+        await expect(home.locator('.learn-study__tile')).toHaveCount(8);
+        await expect(home.locator('.learn-course')).toHaveCount(0);
+        await expect(home.locator('a[href$="/bridges"]')).toHaveCount(0);
+        await expect(home.locator('.learn-shortcuts a[href$="/path"]')).toBeVisible();
+        await expect(home.locator('.learn-week li')).toHaveCount(7);
+        await expect(home.locator('.learn-summary dl')).toHaveCount(0);
+        await expect(home.getByRole('link',{name:/Plano diário/})).toHaveAttribute('href','#/learn/'+language+'/daily');
+        const layout=await page.evaluate(()=>({
+          documentWidth:document.documentElement.scrollWidth,viewportWidth:innerWidth,
+          columns:getComputedStyle(document.querySelector<HTMLElement>('.learn-study__grid')!).gridTemplateColumns.split(' ').length,
+          tileRadius:parseFloat(getComputedStyle(document.querySelector<HTMLElement>('.learn-study__tile')!).borderTopLeftRadius),
+          tileHeight:document.querySelector<HTMLElement>('.learn-study__tile')!.getBoundingClientRect().height,
+        }));
+        expect(layout.documentWidth,JSON.stringify({width,theme,layout})).toBeLessThanOrEqual(layout.viewportWidth);
+        expect(layout.columns).toBe(width<=620?1:width>=1000?4:2);
+        await expect(home.locator('.learn-study__tile svg[aria-hidden="true"]')).toHaveCount(8);
+        expect(layout.tileRadius).toBeLessThanOrEqual(4);
+        expect(layout.tileHeight).toBeGreaterThanOrEqual(70);
+      }
     }
+    await page.goto('/#/learn/'+language);
+    const home=page.locator('learn-home');
+    await home.getByRole('link',{name:/Plano diário/}).click();
+    await expect(page).toHaveURL(new RegExp('#/learn/'+language+'/daily$'));
   }
   expect(errors).toEqual([]);
 });
 
 test('Learn V20.2 secondary tools stay keyboard navigable without altering routes',async({page})=>{
   await page.goto('/#/learn/en');
-  const disclosure=page.locator('learn-home details.learn-more');
-  const summary=disclosure.locator('summary');
-  await expect(disclosure.locator('nav')).toBeHidden();
-  await summary.focus();
+  await page.locator('.learn-shortcuts a').first().focus();
   await page.keyboard.press('Enter');
-  await expect(disclosure).toHaveAttribute('open','');
-  await expect(disclosure.locator('nav a')).toHaveCount(5);
-  await page.keyboard.press('Enter');
-  await expect(disclosure).not.toHaveAttribute('open','');
+  await expect(page).toHaveURL(/path$/);
 });
 
 test('Learn V20.3: cards retos e links com alvo confortável em mobile e desktop',async({page})=>{
@@ -168,7 +157,7 @@ test('Learn V20.3: cards retos e links com alvo confortável em mobile e desktop
       await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);
       await expect(page.locator('learn-home .learn-study__tile')).toHaveCount(8);
       const measured=await page.evaluate(()=>{
-        const sel=['.learn-study__tile','.learn-course__levels','.learn-more','.learn-hero__switch','.learn-study__heading a','.learn-summary > a','.learn-more > summary'];
+        const sel=['.learn-study__tile','.learn-summary','.learn-shortcuts','.learn-hero__switch','.learn-study__heading a','.learn-shortcuts a'];
         return {
           width:document.documentElement.scrollWidth,
           viewport:window.innerWidth,
@@ -183,7 +172,7 @@ test('Learn V20.3: cards retos e links com alvo confortável em mobile e desktop
       expect(measured.width<=measured.viewport,JSON.stringify({width,theme,measured})).toBe(true);
       for(const c of measured.controls){
         expect(c.radius,JSON.stringify({width,theme,c})).toBeLessThanOrEqual(4);
-        if(/switch|heading a|summary > a|more > summary/.test(c.selector)){
+        if(/switch|heading a|shortcuts a/.test(c.selector)){
           expect(c.height,JSON.stringify({width,theme,c})).toBeGreaterThanOrEqual(43.5);
           expect(c.cursor).toBe('pointer');
         }
@@ -201,7 +190,7 @@ test('Learn V20.3: ações explícitas continuam navegando para destinos existen
   await activity.click();
   await expect(page).toHaveURL(/#\/learn\/en\/vocabulary$/);
   await page.goto('/#/learn/en');
-  await area.getByRole('link',{name:/Ver trilha/}).click();
+  await area.locator('.learn-shortcuts').getByRole('link',{name:'Minha trilha'}).click();
   await expect(page).toHaveURL(/#\/learn\/en\/path$/);
   await page.goto('/#/learn/en');
   await area.getByRole('link',{name:/Plano diário/}).click();
@@ -265,6 +254,9 @@ test('Learn V20.4 session preparation has spacious responsive filters without ch
       await page.goto(`/#/learn/ru/${mode}`);
       const setup=page.locator('learn-activity .learn-practice-setup');
       await expect(setup).toBeVisible();
+      if(mode==='vocabulary'||mode==='flashcards'){
+        await expect(setup.locator('.learn-practice-setup__header svg')).toBeVisible();
+      }
       await expect(setup.getByRole('button',{name:'Iniciar prática'})).toBeVisible();
       const m=await page.evaluate(()=>{
         const filters=document.querySelector<HTMLElement>('learn-activity .learn-practice-setup .learn-filters')!;

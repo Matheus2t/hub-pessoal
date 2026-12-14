@@ -73,7 +73,7 @@ export class LearnListeningStudy extends LightElement {
  render(){
   const unit=this.active,index=this.units.findIndex(item=>item.id===unit?.id),total=this.units.length,canAnswer=this.playbackCompleted||this.transcriptConsulted;
   return html`<section class="learn-listening-study" aria-labelledby="learn-listening-study-title">
-   <header class="learn-listening-study__head"><div><span class="learn-section-intro__index">COMPREENSÃO ORAL / ${this.language.toUpperCase()}</span><h2 id="learn-listening-study-title">Listening</h2><p>Escolha um nível e pratique com uma situação curta.</p></div></header>
+   <header class="learn-listening-study__head"><div><h2 id="learn-listening-study-title">Listening</h2></div></header>
    <nav class="learn-listening-study__levels" aria-label="Nível de Listening">${(['A1','A2','B1'] as Level[]).map(level=>html`<button class="button" type="button" aria-pressed=${this.level===level} @click=${()=>this.setLevel(level)}>${level}<span>${level==='A1'?'30 atividades':level==='A2'?'8 situações':'8 situações'}</span></button>`)}</nav>
    ${this.level==='A1'?html`<p class="learn-listening-study__note">As atividades A1 usam gravações públicas de estudo e permanecem sem nota de compreensão auditiva.</p><learn-activity .language=${this.language} mode="listening" .catalog=${this.catalog} .progress=${this.progress} @progress-saved=${()=>this.dispatchEvent(new CustomEvent('progress-saved',{bubbles:true,composed:true}))}></learn-activity>`:html`
     <p class="learn-listening-study__note" role="note">A2/B1 usa voz sintetizada disponível no navegador. As respostas têm conferência para estudo; não há nota, avaliação de proficiência nem gravação de progresso nesta prática.</p>
@@ -84,7 +84,7 @@ export class LearnListeningStudy extends LightElement {
      <article class="learn-listening-study__unit" aria-label="Prática de compreensão oral">
       <div class="learn-listening-study__meta"><span>${unit.level} · ${unit.genre==='announcement'?'Comunicado':'Diálogo'}</span><span>${unit.language==='ru'?'Русский':'English'}</span></div>
       <h3>${unit.title}</h3>
-      <learn-audio .text=${unit.transcript.map(line=>line.text).join(' ')} .language=${this.language} @heard=${()=>this.onHeard()}></learn-audio>
+      <learn-audio compact .text=${unit.transcript.map(line=>line.text).join(' ')} .language=${this.language} @heard=${()=>this.onHeard()}></learn-audio>
       ${!canAnswer?html`<p class="learn-listening-study__instruction" role="status">Ouça o áudio para abrir as perguntas. Se a voz do idioma não estiver disponível, consulte o roteiro para fazer uma revisão com texto.</p>`:nothing}
       ${canAnswer&&!this.resultShown?html`<div class="learn-listening-study__questions">${unit.questions.map((question,i)=>html`<fieldset ?disabled=${this.resultShown}><legend><span>${String(i+1).padStart(2,'0')}</span>${question.prompt}</legend>
        ${question.kind==='single_choice'?question.options.map(option=>html`<label><input type="radio" name=${question.id} value=${option.id} .checked=${this.answers[question.id]===option.id} @change=${()=>this.setAnswer(question.id,option.id)}><span>${option.label}</span></label>`):html`<label class="learn-listening-study__answer" for=${question.id}>Sua resposta<textarea id=${question.id} rows="2" maxlength="600" .value=${this.answers[question.id]||''} @input=${(event:Event)=>this.setAnswer(question.id,(event.target as HTMLTextAreaElement).value)}></textarea></label>`}</fieldset>`)}</div>`:nothing}

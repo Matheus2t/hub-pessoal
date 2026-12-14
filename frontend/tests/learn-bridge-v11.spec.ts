@@ -24,16 +24,15 @@ test('V11 conserva 24 IDs editoriais únicos e não modifica o catálogo legado'
   x.acceptedAnswerExamples.length>0&&x.scoringCriteria.length>0)).toBe(true);
 });
 
-test('V11 está disponível publicamente sem flag e acessível pelos níveis do Learn',async({page})=>{
+test('V11 continua disponível por rota direta, sem atalho na tela inicial',async({page})=>{
  await serveBuiltSite(page);
- await page.goto('/#/learn/en');
- await expect(page.getByRole('link',{name:/Atividades-ponte/})).toHaveAttribute('href','#/learn/en/bridges');
- await page.getByRole('link',{name:/Atividades-ponte/}).click();
- await expect(page.locator('learn-bridge-v11').getByRole('heading',{name:'Atividades-ponte'})).toBeVisible();
- await page.goto('/#/learn/ru');
- await expect(page.getByRole('link',{name:/Atividades-ponte/})).toHaveAttribute('href','#/learn/ru/bridges');
- await page.goto('/#/learn/ru/bridges');
- await expect(page.locator('learn-bridge-v11').getByRole('heading',{name:'Atividades-ponte'})).toBeVisible();
+ for(const language of ['en','ru'] as const){
+  await page.goto('/#/learn/'+language);
+  await expect(page.locator('learn-home .learn-study__tile')).toHaveCount(8);
+  await expect(page.locator('learn-home a[href$="/bridges"]')).toHaveCount(0);
+  await page.goto('/#/learn/'+language+'/bridges');
+  await expect(page.locator('learn-bridge-v11').getByRole('heading',{name:'Atividades-ponte'})).toBeVisible();
+ }
  expect(new URL(page.url()).searchParams.has('learn-preview')).toBe(false);
  await page.goto('/#/learn/xx/bridges');
  await expect(page.getByRole('heading',{name:'Página do Learn não encontrada'})).toBeVisible();

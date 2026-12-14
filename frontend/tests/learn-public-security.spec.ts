@@ -7,9 +7,9 @@ import {serveBuiltSite} from './helpers/serve-built-site';
 test('public Learn keeps language catalogs working but refuses private editorial JSON',async({page})=>{
  await serveBuiltSite(page);
  await page.goto('/#/learn/en');
- await expect(page.locator('.learn-hero__title')).toHaveText('Inglês');
+ await expect(page.locator('.learn-hero__title')).toHaveText('English');
  await page.goto('/#/learn/ru');
- await expect(page.locator('.learn-hero__title')).toHaveText('Russo');
+ await expect(page.locator('.learn-hero__title')).toHaveText('Русский');
  const unavailable=[
   '/learn/pedagogy-v1/en-pilot.json',
   '/learn/pedagogy-v1/ru-pilot.json',

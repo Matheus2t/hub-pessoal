@@ -108,6 +108,13 @@ export class LearnDaily extends LightElement {
     }
   }
 
+  private adjust(key:'words'|'phrases'|'activities',delta:number){
+    const value=Math.max(0,Math.min(key==='activities'?10:20,Math.round(this.targets[key])+delta));
+    this.targets={...this.targets,[key]:value};
+    this.preferenceDirty=true;
+    this.error='';
+  }
+
   private changeCount(key:'words'|'phrases'|'activities',event:Event){
     this.targets={...this.targets,[key]:Number((event.target as HTMLInputElement).value)};
     this.preferenceDirty=true;
@@ -203,7 +210,7 @@ export class LearnDaily extends LightElement {
     this.busy=true;
     try{
       await savePlanning({key:`plan:${plan.language}:${plan.day}:${plan.timezone}`,kind:'plan',language:this.language,plan:{...plan,activeItemId:item.itemId}});
-      if(token===this.generation&&this.isConnected){this.prepare(item);this.dispatchEvent(new CustomEvent('progress-saved',{bubbles:true}))}
+      if(token===this.generation&&this.isConnected){this.prepare(item);void this.updateComplete.then(()=>this.querySelector("learn-session")?.scrollIntoView({block:"nearest"}));this.dispatchEvent(new CustomEvent('progress-saved',{bubbles:true}))}
     }catch{
       if(token===this.generation&&this.isConnected)this.error='Não foi possível guardar a retomada. Tente novamente.';
     }finally{
@@ -234,10 +241,16 @@ export class LearnDaily extends LightElement {
     const integrated=isLearnIntegrationPreviewEnabled()?summarizeLearnIntegration(this.progress,this.language):undefined;
     const total=dailyTargetTotal(this.targets);
     const activitySelected=this.targets.activities>0;
-    const syncMessage=this.preferenceMessage();
+    const syncMessage=this.userId||this.preferenceDirty?this.preferenceMessage():'No modo demonstração, as metas ficam neste dispositivo.';
+    const next=plan?.items.find(item=>{
+      if(completed.some(a=>a.id===item.attemptId))return false;
+      if(item.mode==='flashcards')return [...this.catalog.words,...(this.catalog.phrases||[])].some(w=>w.id===item.itemId);
+      const exercise=planExercise(this.catalog,item.itemId);
+      return exercise&&hasPlannableAudio(this.audioAvailable,exercise.skill);
+    });
 
     return html`
-      <h2>Plano diário</h2>
+      <header class="day-title"><h2>Plano diário</h2><span>${new Intl.DateTimeFormat('pt-BR',{weekday:'long',day:'numeric',month:'long'}).format(new Date())}</span></header>
       ${integrated?html`
         <section class="learn-c5-panel" aria-labelledby="learn-daily-integrated-title">
           <div class="learn-section-intro"><div><span class="learn-section-intro__index">PRÉVIA LOCAL C5</span><h3 id="learn-daily-integrated-title">Pendências do percurso</h3></div><a class="button" href=${`#/learn/${this.language}/integration`}>Visão integrada</a></div>
@@ -246,19 +259,43 @@ export class LearnDaily extends LightElement {
         </section>`:nothing}
       ${this.error?html`<p role="alert" class="learn-message">${this.error}</p>`:nothing}
 
+      ${plan?html`
+        <section class="learn-daily-progress" aria-labelledby="learn-daily-progress-title">
+          <div class="day-meter" style=${'--done:'+Math.min(100,Math.round(100*completed.length/Math.max(1,plan.items.length)))+'%'} aria-hidden="true"><b>${completed.length}/${plan.items.length}</b></div>
+          <div><h3 id="learn-daily-progress-title">${!plan.items.length?'Ajuste sua meta':completed.length===plan.items.length?'Plano de hoje concluído':completed.length?'Continue de onde parou':'Tudo pronto para começar'}</h3>
+          <p role="status">${completed.length} de ${plan.items.length} passos praticados</p></div>
+          ${next&&(!this.selected||completed.some(a=>a.id===this.selected?.attemptId))?html`<button class="button primary" ?disabled=${this.busy} @click=${()=>this.open(next)}>${completed.length?'Continuar':'Começar'} →</button>`:nothing}
+        </section>
+        ${this.selected?html`<button class="button" @click=${()=>this.selected=undefined}>Voltar ao plano</button>${keyed(this.selected.attemptId,html`<learn-session .language=${this.language} .mode=${this.selected.mode==='flashcards'?'flashcards':this.questions[0]?.skill||'writing'} .attemptKey=${this.selected.attemptId} .words=${this.words} .exercises=${this.questions} .catalog=${this.catalog}></learn-session>`)}`:nothing}
+        <ol class="learn-plan-list">${plan.items.map(item=>{
+          const done=completed.some(attempt=>attempt.id===item.attemptId);
+          const exercise=planExercise(this.catalog,item.itemId);
+          const word=[...this.catalog.words,...(this.catalog.phrases||[])].find(entry=>entry.id===item.itemId);
+          const audioReady=!!exercise&&hasPlannableAudio(this.audioAvailable,exercise.skill);
+          return html`<li><div><strong>${item.mode==='flashcards'?word?.word:exercise?.prompt||item.itemId}</strong><small>${this.itemLabel(item,word,exercise)} · ${item.reason} · ${done?'Tentativa registrada':exercise||word?'Pendente':'Conteúdo indisponível'}${exercise&&['listening','dictation'].includes(exercise.skill)&&!audioReady?' · sem gravação homologada':''}</small></div><button class="button" ?disabled=${done||this.busy||!(exercise||word)||!!exercise&&['listening','dictation'].includes(exercise.skill)&&!audioReady} @click=${()=>this.open(item)}>${done?'✓ Feito':'Estudar'}</button></li>`;
+        })}</ol>
+        ${!plan.items.length?html`<p class="learn-empty">Nenhuma etapa foi montada. Ajuste as metas ou escolha outra modalidade.</p>`:nothing}`:nothing}
       <section class="learn-daily-builder" aria-labelledby="learn-daily-builder-title">
-        <div class="learn-daily-builder__intro">
-          <span class="learn-section-intro__index">SUAS METAS</span>
-          <h3 id="learn-daily-builder-title">O que você quer estudar?</h3>
-          <p>Defina o que entra na sua prática de hoje.</p>
+        <div class="day-editor"><div class="learn-daily-builder__intro"><h3 id="learn-daily-builder-title">O que você quer estudar?</h3>
+
         </div>
         <div class="learn-daily-targets">
-          <label class="learn-daily-target"><span>Palavras</span><input aria-label="Quantidade de palavras" type="number" min="0" max="20" step="1" inputmode="numeric" .value=${String(this.targets.words)} ?disabled=${this.busy||this.preferenceStatus==='loading'} @input=${(event:Event)=>this.changeCount('words',event)}></label>
-          <label class="learn-daily-target"><span>Frases</span><input aria-label="Quantidade de frases" type="number" min="0" max="20" step="1" inputmode="numeric" .value=${String(this.targets.phrases)} ?disabled=${this.busy||this.preferenceStatus==='loading'} @input=${(event:Event)=>this.changeCount('phrases',event)}></label>
-          <label class="learn-daily-target"><span>Atividades</span><input aria-label="Quantidade de atividades" type="number" min="0" max="10" step="1" inputmode="numeric" .value=${String(this.targets.activities)} ?disabled=${this.busy||this.preferenceStatus==='loading'} @input=${(event:Event)=>this.changeCount('activities',event)}></label>
+          ${(['words','phrases','activities'] as const).map((key,index)=>{
+            const title=['Palavras','Frases','Atividades'][index],max=key==='activities'?10:20;
+            const locked=this.busy||this.preferenceStatus==='loading',value=this.targets[key];
+            const path=['M3 19 9 5l6 14M5 14h8M17 9h4v10h-4','M3 4h18v13H9l-5 4v-4H3z M7 9h10 M7 13h6','M4 4h16v16H4z M8 12l3 3 6-7'][index];
+            return html`<div class="learn-daily-target">
+              <label for=${'daily-'+key}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d=${path}></path></svg>${title}</label>
+              <div class="day-step">
+                <button type="button" aria-label=${'Diminuir '+title.toLowerCase()} ?disabled=${locked||value<=0} @click=${()=>this.adjust(key,-1)}>−</button>
+                <input id=${'daily-'+key} aria-label=${'Quantidade de '+title.toLowerCase()} type="number" min="0" max=${max} step="1" inputmode="numeric" .value=${String(value)} ?disabled=${locked} @input=${(event:Event)=>this.changeCount(key,event)}>
+                <button type="button" aria-label=${'Aumentar '+title.toLowerCase()} ?disabled=${locked||value>=max} @click=${()=>this.adjust(key,1)}>+</button>
+              </div>
+            </div>`;
+          })}
         </div>
 
-        <fieldset class="learn-daily-modes">
+        <fieldset class="learn-daily-modes" ?hidden=${!activitySelected}>
           <legend>Como praticar</legend>
           <div class="learn-daily-modes__options">${dailyActivitySkills.map(mode=>{
             const available=hasPlannableAudio(this.audioAvailable,mode);
@@ -274,31 +311,20 @@ export class LearnDaily extends LightElement {
             <label><input type="radio" name="learn-daily-preference" value="review" .checked=${this.targets.preference==='review'} ?disabled=${this.busy||this.preferenceStatus==='loading'} @change=${(event:Event)=>this.changePreference(event)}><span>Revisões pendentes</span></label>
           </div>
         </fieldset>
-        <p class="learn-daily-catalog-note">${!audio?html`Sem gravações licenciadas e homologadas neste idioma, listening e ditado ficam fora do plano. A síntese do navegador não conta como evidência. `:nothing}As frases vêm do catálogo deste idioma; o catálogo ainda não registra época, região ou frequência de uso.</p>
+        <details><summary>Sobre o conteúdo e o áudio</summary><p class="learn-daily-catalog-note">${!audio?html`Sem gravações licenciadas e homologadas neste idioma, listening e ditado ficam fora do plano. A síntese do navegador não conta como evidência. `:nothing}As frases vêm do catálogo deste idioma; o catálogo ainda não registra época, região ou frequência de uso.</p></details></div>
         <div class="learn-daily-builder__footer">
-          <p role="status" class="learn-daily-sync">${syncMessage}</p>
-          <button class="button primary" ?disabled=${this.busy||this.preferenceStatus==='loading'} @click=${()=>this.save()}>${this.busy?'Montando…':plan?'Atualizar plano de hoje':'Montar plano de hoje'} <span aria-hidden="true">· ${total} itens</span></button>
+          <div class="day-total"><div><span>${plan?'Meta escolhida':'Monte seu plano'}</span>
+<strong aria-live="polite">${total} ${total===1?'item':'itens'}</strong></div>
+<svg width="92" height="80" viewBox="0 0 100 84" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+<g transform="rotate(-14 45 41)"><rect x="10" y="14" width="56" height="46" rx="3"/><path d="M19 26h24M19 34h14"/></g>
+<g transform="rotate(9 62 47)"><rect x="33" y="24" width="57" height="46" rx="3" fill="var(--panel)"/><path d="M44 42l5 5 9-11M64 41h16M44 57h36"/></g></svg></div>
+<ul class="day-breakdown">${['Palavras','Frases','Atividades'].map((name,i)=>html`<li>${name}<b>${[this.targets.words,this.targets.phrases,this.targets.activities][i]}</b></li>`)}</ul>
+          <button class="button primary" ?disabled=${this.busy||this.preferenceStatus==='loading'} @click=${()=>this.save()}>${this.busy?'Montando…':plan?'Atualizar plano de hoje':'Montar plano de hoje'}</button>
+<p role="status" class="learn-daily-sync">${syncMessage}</p>
         </div>
       </section>
 
-      ${plan?html`
-        <section class="learn-message learn-daily-progress" aria-labelledby="learn-daily-progress-title">
-          <h3 id="learn-daily-progress-title">Seu plano · ${plan.day.split('-').reverse().join('/')}</h3>
-          <p>${completed.length} de ${plan.items.length} passos praticados</p>
-          <progress max=${Math.max(plan.items.length,1)} value=${Math.min(completed.length,plan.items.length)} aria-label="Passos praticados no plano diário"></progress>
-          <ul class="learn-daily-counts"><li>${plan.items.filter(item=>categoryForDailyItem(this.catalog,item.itemId)==='words').length} palavras</li><li>${plan.items.filter(item=>categoryForDailyItem(this.catalog,item.itemId)==='phrases').length} frases</li><li>${plan.items.filter(item=>categoryForDailyItem(this.catalog,item.itemId)==='activities').length} atividades</li></ul>
-          <p>${completed.length>=plan.items.length?'Etapas de hoje praticadas.':'Continue pelas etapas pendentes.'}</p>
-          <p class="learn-muted">Uma etapa registra uma tentativa; isso não marca o conteúdo como dominado.</p>
-        </section>
-        ${this.selected?html`<button class="button" @click=${()=>this.selected=undefined}>Voltar ao plano</button>${keyed(this.selected.attemptId,html`<learn-session .language=${this.language} .mode=${this.selected.mode==='flashcards'?'flashcards':this.questions[0]?.skill||'writing'} .attemptKey=${this.selected.attemptId} .words=${this.words} .exercises=${this.questions} .catalog=${this.catalog}></learn-session>`)}`:nothing}
-        <ol class="learn-plan-list">${plan.items.map(item=>{
-          const done=completed.some(attempt=>attempt.id===item.attemptId);
-          const exercise=planExercise(this.catalog,item.itemId);
-          const word=[...this.catalog.words,...(this.catalog.phrases||[])].find(entry=>entry.id===item.itemId);
-          const audioReady=!!exercise&&hasPlannableAudio(this.audioAvailable,exercise.skill);
-          return html`<li><div><strong>${item.mode==='flashcards'?word?.word:exercise?.prompt||item.itemId}</strong><small>${this.itemLabel(item,word,exercise)} · ${item.reason} · ${done?'Tentativa registrada':exercise||word?'Pendente':'Conteúdo indisponível'}${exercise&&['listening','dictation'].includes(exercise.skill)&&!audioReady?' · sem gravação homologada':''}</small></div><button class="button" ?disabled=${done||this.busy||!(exercise||word)||!!exercise&&['listening','dictation'].includes(exercise.skill)&&!audioReady} @click=${()=>this.open(item)}>Estudar</button></li>`;
-        })}</ol>
-        ${!plan.items.length?html`<p class="learn-empty">Nenhuma etapa foi montada. Ajuste as metas ou escolha outra modalidade.</p>`:nothing}`:html`<p class="learn-empty">Monte seu plano. Abrir uma atividade não conta como tentativa.</p>`}
+
     `;
   }
 }
