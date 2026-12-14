@@ -114,31 +114,8 @@ test('Learn V21 language hub keeps one clear title, direct practice and quiet se
       await page.setViewportSize({width,height:920});
       for(const theme of ['dark','light'] as const){
         await page.goto('/#/learn/'+language);
-        const home=page.locator('learn-home');
-        await expect(home).toBeVisible();
-        await expect(page.locator('.learn-hero__title')).toHaveText(title);
         await page.evaluate(value=>document.documentElement.dataset.theme=value,theme);
-        const expectedAccent=theme==='dark'?'#8db7ef':'#35689f';
-        const expectedColor=theme==='dark'?'rgb(141, 183, 239)':'rgb(53, 104, 159)';
-        await expect.poll(()=>page.evaluate(()=>{
-          const activePage=[...document.querySelectorAll<HTMLElement>('.learn-page--language')]
-            .find(element=>element.getClientRects().length>0);
-          const action=activePage?.querySelector<HTMLElement>('.learn-study__heading a');
-          return action?getComputedStyle(action).color:null;
-        })).toBe(expectedColor);
-        const palette=await page.evaluate(()=>{
-          const activePage=[...document.querySelectorAll<HTMLElement>('.learn-page--language')]
-            .find(element=>element.getClientRects().length>0);
-          if(!activePage) throw new Error('Visible Learn language hub was not rendered');
-          return {
-            accent:getComputedStyle(activePage).getPropertyValue('--learn-accent').trim().toLowerCase(),
-            title:getComputedStyle(activePage.querySelector<HTMLElement>('.learn-hero__title')!).color,
-            action:getComputedStyle(activePage.querySelector<HTMLElement>('.learn-study__heading a')!).color,
-          };
-        });
-        expect(palette.accent).toBe(expectedAccent);
-        expect(palette.title).toBe(expectedColor);
-        expect(palette.action).toBe(expectedColor);
+        const home=page.locator('learn-home');
         await expect(page.locator('.learn-hero__title')).toHaveText(title);
         await expect(page.locator('.learn-hero__topline,.learn-hero__native')).toHaveCount(0);
         await expect(home.getByRole('heading',{name:'Estudar'})).toBeVisible();

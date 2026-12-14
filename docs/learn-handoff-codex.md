@@ -281,24 +281,29 @@ O documento autoritativo do **próximo incremento Codex** é `docs/learn-codex-k
 **Decisão já tomada:** iniciar C1 (motor declarativo + persistência/backup em prévia fechada); não gastar o primeiro ciclo do Codex em nova ideação, nem ativar o curso publicamente. A validação linguística independente e com estudantes **continua pendente**, mas não bloqueia criar o protótipo desativado. Executar `npm run learn:validate-readiness` e as regressões existentes.
 
 
-## Simplificação do hub por idioma — V21 (11–13/12/2026)
+## Simplificação do hub por idioma — V21 (11/12/2026)
 
 A branch `codex/learn-home-layout-v21-20261211`, criada a partir de
 `main` em `86093f6cd523c732580bda7f11be1c2a349c3ef5`, simplifica as páginas
-de Inglês e Russo, preserva rotas/conteúdo e acrescenta acentos azuis próprios
-do Learn: `#8DB7EF` no tema escuro e `#35689F` no claro. Aplicação pontual em
-títulos, ações, foco, hover de modalidades, métricas e seletor de idioma. O atalho
-V11 não aparece no hub; sua rota e dados permanecem.
+de Inglês e Russo, preservando rotas, conteúdos e dados. As oito modalidades
+continuam em destaque, o plano diário fica no cabeçalho e as métricas ficam
+compactas; trilha e ferramentas adicionais ficam recolhidas. O atalho V11 saiu
+do hub, mas sua rota e seus dados permanecem.
 
-O código da paleta está no commit `4f48cc7917e6298a546e480d8f1359b6aecb81f1`.
-Build geral, homologação integrada do Learn, auditoria mobile/acessibilidade,
-segurança pública e teclado fonético passaram no SHA de código. A execução do
-comparador Playwright desse SHA foi cancelada automaticamente quando a branch
-avançou para registrar o handoff; a comparação completa ainda não tem resultado
-e foi iniciada novamente para a branch atual. A prévia atual é o deployment `dpl_8wsFp2DVtRrk54ZxV8Ye7QbR96Vi` (`READY`,
-`target: null`), compilado desse SHA; inglês escuro/claro e russo claro foram
-conferidos visualmente.
+A UI foi verificada na prévia Vercel do commit de código
+`76dd4f07dc1a23b90c26b9e9edd0e825fde76698`:
+https://matheus2t-7l1m9zkk1-matheus2ts-projects.vercel.app/#/learn
+(deployment `dpl_Gfo4e9XzUwCBSzvMoWgS4L7WtvgL`, `READY`). Foram conferidos
+English e Русский, acesso de demonstração, oito destinos, plano diário e resumo;
+em mobile 390 × 844 px não houve rolagem horizontal.
 
-O PR #329 permanece rascunho, sem merge ou publicação; `main` e produção não
-foram alteradas. Detalhes, arquivos e resultados da paleta estão em
+No commit de estabilização do teste `f2f3bba9071773bf7759566c86440ec7717d9128),
+passaram build, homologação integrada do Learn, mobile/acessibilidade, segurança
+pública e teclado fonético. O comparador Playwright completo ainda não tinha
+resultado diferencial confirmado na última consulta. Uma falha isolada anterior
+do build na área Mente/Storage não se reproduziu. O teste de layout fecha o
+disclosure antes de trocar de idioma.
+
+O PR #329 permanece em rascunho, sem merge ou publicação. Nenhuma alteração foi
+feita em `main` ou produção. Detalhes e limitações estão em
 [`learn-layout-v21.md`](learn-layout-v21.md).
