@@ -36,7 +36,7 @@ Reduzir ruído na página inicial de Inglês e Russo sem mudar conteúdo, regras
 
 Uma execução anterior do build geral falhou uma vez em `frontend/tests/mind-cloud.spec.ts:501` por ausência inesperada de diálogo de confirmação na área Mente/Storage. O build/typecheck tinham passado nessa execução e o erro não se reproduziu no build mais recente.
 
-**Comparador Playwright baseline/candidate:** em execução no commit `4f48cc79` (Actions run `49191265554`) na última consulta.  
+**Comparador Playwright baseline/candidate:** a execução iniciada para o commit de código `4f48cc79` foi cancelada pelo GitHub ao avançar a branch para registrar o handoff. A comparação completa ainda não tem resultado; o workflow foi iniciado novamente para a branch atual. Os checks específicos acima passaram no SHA de código.  
 **Prévia Vercel:** deployment `dpl_8wsFp2DVtRrk54ZxV8Ye7QbR96Vi`, `READY`, `target: null`, branch `codex/learn-home-layout-v21-20261211`, commit `4f48cc7917e6298a546e480d8f1359b6aecb81f1`: [abrir Learn em inglês](https://matheus2t-craix91gp-matheus2ts-projects.vercel.app/#/learn/en). O modo de demonstração foi usado; o acesso não é uma conta nem sincroniza progresso. Na tela, títulos e plano diário foram conferidos nos dois idiomas/temas indicados acima.
 
 **Publicação:** PR #329 permanece rascunho e sem merge. `main` e produção não foram alteradas.

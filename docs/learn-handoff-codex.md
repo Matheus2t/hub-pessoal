@@ -292,9 +292,10 @@ V11 não aparece no hub; sua rota e dados permanecem.
 
 O código da paleta está no commit `4f48cc7917e6298a546e480d8f1359b6aecb81f1`.
 Build geral, homologação integrada do Learn, auditoria mobile/acessibilidade,
-segurança pública e teclado fonético passaram. O comparador Playwright completo
-baseline/candidate (`49191265554`) ainda estava em execução na última consulta.
-A prévia atual é o deployment `dpl_8wsFp2DVtRrk54ZxV8Ye7QbR96Vi` (`READY`,
+segurança pública e teclado fonético passaram no SHA de código. A execução do
+comparador Playwright desse SHA foi cancelada automaticamente quando a branch
+avançou para registrar o handoff; a comparação completa ainda não tem resultado
+e foi iniciada novamente para a branch atual. A prévia atual é o deployment `dpl_8wsFp2DVtRrk54ZxV8Ye7QbR96Vi` (`READY`,
 `target: null`), compilado desse SHA; inglês escuro/claro e russo claro foram
 conferidos visualmente.
 
