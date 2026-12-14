@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test';
 import {stocks} from '../src/market-catalog';
-for(const width of [1920,1366,768,390,320]) test(`platform areas at ${width}`,async({page},info)=>{
+for(const width of [1920,1366,1100,768,390,320]) test(`platform areas at ${width}`,async({page},info)=>{
  await page.setViewportSize({width,height:900});await page.goto('/#/');
  await expect(page.locator('home-page .tool-card')).toHaveCount(4);
  await expect(page.getByRole('heading',{name:'Início',exact:true})).toBeVisible();
@@ -38,21 +38,43 @@ for(const width of [1920,1366,768,390,320]) test(`platform areas at ${width}`,as
  await page.keyboard.press('Enter');
  await expect(page.getByRole('heading',{name:'Calculadoras',exact:true})).toBeVisible();
  const catalog=page.locator('calculator-catalog');
+ const searchRadius=await catalog.locator('.catalog-search input').evaluate(el=>getComputedStyle(el).borderRadius);
+ expect(searchRadius).toBe('6px');
+ await expect(catalog.locator('.catalog-search-icon svg')).toHaveCount(1);
+ await expect(catalog.getByRole('searchbox')).toHaveAccessibleName('Buscar calculadora');
+ await expect(catalog.getByRole('button',{name:'Limpar busca'})).toBeHidden();
  await expect(catalog.locator('tool-card')).toHaveCount(12);await expect(catalog.locator('.category-filters')).toHaveCount(0);
  const calculatorCards=catalog.locator('.tool-collection .tool-card');
- await expect(calculatorCards.locator('.tool-card-top')).toHaveCount(12);
+ await expect(calculatorCards.locator('.tool-card-icon')).toHaveCount(12);
+ await expect(calculatorCards.locator('.tool-card p')).toHaveCount(0);
+ await expect(calculatorCards.locator('.tool-card-category')).toHaveCount(12);
+ await expect(calculatorCards.locator('.tool-card-footer')).toHaveCount(12);
+ await expect(calculatorCards.first().locator('.tool-card-category')).toHaveText('Calculadoras');
+ const categoryStyle=await calculatorCards.first().locator('.tool-card-category').evaluate(el=>({fontSize:getComputedStyle(el).fontSize,fontWeight:getComputedStyle(el).fontWeight}));
+ expect(categoryStyle).toEqual({fontSize:'9px',fontWeight:'500'});
+ await expect(calculatorCards.first().locator('.tool-card-footer')).toContainText('Abrir calculadora');
+ if(width===1366){
+   const footerGap=await page.locator('.page-footer').evaluate(el=>innerHeight-el.getBoundingClientRect().bottom);
+   expect(footerGap).toBeGreaterThanOrEqual(22);
+   expect(footerGap).toBeLessThanOrEqual(26);
+ }
+ const cardCorners=await calculatorCards.first().evaluate(el=>({card:getComputedStyle(el).borderRadius,icon:getComputedStyle(el.querySelector('.tool-card-icon')!).borderRadius}));
+ expect(cardCorners).toEqual({card:'6px',icon:'4px'});
  const cardNames=await calculatorCards.allTextContents();
  expect(cardNames.findIndex(name=>name.includes('Meta de investimento'))).toBe(cardNames.findIndex(name=>name.includes('Juros simples'))+1);
  const calculatorBoxes=await calculatorCards.evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return{x:r.x,y:r.y,w:r.width,h:r.height}}));
- const cols=width>=1200?4:width<=700?1:2;
+ const cols=width>=1200?4:width>=1001?3:width<=700?1:2;
  expect(Math.abs(calculatorBoxes[0].y-calculatorBoxes[cols-1].y)).toBeLessThan(2);
  for(let i=0;i<calculatorBoxes.length;i++){
    expect(calculatorBoxes[i].w).toBeGreaterThan(0);
-   expect(calculatorBoxes[i].h).toBeGreaterThanOrEqual(width<=700?196:230);
+   expect(calculatorBoxes[i].h).toBeGreaterThanOrEqual(width<=700?108:112);
    if(i%cols>0)expect(calculatorBoxes[i].x).toBeGreaterThan(calculatorBoxes[i-1].x);
  }
  if(width===1366||width===390)await page.screenshot({path:info.outputPath(`calculators-${width}.png`),fullPage:true,animations:'disabled'});
- await catalog.getByRole('searchbox').fill('sac');await expect(catalog.locator('tool-card')).toHaveCount(1);
+ const search=catalog.getByRole('searchbox');const clearSearch=catalog.getByRole('button',{name:'Limpar busca'});
+ await search.fill('sac');await expect(catalog.locator('tool-card')).toHaveCount(1);await expect(clearSearch).toBeVisible();
+ await clearSearch.click();await expect(search).toHaveValue('');await expect(search).toBeFocused();await expect(catalog.locator('tool-card')).toHaveCount(12);
+ await search.fill('sac');await expect(catalog.locator('tool-card')).toHaveCount(1);
  await page.getByRole('link',{name:'Abrir Financiamento SAC'}).focus();await page.keyboard.press('Enter');
  await expect(page).toHaveURL(/#\/sac$/);
  await page.getByRole('navigation',{name:'Caminho da página'}).getByRole('link',{name:'Calculadoras',exact:true}).click();
