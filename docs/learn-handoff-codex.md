@@ -290,11 +290,13 @@ do Learn: `#8DB7EF` no tema escuro e `#35689F` no claro. Aplicação pontual em
 títulos, ações, foco, hover de modalidades, métricas e seletor de idioma. O atalho
 V11 não aparece no hub; sua rota e dados permanecem.
 
-O commit imediatamente anterior à paleta, `037b10a6`, passou build, Learn
-integrado, mobile/acessibilidade, segurança, teclado fonético e comparador
-Playwright baseline/candidate. O novo incremento de cor está aguardando sua
-rodada de CI e nova prévia Vercel. O deployment anterior foi verificado em
-https://matheus2t-7l1m9zkk1-matheus2ts-projects.vercel.app/#/learn.
+O código da paleta está no commit `4f48cc7917e6298a546e480d8f1359b6aecb81f1`.
+Build geral, homologação integrada do Learn, auditoria mobile/acessibilidade,
+segurança pública e teclado fonético passaram. O comparador Playwright completo
+baseline/candidate (`49191265554`) ainda estava em execução na última consulta.
+A prévia atual é o deployment `dpl_8wsFp2DVtRrk54ZxV8Ye7QbR96Vi` (`READY`,
+`target: null`), compilado desse SHA; inglês escuro/claro e russo claro foram
+conferidos visualmente.
 
 O PR #329 permanece rascunho, sem merge ou publicação; `main` e produção não
 foram alteradas. Detalhes, arquivos e resultados da paleta estão em
