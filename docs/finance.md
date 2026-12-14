@@ -322,3 +322,14 @@ Campos de capital inicial, aporte mensal, retirada e taxa vazios são enviados c
 **Validação:** `npm run build` já havia passado com essa regra de layout; inspeção local em janela de 720 px confirmou 24 px entre o fim do rodapé e o fim da janela. A suíte Playwright foi tentada, mas o Edge headless encerrou antes de executar os casos; a primeira tentativa também esbarrou na pasta temporária padrão e foi redirecionada para a pasta de trabalho.
 
 **Preview confirmado:** deployment Vercel `dpl_5jfS2aeSxeZpzmguzPRWBBLZcTEB` ficou `READY` no commit `3966baeab26f420c106c6c5a3c426d2fc80ad130`; o alias [Abrir Calculadoras](https://matheus2t-git-codex-aluguel-financia-cbab3b-matheus2ts-projects.vercel.app/#/calculadoras) respondeu HTTP 200 e abriu o catálogo com 12 cards. Main e produção não foram alteradas.
+
+
+### Busca mais retangular no Catálogo — 13/12/2026
+
+**Pedido:** deixar a barra de pesquisa do catálogo menos arredondada.
+
+**Implementação:** o raio dos cantos passou de 8 px para 6 px, combinando com o contorno dos cards. Tamanho, posição, busca e demais telas permanecem iguais.
+
+**Validação:** `npm run build` e `git diff --check` passaram. A inspeção do preview confirmou `border-radius: 6px` e 12 cards. O Playwright local não iniciou: o Edge headless encerrou antes dos testes; foi adicionada uma expectativa de 6 px em `frontend/tests/navigation.spec.ts` para execução futura.
+
+**Preview confirmado:** deployment Vercel `dpl_HvMsDEPaXpNcY8QYksC9Etc99VRU` ficou `READY` no commit `621cbf58452debe3cb092c712dd09f8913911bd4`. O alias [Abrir Calculadoras](https://matheus2t-git-codex-aluguel-financia-cbab3b-matheus2ts-projects.vercel.app/#/calculadoras) abriu o catálogo atualizado. Main e produção não foram alteradas.
